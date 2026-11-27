@@ -18,13 +18,13 @@ Este repositorio centraliza la ingeniería inversa, las especificaciones de APIs
 | Parque / Destino | Aplicación | Package ID | Estado | Carpeta |
 | :--- | :--- | :--- | :--- | :--- |
 | 🇫🇷 **Disneyland Paris** | Disneyland Paris (`v7.17.2`) | `fr.disneylandparis.android` | ✅ **Completo y Verificado** | [`parks/dlp/`](./parks/dlp) |
-| 🇺🇸 **Walt Disney World** | My Disney Experience | `com.disney.wdw.android` | ⏳ Pendiente de APK | [`parks/wdw/`](./parks/wdw) |
-| 🇺🇸 **Disneyland Resort** (CA) | Disneyland® | `com.disney.disneyland.android` | ⏳ Pendiente de APK | [`parks/dlr/`](./parks/dlr) |
+| 🇺🇸 **Walt Disney World** | My Disney Experience (`v8.26.1`) | `com.disney.wdw.android` | 📄 [**Spec API Extraída**](./parks/wdw/WDW_API_SPEC.md) | [`parks/wdw/`](./parks/wdw) |
+| 🇺🇸 **Disneyland Resort** (CA) | Disneyland® (`v8.26.1`) | `com.disney.wdpro.dlr` | 📄 [**Spec API Extraída**](./parks/dlr/DLR_API_SPEC.md) | [`parks/dlr/`](./parks/dlr) |
 | 🇯🇵 **Tokyo Disney Resort** | Tokyo Disney Resort App | `jp.co.olc.tokyodisneyresort.android_googleplay` | ⏳ Pendiente de APK | [`parks/tdr/`](./parks/tdr) |
-| 🇭🇰 **Hong Kong Disneyland** | Hong Kong Disneyland | `com.disney.hongkongdisneyland_goo` | ⏳ Pendiente de APK | [`parks/hkdl/`](./parks/hkdl) |
-| 🇨🇳 **Shanghai Disney Resort** | Shanghai Disney Resort | `com.disney.shanghaidisneyresort_goo` | ⏳ Pendiente de APK | [`parks/shdr/`](./parks/shdr) |
-| 🌺 **Aulani Resort** | Aulani Resort | `com.disney.disneysaulani_goo` | ⏳ Pendiente de APK | [`parks/aulani/`](./parks/aulani) |
-| 🚢 **Disney Cruise Line** | Disney Cruise Line Navigator | — | ⏳ Pendiente de APK | [`parks/dcl/`](./parks/dcl) |
+| 🇭🇰 **Hong Kong Disneyland** | Hong Kong Disneyland (`v8.26`) | `com.disney.hongkongdisneyland_goo` | 📄 [**Spec API Extraída**](./parks/hkdl/HKDL_API_SPEC.md) | [`parks/hkdl/`](./parks/hkdl) |
+| 🇨🇳 **Shanghai Disney Resort** | Shanghai Disney Resort (`v14.1`) | `com.disney.shanghaidisneyresort_goo` | 📄 [**Spec API Extraída**](./parks/shdr/SHDR_API_SPEC.md) | [`parks/shdr/`](./parks/shdr) |
+| 🌺 **Aulani Resort** | Aulani Resort (`v2.4.0`) | `com.disney.myaulanimobile_goo` | 📄 [**Spec API Extraída**](./parks/aulani/AULANI_API_SPEC.md) | [`parks/aulani/`](./parks/aulani) |
+| 🚢 **Disney Cruise Line** | Disney Cruise Line Navigator (`v5.51.0`) | `com.disney.cruise.sept_goo` | 📄 [**Spec API Extraída**](./parks/dcl/DCL_API_SPEC.md) | [`parks/dcl/`](./parks/dcl) |
 
 ---
 
