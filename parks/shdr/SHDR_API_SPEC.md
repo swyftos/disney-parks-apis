@@ -1,8 +1,8 @@
-# 🇨🇳 Shanghai Disney Resort — API Specification (`v14.1`)
+# 🇨🇳 Shanghai Disney Resort — Spécification API (`v14.1`)
 
 > **Package ID :** `com.disney.shanghaidisneyresort_goo`  
 > **Version analysée :** `14.1`  
-> **Architecture :** Native Android + Cocos/AR (`zootopia-ar`), infrastructure cloud régionale dédiée (`*.shanghaidisneyresort.com`).
+> **Protection binaire :** APK protégé par **Bangcle / SecNeo (`com.secneo`)** (le DEX principal est chiffré dans `classes.dex` stub et déchiffré en mémoire au runtime — les endpoints ci-dessous proviennent des binaires/ressources non chiffrés et nécessitent un dump mémoire Frida/Xposed sur émulateur pour inspecter les classes Retrofit internes).
 
 ---
 
