@@ -1,0 +1,31 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & editors
+.idea/
+.vscode/
+*.iml
+
+# Gradle & Build
+.gradle/
+build/
+*.hprof
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Auth & Secrets
+authenticated_session.json
+*session*.json
+*token*.json
+scratch/
+.env
+.env.*
+!.env.example
+.disney_browser_profile/
+*.profile/
+*code*.txt
+
