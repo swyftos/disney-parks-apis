@@ -779,7 +779,6 @@ class DisneylandAuthManager:
 
 def main():
     parser = argparse.ArgumentParser(description="Disneyland Paris Autonomous Auth & Session Keeper")
-    parser.add_argument("command", choices=["status", "get-token", "refresh", "login", "daemon"],
     parser.add_argument("command", choices=["status", "get-token", "refresh", "login", "profile", "daemon"],
                         nargs="?", default="status", help="Command to execute")
     parser.add_argument("--interval", type=int, default=1800, help="Interval for daemon mode (seconds)")
