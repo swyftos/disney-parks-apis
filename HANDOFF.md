@@ -30,7 +30,7 @@ All binaries are already downloaded locally and **do not need to be re-downloade
 | **`aulani`** | Aulani Resort | `2.4.0` (`minSDK 31`) | `com.disney.myaulanimobile_goo` | `c:\Users\elia\Downloads\Aulani+Resort_2.4.0_APKPure.xapk` |
 | **`dcl`** | Disney Cruise Line Navigator | `5.51.0` (`minSDK 30`) | `com.disney.cruise.sept_goo` | `c:\Users\elia\Downloads\Disney+Cruise+Line+Navigator_5.51.0_APKPure.xapk` |
 | **`shdr`** | Shanghai Disney Resort | `14.1` | `com.disney.shanghaidisneyresort_goo` | `c:\Users\elia\Downloads\Shanghai+Disney+Resort_14.1_APKPure.apk` |
-| **`tdr`** | Tokyo Disney Resort | — | `jp.co.olc.tokyodisneyresort.android_googleplay` | **Missing** (not on APKPure; user may provide later) |
+| **`tdr`** | Tokyo Disney Resort | `3.12.3` (`minSDK 30`) | `jp.tokyodisneyresort.portalapp` | `c:\Users\elia\Downloads\Tokyo_Disney_Resort_3.12.3.xapk` |
 
 ---
 
