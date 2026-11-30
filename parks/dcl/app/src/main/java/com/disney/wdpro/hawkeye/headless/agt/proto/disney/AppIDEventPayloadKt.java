@@ -1,0 +1,73 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.disney;
+
+import com.newrelic.agent.android.analytics.AnalyticsAttribute;
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: AppIDEventPayloadKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0003B\u0007\b\u0002¢\u0006\u0002\u0010\u0002¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AppIDEventPayloadKt;", "", "()V", "Dsl", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class AppIDEventPayloadKt {
+    public static final AppIDEventPayloadKt INSTANCE = new AppIDEventPayloadKt();
+
+    /* JADX INFO: compiled from: AppIDEventPayloadKt.kt */
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00102\u00020\u0001:\u0001\u0010B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\f\u001a\u00020\rH\u0001J\u0006\u0010\u000e\u001a\u00020\u000fR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00068G@GX\u0086\u000e¢\u0006\f\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b¨\u0006\u0011"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AppIDEventPayloadKt$Dsl;", "", "_builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AppIDEventPayload$Builder;", "(Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AppIDEventPayload$Builder;)V", "value", "", AnalyticsAttribute.APP_ID_ATTRIBUTE, "getAppId", "()I", "setAppId", "(I)V", "_build", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AppIDEventPayload;", "clearAppId", "", "Companion", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+    public static final class Dsl {
+
+        /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+        public static final Companion INSTANCE = new Companion(null);
+        private final Messages.AppIDEventPayload.Builder _builder;
+
+        public /* synthetic */ Dsl(Messages.AppIDEventPayload.Builder builder, DefaultConstructorMarker defaultConstructorMarker) {
+            this(builder);
+        }
+
+        private Dsl(Messages.AppIDEventPayload.Builder builder) {
+            this._builder = builder;
+        }
+
+        /* JADX INFO: compiled from: AppIDEventPayloadKt.kt */
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001¨\u0006\u0007"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AppIDEventPayloadKt$Dsl$Companion;", "", "()V", "_create", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AppIDEventPayloadKt$Dsl;", "builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AppIDEventPayload$Builder;", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+        public static final class Companion {
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            private Companion() {
+            }
+
+            @PublishedApi
+            public final /* synthetic */ Dsl _create(Messages.AppIDEventPayload.Builder builder) {
+                Intrinsics.checkNotNullParameter(builder, "builder");
+                return new Dsl(builder, null);
+            }
+        }
+
+        @PublishedApi
+        public final /* synthetic */ Messages.AppIDEventPayload _build() {
+            Messages.AppIDEventPayload appIDEventPayloadBuild = this._builder.build();
+            Intrinsics.checkNotNullExpressionValue(appIDEventPayloadBuild, "_builder.build()");
+            return appIDEventPayloadBuild;
+        }
+
+        @JvmName(name = "getAppId")
+        public final int getAppId() {
+            return this._builder.getAppId();
+        }
+
+        @JvmName(name = "setAppId")
+        public final void setAppId(int i) {
+            this._builder.setAppId(i);
+        }
+
+        public final void clearAppId() {
+            this._builder.clearAppId();
+        }
+    }
+
+    private AppIDEventPayloadKt() {
+    }
+}

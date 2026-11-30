@@ -1,0 +1,32 @@
+package com.google.android.gms.measurement.internal;
+
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-measurement-impl@@17.4.3 */
+/* JADX INFO: loaded from: classes5.dex */
+final class zzho implements Runnable {
+    private final /* synthetic */ AtomicReference zza;
+    private final /* synthetic */ zzhc zzb;
+
+    zzho(zzhc zzhcVar, AtomicReference atomicReference) {
+        this.zzb = zzhcVar;
+        this.zza = atomicReference;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        synchronized (this.zza) {
+            try {
+                try {
+                    this.zza.set(this.zzb.zzt().zzj(this.zzb.zzg().zzab()));
+                    this.zza.notify();
+                } catch (Throwable th) {
+                    this.zza.notify();
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                throw th2;
+            }
+        }
+    }
+}

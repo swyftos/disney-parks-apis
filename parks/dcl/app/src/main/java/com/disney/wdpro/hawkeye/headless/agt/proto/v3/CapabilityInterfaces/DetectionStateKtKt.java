@@ -1,0 +1,36 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.v3.CapabilityInterfaces;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import org.jivesoftware.smackx.blocking.element.BlockContactsIQ;
+
+/* JADX INFO: compiled from: DetectionStateKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"detectionState", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/v3/CapabilityInterfaces/AlexaMotionSensor$DetectionState;", BlockContactsIQ.ELEMENT, "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/v3/CapabilityInterfaces/DetectionStateKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializedetectionState", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class DetectionStateKtKt {
+    @JvmName(name = "-initializedetectionState")
+    /* JADX INFO: renamed from: -initializedetectionState, reason: not valid java name */
+    public static final AlexaMotionSensor.DetectionState m3577initializedetectionState(Function1<? super DetectionStateKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        DetectionStateKt.Dsl.Companion companion = DetectionStateKt.Dsl.INSTANCE;
+        AlexaMotionSensor.DetectionState.Builder builderNewBuilder = AlexaMotionSensor.DetectionState.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        DetectionStateKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ AlexaMotionSensor.DetectionState copy(AlexaMotionSensor.DetectionState detectionState, Function1<? super DetectionStateKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(detectionState, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        DetectionStateKt.Dsl.Companion companion = DetectionStateKt.Dsl.INSTANCE;
+        AlexaMotionSensor.DetectionState.Builder builder = detectionState.toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builder, "this.toBuilder()");
+        DetectionStateKt.Dsl dsl_create = companion._create(builder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

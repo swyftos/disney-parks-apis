@@ -1,0 +1,27 @@
+package com.disney.cruise.disneycruise.analytics;
+
+import com.go.disney.disneycruise.onboard.analytics.DclOnBoardAnalyticsHelper;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class BottomNavigationAnalytics_Factory implements Factory<BottomNavigationAnalytics> {
+    private final Provider<DclOnBoardAnalyticsHelper> helperProvider;
+
+    private BottomNavigationAnalytics_Factory(Provider<DclOnBoardAnalyticsHelper> helperProvider) {
+        this.helperProvider = helperProvider;
+    }
+
+    @Override // javax.inject.Provider
+    public BottomNavigationAnalytics get() {
+        return newInstance(this.helperProvider.get());
+    }
+
+    public static BottomNavigationAnalytics_Factory create(Provider<DclOnBoardAnalyticsHelper> helperProvider) {
+        return new BottomNavigationAnalytics_Factory(helperProvider);
+    }
+
+    public static BottomNavigationAnalytics newInstance(DclOnBoardAnalyticsHelper helper) {
+        return new BottomNavigationAnalytics(helper);
+    }
+}

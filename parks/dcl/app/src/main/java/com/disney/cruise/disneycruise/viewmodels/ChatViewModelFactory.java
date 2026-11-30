@@ -1,0 +1,27 @@
+package com.disney.cruise.disneycruise.viewmodels;
+
+import androidx.lifecycle.ViewModelProvider;
+import com.go.disney.disneycruise.cache.GuestData;
+import com.go.disney.disneycruise.chat.data.remote.smack.ChatSyncManager;
+import com.go.disney.disneycruise.chat.data.repository.ChatMessageRepository;
+import com.go.disney.disneycruise.util.RefreshSchedulerLiveData;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class ChatViewModelFactory implements ViewModelProvider.Factory {
+    private final ChatMessageRepository chatMessageRepository;
+    private final ChatSyncManager chatSyncManager;
+    private final GuestData guestData;
+    private final RefreshSchedulerLiveData refreshSchedulerLiveData;
+
+    public ChatViewModelFactory(ChatMessageRepository chatMessageRepository, GuestData guestData, RefreshSchedulerLiveData refreshSchedulerLiveData, ChatSyncManager chatSyncManager) {
+        this.chatMessageRepository = chatMessageRepository;
+        this.guestData = guestData;
+        this.refreshSchedulerLiveData = refreshSchedulerLiveData;
+        this.chatSyncManager = chatSyncManager;
+    }
+
+    @Override // androidx.lifecycle.ViewModelProvider.Factory
+    public ChatViewModel create(Class modelClass) {
+        return new ChatViewModel(this.chatMessageRepository, this.guestData, this.refreshSchedulerLiveData, this.chatSyncManager);
+    }
+}

@@ -1,0 +1,98 @@
+package com.disney.id.android;
+
+import androidx.annotation.Keep;
+import kotlin.Deprecated;
+import kotlin.DeprecationLevel;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: GuestFlowCallbackData.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Deprecated(level = DeprecationLevel.WARNING, message = "No longer supported as of 4.10")
+@Keep
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B%\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0007HÆ\u0003J+\u0010\u0012\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00052\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001R\u0016\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001a"}, d2 = {"Lcom/disney/id/android/GuestFlowCallbackData;", "Lcom/disney/id/android/OneIDCallbackData;", "guestFlow", "Lcom/disney/id/android/GuestFlow;", "success", "", "error", "Lcom/disney/id/android/OneIDError;", "(Lcom/disney/id/android/GuestFlow;ZLcom/disney/id/android/OneIDError;)V", "getError", "()Lcom/disney/id/android/OneIDError;", "getGuestFlow", "()Lcom/disney/id/android/GuestFlow;", "getSuccess", "()Z", "component1", "component2", "component3", "copy", "equals", "other", "", "hashCode", "", "toString", "", "OneID_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+public final /* data */ class GuestFlowCallbackData extends OneIDCallbackData {
+    private final OneIDError error;
+    private final GuestFlow guestFlow;
+    private final boolean success;
+
+    public static /* synthetic */ GuestFlowCallbackData copy$default(GuestFlowCallbackData guestFlowCallbackData, GuestFlow guestFlow, boolean z, OneIDError oneIDError, int i, Object obj) {
+        if ((i & 1) != 0) {
+            guestFlow = guestFlowCallbackData.guestFlow;
+        }
+        if ((i & 2) != 0) {
+            z = guestFlowCallbackData.success;
+        }
+        if ((i & 4) != 0) {
+            oneIDError = guestFlowCallbackData.error;
+        }
+        return guestFlowCallbackData.copy(guestFlow, z, oneIDError);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final GuestFlow getGuestFlow() {
+        return this.guestFlow;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final boolean getSuccess() {
+        return this.success;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final OneIDError getError() {
+        return this.error;
+    }
+
+    public final GuestFlowCallbackData copy(GuestFlow guestFlow, boolean success, OneIDError error) {
+        return new GuestFlowCallbackData(guestFlow, success, error);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof GuestFlowCallbackData)) {
+            return false;
+        }
+        GuestFlowCallbackData guestFlowCallbackData = (GuestFlowCallbackData) other;
+        return this.guestFlow == guestFlowCallbackData.guestFlow && this.success == guestFlowCallbackData.success && Intrinsics.areEqual(this.error, guestFlowCallbackData.error);
+    }
+
+    public int hashCode() {
+        GuestFlow guestFlow = this.guestFlow;
+        int iHashCode = (((guestFlow == null ? 0 : guestFlow.hashCode()) * 31) + Boolean.hashCode(this.success)) * 31;
+        OneIDError oneIDError = this.error;
+        return iHashCode + (oneIDError != null ? oneIDError.hashCode() : 0);
+    }
+
+    public String toString() {
+        return "GuestFlowCallbackData(guestFlow=" + this.guestFlow + ", success=" + this.success + ", error=" + this.error + ")";
+    }
+
+    public /* synthetic */ GuestFlowCallbackData(GuestFlow guestFlow, boolean z, OneIDError oneIDError, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : guestFlow, z, (i & 4) != 0 ? null : oneIDError);
+    }
+
+    public final GuestFlow getGuestFlow() {
+        return this.guestFlow;
+    }
+
+    @Override // com.disney.id.android.OneIDCallbackData
+    public boolean getSuccess() {
+        return this.success;
+    }
+
+    @Override // com.disney.id.android.OneIDCallbackData
+    public OneIDError getError() {
+        return this.error;
+    }
+
+    public GuestFlowCallbackData(GuestFlow guestFlow, boolean z, OneIDError oneIDError) {
+        super(z, oneIDError);
+        this.guestFlow = guestFlow;
+        this.success = z;
+        this.error = oneIDError;
+    }
+}

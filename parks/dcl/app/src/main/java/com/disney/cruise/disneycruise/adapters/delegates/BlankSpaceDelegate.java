@@ -1,0 +1,51 @@
+package com.disney.cruise.disneycruise.adapters.delegates;
+
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.cruise.disneycruise.adapters.ViewType;
+import com.disney.wdpro.commons.adapter.DelegateAdapter;
+import com.disney.wdpro.commons.adapter.RecyclerViewType;
+import com.go.disney.disneycruise.R$layout;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class BlankSpaceDelegate implements DelegateAdapter<ViewHolder, Dimension> {
+
+    public static class Dimension implements RecyclerViewType {
+        private int dimenRes;
+
+        public Dimension(int dimenRes) {
+            this.dimenRes = dimenRes;
+        }
+
+        public int getDimenRes() {
+            return this.dimenRes;
+        }
+
+        @Override // com.disney.wdpro.commons.adapter.RecyclerViewType
+        /* JADX INFO: renamed from: getViewType */
+        public int getRecyclerViewType() {
+            return ViewType.EMPTY_SPACE.ordinal();
+        }
+    }
+
+    @Override // com.disney.wdpro.commons.adapter.DelegateAdapter
+    public ViewHolder onCreateViewHolder(ViewGroup parent) {
+        return new ViewHolder(parent);
+    }
+
+    @Override // com.disney.wdpro.commons.adapter.DelegateAdapter
+    public void onBindViewHolder(ViewHolder holder, Dimension dimension) {
+        holder.bind(dimension);
+    }
+
+    public class ViewHolder extends RecyclerView.ViewHolder {
+        public ViewHolder(ViewGroup parent) {
+            super(LayoutInflater.from(parent.getContext()).inflate(R$layout.view_empty_space, parent, false));
+        }
+
+        public void bind(Dimension dimension) {
+            this.itemView.getLayoutParams().height = this.itemView.getContext().getResources().getDimensionPixelSize(dimension.getDimenRes());
+        }
+    }
+}

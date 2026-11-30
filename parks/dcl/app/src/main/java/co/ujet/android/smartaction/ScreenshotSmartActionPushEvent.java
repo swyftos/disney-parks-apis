@@ -1,0 +1,74 @@
+package co.ujet.android.smartaction;
+
+import co.ujet.android.data.constant.CommunicationType;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\b\u0018\u00002\u00020\u0001¨\u0006\u0002"}, d2 = {"Lco/ujet/android/smartaction/ScreenshotSmartActionPushEvent;", "Lco/ujet/android/smartaction/SmartActionPushEvent;", "ujet_basicRelease"}, k = 1, mv = {1, 8, 0})
+public final /* data */ class ScreenshotSmartActionPushEvent implements SmartActionPushEvent {
+
+    /* JADX INFO: renamed from: a, reason: from toString */
+    public final int smartActionId;
+
+    /* JADX INFO: renamed from: b, reason: from toString */
+    public final CommunicationType communicationType;
+
+    /* JADX INFO: renamed from: c, reason: from toString */
+    public final int communicationId;
+
+    /* JADX INFO: renamed from: d, reason: from toString */
+    public final String message;
+
+    public ScreenshotSmartActionPushEvent(int i, CommunicationType communicationType, int i2, String message) {
+        Intrinsics.checkNotNullParameter(communicationType, "communicationType");
+        Intrinsics.checkNotNullParameter(message, "message");
+        this.smartActionId = i;
+        this.communicationType = communicationType;
+        this.communicationId = i2;
+        this.message = message;
+    }
+
+    @Override // co.ujet.android.smartaction.SmartActionPushEvent
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public final int getSmartActionId() {
+        return this.smartActionId;
+    }
+
+    @Override // co.ujet.android.smartaction.SmartActionPushEvent
+    /* JADX INFO: renamed from: b, reason: from getter */
+    public final String getMessage() {
+        return this.message;
+    }
+
+    @Override // co.ujet.android.smartaction.SmartActionPushEvent
+    /* JADX INFO: renamed from: c, reason: from getter */
+    public final int getCommunicationId() {
+        return this.communicationId;
+    }
+
+    @Override // co.ujet.android.smartaction.SmartActionPushEvent
+    /* JADX INFO: renamed from: d, reason: from getter */
+    public final CommunicationType getCommunicationType() {
+        return this.communicationType;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ScreenshotSmartActionPushEvent)) {
+            return false;
+        }
+        ScreenshotSmartActionPushEvent screenshotSmartActionPushEvent = (ScreenshotSmartActionPushEvent) obj;
+        return this.smartActionId == screenshotSmartActionPushEvent.smartActionId && this.communicationType == screenshotSmartActionPushEvent.communicationType && this.communicationId == screenshotSmartActionPushEvent.communicationId && Intrinsics.areEqual(this.message, screenshotSmartActionPushEvent.message);
+    }
+
+    public final int hashCode() {
+        return this.message.hashCode() + ((Integer.hashCode(this.communicationId) + ((this.communicationType.hashCode() + (Integer.hashCode(this.smartActionId) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "ScreenshotSmartActionPushEvent(smartActionId=" + this.smartActionId + ", communicationType=" + this.communicationType + ", communicationId=" + this.communicationId + ", message=" + this.message + ")";
+    }
+}

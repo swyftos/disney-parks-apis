@@ -1,0 +1,79 @@
+package com.go.disney.disneycruise.common.adapter;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import com.go.disney.disneycruise.R$layout;
+import com.go.disney.disneycruise.common.adapter.listeners.DelegateClickEventListener;
+import com.go.disney.disneycruise.common.view.SquaredCardWithCTAs;
+import com.go.disney.disneycruise.widget.adapter.Delegate;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jivesoftware.smack.packet.Bind;
+import org.jivesoftware.smack.packet.Message;
+
+/* JADX INFO: compiled from: SquaredCardWithCTAsDA.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0007\u0018\u00002\u0014\u0012\b\u0012\u00060\u0002R\u00020\u0000\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0001:\u0001\u000fB\u0013\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0014\u0010\b\u001a\u00060\u0002R\u00020\u00002\u0006\u0010\t\u001a\u00020\nH\u0016J\u001e\u0010\u000b\u001a\u00020\f2\n\u0010\r\u001a\u00060\u0002R\u00020\u00002\b\u0010\u000e\u001a\u0004\u0018\u00010\u0003H\u0016R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsDA;", "Lcom/go/disney/disneycruise/widget/adapter/Delegate;", "Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsDA$ViewHolder;", "Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsRM;", "delegateClickEventListener", "Lcom/go/disney/disneycruise/common/adapter/listeners/DelegateClickEventListener;", "<init>", "(Lcom/go/disney/disneycruise/common/adapter/listeners/DelegateClickEventListener;)V", "onCreateViewHolder", Message.Thread.PARENT_ATTRIBUTE_NAME, "Landroid/view/ViewGroup;", "onBindViewHolder", "", "holder", "squaredCardWithCTAsRM", "ViewHolder", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class SquaredCardWithCTAsDA implements Delegate<ViewHolder, SquaredCardWithCTAsRM> {
+    private final DelegateClickEventListener delegateClickEventListener;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public SquaredCardWithCTAsDA() {
+        this(null, 1, 0 == true ? 1 : 0);
+    }
+
+    public SquaredCardWithCTAsDA(DelegateClickEventListener delegateClickEventListener) {
+        this.delegateClickEventListener = delegateClickEventListener;
+    }
+
+    public /* synthetic */ SquaredCardWithCTAsDA(DelegateClickEventListener delegateClickEventListener, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : delegateClickEventListener);
+    }
+
+    @Override // com.go.disney.disneycruise.widget.adapter.Delegate
+    public ViewHolder onCreateViewHolder(ViewGroup parent) {
+        Intrinsics.checkNotNullParameter(parent, "parent");
+        View viewInflate = LayoutInflater.from(parent.getContext()).inflate(R$layout.layout_square_card_with_cta, parent, false);
+        Intrinsics.checkNotNullExpressionValue(viewInflate, "inflate(...)");
+        return new ViewHolder(this, viewInflate);
+    }
+
+    @Override // com.go.disney.disneycruise.widget.adapter.Delegate
+    public void onBindViewHolder(ViewHolder holder, SquaredCardWithCTAsRM squaredCardWithCTAsRM) {
+        Intrinsics.checkNotNullParameter(holder, "holder");
+        holder.bind$dcl_commons_release(squaredCardWithCTAsRM);
+    }
+
+    /* JADX INFO: compiled from: SquaredCardWithCTAsDA.kt */
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0017\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\tH\u0000¢\u0006\u0002\b\n¨\u0006\u000b"}, d2 = {"Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsDA$ViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsDA;Landroid/view/View;)V", Bind.ELEMENT, "", "squaredCardWithCTAsRM", "Lcom/go/disney/disneycruise/common/adapter/SquaredCardWithCTAsRM;", "bind$dcl_commons_release", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public final class ViewHolder extends RecyclerView.ViewHolder {
+        final /* synthetic */ SquaredCardWithCTAsDA this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public ViewHolder(SquaredCardWithCTAsDA squaredCardWithCTAsDA, View itemView) {
+            super(itemView);
+            Intrinsics.checkNotNullParameter(itemView, "itemView");
+            this.this$0 = squaredCardWithCTAsDA;
+        }
+
+        public final void bind$dcl_commons_release(SquaredCardWithCTAsRM squaredCardWithCTAsRM) {
+            if (this.itemView instanceof SquaredCardWithCTAs) {
+                if ((squaredCardWithCTAsRM != null ? squaredCardWithCTAsRM.getTemplate() : null) != null) {
+                    View view = this.itemView;
+                    Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.go.disney.disneycruise.common.view.SquaredCardWithCTAs");
+                    SquaredCardWithCTAs squaredCardWithCTAs = (SquaredCardWithCTAs) view;
+                    SquaredCardWithCTAsDA squaredCardWithCTAsDA = this.this$0;
+                    squaredCardWithCTAs.render(squaredCardWithCTAsRM.getTemplate());
+                    squaredCardWithCTAs.setTag(squaredCardWithCTAsRM.getTemplate().getState());
+                    DelegateClickEventListener delegateClickEventListener = squaredCardWithCTAsDA.delegateClickEventListener;
+                    if (delegateClickEventListener != null) {
+                        squaredCardWithCTAs.setCtaClickListener(delegateClickEventListener, squaredCardWithCTAsRM.getTemplate());
+                    }
+                }
+            }
+        }
+    }
+}

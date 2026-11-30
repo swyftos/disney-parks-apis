@@ -1,0 +1,72 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.disney;
+
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: PartyIDEventPayloadKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0003B\u0007\b\u0002¢\u0006\u0002\u0010\u0002¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/PartyIDEventPayloadKt;", "", "()V", "Dsl", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class PartyIDEventPayloadKt {
+    public static final PartyIDEventPayloadKt INSTANCE = new PartyIDEventPayloadKt();
+
+    /* JADX INFO: compiled from: PartyIDEventPayloadKt.kt */
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00102\u00020\u0001:\u0001\u0010B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\f\u001a\u00020\rH\u0001J\u0006\u0010\u000e\u001a\u00020\u000fR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00068G@GX\u0086\u000e¢\u0006\f\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b¨\u0006\u0011"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/PartyIDEventPayloadKt$Dsl;", "", "_builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$PartyIDEventPayload$Builder;", "(Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$PartyIDEventPayload$Builder;)V", "value", "", "partyId", "getPartyId", "()I", "setPartyId", "(I)V", "_build", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$PartyIDEventPayload;", "clearPartyId", "", "Companion", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+    public static final class Dsl {
+
+        /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+        public static final Companion INSTANCE = new Companion(null);
+        private final Messages.PartyIDEventPayload.Builder _builder;
+
+        public /* synthetic */ Dsl(Messages.PartyIDEventPayload.Builder builder, DefaultConstructorMarker defaultConstructorMarker) {
+            this(builder);
+        }
+
+        private Dsl(Messages.PartyIDEventPayload.Builder builder) {
+            this._builder = builder;
+        }
+
+        /* JADX INFO: compiled from: PartyIDEventPayloadKt.kt */
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001¨\u0006\u0007"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/PartyIDEventPayloadKt$Dsl$Companion;", "", "()V", "_create", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/PartyIDEventPayloadKt$Dsl;", "builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$PartyIDEventPayload$Builder;", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+        public static final class Companion {
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            private Companion() {
+            }
+
+            @PublishedApi
+            public final /* synthetic */ Dsl _create(Messages.PartyIDEventPayload.Builder builder) {
+                Intrinsics.checkNotNullParameter(builder, "builder");
+                return new Dsl(builder, null);
+            }
+        }
+
+        @PublishedApi
+        public final /* synthetic */ Messages.PartyIDEventPayload _build() {
+            Messages.PartyIDEventPayload partyIDEventPayloadBuild = this._builder.build();
+            Intrinsics.checkNotNullExpressionValue(partyIDEventPayloadBuild, "_builder.build()");
+            return partyIDEventPayloadBuild;
+        }
+
+        @JvmName(name = "getPartyId")
+        public final int getPartyId() {
+            return this._builder.getPartyId();
+        }
+
+        @JvmName(name = "setPartyId")
+        public final void setPartyId(int i) {
+            this._builder.setPartyId(i);
+        }
+
+        public final void clearPartyId() {
+            this._builder.clearPartyId();
+        }
+    }
+
+    private PartyIDEventPayloadKt() {
+    }
+}

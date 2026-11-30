@@ -1,0 +1,17 @@
+package org.jivesoftware.smackx.workgroup.packet;
+
+import java.io.IOException;
+import org.jivesoftware.smack.packet.XmlEnvironment;
+import org.jivesoftware.smack.provider.ExtensionElementProvider;
+import org.jivesoftware.smack.xml.XmlPullParser;
+import org.jivesoftware.smack.xml.XmlPullParserException;
+import org.jivesoftware.smackx.workgroup.MetaData;
+import org.jivesoftware.smackx.workgroup.util.MetaDataUtils;
+
+/* JADX INFO: loaded from: classes7.dex */
+public class MetaDataProvider extends ExtensionElementProvider<MetaData> {
+    @Override // org.jivesoftware.smack.provider.Provider
+    public MetaData parse(XmlPullParser xmlPullParser, int i, XmlEnvironment xmlEnvironment) throws XmlPullParserException, IOException {
+        return new MetaData(MetaDataUtils.parseMetaData(xmlPullParser));
+    }
+}

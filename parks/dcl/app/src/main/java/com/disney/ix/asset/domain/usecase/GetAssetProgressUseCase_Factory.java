@@ -1,0 +1,27 @@
+package com.disney.ix.asset.domain.usecase;
+
+import com.disney.ix.asset.domain.service.AssetDownloadService;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class GetAssetProgressUseCase_Factory implements Factory<GetAssetProgressUseCase> {
+    private final Provider<AssetDownloadService> downloadServiceProvider;
+
+    private GetAssetProgressUseCase_Factory(Provider<AssetDownloadService> provider) {
+        this.downloadServiceProvider = provider;
+    }
+
+    @Override // javax.inject.Provider
+    public GetAssetProgressUseCase get() {
+        return newInstance(this.downloadServiceProvider.get());
+    }
+
+    public static GetAssetProgressUseCase_Factory create(Provider<AssetDownloadService> provider) {
+        return new GetAssetProgressUseCase_Factory(provider);
+    }
+
+    public static GetAssetProgressUseCase newInstance(AssetDownloadService assetDownloadService) {
+        return new GetAssetProgressUseCase(assetDownloadService);
+    }
+}

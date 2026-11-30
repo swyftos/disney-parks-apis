@@ -1,0 +1,41 @@
+package com.microblink.blinkcard.secured;
+
+/* JADX INFO: compiled from: line */
+/* JADX INFO: loaded from: classes6.dex */
+public final class IIIllIlIIl implements lIIlIllIll {
+    public final /* synthetic */ IIlIlIIlll llIIlIlIIl;
+
+    public IIIllIlIIl(IIlIlIIlll iIlIlIIlll) {
+        this.llIIlIlIIl = iIlIlIIlll;
+    }
+
+    @Override // com.microblink.blinkcard.secured.lIIlIllIll
+    public final boolean IlIllIlIIl() {
+        IlIllIlIIl ilIllIlIIl = this.llIIlIlIIl.llIIlIlIIl;
+        return ilIllIlIIl != null && ilIllIlIIl.IllIIIllII.get();
+    }
+
+    @Override // com.microblink.blinkcard.secured.lIIlIllIll
+    public final void IllIIIllII() {
+    }
+
+    @Override // com.microblink.blinkcard.secured.lIIlIllIll
+    public final boolean canReceiveFrame() {
+        return true;
+    }
+
+    @Override // com.microblink.blinkcard.secured.lIIlIllIll
+    public final void llIIlIlIIl(IlIllIlllI ilIllIlllI) {
+        IlllllIIIl illlllIIIl = this.llIIlIlIIl.lllIIIlIlI;
+        if (illlllIIIl != null) {
+            illlllIIIl.onHighResFrame(ilIllIlllI);
+        }
+        ilIllIlllI.IlIllIlIIl();
+    }
+
+    @Override // com.microblink.blinkcard.secured.lIIlIllIll
+    public final boolean llIIlIlIIl() {
+        int i = this.llIIlIlIIl.llIIlIIlll.IllIIIllII;
+        return i == 4 || i == 2;
+    }
+}

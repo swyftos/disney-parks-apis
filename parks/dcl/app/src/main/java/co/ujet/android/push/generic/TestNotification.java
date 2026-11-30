@@ -1,0 +1,9 @@
+package co.ujet.android.push.generic;
+
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001¨\u0006\u0002"}, d2 = {"Lco/ujet/android/push/generic/TestNotification;", "Lco/ujet/android/push/generic/GenericPushEvent;", "ujet_basicRelease"}, k = 1, mv = {1, 8, 0})
+public final class TestNotification extends GenericPushEvent {
+    public static final TestNotification a = new TestNotification();
+}

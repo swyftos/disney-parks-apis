@@ -1,0 +1,23 @@
+package com.disney.wdpro.service.business;
+
+import com.disney.wdpro.httpclient.OAuthApiClient;
+import com.disney.wdpro.service.model.ProfileEnvironment;
+import javax.inject.Inject;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: CastAsGuestApiClientImpl.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \n2\u00020\u0001:\u0001\nB\u0019\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007R\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0003\u0010\bR\u0014\u0010\u0005\u001a\u00020\u00048\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010\t¨\u0006\u000b"}, d2 = {"Lcom/disney/wdpro/service/business/CastAsGuestApiClientImpl;", "Lcom/disney/wdpro/service/business/CastAsGuestApiClient;", "Lcom/disney/wdpro/httpclient/OAuthApiClient;", "httpApiClient", "Lcom/disney/wdpro/service/model/ProfileEnvironment;", "profileEnvironment", "<init>", "(Lcom/disney/wdpro/httpclient/OAuthApiClient;Lcom/disney/wdpro/service/model/ProfileEnvironment;)V", "Lcom/disney/wdpro/httpclient/OAuthApiClient;", "Lcom/disney/wdpro/service/model/ProfileEnvironment;", "Companion", "profile-services_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+public final class CastAsGuestApiClientImpl implements CastAsGuestApiClient {
+    private final OAuthApiClient httpApiClient;
+    private final ProfileEnvironment profileEnvironment;
+
+    @Inject
+    public CastAsGuestApiClientImpl(OAuthApiClient httpApiClient, ProfileEnvironment profileEnvironment) {
+        Intrinsics.checkNotNullParameter(httpApiClient, "httpApiClient");
+        Intrinsics.checkNotNullParameter(profileEnvironment, "profileEnvironment");
+        this.httpApiClient = httpApiClient;
+        this.profileEnvironment = profileEnvironment;
+    }
+}

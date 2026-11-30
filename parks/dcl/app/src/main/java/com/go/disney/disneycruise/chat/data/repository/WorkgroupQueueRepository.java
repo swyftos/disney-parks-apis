@@ -1,0 +1,26 @@
+package com.go.disney.disneycruise.chat.data.repository;
+
+import androidx.lifecycle.LiveData;
+import com.go.disney.disneycruise.chat.data.database.entities.WorkgroupQueue;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.coroutines.Continuation;
+
+/* JADX INFO: compiled from: WorkgroupQueueRepository.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003H¦@¢\u0006\u0002\u0010\u0005J\u0017\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\tH&¢\u0006\u0002\u0010\nJ\u0014\u0010\u000b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040\u00030\fH&J\u0010\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0004H&J\u0010\u0010\u0010\u001a\u00020\u000e2\u0006\u0010\b\u001a\u00020\tH&J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\b\u001a\u00020\tH&J\u0010\u0010\u0013\u001a\u00020\u00122\u0006\u0010\b\u001a\u00020\tH&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0014À\u0006\u0001"}, d2 = {"Lcom/go/disney/disneycruise/chat/data/repository/WorkgroupQueueRepository;", "", "getWorkgroupQueueList", "", "Lcom/go/disney/disneycruise/chat/data/database/entities/WorkgroupQueue;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getCurrentPosition", "", "workgroupId", "", "(Ljava/lang/String;)Ljava/lang/Integer;", "getWorkgroupQueueLiveData", "Landroidx/lifecycle/LiveData;", "saveWorkgroupQueue", "", "workgroupQueue", "deleteWorkgroupQueue", "isWorkGroupInQueue", "", "isWorkGroupRejoined", "dcl-onboard-chat_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public interface WorkgroupQueueRepository {
+    void deleteWorkgroupQueue(String workgroupId);
+
+    Integer getCurrentPosition(String workgroupId);
+
+    Object getWorkgroupQueueList(Continuation<? super List<WorkgroupQueue>> continuation);
+
+    LiveData<List<WorkgroupQueue>> getWorkgroupQueueLiveData();
+
+    boolean isWorkGroupInQueue(String workgroupId);
+
+    boolean isWorkGroupRejoined(String workgroupId);
+
+    void saveWorkgroupQueue(WorkgroupQueue workgroupQueue);
+}

@@ -1,0 +1,36 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.v3.CapabilityInterfaces;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import org.jivesoftware.smackx.blocking.element.BlockContactsIQ;
+
+/* JADX INFO: compiled from: AdjustModeKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"adjustMode", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/v3/CapabilityInterfaces/AlexaModeController$AdjustMode;", BlockContactsIQ.ELEMENT, "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/v3/CapabilityInterfaces/AdjustModeKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializeadjustMode", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class AdjustModeKtKt {
+    @JvmName(name = "-initializeadjustMode")
+    /* JADX INFO: renamed from: -initializeadjustMode, reason: not valid java name */
+    public static final AlexaModeController.AdjustMode m3558initializeadjustMode(Function1<? super AdjustModeKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        AdjustModeKt.Dsl.Companion companion = AdjustModeKt.Dsl.INSTANCE;
+        AlexaModeController.AdjustMode.Builder builderNewBuilder = AlexaModeController.AdjustMode.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        AdjustModeKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ AlexaModeController.AdjustMode copy(AlexaModeController.AdjustMode adjustMode, Function1<? super AdjustModeKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(adjustMode, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        AdjustModeKt.Dsl.Companion companion = AdjustModeKt.Dsl.INSTANCE;
+        AlexaModeController.AdjustMode.Builder builder = adjustMode.toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builder, "this.toBuilder()");
+        AdjustModeKt.Dsl dsl_create = companion._create(builder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

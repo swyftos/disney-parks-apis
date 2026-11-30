@@ -1,0 +1,18 @@
+package io.flutter.embedding.engine.plugins.lifecycle;
+
+import androidx.annotation.Keep;
+import androidx.lifecycle.Lifecycle;
+
+/* JADX INFO: loaded from: classes3.dex */
+@Keep
+public class HiddenLifecycleReference {
+    private final Lifecycle lifecycle;
+
+    public HiddenLifecycleReference(Lifecycle lifecycle) {
+        this.lifecycle = lifecycle;
+    }
+
+    public Lifecycle getLifecycle() {
+        return this.lifecycle;
+    }
+}

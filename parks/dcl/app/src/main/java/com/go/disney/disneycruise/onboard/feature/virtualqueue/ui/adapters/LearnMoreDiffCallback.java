@@ -1,0 +1,53 @@
+package com.go.disney.disneycruise.onboard.feature.virtualqueue.ui.adapters;
+
+import androidx.recyclerview.widget.DiffUtil;
+import com.disney.wdpro.commons.adapter.RecyclerViewType;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: LearnMoreDiffCallback.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0005\u0018\u00002\u00020\u0001B+\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0018\u0010\n\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0016J\b\u0010\u000e\u001a\u00020\fH\u0016J\b\u0010\u000f\u001a\u00020\fH\u0016J\u0018\u0010\u0010\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0016R\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/go/disney/disneycruise/onboard/feature/virtualqueue/ui/adapters/LearnMoreDiffCallback;", "Landroidx/recyclerview/widget/DiffUtil$Callback;", "oldList", "", "Lcom/disney/wdpro/commons/adapter/RecyclerViewType;", "newList", "error", "", "<init>", "(Ljava/util/List;Ljava/util/List;Z)V", "areItemsTheSame", "oldItemPosition", "", "newItemPosition", "getOldListSize", "getNewListSize", "areContentsTheSame", "dcl-onboard_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class LearnMoreDiffCallback extends DiffUtil.Callback {
+    private final boolean error;
+    private final List<RecyclerViewType> newList;
+    private final List<RecyclerViewType> oldList;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public LearnMoreDiffCallback(List<? extends RecyclerViewType> oldList, List<? extends RecyclerViewType> newList, boolean z) {
+        Intrinsics.checkNotNullParameter(oldList, "oldList");
+        Intrinsics.checkNotNullParameter(newList, "newList");
+        this.oldList = oldList;
+        this.newList = newList;
+        this.error = z;
+    }
+
+    @Override // androidx.recyclerview.widget.DiffUtil.Callback
+    public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
+        return this.oldList.get(oldItemPosition).getRecyclerViewType() == this.newList.get(newItemPosition).getRecyclerViewType();
+    }
+
+    @Override // androidx.recyclerview.widget.DiffUtil.Callback
+    public int getOldListSize() {
+        return this.oldList.size();
+    }
+
+    @Override // androidx.recyclerview.widget.DiffUtil.Callback
+    public int getNewListSize() {
+        return this.newList.size();
+    }
+
+    @Override // androidx.recyclerview.widget.DiffUtil.Callback
+    public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
+        RecyclerViewType recyclerViewType = this.oldList.get(oldItemPosition);
+        RecyclerViewType recyclerViewType2 = this.newList.get(newItemPosition);
+        if (recyclerViewType.getRecyclerViewType() != 107 || recyclerViewType2.getRecyclerViewType() != 107) {
+            return recyclerViewType.getRecyclerViewType() == recyclerViewType2.getRecyclerViewType();
+        }
+        if (this.error) {
+            return false;
+        }
+        return Intrinsics.areEqual(recyclerViewType, recyclerViewType2);
+    }
+}

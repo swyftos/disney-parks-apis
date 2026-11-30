@@ -1,0 +1,262 @@
+openapi: 3.0.3
+info:
+  title: Disney Cruise Line Navigator — Mobile API (observed, static)
+  version: "5.51.0"
+  description: >
+    Contrats **observés statiquement** depuis l'app Android
+    `com.disney.cruise.sept_goo` v5.51.0 (natif Kotlin + Flutter + Unity).
+    **Aucun endpoint appelé en live** : schémas issus des interfaces Retrofit et
+    des classes modèles décompilées (cf. DCL_APP_INTERNALS.md). La plupart des
+    hôtes de microservices sont résolus **à l'exécution** via Vendomatic
+    (`/lists-service`) et ne figurent pas dans le binaire : les serveurs ci-dessous
+    sont donc indicatifs. Sous-ensemble représentatif ; inventaire complet dans
+    DCL_API_SPEC.md.
+  x-provenance: "code décompilé (jadx) + interfaces Retrofit annotées"
+
+servers:
+  - url: https://registerdisney.go.com/jgc/v8/client
+    description: Disney OneID (JGC v8)
+  - url: https://authorization.go.com
+    description: Vendomatic / LightBox (token + lists-service) — host indicatif
+  - url: https://{onboardGateway}
+    description: Passerelle à bord (Megalodon dclm-*) — host résolu à runtime (Vendomatic)
+    variables:
+      onboardGateway:
+        default: guestdclm.dcl.wdpr.disney.com
+
+tags:
+  - name: auth
+    description: OneID + Vendomatic (jetons)
+  - name: onboard
+    description: Services à bord (folio, files virtuelles, muster, PIN)
+  - name: ar
+    description: Unity Quest Engine
+
+components:
+  securitySchemes:
+    oneIdBearer:
+      type: http
+      scheme: bearer
+      description: "Authorization: BEARER <accessToken> (OneID / profil / Vendomatic)."
+    oneIdApiKey:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Authorization: APIKEY <clé> (certains appels OneID)."
+  parameters:
+    ConversationId:
+      name: X-Conversation-Id
+      in: header
+      required: false
+      schema: { type: string, format: uuid }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { type: string, format: uuid }
+    Stateroom:
+      name: X-Reservation-Staterooms
+      in: header
+      required: false
+      description: Cabine de l'invité ; défaut "N/A" si absent (services à bord l'exigent).
+      schema: { type: string }
+    VoyageNumber:
+      name: X-Disney-Internal-VoyageNumber
+      in: header
+      required: false
+      description: Numéro de voyage ; défaut "N/A" si absent.
+      schema: { type: string }
+  schemas:
+    VendomaticAuthToken:
+      type: object
+      properties:
+        access_token: { type: string }
+        token_type: { type: string, example: BEARER }
+    VendomaticConfig:
+      type: object
+      description: Map clé→valeur des hôtes/flags de microservices (valeurs de prod hors binaire).
+      properties:
+        values:
+          type: object
+          additionalProperties: { type: string }
+    AuthenticationInfo:
+      type: object
+      description: Réponse du login à bord (persistée chiffrée). Champs de jeton non reproduits.
+      properties:
+        guestId: { type: integer }
+        stateroom: { type: integer }
+        age: { type: integer }
+        isPrimary: { type: boolean }
+        isCoppaRestricted: { type: boolean }
+        personId: { type: string }
+        castawayId: { type: string }
+        jid: { type: string }
+        nickname: { type: string }
+        chatNumber: { type: integer }
+    FolioResponse:
+      type: object
+      properties:
+        config: { type: object, additionalProperties: true }
+        content: { type: object, additionalProperties: true }
+        folio: { type: object, additionalProperties: true }
+    NetworkVoyageStatus:
+      type: object
+      properties:
+        status: { type: string }
+        connectedToShipNetwork: { type: boolean }
+        currentShipDateAndTime: { type: string }
+        currentShipTimeOffset: { type: string }
+        currentShipName: { type: string }
+    ReservationInfo:
+      type: object
+      properties:
+        activationCode: { type: integer }
+        dateOfBirth: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        deviceId: { type: string }
+        deviceType: { type: string, example: Android }
+        overrideDeviceConflict: { type: boolean }
+    DCLQuestRequest:
+      type: object
+      additionalProperties: true
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+
+paths:
+  /token:
+    post:
+      tags: [auth]
+      summary: Jeton de service Vendomatic
+      description: >
+        `grant_type=assertion`, `assertion_type=public`,
+        `client_id=TPR-DCL-NAVIGATOR-LBSDK.AND-PROD`.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                grant_type: { type: string, example: assertion }
+                assertion_type: { type: string, example: public }
+                client_id: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VendomaticAuthToken' }
+
+  /lists-service/configurations/{templateId}/{configId}:
+    get:
+      tags: [auth]
+      summary: Config Vendomatic (hôtes/flags résolus à runtime)
+      security: [{ oneIdBearer: [] }]
+      parameters:
+        - { name: templateId, in: path, required: true, schema: { type: string } }
+        - { name: configId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VendomaticConfig' }
+
+  /guest/{swid}:
+    get:
+      tags: [auth]
+      summary: Profil invité OneID
+      security: [{ oneIdApiKey: [] }]
+      parameters:
+        - { name: swid, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+        '401': { description: non autorisé → invalidation/ré-auth }
+
+  /guest/refresh-auth:
+    post:
+      tags: [auth]
+      summary: Renouvellement de session OneID
+      security: [{ oneIdApiKey: [] }]
+      parameters:
+        - name: X-Feature-Flag-Return-Jwt-Allowed
+          in: header
+          required: false
+          schema: { type: boolean }
+      responses:
+        '200': { description: OK }
+
+  /authenticate:
+    post:
+      tags: [onboard]
+      summary: Login à bord par réservation
+      description: Renvoie AuthenticationInfo (jetons + openfireToken + chatNumber), persisté chiffré.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReservationInfo' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthenticationInfo' }
+
+  /folio/orders:
+    get:
+      tags: [onboard]
+      summary: Compte de bord (folio)
+      security: [{ oneIdBearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Stateroom' }
+        - { $ref: '#/components/parameters/VoyageNumber' }
+        - { $ref: '#/components/parameters/ConversationId' }
+        - { $ref: '#/components/parameters/CorrelationId' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FolioResponse' }
+        '401': { description: non autorisé → nettoyage session }
+        '499': { description: réponse synthétique locale — mauvais réseau navire }
+        '500': { description: erreur serveur → rejeu automatique (RetryInterceptor) }
+
+  /virtual-queue/{queueName}:
+    get:
+      tags: [onboard]
+      summary: File virtuelle (débarquement)
+      security: [{ oneIdBearer: [] }]
+      parameters:
+        - { name: queueName, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Stateroom' }
+        - { $ref: '#/components/parameters/VoyageNumber' }
+      responses:
+        '200': { description: OK }
+        '503': { description: service indisponible }
+
+  /voyage/status:
+    get:
+      tags: [onboard]
+      summary: Statut du navire / heure de bord
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NetworkVoyageStatus' }
+
+  /events:
+    post:
+      tags: [ar]
+      summary: Unity Quest Engine (événement AR)
+      security: [{ oneIdBearer: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DCLQuestRequest' }
+      responses:
+        '200': { description: OK }

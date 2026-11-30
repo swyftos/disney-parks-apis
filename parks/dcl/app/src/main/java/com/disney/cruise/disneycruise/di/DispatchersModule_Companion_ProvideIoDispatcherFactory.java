@@ -1,0 +1,28 @@
+package com.disney.cruise.disneycruise.di;
+
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import kotlinx.coroutines.CoroutineDispatcher;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class DispatchersModule_Companion_ProvideIoDispatcherFactory implements Factory<CoroutineDispatcher> {
+    @Override // javax.inject.Provider
+    public CoroutineDispatcher get() {
+        return provideIoDispatcher();
+    }
+
+    public static DispatchersModule_Companion_ProvideIoDispatcherFactory create() {
+        return InstanceHolder.INSTANCE;
+    }
+
+    public static CoroutineDispatcher provideIoDispatcher() {
+        return (CoroutineDispatcher) Preconditions.checkNotNullFromProvides(DispatchersModule.INSTANCE.provideIoDispatcher());
+    }
+
+    private static final class InstanceHolder {
+        static final DispatchersModule_Companion_ProvideIoDispatcherFactory INSTANCE = new DispatchersModule_Companion_ProvideIoDispatcherFactory();
+
+        private InstanceHolder() {
+        }
+    }
+}

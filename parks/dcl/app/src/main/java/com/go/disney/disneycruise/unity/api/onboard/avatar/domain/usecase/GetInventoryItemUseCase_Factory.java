@@ -1,0 +1,27 @@
+package com.go.disney.disneycruise.unity.api.onboard.avatar.domain.usecase;
+
+import com.go.disney.disneycruise.unity.api.onboard.avatar.remote.AvatarApiClient;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class GetInventoryItemUseCase_Factory implements Factory<GetInventoryItemUseCase> {
+    private final Provider<AvatarApiClient> clientProvider;
+
+    private GetInventoryItemUseCase_Factory(Provider<AvatarApiClient> provider) {
+        this.clientProvider = provider;
+    }
+
+    @Override // javax.inject.Provider
+    public GetInventoryItemUseCase get() {
+        return newInstance(this.clientProvider.get());
+    }
+
+    public static GetInventoryItemUseCase_Factory create(Provider<AvatarApiClient> provider) {
+        return new GetInventoryItemUseCase_Factory(provider);
+    }
+
+    public static GetInventoryItemUseCase newInstance(AvatarApiClient avatarApiClient) {
+        return new GetInventoryItemUseCase(avatarApiClient);
+    }
+}

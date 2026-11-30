@@ -1,0 +1,36 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.disney;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import org.jivesoftware.smackx.blocking.element.BlockContactsIQ;
+
+/* JADX INFO: compiled from: AckEventPayloadKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"ackEventPayload", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AckEventPayload;", BlockContactsIQ.ELEMENT, "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AckEventPayloadKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializeackEventPayload", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class AckEventPayloadKtKt {
+    @JvmName(name = "-initializeackEventPayload")
+    /* JADX INFO: renamed from: -initializeackEventPayload, reason: not valid java name */
+    public static final Messages.AckEventPayload m3419initializeackEventPayload(Function1<? super AckEventPayloadKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        AckEventPayloadKt.Dsl.Companion companion = AckEventPayloadKt.Dsl.INSTANCE;
+        Messages.AckEventPayload.Builder builderNewBuilder = Messages.AckEventPayload.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        AckEventPayloadKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ Messages.AckEventPayload copy(Messages.AckEventPayload ackEventPayload, Function1<? super AckEventPayloadKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(ackEventPayload, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        AckEventPayloadKt.Dsl.Companion companion = AckEventPayloadKt.Dsl.INSTANCE;
+        Messages.AckEventPayload.Builder builder = ackEventPayload.toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builder, "this.toBuilder()");
+        AckEventPayloadKt.Dsl dsl_create = companion._create(builder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}
