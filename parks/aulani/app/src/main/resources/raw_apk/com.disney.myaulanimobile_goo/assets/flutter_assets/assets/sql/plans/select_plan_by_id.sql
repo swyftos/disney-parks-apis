@@ -1,0 +1,6 @@
+SELECT
+  *
+FROM
+  plan
+WHERE
+  id = ?

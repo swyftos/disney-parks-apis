@@ -1,0 +1,63 @@
+{
+  "heroMedia": {
+    "MediaWidget": {
+      "url": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/aulani/recreation/laniwai-spa/disney-aulani-spa-fitness-page-video-tablet-235x100-3x1.jpg?2023-10-19T16:38:25+00:00"
+    }
+  },
+  "title": "Reservation Overview",
+
+  "subtitle": "April 1, 2024 | 10:15 AM - 11:15 AM <a href='{\"destinationType\":\"popDestination\",\"url\":\"\"}' style='text-decoration:none;'>Change</a> <br/> 60 Minutes | At <a href='{\"destinationType\": \"map\",\"url\": \"\",\"preDestinationCheck\": {}, \"facilityId\": \"16017249\", \"latitude\":\"21.339876\", \"longitude\": \"-158.12443\"}' style='text-decoration:none;'><strong>Laniwai Spa</strong></a>",
+  "informationItems": [
+    {
+      "title": "Technician",
+      "type": "technician"
+    },
+    {
+      "title": "notes",
+      "content": "Please arrive one hour early at 9:30 AM to enjoy our outdoor hydrotherapy garden. Access is included with your purchase."
+    },
+    {
+      "title": "Guest",
+      "type": "guestSection"
+    }
+  ],
+  "addOns": {
+    "title": "Add-Ons",
+    "cards": [
+      {
+        "selected": true,
+        "id": "b4t-id",
+        "title": "Hydrating Eye Lift",
+        "description": "This treatment brightens and refreshes your outer eye area, leaving the area toned, firmed and hydrated.",
+        "priceCents": 6500
+      },
+      {
+        "selected": false,
+        "id": "b4t-id",
+        "title": "Hydrating Lip Treatment",
+        "description": "This treatment revitalizes your lips, leaving your lips refreshed, hydrated and lightly plumped.",
+        "priceCents": 6500
+      }
+    ]
+  },
+  "orderSummary": {
+    "title": "Order Summary",
+    "summaryLineItems": [
+      {
+        "name": "HydraFacial",
+        "priceCents": 25500
+      }
+    ],
+    "totalInCents": 32000,
+    "gratuityHTML": "Gratuity and Tax not included",
+    "disclaimerHTML": "All prices in USD"
+  },
+  "confirmationCta": {
+    "ctaType": "button",
+    "text": "Book Reservation",
+    "destination": {
+      "destinationType": "HybridWebview",
+      "url": "https://www.disneyaulani.com/my-aulani/reservation/483749247394"
+    }
+  }
+}

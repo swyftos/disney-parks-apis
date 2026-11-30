@@ -1,0 +1,102 @@
+{
+  "scheme": "dseetaulani",
+  "key": "kDxbnvLXvgeDSFzzS8cmVht8QuXm9rfuZNFrzJFRSRaj5cmMEQxuh8hL3qrdBTQ93AU6UVCpfwJYTyZcAZU4hQxcchUEGa46rY5DwcAsLeaHL2pVCFrUZRRcSVY7gdU4RqkGy4UJtUvbhHBZZ5smjMw3Zr3KjRntNNmTETEXKeYtPDkM8c3bPtkuMwZ6UeGBu3pcQHumNCwn7sfnkrM3eedfNxmyv42MKaZ5gSmEBmV5vRJpwG9GJpm7rsr3ZfaC",
+  "name": "Aulani Config",
+  "sections": [
+    {
+      "options": [
+        {
+          "choices": [
+            "https://ore-m.wdprapps.disney.com"
+          ],
+          "id": "baseUrl",
+          "type": "choice",
+          "title": "Base URL"
+        }
+      ],
+      "title": "API Settings"
+    },
+    {
+      "options": [
+        {
+          "choices": [
+            "1b439b897261/3e21381d247b/launch-850a70e12fb2-development",
+            "1b439b897261/3e21381d247b/launch-ada60c352055-staging",
+            "1b439b897261/3e21381d247b/launch-3347483d15d6"
+          ],
+          "id": "adobeCampaignId",
+          "type": "choice",
+          "title": "Adobe Campaign ID"
+        },
+        {
+          "choices": [
+            "AA446146fc978721235f12c0d687f01a0d543169e3-NRMA"
+          ],
+          "id": "newRelicIdAnd",
+          "type": "choice",
+          "title": "New Relic ID Android"
+        },
+        {
+          "choices": [
+            "AA099fd55b62893ca92094ff07f82073091ee5d8a7-NRMA"
+          ],
+          "id": "newRelicIdIos",
+          "type": "choice",
+          "title": "New Relic ID iOS"
+        },
+        {
+          "choices": [
+            "stg",
+            "prod"
+          ],
+          "id": "oneIdEnvironment",
+          "type": "choice",
+          "title": "OneId Environment"
+        },
+        {
+          "choices": [
+            "TPR-ORE-MOBILE"
+          ],
+          "id": "oneIdClientId",
+          "type": "choice",
+          "title": "OneId Client ID"
+        },
+        {
+          "choices": [
+            "https://cdn1.parksmedia.wdprapps.disney.com/media/resorts/lightbox/custom-disid.css?ver=13"
+          ],
+          "id": "oneIdCssUrl",
+          "type": "choice",
+          "title": "OneId Css Url"
+        },
+        {
+          "choices": [
+            "http://cdn1.parksmedia.wdprapps.disney.com/media/aulani-resort/lightbox/css/aulani-ibc.css"
+          ],
+          "id": "oneIdv4CssUrl",
+          "type": "choice",
+          "title": "OneId Css Url"
+        }
+      ],
+      "title": "External Settings"
+    }
+  ],
+  "settings": {
+    "values": {
+      "baseUrl": "https://ore-m.wdprapps.disney.com",
+      "adobeCampaignId": "1b439b897261/3e21381d247b/launch-3347483d15d6",
+      "newRelicIdAnd": "AA446146fc978721235f12c0d687f01a0d543169e3-NRMA",
+      "newRelicIdIos": "AA099fd55b62893ca92094ff07f82073091ee5d8a7-NRMA",
+      "oneIdClientId": "TPR-ORE-MOBILE",
+      "branchApiKey": "key_live_aqwjqJ9DFA8q96644djECaievynZJFKk",
+      "oneIdCssUrl": "https://cdn1.parksmedia.wdprapps.disney.com/media/resorts/lightbox/custom-disid.css?ver=13",
+      "oneIdv4CssUrl": "http://cdn1.parksmedia.wdprapps.disney.com/media/aulani-resort/lightbox/css/aulani-ibc.css",
+      "oneIdEnvironment": "prod",
+      "onetrust_storage_location": "cdn.cookielaw.org",
+      "onetrust_domain_identifier": "019a92d5-87b5-71b8-95fb-661d5c80e9f4",
+      "onetrust_domain_identifier_android": "019a92d4-f81a-7b7b-a4ef-1a1b111b76b3",
+      "dkMobileKeyUrl": "https://gem-svc.wdprapps.disney.com/GuestEM/v1/guest-experience-media/mobile-key",
+      "selfEncodeMobileUrl": "https://gem-svc.wdprapps.disney.com/GuestEM/v1/guest-experience-media/self-encode"
+    }
+  }
+}

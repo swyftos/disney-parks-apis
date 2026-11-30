@@ -1,0 +1,45 @@
+package com.disney.wdpro.support.decorators;
+
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: SpaceItemDecoration.kt */
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B-\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003¢\u0006\u0002\u0010\u0007J(\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/disney/wdpro/support/decorators/SpaceItemDecoration;", "Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;", "verticalSpaceHeightTop", "", "verticalSpaceHeightBottom", "horizontalSpaceHeightLeft", "horizontalSpaceHeightRight", "(IIII)V", "getItemOffsets", "", "outRect", "Landroid/graphics/Rect;", "view", "Landroid/view/View;", "parent", "Landroidx/recyclerview/widget/RecyclerView;", "state", "Landroidx/recyclerview/widget/RecyclerView$State;", "disney-support-lib_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class SpaceItemDecoration extends RecyclerView.ItemDecoration {
+    private final int horizontalSpaceHeightLeft;
+    private final int horizontalSpaceHeightRight;
+    private final int verticalSpaceHeightBottom;
+    private final int verticalSpaceHeightTop;
+
+    public SpaceItemDecoration() {
+        this(0, 0, 0, 0, 15, null);
+    }
+
+    public /* synthetic */ SpaceItemDecoration(int i, int i2, int i3, int i4, int i5, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i5 & 1) != 0 ? 0 : i, (i5 & 2) != 0 ? 0 : i2, (i5 & 4) != 0 ? 0 : i3, (i5 & 8) != 0 ? 0 : i4);
+    }
+
+    public SpaceItemDecoration(int i, int i2, int i3, int i4) {
+        this.verticalSpaceHeightTop = i;
+        this.verticalSpaceHeightBottom = i2;
+        this.horizontalSpaceHeightLeft = i3;
+        this.horizontalSpaceHeightRight = i4;
+    }
+
+    public void getItemOffsets(Rect outRect, View view, RecyclerView parent, RecyclerView.State state) {
+        Intrinsics.checkNotNullParameter(outRect, "outRect");
+        Intrinsics.checkNotNullParameter(view, "view");
+        Intrinsics.checkNotNullParameter(parent, "parent");
+        Intrinsics.checkNotNullParameter(state, "state");
+        super.getItemOffsets(outRect, view, parent, state);
+        outRect.bottom = this.verticalSpaceHeightBottom;
+        outRect.top = this.verticalSpaceHeightTop;
+        outRect.left = this.horizontalSpaceHeightLeft;
+        outRect.right = this.horizontalSpaceHeightRight;
+    }
+}

@@ -1,0 +1,114 @@
+package p000;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import com.android.tools.r8.GeneratedOutlineSupport;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+
+/* JADX INFO: renamed from: νεββρλνλοϕγώγθθ.ήςήήςςή, reason: contains not printable characters */
+/* JADX INFO: loaded from: aulani-dex\classes8.dex */
+public class C0089 {
+
+    /* JADX INFO: renamed from: ч0447ччччч, reason: contains not printable characters */
+    private static final String[] f4210447 = {C0441.m1559040F040F040F("z\u0006\u0003B\u0002\u0002\u0005x\u0005t|\u00029kwlyunh1uv", (char) (C0420.m1522046D046D() ^ 831682893), (char) (C0418.m1516046D046D046D() ^ 1672317488)), C0441.m1557040F040F040F040F("V\u0011B1L=42 &zD\u0010h\u001c\u001bZ-?\u0018<K#P", (char) (C0421.m1523046D046D046D046D() ^ (-2116079785)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079751)), (char) (C0419.m1520046D046D046D() ^ 402053592)), C0441.m1559040F040F040F("\b\u0017R\u0007\u000f\u0007\u0012\u0016\u0011\u0013\u001f\u0011\\!& \u0018$()", (char) (C0418.m1516046D046D046D() ^ 1672317589), (char) (C0418.m1516046D046D046D() ^ 1672317493)), C0441.m1557040F040F040F040F(":\u0017!=\u0007_ak<Q \u00112\u0001!V#xJ]\u001f@?\t\u0017x", (char) (C0419.m1520046D046D046D() ^ 402053390), (char) (C0421.m1523046D046D046D046D() ^ (-2116079786)), (char) (C0419.m1520046D046D046D() ^ 402053596)), C0441.m1559040F040F040F("BMJ\nU;<@JFDB:\u007fE5<>?;:>;-45;)-$", (char) (C0418.m1516046D046D046D() ^ 1672317540), (char) (C0419.m1520046D046D046D() ^ 402053592)), C0441.m1559040F040F040F("*52q5#.$1-& h\u001b)((+\u0016&\u0014 %\u0019\u001d\u0013", (char) (C0420.m1522046D046D() ^ 831682835), (char) (C0421.m1523046D046D046D046D() ^ (-2116079839))), C0441.m1559040F040F040F("f@N12\t-9\u000e^iMQ\u000b\f[G6wn\u0010\t`\u001dL3\u000eN9", (char) (C0419.m1520046D046D046D() ^ 402053605), (char) (C0418.m1516046D046D046D() ^ 1672317500)), C0441.m1557040F040F040F040F("gOV/;{\u0018$\u0006>/8%e\u0005", (char) (C0418.m1516046D046D046D() ^ 1672317488), (char) (C0419.m1520046D046D046D() ^ 402053413), (char) (C0419.m1520046D046D046D() ^ 402053592)), C0441.m1557040F040F040F040F("\nZPr_,\u001b*~td\u001c4z&,k\u0010E-", (char) (C0421.m1523046D046D046D046D() ^ (-2116079744)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079826)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079834))), C0441.m1559040F040F040F("?JG\u0007C@D<FBAE}:7;3@=.:", (char) (C0418.m1516046D046D046D() ^ 1672317591), (char) (C0419.m1520046D046D046D() ^ 402053596)), C0441.m1559040F040F040F("\"UAfkFc|Sb!\u0004Na", (char) (C0421.m1523046D046D046D046D() ^ (-2116079803)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079827))), C0441.m1559040F040F040F("\u000fh6Y\u0011/U~:!0\txm2\u0010[B\u001b\u001eQ\"N[^\r2", (char) (C0421.m1523046D046D046D046D() ^ (-2116079857)), (char) (C0418.m1516046D046D046D() ^ 1672317500)), C0441.m1559040F040F040F("?JG\u0007R??FIC=~B>=Ay268*(2", (char) (C0421.m1523046D046D046D046D() ^ (-2116079738)), (char) (C0418.m1516046D046D046D() ^ 1672317491)), C0441.m1559040F040F040F(":GF\b<HBNGZBKQ\u0012KXHUJ\\Z[a", (char) (C0419.m1520046D046D046D() ^ 402053390), (char) (C0418.m1516046D046D046D() ^ 1672317494)), C0441.m1557040F040F040F040F("cpJ9;#b3{\u0017|FGQsS;Cmg\u0007%fyhyH", (char) (C0420.m1522046D046D() ^ 831682943), (char) (C0420.m1522046D046D() ^ 831682980), (char) (C0420.m1522046D046D() ^ 831682821)), C0441.m1559040F040F040F("_\u0019\u0007)8\u00026=\nX^3\u0010\u0007)qk@v\u000fFo`YG3 \u0011Gs\u001c9\\\u0001L", (char) (C0420.m1522046D046D() ^ 831682818), (char) (C0421.m1523046D046D046D046D() ^ (-2116079827))), C0441.m1557040F040F040F040F(",_FZ\u007fbC/IY_5!,M(SL\u0006T\u0005-e}SW\r", (char) (C0419.m1520046D046D046D() ^ 402053523), (char) (C0421.m1523046D046D046D046D() ^ (-2116079790)), (char) (C0420.m1522046D046D() ^ 831682819)), C0441.m1559040F040F040F("erq3iomuz\u0001\u007f;zps|\f\u0004u\ny\u007f", (char) (C0419.m1520046D046D046D() ^ 402053412), (char) (C0421.m1523046D046D046D046D() ^ (-2116079837))), C0441.m1557040F040F040F040F("\u0010\u001b\u0018W\u001b\t\u0014\n\u0017\u0013\f\u0006N\u0001\u000f\u000e\u000e\u0011{\fy\u0006\u000b~\u0003x\u0003\u0004\u007f", (char) (C0418.m1516046D046D046D() ^ 1672317620), (char) (C0420.m1522046D046D() ^ 831682861), (char) (C0421.m1523046D046D046D046D() ^ (-2116079836))), C0441.m1559040F040F040F("ERQ\u0013GUL[YTP\u001bdT^U[a[#X`decic+GmAqrEmqrpvp]p~\u0004wru?Ub]c", (char) (C0418.m1516046D046D046D() ^ 1672317525), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1559040F040F040F("gro/ambokd^'n\\dY]aY\u001fRXZYUYQ\u00171U'UT%KMLHLD/@LOA:;\u0003 (\u0015\u001c", (char) (C0420.m1522046D046D() ^ 831682984), (char) (C0419.m1520046D046D046D() ^ 402053599)), C0441.m1557040F040F040F040F("BON\u0010FLJRW]\\\u0018WaPYh`RfV\\Zh", (char) (C0421.m1523046D046D046D046D() ^ (-2116079650)), (char) (C0419.m1520046D046D046D() ^ 402053435), (char) (C0421.m1523046D046D046D046D() ^ (-2116079835))), C0441.m1559040F040F040F("erq3hsiluxm\u007f\u0003p|\u0002zt", (char) (C0419.m1520046D046D046D() ^ 402053412), (char) (C0418.m1516046D046D046D() ^ 1672317490)), C0441.m1557040F040F040F040F("kma'ZcWX_`Scd\u001d[N^VO]", (char) (C0419.m1520046D046D046D() ^ 402053551), (char) (C0418.m1516046D046D046D() ^ 1672317499), (char) (C0418.m1516046D046D046D() ^ 1672317494)), C0441.m1557040F040F040F040F("<GD\u00046@?;??=3z2=/.", (char) (C0419.m1520046D046D046D() ^ 402053546), (char) (C0421.m1523046D046D046D046D() ^ (-2116079856)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1559040F040F040F(" -,m+\u001f++\u0019(&!\u0015_\u0014$\u001d", (char) (C0419.m1520046D046D046D() ^ 402053528), (char) (C0421.m1523046D046D046D046D() ^ (-2116079835))), C0441.m1559040F040F040F(">@4y.<.-72&=6o)!\")", (char) (C0418.m1516046D046D046D() ^ 1672317548), (char) (C0418.m1516046D046D046D() ^ 1672317495)), C0441.m1557040F040F040F040F("\u001bBl8\u00193Qov\"MO\u000b\u001d)\u0016Z\b ", (char) (C0418.m1516046D046D046D() ^ 1672317443), (char) (C0419.m1520046D046D046D() ^ 402053437), (char) (C0420.m1522046D046D() ^ 831682823)), C0441.m1557040F040F040F040F("NYV\u0016aSFTS", (char) (C0421.m1523046D046D046D046D() ^ (-2116079680)), (char) (C0419.m1520046D046D046D() ^ 402053621), (char) (C0418.m1516046D046D046D() ^ 1672317494)), C0441.m1557040F040F040F040F(".@\u000ey\r|\u001e\u001cc\u0015o4(A\u0017\nYx\u0010\u001b\nr v t", (char) (C0418.m1516046D046D046D() ^ 1672317566), (char) (C0418.m1516046D046D046D() ^ 1672317671), (char) (C0420.m1522046D046D() ^ 831682819)), C0441.m1557040F040F040F040F("\u0012\u0014\bM\f\r~\u0005\u0007\u0003\f\u0005Dv\u0003w\u0005\u0001ys", (char) (C0420.m1522046D046D() ^ 831682963), (char) (C0421.m1523046D046D046D046D() ^ (-2116079728)), (char) (C0418.m1516046D046D046D() ^ 1672317493)), C0441.m1559040F040F040F("+87x-;2A?:6\u0001KE\u0004E=M\bGKD", (char) (C0418.m1516046D046D046D() ^ 1672317682), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1557040F040F040F040F("-85t'3(51*$l!\u001e) ,\u001ae,&\u0019\u0015'\u0017", (char) (C0419.m1520046D046D046D() ^ 402053543), (char) (C0421.m1523046D046D046D046D() ^ (-2116079844)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1557040F040F040F040F("zyC\u0002tv|y\u0004s;r}onlvs", (char) (C0420.m1522046D046D() ^ 831683004), (char) (C0420.m1522046D046D() ^ 831682986), (char) (C0419.m1520046D046D046D() ^ 402053593)), C0441.m1559040F040F040F("q|}=}xxznx}5cohu\u000e\u0007\u0005M\u007f}\u0015\fD\u0003y\u0006sxy\u0006", (char) (C0419.m1520046D046D046D() ^ 402053462), (char) (C0421.m1523046D046D046D046D() ^ (-2116079836))), C0441.m1557040F040F040F040F("\u0017\u0019\rR\u0011\b\u0011\u0018\u0003\u007f\u0012J\u0001~\u0012\t\u0007\nzxA\u007fr~pur~", (char) (C0419.m1520046D046D046D() ^ 402053624), (char) (C0420.m1522046D046D() ^ 831683017), (char) (C0418.m1516046D046D046D() ^ 1672317493)), C0441.m1557040F040F040F040F("\u0015\u0013\u0016=U:#Zc554", (char) (C0418.m1516046D046D046D() ^ 1672317459), (char) (C0418.m1516046D046D046D() ^ 1672317440), (char) (C0420.m1522046D046D() ^ 831682821)), C0441.m1559040F040F040F("P[X\u0018LQO\u0014LEPG@CHF", (char) (C0419.m1520046D046D046D() ^ 402053504), (char) (C0421.m1523046D046D046D046D() ^ (-2116079839))), C0441.m1557040F040F040F040F("\u000f\u001c\u001b\\\u0013\u0019\u0013% \u001a)d$)),\u001d0#14", (char) (C0420.m1522046D046D() ^ 831682928), (char) (C0419.m1520046D046D046D() ^ 402053407), (char) (C0420.m1522046D046D() ^ 831682820)), C0441.m1557040F040F040F040F("\u001c\f\u0001R9\u00011S-\u001cLjI\u0013CqIA\u0010@X(\u0016h", (char) (C0419.m1520046D046D046D() ^ 402053484), (char) (C0418.m1516046D046D046D() ^ 1672317482), (char) (C0418.m1516046D046D046D() ^ 1672317491)), C0441.m1559040F040F040F("a=\u0005\u001f/\u0006-1wgJ?\u0004\n@l?;y\u0003O\fU]", (char) (C0421.m1523046D046D046D046D() ^ (-2116079654)), (char) (C0419.m1520046D046D046D() ^ 402053587)), C0441.m1557040F040F040F040F("ANM\u000fFHZFJ]IWMP\u001a_]^dT^bU`fcml", (char) (C0418.m1516046D046D046D() ^ 1672317538), (char) (C0420.m1522046D046D() ^ 831682936), (char) (C0418.m1516046D046D046D() ^ 1672317488)), C0441.m1557040F040F040F040F("{:JZW\u001asY]\u0007UKH,2nOS{,)as!j\u0018i\u001a+L\u001e}", (char) (C0421.m1523046D046D046D046D() ^ (-2116079722)), (char) (C0419.m1520046D046D046D() ^ 402053451), (char) (C0418.m1516046D046D046D() ^ 1672317489)), C0441.m1557040F040F040F040F("\u000b\u001dc{+\f,yi'\u0001\u001a'TYtr4(Z", (char) (C0420.m1522046D046D() ^ 831682987), (char) (C0418.m1516046D046D046D() ^ 1672317564), (char) (C0418.m1516046D046D046D() ^ 1672317489)), C0441.m1557040F040F040F040F("?JG\u00079DF=CE3D}77118C;76:", (char) (C0418.m1516046D046D046D() ^ 1672317568), (char) (C0421.m1523046D046D046D046D() ^ (-2116079797)), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1557040F040F040F040F("\u007f_3Xk\u0017\u007fU2hY9KRkl<p/J\u0012q\t\u0012&*\u0012L\u000e", (char) (C0420.m1522046D046D() ^ 831683056), (char) (C0418.m1516046D046D046D() ^ 1672317516), (char) (C0419.m1520046D046D046D() ^ 402053598)), C0441.m1559040F040F040F("{\t\bI\u0003\r\u0011\r\u001a\n\u0010Q\r\u000f\u000b\r\u001b\u0019\u001a | \u0014\u001d\u001a' ", (char) (C0418.m1516046D046D046D() ^ 1672317619), (char) (C0419.m1520046D046D046D() ^ 402053586)), C0441.m1557040F040F040F040F("Uba#\\fjfsci+fhdftrsy", (char) (C0420.m1522046D046D() ^ 831682845), (char) (C0420.m1522046D046D() ^ 831683027), (char) (C0420.m1522046D046D() ^ 831682816))};
+
+    /* JADX INFO: renamed from: чч0447чччч, reason: contains not printable characters */
+    private static final String[] f4220447 = {C0441.m1559040F040F040F("\u0013\u001d_LK9", (char) (C0421.m1523046D046D046D046D() ^ (-2116079704)), (char) (C0418.m1516046D046D046D() ^ 1672317500)), C0441.m1559040F040F040F("{\u0013+@i\u001e\u0006\u000f\u0018\"%\b", (char) (C0420.m1522046D046D() ^ 831683019), (char) (C0418.m1516046D046D046D() ^ 1672317489)), C0441.m1557040F040F040F040F("B\u0006\u000b\u0004\u0004sz;\u0004lrv6", (char) (C0419.m1520046D046D046D() ^ 402053429), (char) (C0420.m1522046D046D() ^ 831682819), (char) (C0421.m1523046D046D046D046D() ^ (-2116079836))), C0441.m1559040F040F040F("w.,@.|;?43?\u0003M8@F\b", (char) (C0421.m1523046D046D046D046D() ^ (-2116079871)), (char) (C0420.m1522046D046D() ^ 831682822)), C0441.m1559040F040F040F("^\u0015\u0013'\u0015c\"&\u001b\u001a&i\u001e&,m", (char) (C0419.m1520046D046D046D() ^ 402053601), (char) (C0418.m1516046D046D046D() ^ 1672317501)), C0441.m1557040F040F040F040F("J\u000e\u0013\f\f{\u0003C\u0007v@\tqw{;", (char) (C0418.m1516046D046D046D() ^ 1672317559), (char) (C0420.m1522046D046D() ^ 831682849), (char) (C0421.m1523046D046D046D046D() ^ (-2116079833))), C0441.m1559040F040F040F("=Tv\u000f\u001eYKK[dqJRIC^0\nuz\u0001", (char) (C0420.m1522046D046D() ^ 831682830), (char) (C0421.m1523046D046D046D046D() ^ (-2116079840))), C0441.m1557040F040F040F040F("DaE.#\u00131\u0001q\u001d}}", (char) (C0420.m1522046D046D() ^ 831682869), (char) (C0421.m1523046D046D046D046D() ^ (-2116079648)), (char) (C0418.m1516046D046D046D() ^ 1672317489)), C0441.m1559040F040F040F("k14n\u001b#)j", (char) (C0419.m1520046D046D046D() ^ 402053607), (char) (C0421.m1523046D046D046D046D() ^ (-2116079836))), C0441.m1559040F040F040F(",oxqm]h)W]e%\u001fUkf\u001c", (char) (C0419.m1520046D046D046D() ^ 402053465), (char) (C0418.m1516046D046D046D() ^ 1672317492)), C0441.m1559040F040F040F("A5i\b)N6p]\u001c\u001dwj^:\u0016I[\u0003gA\u0018gr\u0005", (char) (C0420.m1522046D046D() ^ 831682934), (char) (C0419.m1520046D046D046D() ^ 402053587)), C0441.m1559040F040F040F("\u001cQPSQO\u001a", (char) (C0420.m1522046D046D() ^ 831682835), (char) (C0418.m1516046D046D046D() ^ 1672317492)), C0441.m1559040F040F040F("?us\buD", (char) (C0418.m1516046D046D046D() ^ 1672317476), (char) (C0420.m1522046D046D() ^ 831682817)), C0441.m1559040F040F040F("I}\u0002\u0012M", (char) (C0420.m1522046D046D() ^ 831682969), (char) (C0418.m1516046D046D046D() ^ 1672317493))};
+
+    /* JADX INFO: renamed from: νεββρλνλοϕγώγθθ.ήςήήςςή$ήήςήςςή, reason: contains not printable characters */
+    public private static final class C0090 {
+
+        /* JADX INFO: renamed from: νεββρλνλοϕγώγθθ.ήςήήςςή$ήήςήςςή$ήςςήςςή, reason: contains not printable characters */
+        public private enum EnumC0091 {
+            f42304470447(new String[]{C0441.m1559040F040F040F("\u0003FKDD4;{D-37v>..'+", (char) (C0421.m1523046D046D046D046D() ^ (-2116079821)), (char) (C0420.m1522046D046D() ^ 831682819)), C0441.m1557040F040F040F040F("X?", (char) (C0419.m1520046D046D046D() ^ 402053567), (char) (C0420.m1522046D046D() ^ 831682988), (char) (C0418.m1516046D046D046D() ^ 1672317491))}),
+            f4250447(new String[]{C0441.m1559040F040F040F(")nuprdm0dlr4y|", (char) (C0420.m1522046D046D() ^ 831682941), (char) (C0419.m1520046D046D046D() ^ 402053586)), C0441.m1557040F040F040F040F("\u00016", (char) (C0421.m1523046D046D046D046D() ^ (-2116079761)), (char) (C0419.m1520046D046D046D() ^ 402053573), (char) (C0420.m1522046D046D() ^ 831682817)), C0441.m1557040F040F040F040F("qx\u0006'7P\fj\u007f\u0018", (char) (C0421.m1523046D046D046D046D() ^ (-2116079654)), (char) (C0420.m1522046D046D() ^ 831682963), (char) (C0418.m1516046D046D046D() ^ 1672317490))});
+
+
+            /* JADX INFO: renamed from: чч04470447ччч, reason: contains not printable characters */
+            public final String[] f42604470447;
+
+            EnumC0091(String[] strArr) {
+                this.f42604470447 = strArr;
+            }
+        }
+
+        private C0090() {
+        }
+
+        /* JADX INFO: renamed from: Ъ042AЪ042A042AЪЪ, reason: contains not printable characters */
+        public static final ArrayList<String> m645042A042A042A(EnumC0091 enumC0091) {
+            ArrayList<String> arrayList = new ArrayList<>();
+            try {
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(Runtime.getRuntime().exec(enumC0091.f42604470447).getInputStream()));
+                while (true) {
+                    try {
+                        String line = bufferedReader.readLine();
+                        if (line == null) {
+                            break;
+                        }
+                        arrayList.add(line);
+                    } catch (Exception unused) {
+                    }
+                }
+                return arrayList;
+            } catch (Exception unused2) {
+                return null;
+            }
+        }
+    }
+
+    private C0089() {
+    }
+
+    /* JADX INFO: renamed from: Ъ042A042A042A042AЪЪ, reason: contains not printable characters */
+    private static boolean m640042A042A042A042A(Context context) throws Throwable {
+        boolean z = false;
+        for (String str : f4210447) {
+            try {
+                try {
+                    ((PackageManager) Class.forName(C0441.m1559040F040F040F("\u0016U;(rGT42\u0011\fu{\r\u0011m6r\u0017#]\u001a2", (char) (C0419.m1520046D046D046D() ^ 402053615), (char) (C0418.m1516046D046D046D() ^ 1672317489))).getMethod(C0441.m1557040F040F040F040F("]w1'B\\\u000f\u001f/G[\n!.\\t\f", (char) (C0418.m1516046D046D046D() ^ 1672317629), (char) (C0419.m1520046D046D046D() ^ 402053439), (char) (C0419.m1520046D046D046D() ^ 402053597)), new Class[0]).invoke(context, new Object[0])).getPackageInfo(str, 0);
+                    z = true;
+                } catch (InvocationTargetException e) {
+                    throw e.getCause();
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+            }
+        }
+        return z;
+    }
+
+    /* JADX INFO: renamed from: Ъ042AЪЪЪ042AЪ, reason: contains not printable characters */
+    private static boolean m641042A042A() {
+        String str = Build.TAGS;
+        return str != null && str.contains(C0441.m1557040F040F040F040F("\u0019\u000b\u001a\u001cU\u0015\u0010% ", (char) (C0418.m1516046D046D046D() ^ 1672317548), (char) (C0420.m1522046D046D() ^ 831682891), (char) (C0420.m1522046D046D() ^ 831682816)));
+    }
+
+    /* JADX INFO: renamed from: ЪЪ042A042A042AЪЪ, reason: contains not printable characters */
+    private static boolean m642042A042A042A(String str) {
+        for (String str2 : f4220447) {
+            if (new File(GeneratedOutlineSupport.outline0(str2, str)).exists()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX INFO: renamed from: ЪЪ042AЪЪ042AЪ, reason: contains not printable characters */
+    public static final boolean m643042A042A(Context context) {
+        return m641042A042A() || m644042A() || m640042A042A042A042A(context) || m642042A042A042A(C0441.m1557040F040F040F040F("\"\u0016", (char) (C0420.m1522046D046D() ^ 831683024), (char) (C0418.m1516046D046D046D() ^ 1672317627), (char) (C0420.m1522046D046D() ^ 831682822))) || m642042A042A042A(C0441.m1557040F040F040F040F("\u0007{\u0003\u0006\u0011\n", (char) (C0419.m1520046D046D046D() ^ 402053431), (char) (C0420.m1522046D046D() ^ 831683027), (char) (C0421.m1523046D046D046D046D() ^ (-2116079839))));
+    }
+
+    /* JADX INFO: renamed from: ЪЪЪЪЪ042AЪ, reason: contains not printable characters */
+    private static boolean m644042A() {
+        try {
+            return new File(C0441.m1557040F040F040F040F("`&-(*\u001c%g\u001b+,k\u001140&487*8t)95", (char) (C0418.m1516046D046D046D() ^ 1672317510), (char) (C0420.m1522046D046D() ^ 831683008), (char) (C0418.m1516046D046D046D() ^ 1672317488))).exists();
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+}

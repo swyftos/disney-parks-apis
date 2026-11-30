@@ -1,0 +1,35 @@
+package com.adobe.marketing.mobile.services.ui.message.mapping;
+
+import androidx.compose.ui.Alignment;
+import com.adobe.marketing.mobile.aepcomposeui.AepUIConstants;
+import com.adobe.marketing.mobile.services.ui.message.InAppMessageSettings;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.collections.MapsKt;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: MessageAlignmentMapper.kt */
+/* JADX INFO: loaded from: aulani-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\u000bJ\u0015\u0010\f\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\rR\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\b0\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/adobe/marketing/mobile/services/ui/message/mapping/MessageAlignmentMapper;", "", "()V", "horizontalAlignmentMap", "", "Lcom/adobe/marketing/mobile/services/ui/message/InAppMessageSettings$MessageAlignment;", "Landroidx/compose/ui/Alignment$Horizontal;", "verticalAlignmentMap", "Landroidx/compose/ui/Alignment$Vertical;", "getHorizontalAlignment", "alignment", "getHorizontalAlignment$core_phoneRelease", "getVerticalAlignment", "getVerticalAlignment$core_phoneRelease", "core_phoneRelease"}, k = 1, mv = {1, 5, 1}, xi = AepUIConstants.DefaultAepUIStyle.IMAGE_PROGRESS_SPINNER_SIZE)
+public final class MessageAlignmentMapper {
+    public static final MessageAlignmentMapper INSTANCE = new MessageAlignmentMapper();
+    private static final Map<InAppMessageSettings.MessageAlignment, Alignment.Vertical> verticalAlignmentMap = MapsKt.mapOf(new Pair[]{TuplesKt.to(InAppMessageSettings.MessageAlignment.TOP, Alignment.Companion.getTop()), TuplesKt.to(InAppMessageSettings.MessageAlignment.BOTTOM, Alignment.Companion.getBottom()), TuplesKt.to(InAppMessageSettings.MessageAlignment.CENTER, Alignment.Companion.getCenterVertically())});
+    private static final Map<InAppMessageSettings.MessageAlignment, Alignment.Horizontal> horizontalAlignmentMap = MapsKt.mapOf(new Pair[]{TuplesKt.to(InAppMessageSettings.MessageAlignment.LEFT, Alignment.Companion.getStart()), TuplesKt.to(InAppMessageSettings.MessageAlignment.RIGHT, Alignment.Companion.getEnd()), TuplesKt.to(InAppMessageSettings.MessageAlignment.CENTER, Alignment.Companion.getCenterHorizontally())});
+
+    private MessageAlignmentMapper() {
+    }
+
+    public final Alignment.Vertical getVerticalAlignment$core_phoneRelease(InAppMessageSettings.MessageAlignment alignment) {
+        Intrinsics.checkNotNullParameter(alignment, "alignment");
+        Alignment.Vertical vertical = verticalAlignmentMap.get(alignment);
+        return vertical == null ? Alignment.Companion.getCenterVertically() : vertical;
+    }
+
+    public final Alignment.Horizontal getHorizontalAlignment$core_phoneRelease(InAppMessageSettings.MessageAlignment alignment) {
+        Intrinsics.checkNotNullParameter(alignment, "alignment");
+        Alignment.Horizontal horizontal = horizontalAlignmentMap.get(alignment);
+        return horizontal == null ? Alignment.Companion.getCenterHorizontally() : horizontal;
+    }
+}

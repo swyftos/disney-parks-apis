@@ -1,0 +1,29 @@
+package com.disney.id.android.dagger;
+
+import com.disney.id.android.ConfigHandler;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import javax.inject.Provider;
+
+/* JADX INFO: loaded from: aulani-dex\classes4.dex */
+public final class OneIDModule_ProvideGCURLFactory implements Factory<String> {
+    private final Provider<ConfigHandler> configHandlerProvider;
+    private final OneIDModule module;
+
+    public OneIDModule_ProvideGCURLFactory(OneIDModule oneIDModule, Provider<ConfigHandler> provider) {
+        this.module = oneIDModule;
+        this.configHandlerProvider = provider;
+    }
+
+    public String get() {
+        return provideGCURL(this.module, (ConfigHandler) this.configHandlerProvider.get());
+    }
+
+    public static OneIDModule_ProvideGCURLFactory create(OneIDModule oneIDModule, Provider<ConfigHandler> provider) {
+        return new OneIDModule_ProvideGCURLFactory(oneIDModule, provider);
+    }
+
+    public static String provideGCURL(OneIDModule oneIDModule, ConfigHandler configHandler) {
+        return (String) Preconditions.checkNotNullFromProvides(oneIDModule.provideGCURL(configHandler));
+    }
+}

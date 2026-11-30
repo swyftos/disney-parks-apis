@@ -1,0 +1,17 @@
+{
+  "loc_1": {
+    "name": "Location 1",
+    "latitude": 10.0,
+    "longitude": 10.0
+  },
+  "loc_2": {
+    "name": "Location 2",
+    "latitude": 10.2,
+    "longitude": 10.2
+  },
+  "loc_3": {
+    "name": "Location 3",
+    "latitude": 10.3,
+    "longitude": 10.3
+  }
+}

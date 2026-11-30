@@ -1,0 +1,544 @@
+package com.disney.wdpro.support.views;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
+import com.airbnb.lottie.LottieAnimationView;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.load.resource.gif.GifDrawable;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.Target;
+import com.disney.wdpro.dlog.DLog;
+import com.disney.wdpro.httpclient.HttpApiClient;
+import com.disney.wdpro.httpclient.HttpUrlConnectionClientAdapter;
+import com.disney.wdpro.support.R;
+import com.google.gson.JsonParser;
+import com.newrelic.agent.android.instrumentation.URLConnectionInstrumentation;
+import java.io.FileReader;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+public class AnimatedImageView extends FrameLayout {
+    private static final int CONNECT_TIME_OUT = 15000;
+    private static final int DEFAULT_DURATION_ANIMATION = 2000;
+    private static final int DEFAULT_REPEATING_ANIMATION_COUNT = -1;
+    private static final int READ_TIME_OUT = 20000;
+    private static HttpApiClient httpApiClient;
+    private ImageView gifImageView;
+    private LottieAnimationView lottieAnimationView;
+    private int repeatCounter;
+    private ImageView staticImageView;
+    private CroppableVideoView videoView;
+
+    public static abstract class AnimatedImageViewListener {
+        public void onAnimationEnded() {
+        }
+
+        public void onAnimationStarted() {
+        }
+
+        public void onAnimationStarted(long duration) {
+        }
+
+        public abstract boolean onBeforeStartAnimation(long duration);
+
+        public void onException() {
+        }
+    }
+
+    public enum AnimationType {
+        LOTTIE,
+        GIF,
+        VIDEO,
+        STATIC,
+        UNKNOWN;
+
+        private static final Pattern extensionPattern;
+        private static final Map<String, AnimationType> fileTypes;
+
+        static {
+            AnimationType animationType = LOTTIE;
+            AnimationType animationType2 = GIF;
+            AnimationType animationType3 = VIDEO;
+            extensionPattern = Pattern.compile("\\.(\\w{3,4})($|\\?)", 2);
+            HashMap map = new HashMap();
+            fileTypes = map;
+            map.put("gif", animationType2);
+            map.put("json", animationType);
+            map.put("mp4", animationType3);
+        }
+
+        public static AnimationType getFromUrl(String url) {
+            if (!TextUtils.isEmpty(url)) {
+                Matcher matcher = extensionPattern.matcher(url);
+                if (matcher.find() && matcher.groupCount() >= 1) {
+                    String lowerCase = matcher.group(1).toLowerCase();
+                    Map<String, AnimationType> map = fileTypes;
+                    if (map.containsKey(lowerCase)) {
+                        return map.get(lowerCase);
+                    }
+                }
+            }
+            return UNKNOWN;
+        }
+    }
+
+    public AnimatedImageView(Context context) {
+        super(context);
+        this.repeatCounter = 0;
+    }
+
+    public AnimatedImageView(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
+    }
+
+    public AnimatedImageView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        this.repeatCounter = 0;
+        init();
+    }
+
+    private void init() {
+        if (isInEditMode()) {
+            return;
+        }
+        ((LayoutInflater) getContext().getSystemService("layout_inflater")).inflate(R.layout.animated_view_layout, (ViewGroup) this, true);
+        this.staticImageView = (ImageView) findViewById(R.id.animated_view_static_image_view);
+        this.gifImageView = (ImageView) findViewById(R.id.animated_view_gif_image_view);
+        this.lottieAnimationView = findViewById(R.id.animated_view_lottie_view);
+        this.videoView = (CroppableVideoView) findViewById(R.id.animated_view_video_view);
+        initHttpApiClient();
+    }
+
+    private void initHttpApiClient() {
+        if (httpApiClient == null) {
+            httpApiClient = new HttpApiClient(new HttpUrlConnectionAnimatedImageViewAdapter());
+        }
+    }
+
+    public ImageView getStaticImageView() {
+        return this.staticImageView;
+    }
+
+    public void setImage(String imageUrl) {
+        setImage(imageUrl, new Options());
+    }
+
+    public void setImage(String imageUrl, Options options) {
+        this.staticImageView.setVisibility(0);
+        Glide.with(getContext()).load(imageUrl).apply(createGlideRequestOptions(options)).into(this.staticImageView);
+    }
+
+    public void setImage(int imageResource) {
+        setImage(imageResource, new Options());
+    }
+
+    public void setImage(int imageResource, Options options) {
+        this.staticImageView.setVisibility(0);
+        Glide.with(getContext()).asDrawable().load(Integer.valueOf(imageResource)).apply(createGlideRequestOptions(options)).into(this.staticImageView);
+    }
+
+    public void setAnimationGif(int animationRes) {
+        setAnimationGif(animationRes, new Options());
+    }
+
+    public void setAnimationGif(int animationRes, final Options options) {
+        Glide.with(getContext()).clear(this.gifImageView);
+        this.gifImageView.setImageDrawable(null);
+        this.videoView.setVisibility(8);
+        this.lottieAnimationView.setVisibility(8);
+        this.gifImageView.setVisibility(0);
+        Glide.with(getContext()).asGif().apply(createGlideRequestOptions(options)).load(Integer.valueOf(animationRes)).listener(new GifRequest(options)).into(this.gifImageView);
+    }
+
+    public void setAnimationVideo(int animationRes) {
+        setAnimationVideo(animationRes, new Options());
+    }
+
+    public void setAnimationVideo(String animationFilePath) {
+        setAnimationVideo(animationFilePath, new Options());
+    }
+
+    public void setAnimationVideo(int animationRes, final Options options) {
+        this.lottieAnimationView.setVisibility(8);
+        this.gifImageView.setVisibility(8);
+        setVideoAnimation(String.format("android.resource://%s/%d", getContext().getPackageName(), Integer.valueOf(animationRes)), options);
+    }
+
+    public void setAnimationVideo(String animationFilePath, final Options options) {
+        this.lottieAnimationView.setVisibility(8);
+        this.gifImageView.setVisibility(8);
+        setVideoAnimation(animationFilePath, options);
+    }
+
+    public void setAnimationUrl(String imageUrl) {
+        setAnimationUrl(imageUrl, new Options());
+    }
+
+    public void setAnimationUrl(String imageUrl, Options options) {
+        this.lottieAnimationView.setVisibility(8);
+        this.gifImageView.setVisibility(8);
+        this.videoView.setVisibility(8);
+        setContentFromUrl(imageUrl, options, AnimationType.getFromUrl(imageUrl));
+    }
+
+    public void setContentFromUrl(String imageUrl, Options options, AnimationType animationType) {
+        this.lottieAnimationView.setVisibility(8);
+        this.gifImageView.setVisibility(8);
+        this.videoView.setVisibility(8);
+        this.staticImageView.setVisibility(8);
+        int i = AnonymousClass2.$SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType[animationType.ordinal()];
+        if (i == 1) {
+            setGifAnimation(imageUrl, options);
+            return;
+        }
+        if (i == 2) {
+            setLottieAnimation(imageUrl, options);
+            return;
+        }
+        if (i == 3) {
+            setVideoAnimation(imageUrl, options);
+        } else if (i == 4) {
+            setImage(imageUrl, options);
+        } else {
+            if (i != 5) {
+                return;
+            }
+            DLog.i("Unknown animation, no-op", new Object[0]);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.wdpro.support.views.AnimatedImageView$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType;
+
+        static {
+            int[] iArr = new int[AnimationType.values().length];
+            $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType = iArr;
+            try {
+                iArr[AnimationType.GIF.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType[AnimationType.LOTTIE.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType[AnimationType.VIDEO.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            try {
+                $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType[AnimationType.STATIC.ordinal()] = 4;
+            } catch (NoSuchFieldError unused4) {
+            }
+            try {
+                $SwitchMap$com$disney$wdpro$support$views$AnimatedImageView$AnimationType[AnimationType.UNKNOWN.ordinal()] = 5;
+            } catch (NoSuchFieldError unused5) {
+            }
+        }
+    }
+
+    private void setGifAnimation(final String imageUrl, final Options options) {
+        Glide.with(getContext()).clear(this.gifImageView);
+        this.gifImageView.setImageDrawable(null);
+        this.gifImageView.setVisibility(0);
+        Glide.with(getContext()).asGif().load(imageUrl).listener(new GifRequest(options)).into(this.gifImageView);
+    }
+
+    private void setLottieAnimation(final String imageUrl, final Options options) {
+        if (imageUrl.startsWith("http") || imageUrl.startsWith("https")) {
+            this.lottieAnimationView.setAnimationFromUrl(imageUrl);
+        } else {
+            try {
+                this.lottieAnimationView.setAnimationFromJson(new JsonParser().parse(new FileReader(imageUrl)).toString(), (String) null);
+            } catch (Exception e) {
+                DLog.e("Error parsing lottie file", new Object[]{e});
+            }
+        }
+        final long duration = this.lottieAnimationView.getDuration();
+        if (duration > options.duration) {
+            duration = options.duration;
+        }
+        AnimatedImageViewListener animatedImageViewListener = options.getAnimatedImageViewListener();
+        if (animatedImageViewListener == null || animatedImageViewListener.onBeforeStartAnimation(duration)) {
+            this.lottieAnimationView.setVisibility(0);
+            this.lottieAnimationView.setRepeatCount(options.getRepeatCount());
+            this.lottieAnimationView.playAnimation();
+            this.lottieAnimationView.addAnimatorListener(new AnimatorListenerAdapter() { // from class: com.disney.wdpro.support.views.AnimatedImageView.1
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationStart(Animator animation) {
+                    AnimatedImageView.this.animationStarted(options.getAnimatedImageViewListener(), duration);
+                }
+
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationEnd(Animator animator) {
+                    if (!options.showViewAfterAnimation) {
+                        AnimatedImageView.this.lottieAnimationView.setVisibility(8);
+                    }
+                    AnimatedImageView.this.animationEnded(options.getAnimatedImageViewListener());
+                }
+            });
+        }
+    }
+
+    private void setVideoAnimation(final String imageUrl, final Options options) {
+        this.videoView.setVisibility(0);
+        try {
+            this.videoView.setDataSource(getContext(), Uri.parse(imageUrl));
+            this.videoView.setLooping(shouldLoop(options));
+            this.videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { // from class: com.disney.wdpro.support.views.AnimatedImageView$$ExternalSyntheticLambda0
+                @Override // android.media.MediaPlayer.OnCompletionListener
+                public final void onCompletion(MediaPlayer mediaPlayer) {
+                    this.f$0.m143xf923930(options, mediaPlayer);
+                }
+            });
+            this.videoView.setOnErrorListener(new MediaPlayer.OnErrorListener() { // from class: com.disney.wdpro.support.views.AnimatedImageView$$ExternalSyntheticLambda1
+                @Override // android.media.MediaPlayer.OnErrorListener
+                public final boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
+                    return this.f$0.m144x13bdf4f(options, mediaPlayer, i, i2);
+                }
+            });
+            this.videoView.setCenterCrop(options.isCenterCrop());
+            this.videoView.prepareAsync(new MediaPlayer.OnPreparedListener() { // from class: com.disney.wdpro.support.views.AnimatedImageView$$ExternalSyntheticLambda2
+                @Override // android.media.MediaPlayer.OnPreparedListener
+                public final void onPrepared(MediaPlayer mediaPlayer) {
+                    this.f$0.m145xf2e5856e(options, mediaPlayer);
+                }
+            });
+        } catch (Exception unused) {
+            this.videoView.setVisibility(8);
+            exception(options.getAnimatedImageViewListener());
+        }
+    }
+
+    /* JADX INFO: renamed from: lambda$setVideoAnimation$0$com-disney-wdpro-support-views-AnimatedImageView, reason: not valid java name */
+    /* synthetic */ void m143xf923930(Options options, MediaPlayer mediaPlayer) {
+        if (!mediaPlayer.isLooping() && shouldRepeatVideo(options)) {
+            mediaPlayer.seekTo(0);
+            mediaPlayer.start();
+        }
+        if (mediaPlayer.isPlaying()) {
+            return;
+        }
+        this.videoView.setVisibility(8);
+        animationEnded(options.getAnimatedImageViewListener());
+    }
+
+    /* JADX INFO: renamed from: lambda$setVideoAnimation$1$com-disney-wdpro-support-views-AnimatedImageView, reason: not valid java name */
+    /* synthetic */ boolean m144x13bdf4f(Options options, MediaPlayer mediaPlayer, int i, int i2) {
+        this.videoView.setVisibility(8);
+        exception(options.getAnimatedImageViewListener());
+        return true;
+    }
+
+    /* JADX INFO: renamed from: lambda$setVideoAnimation$2$com-disney-wdpro-support-views-AnimatedImageView, reason: not valid java name */
+    /* synthetic */ void m145xf2e5856e(Options options, MediaPlayer mediaPlayer) {
+        AnimatedImageViewListener animatedImageViewListener = options.getAnimatedImageViewListener();
+        if (animatedImageViewListener == null || animatedImageViewListener.onBeforeStartAnimation(mediaPlayer.getDuration())) {
+            mediaPlayer.setLooping(options.isLooping());
+            mediaPlayer.start();
+            animationStarted(options.getAnimatedImageViewListener(), mediaPlayer.getDuration());
+        }
+    }
+
+    private boolean shouldLoop(Options options) {
+        return options.repeatCount == -1;
+    }
+
+    private boolean shouldRepeatVideo(Options options) {
+        if (shouldLoop(options)) {
+            return true;
+        }
+        boolean zShouldRepeat = shouldRepeat(options);
+        if (zShouldRepeat) {
+            this.repeatCounter++;
+            return zShouldRepeat;
+        }
+        this.repeatCounter = 0;
+        return zShouldRepeat;
+    }
+
+    private boolean shouldRepeat(Options options) {
+        return this.repeatCounter < options.repeatCount;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getGIFRepeatCount(Options options) {
+        if (shouldLoop(options)) {
+            return -1;
+        }
+        return options.repeatCount + 1;
+    }
+
+    private RequestOptions createGlideRequestOptions(Options options) {
+        RequestOptions requestOptions = new RequestOptions();
+        if (options.getPlaceholderImage() != 0) {
+            requestOptions.placeholder(options.getPlaceholderImage());
+        }
+        if (options.isCenterCrop()) {
+            requestOptions.centerCrop();
+        }
+        return requestOptions;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void animationStarted(AnimatedImageViewListener animatedImageViewListener, long duration) {
+        if (animatedImageViewListener != null) {
+            animatedImageViewListener.onAnimationStarted(duration);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void animationStarted(AnimatedImageViewListener animatedImageViewListener) {
+        if (animatedImageViewListener != null) {
+            animatedImageViewListener.onAnimationStarted();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void animationEnded(AnimatedImageViewListener animatedImageViewListener) {
+        if (animatedImageViewListener != null) {
+            animatedImageViewListener.onAnimationEnded();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void exception(AnimatedImageViewListener animatedImageViewListener) {
+        if (animatedImageViewListener != null) {
+            animatedImageViewListener.onException();
+        }
+    }
+
+    private class GifRequest implements RequestListener<GifDrawable> {
+        private final Options options;
+
+        public /* bridge */ /* synthetic */ boolean onResourceReady(Object resource, Object model, Target target, DataSource dataSource, boolean isFirstResource) {
+            return onResourceReady((GifDrawable) resource, model, (Target<GifDrawable>) target, dataSource, isFirstResource);
+        }
+
+        private GifRequest(Options options) {
+            this.options = options;
+        }
+
+        public boolean onLoadFailed(GlideException e, Object model, Target<GifDrawable> target, boolean isFirstResource) {
+            AnimatedImageView.this.exception(this.options.getAnimatedImageViewListener());
+            return false;
+        }
+
+        public boolean onResourceReady(GifDrawable resource, Object model, Target<GifDrawable> target, DataSource dataSource, boolean isFirstResource) {
+            AnimatedImageViewListener animatedImageViewListener = this.options.getAnimatedImageViewListener();
+            if (animatedImageViewListener != null && !animatedImageViewListener.onBeforeStartAnimation(this.options.duration)) {
+                return true;
+            }
+            resource.setLoopCount(AnimatedImageView.this.getGIFRepeatCount(this.options));
+            AnimatedImageView.this.animationStarted(this.options.getAnimatedImageViewListener());
+            resource.registerAnimationCallback(new Animatable2Compat.AnimationCallback() { // from class: com.disney.wdpro.support.views.AnimatedImageView.GifRequest.1
+                public void onAnimationEnd(Drawable drawable) {
+                    super.onAnimationEnd(drawable);
+                    AnimatedImageView.this.gifImageView.setVisibility(8);
+                    AnimatedImageView.this.animationEnded(GifRequest.this.options.getAnimatedImageViewListener());
+                }
+            });
+            return false;
+        }
+    }
+
+    public static class Options {
+        private AnimatedImageViewListener animatedImageViewListener;
+        private boolean centerCrop;
+        private boolean looping;
+        private int placeholderImage;
+        private boolean showViewAfterAnimation;
+        private int duration = 2000;
+        private int repeatCount = -1;
+
+        public Options centerCrop() {
+            this.centerCrop = true;
+            return this;
+        }
+
+        public Options withPlaceholder(int placeholderImage) {
+            this.placeholderImage = placeholderImage;
+            return this;
+        }
+
+        public Options withLooping(boolean loop) {
+            this.looping = loop;
+            return this;
+        }
+
+        public Options withListener(AnimatedImageViewListener animatedImageViewListener) {
+            this.animatedImageViewListener = animatedImageViewListener;
+            return this;
+        }
+
+        public Options withDuration(int duration) {
+            this.duration = duration;
+            return this;
+        }
+
+        public Options showViewAfterAnimation() {
+            this.showViewAfterAnimation = true;
+            return this;
+        }
+
+        public Options setRepeatCount(int repeatCount) {
+            if (repeatCount < -1) {
+                throw new IllegalArgumentException("repeatCount must be greater than or equal to ValueAnimator.INFINITE");
+            }
+            this.repeatCount = repeatCount;
+            return this;
+        }
+
+        public boolean isCenterCrop() {
+            return this.centerCrop;
+        }
+
+        public int getPlaceholderImage() {
+            return this.placeholderImage;
+        }
+
+        public boolean isLooping() {
+            return this.looping;
+        }
+
+        public AnimatedImageViewListener getAnimatedImageViewListener() {
+            return this.animatedImageViewListener;
+        }
+
+        public int getRepeatCount() {
+            return this.repeatCount;
+        }
+    }
+
+    private class HttpUrlConnectionAnimatedImageViewAdapter extends HttpUrlConnectionClientAdapter {
+        private HttpUrlConnectionAnimatedImageViewAdapter() {
+        }
+
+        protected HttpURLConnection openUrlConnection(URL url) throws IOException {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) URLConnectionInstrumentation.openConnection(url.openConnection());
+            httpURLConnection.setConnectTimeout(AnimatedImageView.CONNECT_TIME_OUT);
+            httpURLConnection.setReadTimeout(AnimatedImageView.READ_TIME_OUT);
+            return httpURLConnection;
+        }
+    }
+}

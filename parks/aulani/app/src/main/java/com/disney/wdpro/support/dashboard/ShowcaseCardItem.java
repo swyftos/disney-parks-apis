@@ -1,0 +1,129 @@
+package com.disney.wdpro.support.dashboard;
+
+import com.disney.wdpro.support.ftue.FtueActivity;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: models.kt */
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+@Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0019\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\b&\u0018\u00002\u00020\u0001B«\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u000b\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0013\u001a\u00020\u0014\u0012\u0016\b\u0002\u0010\u0015\u001a\u0010\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\t\u0018\u00010\u0016\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u0018¢\u0006\u0002\u0010\u0019J\u0013\u00101\u001a\u0002022\b\u00103\u001a\u0004\u0018\u000104H\u0096\u0002R\u0016\u0010\b\u001a\u0004\u0018\u00010\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u0017\u001a\u00020\u0018X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0016\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010\u0013\u001a\u00020\u0014X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\"\u0010\u0015\u001a\u0010\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\t\u0018\u00010\u0016X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#R\u0016\u0010\u0012\u001a\u0004\u0018\u00010\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u0016\u0010\r\u001a\u0004\u0018\u00010\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b(\u0010)R\u0016\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b*\u0010%R\u0016\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b+\u0010'R\u0016\u0010\f\u001a\u0004\u0018\u00010\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b,\u0010'R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b-\u0010%R\u0016\u0010\u0010\u001a\u0004\u0018\u00010\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b.\u0010%R\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b/\u00100¨\u00065"}, d2 = {"Lcom/disney/wdpro/support/dashboard/ShowcaseCardItem;", "Lcom/disney/wdpro/support/dashboard/CardItem;", ModelsKt.CANCEL_MODULE_ID, "Lcom/disney/wdpro/support/dashboard/CardItem$Module;", "moduleName", "Lcom/disney/wdpro/support/dashboard/Text;", "updatedAt", "", "analyticsListValue", "", "primaryCta", "Lcom/disney/wdpro/support/dashboard/CTA;", "secondaryCta", "moduleCta", "imageDefinition", "Lcom/disney/wdpro/support/dashboard/ImageDefinition;", "title", "subtitle", "minitext", "imageOrientation", "Lcom/disney/wdpro/support/dashboard/ImageOrientation;", "impressionTrackingAnalytics", "", FtueActivity.EXTRA_LOB_ID, "Lcom/disney/wdpro/support/dashboard/CardItem$Feature;", "(Lcom/disney/wdpro/support/dashboard/CardItem$Module;Lcom/disney/wdpro/support/dashboard/Text;JLjava/lang/String;Lcom/disney/wdpro/support/dashboard/CTA;Lcom/disney/wdpro/support/dashboard/CTA;Lcom/disney/wdpro/support/dashboard/CTA;Lcom/disney/wdpro/support/dashboard/ImageDefinition;Lcom/disney/wdpro/support/dashboard/Text;Lcom/disney/wdpro/support/dashboard/Text;Lcom/disney/wdpro/support/dashboard/Text;Lcom/disney/wdpro/support/dashboard/ImageOrientation;Ljava/util/Map;Lcom/disney/wdpro/support/dashboard/CardItem$Feature;)V", "getAnalyticsListValue", "()Ljava/lang/String;", "getFeature", "()Lcom/disney/wdpro/support/dashboard/CardItem$Feature;", "getImageDefinition", "()Lcom/disney/wdpro/support/dashboard/ImageDefinition;", "getImageOrientation", "()Lcom/disney/wdpro/support/dashboard/ImageOrientation;", "getImpressionTrackingAnalytics", "()Ljava/util/Map;", "getMinitext", "()Lcom/disney/wdpro/support/dashboard/Text;", "getModuleCta", "()Lcom/disney/wdpro/support/dashboard/CTA;", "getModuleId", "()Lcom/disney/wdpro/support/dashboard/CardItem$Module;", "getModuleName", "getPrimaryCta", "getSecondaryCta", "getSubtitle", "getTitle", "getUpdatedAt", "()J", "equals", "", "other", "", "disney-support-lib_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public abstract class ShowcaseCardItem extends CardItem {
+    private final String analyticsListValue;
+    private final CardItem.Feature feature;
+    private final ImageDefinition imageDefinition;
+    private final ImageOrientation imageOrientation;
+    private final Map<String, String> impressionTrackingAnalytics;
+    private final Text minitext;
+    private final CTA moduleCta;
+    private final CardItem.Module moduleId;
+    private final Text moduleName;
+    private final CTA primaryCta;
+    private final CTA secondaryCta;
+    private final Text subtitle;
+    private final Text title;
+    private final long updatedAt;
+
+    @Override // com.disney.wdpro.support.dashboard.CardItem
+    public CardItem.Module getModuleId() {
+        return this.moduleId;
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.CardItem
+    public Text getModuleName() {
+        return this.moduleName;
+    }
+
+    public /* synthetic */ ShowcaseCardItem(CardItem.Module module, Text text, long j, String str, CTA cta, CTA cta2, CTA cta3, ImageDefinition imageDefinition, Text text2, Text text3, Text text4, ImageOrientation imageOrientation, Map map, CardItem.Feature feature, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(module, (i & 2) != 0 ? null : text, (i & 4) != 0 ? System.currentTimeMillis() : j, (i & 8) != 0 ? null : str, (i & 16) != 0 ? null : cta, (i & 32) != 0 ? null : cta2, (i & 64) != 0 ? null : cta3, imageDefinition, (i & 256) != 0 ? null : text2, (i & 512) != 0 ? null : text3, (i & 1024) != 0 ? null : text4, imageOrientation, (i & 4096) != 0 ? null : map, (i & 8192) != 0 ? CardItem.Feature.DASHBOARD : feature);
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.CardItem
+    public long getUpdatedAt() {
+        return this.updatedAt;
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.CardItem
+    public String getAnalyticsListValue() {
+        return this.analyticsListValue;
+    }
+
+    public CTA getPrimaryCta() {
+        return this.primaryCta;
+    }
+
+    public CTA getSecondaryCta() {
+        return this.secondaryCta;
+    }
+
+    public CTA getModuleCta() {
+        return this.moduleCta;
+    }
+
+    public ImageDefinition getImageDefinition() {
+        return this.imageDefinition;
+    }
+
+    public Text getTitle() {
+        return this.title;
+    }
+
+    public Text getSubtitle() {
+        return this.subtitle;
+    }
+
+    public Text getMinitext() {
+        return this.minitext;
+    }
+
+    public ImageOrientation getImageOrientation() {
+        return this.imageOrientation;
+    }
+
+    public Map<String, String> getImpressionTrackingAnalytics() {
+        return this.impressionTrackingAnalytics;
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.CardItem
+    public CardItem.Feature getFeature() {
+        return this.feature;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ShowcaseCardItem(CardItem.Module module, Text text, long j, String str, CTA cta, CTA cta2, CTA cta3, ImageDefinition imageDefinition, Text text2, Text text3, Text text4, ImageOrientation imageOrientation, Map<String, String> map, CardItem.Feature feature) {
+        super(null);
+        Intrinsics.checkNotNullParameter(module, ModelsKt.CANCEL_MODULE_ID);
+        Intrinsics.checkNotNullParameter(imageOrientation, "imageOrientation");
+        Intrinsics.checkNotNullParameter(feature, FtueActivity.EXTRA_LOB_ID);
+        this.moduleId = module;
+        this.moduleName = text;
+        this.updatedAt = j;
+        this.analyticsListValue = str;
+        this.primaryCta = cta;
+        this.secondaryCta = cta2;
+        this.moduleCta = cta3;
+        this.imageDefinition = imageDefinition;
+        this.title = text2;
+        this.subtitle = text3;
+        this.minitext = text4;
+        this.imageOrientation = imageOrientation;
+        this.impressionTrackingAnalytics = map;
+        this.feature = feature;
+    }
+
+    public boolean equals(Object other) {
+        CTA primaryCta;
+        CTA secondaryCta;
+        CTA moduleCta;
+        if (this == other) {
+            return true;
+        }
+        if (!Intrinsics.areEqual(other != null ? other.getClass() : null, getClass())) {
+            return false;
+        }
+        Intrinsics.checkNotNull(other, "null cannot be cast to non-null type com.disney.wdpro.support.dashboard.ShowcaseCardItem");
+        ShowcaseCardItem showcaseCardItem = (ShowcaseCardItem) other;
+        return getModuleId() == showcaseCardItem.getModuleId() && Intrinsics.areEqual(getDynamicModuleId(), showcaseCardItem.getDynamicModuleId()) && Intrinsics.areEqual(getSourceGroupId(), showcaseCardItem.getSourceGroupId()) && Intrinsics.areEqual(getModuleName(), showcaseCardItem.getModuleName()) && getFeature() == showcaseCardItem.getFeature() && Intrinsics.areEqual(getAnalyticsListValue(), showcaseCardItem.getAnalyticsListValue()) && Intrinsics.areEqual(getImageDefinition(), showcaseCardItem.getImageDefinition()) && ((primaryCta = getPrimaryCta()) == null || primaryCta.equals(showcaseCardItem.getPrimaryCta())) && (((secondaryCta = getSecondaryCta()) == null || secondaryCta.equals(showcaseCardItem.getSecondaryCta())) && (((moduleCta = getModuleCta()) == null || moduleCta.equals(showcaseCardItem.getModuleCta())) && Intrinsics.areEqual(getTitle(), showcaseCardItem.getTitle()) && Intrinsics.areEqual(getSubtitle(), showcaseCardItem.getSubtitle()) && Intrinsics.areEqual(getMinitext(), showcaseCardItem.getMinitext()) && getImageOrientation() == showcaseCardItem.getImageOrientation() && Intrinsics.areEqual(getImpressionTrackingAnalytics(), showcaseCardItem.getImpressionTrackingAnalytics())));
+    }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Make Plans for Your Stay",
+  "subtitle": "Body Copy with support for html",
+  "heroMedia":  {
+    "mediaType": "jpg",
+    "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/spotlight/aulani-know-before-2x1_1.jpg?1684722385537",
+    "title": "<for a11y>",
+    "description": "<for a11y>"
+  },
+  "dateRange": ["2023-10-15","2023-10-16","2023-10-19","2023-10-20"],
+  "widgets": [
+    {
+      "title": null,
+      "cards": [
+        {
+          "text": "Activities",
+          "body": "Body Copy with support for html",
+          "mediaIcon": {
+            "mediaType": "jpg",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/spotlight/aulani-know-before-2x1_1.jpg?1684722385537",
+            "title": "<for a11y>",
+            "description": "<for a11y>"
+          },
+          "widgetType": "verticalCard",
+          "destination": {
+            "destinationType": "inAppRouting",
+            "url": "/my-plans/browse",
+            "arguments": {
+              "category": "activities",
+              "dateRange": ["2023-10-15","2023-10-16","2023-10-19","2023-10-20"]
+            },
+            "headers": {},
+            "preDestinationCheck": {}
+          }
+        },
+        {
+          "text": "Aunty's Beach House",
+          "body": "Body Copy with support for html",
+          "mediaIcon": {
+            "mediaType": "jpg",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/spotlight/aulani-know-before-2x1_1.jpg?1684722385537",
+            "title": "<for a11y>",
+            "description": "<for a11y>"
+          },
+          "widgetType": "verticalCard",
+          "destination": {
+            "destinationType": "inAppRouting",
+            "url": "/my-plans/browse",
+            "arguments": {
+              "category": "abh",
+              "dateRange": ["2023-10-15","2023-10-16","2023-10-19","2023-10-20"]
+            },
+            "headers": {},
+            "preDestinationCheck": {}
+          }
+        }
+      ]
+    },
+    {
+      "title": "More Activities",
+      "cards": [
+        {
+          "text": "Laniwa Spa",
+          "body": "Body Copy with support for html",
+          "mediaIcon": {
+            "mediaType": "jpg",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/spotlight/aulani-know-before-2x1_1.jpg?1684722385537",
+            "title": "<for a11y>",
+            "description": "<for a11y>"
+          },
+          "widgetType": "horizontalCard",
+          "primaryCta": {
+            "ctaType": "link",
+            "text": "Learn More",
+            "destination": {
+              "destinationType": "inAppRouting",
+              "url": "/facility/details/12345678",
+              "headers": {},
+              "preDestinationCheck": {}
+            }
+          }
+        },
+        {
+          "text": "KA WA'A Luau",
+          "body": "Body Copy with support for html",
+          "mediaIcon": {
+            "mediaType": "jpg",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/spotlight/aulani-know-before-2x1_1.jpg?1684722385537",
+            "title": "<for a11y>",
+            "description": "<for a11y>"
+          },
+          "widgetType": "horizontalCard",
+          "primaryCta": {
+            "ctaType": "link",
+            "text": "Learn More",
+            "destination": {
+              "destinationType": "hybridWebview",
+              "url": "https://www.disneyaulani.com/activities/luau/",
+              "headers": {},
+              "preDestinationCheck": {}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+package androidx.compose.material.icons.filled;
+
+import androidx.compose.material.icons.Icons;
+import androidx.compose.ui.graphics.Brush;
+import androidx.compose.ui.graphics.Color;
+import androidx.compose.ui.graphics.SolidColor;
+import androidx.compose.ui.graphics.StrokeCap;
+import androidx.compose.ui.graphics.StrokeJoin;
+import androidx.compose.ui.graphics.vector.ImageVector;
+import androidx.compose.ui.graphics.vector.PathBuilder;
+import androidx.compose.ui.graphics.vector.VectorKt;
+import androidx.compose.ui.unit.Dp;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: Groups2.kt */
+/* JADX INFO: loaded from: C:\Users\elia\Documents\disney-parks-apis\parks\aulani\app\src\main\dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\"\u0010\u0010\u0000\u001a\u0004\u0018\u00010\u0001X\u0082\u000e¢\u0006\u0002\n\u0000\"\u0015\u0010\u0002\u001a\u00020\u0001*\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, d2 = {"_groups2", "Landroidx/compose/ui/graphics/vector/ImageVector;", "Groups2", "Landroidx/compose/material/icons/Icons$Filled;", "getGroups2", "(Landroidx/compose/material/icons/Icons$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;", "material-icons-extended_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
+public final class Groups2Kt {
+    private static ImageVector _groups2;
+
+    static {
+    }
+
+    public static final ImageVector getGroups2(Icons.Filled r19) {
+        ImageVector r0 = _groups2;
+        if (r0 == null) goto L6;
+        Intrinsics.checkNotNull(r0);
+        return r0;
+    L6:
+        ImageVector.Builder r1 = new ImageVector.Builder("Filled.Groups2", Dp.constructor-impl(24.0f), Dp.constructor-impl(24.0f), 24.0f, 24.0f, 0, 0, false, 96, null);
+        int r3 = VectorKt.getDefaultFillType();
+        Brush r5 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r10 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r11 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r12 = new PathBuilder();
+        r12.moveTo(10.27f, 12.0f);
+        r12.horizontalLineToRelative(3.46f);
+        r12.curveToRelative(0.93f, 0.0f, 1.63f, -0.83f, 1.48f, -1.75f);
+        r12.lineToRelative(-0.3f, -1.79f);
+        r12.curveTo(14.67f, 7.04f, 13.44f, 6.0f, 12.0f, 6.0f);
+        r12.reflectiveCurveTo(9.33f, 7.04f, 9.09f, 8.47f);
+        r12.lineToRelative(-0.3f, 1.79f);
+        r12.curveTo(8.64f, 11.17f, 9.34f, 12.0f, 10.27f, 12.0f);
+        r12.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r12.getNodes(), r3, "", r5, 1.0f, null, 1.0f, 1.0f, r10, r11, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r4 = VectorKt.getDefaultFillType();
+        Brush r6 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r13 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r14 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r15 = new PathBuilder();
+        r15.moveTo(1.66f, 11.11f);
+        r15.curveToRelative(-0.13f, 0.26f, -0.18f, 0.57f, -0.1f, 0.88f);
+        r15.curveToRelative(0.16f, 0.69f, 0.76f, 1.03f, 1.53f, 1.0f);
+        r15.curveToRelative(0.0f, 0.0f, 1.49f, 0.0f, 1.95f, 0.0f);
+        r15.curveToRelative(0.83f, 0.0f, 1.51f, -0.58f, 1.51f, -1.29f);
+        r15.curveToRelative(0.0f, -0.14f, -0.03f, -0.27f, -0.07f, -0.4f);
+        r15.curveToRelative(-0.01f, -0.03f, -0.01f, -0.05f, 0.01f, -0.08f);
+        r15.curveToRelative(0.09f, -0.16f, 0.14f, -0.34f, 0.14f, -0.53f);
+        r15.curveToRelative(0.0f, -0.31f, -0.14f, -0.6f, -0.36f, -0.82f);
+        r15.curveToRelative(-0.03f, -0.03f, -0.03f, -0.06f, -0.02f, -0.1f);
+        r15.curveToRelative(0.07f, -0.2f, 0.07f, -0.43f, 0.01f, -0.65f);
+        r15.curveTo(6.1f, 8.69f, 5.71f, 8.4f, 5.27f, 8.38f);
+        r15.curveToRelative(-0.03f, 0.0f, -0.05f, -0.01f, -0.07f, -0.03f);
+        r15.curveTo(5.03f, 8.14f, 4.72f, 8.0f, 4.37f, 8.0f);
+        r15.curveTo(4.07f, 8.0f, 3.8f, 8.1f, 3.62f, 8.26f);
+        r15.curveTo(3.59f, 8.29f, 3.56f, 8.29f, 3.53f, 8.28f);
+        r15.curveToRelative(-0.14f, -0.06f, -0.3f, -0.09f, -0.46f, -0.09f);
+        r15.curveToRelative(-0.65f, 0.0f, -1.18f, 0.49f, -1.24f, 1.12f);
+        r15.curveToRelative(0.0f, 0.02f, -0.01f, 0.04f, -0.03f, 0.06f);
+        r15.curveToRelative(-0.29f, 0.26f, -0.46f, 0.65f, -0.41f, 1.05f);
+        r15.curveToRelative(0.03f, 0.22f, 0.12f, 0.43f, 0.25f, 0.6f);
+        r15.curveTo(1.67f, 11.04f, 1.67f, 11.08f, 1.66f, 11.11f);
+        r15.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r15.getNodes(), r4, "", r6, 1.0f, null, 1.0f, 1.0f, r13, r14, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r7 = VectorKt.getDefaultFillType();
+        Brush r8 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r16 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r17 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r18 = new PathBuilder();
+        r18.moveTo(16.24f, 13.65f);
+        r18.curveToRelative(-1.17f, -0.52f, -2.61f, -0.9f, -4.24f, -0.9f);
+        r18.curveToRelative(-1.63f, 0.0f, -3.07f, 0.39f, -4.24f, 0.9f);
+        r18.curveTo(6.68f, 14.13f, 6.0f, 15.21f, 6.0f, 16.39f);
+        r18.verticalLineTo(18.0f);
+        r18.horizontalLineToRelative(12.0f);
+        r18.verticalLineToRelative(-1.61f);
+        r18.curveTo(18.0f, 15.21f, 17.32f, 14.13f, 16.24f, 13.65f);
+        r18.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r18.getNodes(), r7, "", r8, 1.0f, null, 1.0f, 1.0f, r16, r17, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r9 = VectorKt.getDefaultFillType();
+        Brush r20 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r110 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r111 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r112 = new PathBuilder();
+        r112.moveTo(1.22f, 14.58f);
+        r112.curveTo(0.48f, 14.9f, 0.0f, 15.62f, 0.0f, 16.43f);
+        r112.verticalLineTo(18.0f);
+        r112.lineToRelative(4.5f, 0.0f);
+        r112.verticalLineToRelative(-1.61f);
+        r112.curveToRelative(0.0f, -0.83f, 0.23f, -1.61f, 0.63f, -2.29f);
+        r112.curveTo(4.76f, 14.04f, 4.39f, 14.0f, 4.0f, 14.0f);
+        r112.curveTo(3.01f, 14.0f, 2.07f, 14.21f, 1.22f, 14.58f);
+        r112.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r112.getNodes(), r9, "", r20, 1.0f, null, 1.0f, 1.0f, r110, r111, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r21 = VectorKt.getDefaultFillType();
+        Brush r22 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r113 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r114 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r115 = new PathBuilder();
+        r115.moveTo(22.78f, 14.58f);
+        r115.curveTo(21.93f, 14.21f, 20.99f, 14.0f, 20.0f, 14.0f);
+        r115.curveToRelative(-0.39f, 0.0f, -0.76f, 0.04f, -1.13f, 0.1f);
+        r115.curveToRelative(0.4f, 0.68f, 0.63f, 1.46f, 0.63f, 2.29f);
+        r115.verticalLineTo(18.0f);
+        r115.lineToRelative(4.5f, 0.0f);
+        r115.verticalLineToRelative(-1.57f);
+        r115.curveTo(24.0f, 15.62f, 23.52f, 14.9f, 22.78f, 14.58f);
+        r115.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r115.getNodes(), r21, "", r22, 1.0f, null, 1.0f, 1.0f, r113, r114, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r23 = VectorKt.getDefaultFillType();
+        Brush r24 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r116 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r117 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r118 = new PathBuilder();
+        r118.moveTo(22.0f, 11.0f);
+        r118.verticalLineToRelative(-0.5f);
+        r118.curveToRelative(0.0f, -1.1f, -0.9f, -2.0f, -2.0f, -2.0f);
+        r118.horizontalLineToRelative(-2.0f);
+        r118.curveToRelative(-0.42f, 0.0f, -0.65f, 0.48f, -0.39f, 0.81f);
+        r118.lineToRelative(0.7f, 0.63f);
+        r118.curveTo(18.12f, 10.25f, 18.0f, 10.61f, 18.0f, 11.0f);
+        r118.curveToRelative(0.0f, 1.1f, 0.9f, 2.0f, 2.0f, 2.0f);
+        r118.reflectiveCurveTo(22.0f, 12.1f, 22.0f, 11.0f);
+        r118.close();
+        ImageVector r2 = ImageVector.Builder.addPath-oIyEayM$default(r1, r118.getNodes(), r23, "", r24, 1.0f, null, 1.0f, 1.0f, r116, r117, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null).build();
+        _groups2 = r2;
+        Intrinsics.checkNotNull(r2);
+        return r2;
+    }
+}

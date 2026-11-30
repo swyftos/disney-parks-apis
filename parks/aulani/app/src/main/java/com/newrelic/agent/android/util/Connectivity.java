@@ -1,0 +1,146 @@
+package com.newrelic.agent.android.util;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Build;
+import android.telephony.TelephonyManager;
+import com.newrelic.agent.android.api.common.CarrierType;
+import com.newrelic.agent.android.api.common.WanType;
+import com.newrelic.agent.android.logging.AgentLog;
+import com.newrelic.agent.android.logging.AgentLogManager;
+
+/* JADX INFO: loaded from: aulani-dex\classes3.dex */
+public final class Connectivity {
+    private static final String ANDROID = "Android";
+    private static AgentLog log = AgentLogManager.getAgentLog();
+
+    public static String carrierNameFromContext(Context context) {
+        return getCarrierName(context);
+    }
+
+    public static String wanType(Context context) {
+        return getWanType(context);
+    }
+
+    private static String getCarrierName(Context context) {
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+        if (connectivityManager == null) {
+            return "unknown";
+        }
+        try {
+            Network activeNetwork = connectivityManager.getActiveNetwork();
+            if (activeNetwork == null) {
+                return "none";
+            }
+            NetworkCapabilities networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork);
+            if (networkCapabilities == null) {
+                return "unknown";
+            }
+            if (networkCapabilities.hasTransport(3)) {
+                return CarrierType.ETHERNET;
+            }
+            if (networkCapabilities.hasTransport(0)) {
+                return carrierNameFromTelephonyManager(context);
+            }
+            if (networkCapabilities.hasTransport(1)) {
+                return "wifi";
+            }
+            if (!networkCapabilities.hasTransport(2)) {
+                return "unknown";
+            }
+            return CarrierType.BLUETOOTH;
+        } catch (SecurityException unused) {
+            log.warn("Cannot determine network state. Enable android.permission.ACCESS_NETWORK_STATE in your manifest.");
+            return "unknown";
+        }
+    }
+
+    private static String getWanType(Context context) {
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+        if (connectivityManager == null) {
+            return "unknown";
+        }
+        try {
+            Network activeNetwork = connectivityManager.getActiveNetwork();
+            if (activeNetwork == null) {
+                return "none";
+            }
+            NetworkCapabilities networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork);
+            if (networkCapabilities == null) {
+                return "unknown";
+            }
+            if (networkCapabilities.hasTransport(1)) {
+                return "wifi";
+            }
+            if (networkCapabilities.hasTransport(0)) {
+                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+                if (telephonyManager != null) {
+                    return connectionNameFromNetworkSubtype(getNetworkType(telephonyManager));
+                }
+            } else if (networkCapabilities.hasTransport(3)) {
+                return WanType.ETHERNET;
+            }
+            return "unknown";
+        } catch (SecurityException unused) {
+            log.audit("Cannot determine network state. Enable android.permission.ACCESS_NETWORK_STATE in your manifest.");
+            return "unknown";
+        }
+    }
+
+    private static String carrierNameFromTelephonyManager(Context context) {
+        String networkOperatorName;
+        TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+        if (telephonyManager == null || (networkOperatorName = telephonyManager.getNetworkOperatorName()) == null || networkOperatorName.isEmpty()) {
+            return "unknown";
+        }
+        return (networkOperatorName.equals(ANDROID) && (Build.PRODUCT.equals("google_sdk") || Build.PRODUCT.equals("sdk") || Build.PRODUCT.equals("sdk_x86") || Build.FINGERPRINT.startsWith("generic"))) ? "wifi" : networkOperatorName;
+    }
+
+    private static String connectionNameFromNetworkSubtype(int i) {
+        switch (i) {
+            case 1:
+                return WanType.GPRS;
+            case 2:
+                return WanType.EDGE;
+            case 3:
+                return WanType.UMTS;
+            case 4:
+                return WanType.CDMA;
+            case 5:
+                return WanType.EVDO_REV_0;
+            case 6:
+                return WanType.EVDO_REV_A;
+            case 7:
+                return WanType.RTT;
+            case 8:
+                return WanType.HSDPA;
+            case 9:
+                return WanType.HSUPA;
+            case 10:
+                return WanType.HSPA;
+            case 11:
+                return WanType.IDEN;
+            case 12:
+                return WanType.EVDO_REV_B;
+            case 13:
+                return WanType.LTE;
+            case 14:
+                return WanType.HRPD;
+            case 15:
+                return WanType.HSPAP;
+            default:
+                return "unknown";
+        }
+    }
+
+    private static int getNetworkType(TelephonyManager telephonyManager) {
+        try {
+            return telephonyManager.getDataNetworkType();
+        } catch (SecurityException unused) {
+            log.audit("Cannot determine network type. Enable android.permission.READ_PHONE_STATE in your manifest.");
+            return telephonyManager.getNetworkType();
+        }
+    }
+}

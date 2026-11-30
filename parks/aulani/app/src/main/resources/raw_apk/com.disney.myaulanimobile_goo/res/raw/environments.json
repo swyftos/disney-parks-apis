@@ -1,0 +1,10 @@
+{
+  "production": {
+    "serviceBaseUrl": "https://api.wdpro.disney.go.com",
+    "profileServiceBaseUrl": "https://api.wdpro.disney.go.com/profile-service"
+  },
+  "stage": {
+    "serviceBaseUrl": "https://api-stage.wdpro.starwave.com",
+    "profileServiceBaseUrl": "https://api-stage.wdpro.starwave.com/profile-service"
+  }
+}

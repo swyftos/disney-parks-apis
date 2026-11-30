@@ -1,0 +1,28 @@
+{
+    "screenTitle": "MagicBand Room Entry Setup",
+    "mediaIcon":{
+        "mediaType": "jpg",
+        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/aulani/experience/aulani-app-activity-fish-feeding-3x1.jpg?2024-03-13T18:13:42+00:00",
+        "id": "wideImage"
+    },
+    "title": "Success!",
+    "subtitle": "<p>Setup is complete—your MagicBand can now be used to unlock your Resort room door.</p>",
+    "secondaryCta":{
+        "ctaType": "button",
+        "text": "Scan Another MagicBand",
+        "destination": {
+            "destinationType": "popdestination",
+            "url": null,
+            "headers": {}
+        }
+    },
+    "primaryCta":{
+        "ctaType": "button",
+        "text": "Done",
+        "destination": {
+            "destinationType": "doublepopdestination",
+            "url": null,
+            "headers": {}
+        }
+    }
+}

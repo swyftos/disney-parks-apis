@@ -1,0 +1,533 @@
+{
+    "dashboardWidgets": [
+        {
+            "widgetType": "SignInCard",
+            "mediaIcon": {
+                "mediaType": "png",
+                "resource": "https://cdn1.parksmedia.wdprapps.disney.com/dam/itv/global-graphics/disneyplus-landing/DisneyPlus_SizzleTrailer_Still.png?1601398386559"
+            },
+            "accountLable": "account",
+            "body": "Please sign in to your Disney account to check in, book activities, and more!",
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Sign In",
+                "destination": {
+                    "destinationType": "signin",
+                    "url": "disneyworld.disney.go.com/sign-in"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "Create Account",
+                "destination": {
+                    "destinationType": "createaccount",
+                    "url": "disneyworld.disney.go.com/create-account"
+                }
+            }
+        },
+        {
+            "widgetType": "welcomeCard",
+            "accountLabel": "Javier",
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Retrieve Reservation",
+                "destination": {
+                    "destinationType": "HybridWebView",
+                    "url": "disneyworld.disney.go.com/retrieve-reservation"
+                }
+            }
+        },
+        {
+            "widgetType": "CardDivider"
+        },
+        {
+            "widgetType": "DailyActivitiesPreviewCard",
+            "activitiesLabel": "Daily Activities",
+            "maxDaysShown": 3,
+            "maxActivitiesShown": 3,
+            "primaryCta": {
+                "ctaType": "link",
+                "text": "View Full Schedule",
+                "destination": {
+                    "destinationType": "Hybrid WebView",
+                    "url": "..."
+                }
+            }
+        },
+        {
+            "widgetType": "CardDivider"
+        },
+        {
+            "widgetType": "SpotlightCards",
+            "autoAdvance": true,
+            "autoAdvanceTimeMs": 2000,
+            "spotlightItems": [
+                {
+                    "mediaIcon": {
+                        "mediaType": "jpg",
+                        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/400/600/75/dam/aulani/activitie/excursions/blue-skies-oahu-helicopter-tour/blue-hawaiian-helicopter-oahu-hanauma-bay-1x1.jpg?1590605194962"
+                    },
+                    "mediaCaption": "KA WA'A - A LŪ'AU AT AULANI",
+                    "title": "KA WA'A - A LŪ'AU AT AULANI",
+                    "descriptions": "Ka Wa'a symbolizes the amazing journey of the Hawaiian people across the ocean and through the years, from ancient times to the present day.",
+                    "primaryCta": {
+                        "ctaType": "button",
+                        "text": "Learn More",
+                        "destination": {
+                            "destinationType": "HybridWebView",
+                            "url": "disneyworld.disney.go.com/create-account"
+                        }
+                    }
+                },
+                {
+                    "mediaIcon": {
+                        "mediaType": "jpg",
+                        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/400/600/75/dam/aulani/activitie/excursions/blue-skies-oahu-helicopter-tour/blue-hawaiian-helicopter-oahu-hanauma-bay-1x1.jpg?1590605196689"
+                    },
+                    "mediaCaption": "PAINTED SKY, HI STYLE STUDIO",
+                    "title": "PAINTED SKY, HI STYLE STUDIO",
+                    "descriptions": "Girls and boys ages 3 to 12 will love getting a fun fashion transformation - and a brand new look - from our HI Style Studio stylist...and a little pixie dust! Imagine Bibbidi Bobbidi Boutique – Hawaiian Style!",
+                    "primaryCta": {
+                        "ctaType": "button",
+                        "text": "Book Now",
+                        "destination": {
+                            "destinationType": "HybridWebView",
+                            "url": "disneyworld.disney.go.com/create-account"
+                        }
+                    }
+                },
+                {
+                    "mediaIcon": {
+                        "mediaType": "jpg",
+                        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/400/600/75/dam/aulani/aulani-hawaii-resort/about-aulani/whats-new-jp/make-mickey-ears-headbands-1x1.jpg?1590605194985"
+                    },
+                    "mediaCaption": "Contemporary Island Cooking",
+                    "title": "Contemporary Island Cooking",
+                    "descriptions": "Enjoy modern interpretations of Classic Culture of the Hawaiian Islands",
+                    "primaryCta": {
+                        "ctaType": "button",
+                        "text": "Book Now",
+                        "destination": {
+                            "destinationType": "HybridWebView",
+                            "url": "disneyworld.disney.go.com/create-account"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": "Check-In to Skip the Front Desk",
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": true,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": false,
+            "isEligibleForDK": false,
+            "showRoomNumberLabel": null,
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "folioCta": {
+                "ctaType": "button",
+                "text": null,
+                "destination": {
+                    "destinationType": "HybridWebView",
+                    "url": null
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Start Check-In",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "More Information",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/manage-reservations"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": "Check-In Info Received",
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": false,
+            "isEligibleForModifyCheckIn": true,
+            "isEligibleForViewFolio": false,
+            "isEligibleForDK": false,
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "showRoomNumberLabel": null,
+            "folioCta": {
+                "ctaType": "button",
+                "text": null,
+                "destination": {
+                    "destinationType": "HybridWebView",
+                    "url": null
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Modify Your Check-In",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "More Information",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/manage-reservations"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": null,
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": false,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": true,
+            "isEligibleForDK": true,
+            "showRoomNumberLabel": null,
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "folioCta": {
+                "ctaType": "link",
+                "text": "View Folio",
+                "destination": {
+                    "destinationType": "Hybrid WebView",
+                    "url": "https://www.disneyaulani.com/my-aulani/hotel-account"
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Unlock Door",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "More Information",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/manage-reservations"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": null,
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": false,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": true,
+            "isEligibleForDK": true,
+            "showRoomNumberLabel": null,
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "additionalActions": [
+                [
+                    {
+                        "text": "Charge to Hotel Room",
+                        "icon": {
+                            "mediaType": "icon",
+                            "resource": "&#58138;"
+                        },
+                        "destination": {
+                            "destinationType": "trustedbarcodepayment",
+                            "url": "/",
+                            "headers": {},
+                            "bodyText": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                            "bodyTitle": "Charge to Your Hotel Room",
+                            "preDestinationCheck": {
+                                "body": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                                "okButton": "Continue",
+                                "title": "Charge to Your Hotel Room",
+                                "media": {
+                                    "mediaType": "jpg",
+                                    "resource": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-global-assets/aulani/experience/Visa-Offer-FY24-Q4Q1-1x1.jpg?2024-03-18T20:18:09+00:00",
+                                    "altText": "fpo",
+                                    "id": "heroImage"
+                                },
+                                "displayConditions": {
+                                    "rule": "ONCE",
+                                    "identifier": "barcode_255210907845",
+                                    "validUntil": "2025-08-18T11:12:20-10:00"
+                                }
+                            },
+                            "arguments": {
+                                "reservationId": "255210907845",
+                                "firstName": "Mickey",
+                                "lastName": "Test"
+                            }
+                        }
+                    }
+                ]
+            ],
+            "folioCta": {
+                "ctaType": "link",
+                "text": "View Folio",
+                "destination": {
+                    "destinationType": "Hybrid WebView",
+                    "url": "https://www.disneyaulani.com/my-aulani/hotel-account"
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "Unlock Door",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "More Information",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/manage-reservations"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": "Check-In to Skip the Front Desk",
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": true,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": false,
+            "isEligibleForDK": false,
+            "showRoomNumberLabel": "Show Room Number",
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "additionalActions": [],
+            "folioCta": {
+                "ctaType": "button",
+                "text": "View Folio",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "View Room Detail",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/manage-reservations"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "link",
+                "text": "More Information",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/my-aulani/reservation/483749247394"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": "Check-In to Skip the Front Desk",
+            "reservationNumber": "483749247394",
+            "isEligibleForCheckIn": false,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": false,
+            "isEligibleForDK": true,
+            "showRoomNumberLabel": "Show Room Number",
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "additionalActions": [
+                [
+                    {
+                        "text": "Charge to Hotel Room",
+                        "icon": {
+                            "mediaType": "icon",
+                            "resource": "&#58138;"
+                        },
+                        "destination": {
+                            "destinationType": "trustedbarcodepayment",
+                            "url": "/",
+                            "headers": {},
+                            "bodyText": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                            "bodyTitle": "Charge to Your Hotel Room",
+                            "preDestinationCheck": {
+                                "body": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                                "okButton": "Continue",
+                                "title": "Charge to Your Hotel Room",
+                                "media": {
+                                    "mediaType": "jpg",
+                                    "resource": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-global-assets/aulani/experience/Visa-Offer-FY24-Q4Q1-1x1.jpg?2024-03-18T20:18:09+00:00",
+                                    "altText": "fpo",
+                                    "id": "heroImage"
+                                },
+                                "displayConditions": {
+                                    "rule": "ONCE",
+                                    "identifier": "barcode_255210907845",
+                                    "validUntil": "2025-08-18T11:12:20-10:00"
+                                }
+                            },
+                            "arguments": {
+                                "reservationId": "255210907845",
+                                "firstName": "Mickey",
+                                "lastName": "Test"
+                            }
+                        }
+                    }
+                ]
+            ],
+            "folioCta": {
+                "ctaType": "button",
+                "text": "View Charges",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "primaryCta": {
+                "ctaType": "primaryButton",
+                "text": "Check Out Now",
+                "destination": {
+                    "destinationType": "CheckOut"
+                }
+            },
+            "secondaryCta": {
+                "ctaType": "button",
+                "text": "Unlock Door",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            }
+        },
+        {
+            "widgetType": "ReservationCard",
+            "resortLabel": "Aulani Resort Reservation",
+            "mediaIcon": {
+                "mediaType": "lottie",
+                "resource": "...",
+                "altText": "A bed"
+            },
+            "datesLabel": "Dec 31 – Jan 08",
+            "checkInLabel": "Check-In to Skip the Front Desk",
+            "checkOutLabel": "You're Checked Out!",
+            "reservationNumber": "483749247394",
+            "infoDetails": "FPO You're all set, no need to visit the Front Desk. We'll send an email with an itemized list of your hotel charges, or you can view charges on the app.\n\nStore your luggage with Bell Services and enjoy the Aulani Resort for the rest of the day. Plus, you can still charge purchases to your room.\n\nThank you for staying with us – see ya real soon! If you need any assitance, tap the phone number below to contact Guest Services.",
+            "isEligibleForCheckIn": false,
+            "isEligibleForCheckOut": false,
+            "isEligibleForModifyCheckIn": false,
+            "isEligibleForViewFolio": false,
+            "isEligibleForDK": false,
+            "showRoomNumberLabel": "Show Room Number",
+            "startDate": "2020-10-13T19:52:35+0000",
+            "endDate": "2020-10-25T19:52:35+0000",
+            "additionalActions": [
+                [
+                    {
+                        "text": "Charge to Hotel Room",
+                        "icon": {
+                            "mediaType": "icon",
+                            "resource": "&#58138;"
+                        },
+                        "destination": {
+                            "destinationType": "trustedbarcodepayment",
+                            "url": "/",
+                            "headers": {},
+                            "bodyText": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                            "bodyTitle": "Charge to Your Hotel Room",
+                            "preDestinationCheck": {
+                                "body": "Charge items and experiences with ease by scanning a barcode. Please note that charges cannot be made using a screenshot of the barcode.",
+                                "okButton": "Continue",
+                                "title": "Charge to Your Hotel Room",
+                                "media": {
+                                    "mediaType": "jpg",
+                                    "resource": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-global-assets/aulani/experience/Visa-Offer-FY24-Q4Q1-1x1.jpg?2024-03-18T20:18:09+00:00",
+                                    "altText": "fpo",
+                                    "id": "heroImage"
+                                },
+                                "displayConditions": {
+                                    "rule": "ONCE",
+                                    "identifier": "barcode_255210907845",
+                                    "validUntil": "2025-08-18T11:12:20-10:00"
+                                }
+                            },
+                            "arguments": {
+                                "reservationId": "255210907845",
+                                "firstName": "Mickey",
+                                "lastName": "Test"
+                            }
+
+                        }
+                    }
+                ]
+            ],
+            "folioCta": {
+                "ctaType": "button",
+                "text": "View Charges",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            },
+            "primaryCta": {
+                "ctaType": "button",
+                "text": "FPO Unlock Common Area Doors",
+                "destination": {
+                    "destinationType": "HybridWebview",
+                    "url": "https://www.disneyaulani.com/modify-checkin"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "description": "Hawaiian, Traditional, Family-friendly, Outdoor Dinning",
+    "hoursAvailable": [
+      1636549200000,
+      1636551000000,
+      1636552800000,
+      1636554600000,
+      1636052400000,
+      1636054200000,
+      1636056000000,
+      1636057800000
+    ],
+    "icon": {
+      "mediaType": "icon",
+      "resource": "&#57351;",
+      "altText": "Beach Access"
+    },
+    "imageUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/1600/90/media/aulani-resort/images/en/dining/makahiki-buffet/aulani-dining-makahiki-exterior.jpg",
+    "name": "Makahiki - The Bounty of the Islands"
+  },
+  {
+    "id": "2",
+    "description": "Hawaiian, Traditional, Family-friendly, Outdoor Dinning",
+    "hoursAvailable": [
+      1636549200000,
+      1636551000000,
+      1636552800000,
+      1636554600000,
+      1636052400000,
+      1636054200000,
+      1636056000000,
+      1636057800000
+    ],
+    "icon": {
+      "mediaType": "icon",
+      "resource": "&#57351;",
+      "altText": "Beach Access"
+    },
+    "isOffResort": true,
+    "offResortLabel": "off-resort",
+    "imageUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/1600/90/media/aulani-resort/images/en/dining/makahiki-buffet/aulani-dining-makahiki-exterior.jpg",
+    "name": "Makahiki - The Bounty of the Islands"
+  },
+  {
+    "id": "3",
+    "description": "Hawaiian, Traditional, Family-friendly, Outdoor Dinning",
+    "hoursAvailable": [
+      1636549200000,
+      1636551000000,
+      1636552800000,
+      1636554600000,
+      1636052400000,
+      1636054200000,
+      1636056000000,
+      1636057800000
+    ],
+    "icon": {
+      "mediaType": "icon",
+      "resource": "&#57351;",
+      "altText": "Beach Access"
+    },
+    "imageUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/1600/90/media/aulani-resort/images/en/dining/makahiki-buffet/aulani-dining-makahiki-exterior.jpg",
+    "name": "Makahiki - The Bounty of the Islands"
+  },
+  {
+    "id": "4",
+    "description": "Hawaiian, Traditional, Family-friendly, Outdoor Dinning",
+    "hoursAvailable": [
+      1636549200000,
+      1636551000000,
+      1636552800000,
+      1636554600000
+    ],
+    "icon": {
+      "mediaType": "icon",
+      "resource": "&#57351;",
+      "altText": "Beach Access"
+    },
+    "isOffResort": true,
+    "offResortLabel": "off-resort",
+    "imageUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/1600/90/media/aulani-resort/images/en/dining/makahiki-buffet/aulani-dining-makahiki-exterior.jpg",
+    "name": "Makahiki - The Bounty of the Islands"
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "id": "12234",
+  "categoryId": "daily-activities",
+  "categoryTitle": "Daily Activities",
+  "facilityId": "15547816",
+  "title": "Auntie's Beach House",
+  "reservationInfo" : {
+    "date": "Monday, Jan 1, 7:00pm",
+    "confirmationNumber" : "564766789798213",
+    "reservationCode" : "sdfgsdfgghsdfh",
+    "partySize" : 1,
+    "dietaryRestriction" : "Gluten, Dairy",
+    "specialRequests" : "Birthday",
+    "cancellable" : true
+  },
+  "primaryCta": {
+    "ctaType": "button",
+    "text": "Make Reservation",
+    "destination": {
+      "destinationType": "HybridWebView",
+      "url": "https://disneyaulani.com/make-reservation"
+    }
+  },
+  "secondaryCta": {
+    "ctaType": "button",
+    "text": "View Menu",
+    "mediaIcon": {
+      "mediaType": "fonticon",
+      "resource": "&#57351;",
+      "altText": "Restroom"
+    },
+    "destination": {
+      "destinationType": "HybridWebView",
+      "url": "https://disneyaulani.com/makahiki/menu"
+    }
+  },
+  "actions": [
+    {
+      "ctaType": "button",
+      "text": "Make Reservation",
+      "destination": {
+        "destinationType": "HybridWebView",
+        "url": "https://disneyaulani.com/make-reservation"
+      }
+    },{
+      "ctaType": "button",
+      "text": "View Menu",
+      "mediaIcon": {
+        "mediaType": "fonticon",
+        "resource": "&#57351;",
+        "altText": "Restroom"
+      },
+      "destination": {
+        "destinationType": "HybridWebView",
+        "url": "https://disneyaulani.com/makahiki/menu"
+      }
+    }
+  ],
+  "heroMedia": {
+    "mediaType": "image",
+    "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1280/720/90/media/aulani-resort/images/en/activities/aulani-beach/aulani-beach-detail-authentic-hawaiian-sailing-canoe-experience-sc.jpg",
+    "altText": "Hero image"
+  },
+  "labelIndicator": {
+    "backgroundColor" : "HEXCOLOR",
+    "foreGroundColor" : "HEXCOLOR",
+    "text": "Aulani",
+    "icon": "#&57351;"
+  },
+  "subtitle" : "Meet at the beach at sunset",
+  "description": "Auntie's beach house description",
+  "reservationEnabled": true,
+  "descriptionBody": "Aunties beach house is the best place to have a good meal in company of you family and friends. Located neat the beach and with an outstanding view, you will not find a better place to hang around",
+  "glanceItems": [
+    {
+      "title": "Download menu",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "0xE024",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "type": "HybridWebView",
+        "url": "aulani.com/activity.pdf"
+      }
+    }
+  ],
+  "mealPlan": [
+    {
+      "title": "Beakfast",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    },
+    {
+      "title": "Meal",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    },
+    {
+      "title": "Dinner",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    }
+  ],
+  "callOut": {
+    "title": "In-Person reservation required"
+  },
+  "mosaic":
+  [
+
+    {
+
+      "mediaType": "jpg",
+
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/pages/Character-Epxeriences-1x1.jpg?1629998304206"
+    },{
+
+      "mediaType": "jpg",
+
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/pages/Character-Epxeriences-1x1.jpg?1629998304206"
+    },{
+
+      "mediaType": "jpg",
+
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/pages/Character-Epxeriences-1x1.jpg?1629998304206"
+    },
+    {
+
+      "mediaType": "jpg",
+
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/pages/Character-Epxeriences-1x1.jpg?1629998304206"
+    },
+    {
+
+      "mediaType": "jpg",
+
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/500/500/75/dam/aulani/mobile/pages/Character-Epxeriences-1x1.jpg?1629998304206"
+    }
+  ],
+  "detailItems":[],
+  "guests":[
+    {
+      "guestIdentifier": {
+        "guid": "8a3200e7-0102-4bd5-cee8-fb2d10ce0475"
+      },
+      "title": "Mr.",
+      "firstName": "Richard",
+      "middleName": "",
+      "lastName": "Grayson",
+      "suffix": "",
+      "avatar": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/90/90/75/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_Default_SignedIn.png?1623767114594"
+    }
+  ],
+
+  "trays": [
+    {
+      "title": "Accesibility & other information",
+      "content": "Heres the detail for accesibility"
+    }
+  ]
+}

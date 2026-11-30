@@ -1,0 +1,30 @@
+package androidx.room;
+
+import androidx.media3.container.NalUnitUtil;
+import kotlin.Metadata;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+
+/* JADX INFO: compiled from: CoroutinesRoom.android.kt */
+/* JADX INFO: loaded from: aulani-dex\classes3.dex */
+@Metadata(k = 3, mv = {2, 0, 0}, xi = NalUnitUtil.H265_NAL_UNIT_TYPE_UNSPECIFIED)
+@DebugMetadata(c = "androidx.room.CoroutinesRoom$Companion", f = "CoroutinesRoom.android.kt", i = {0}, l = {NalUnitUtil.H265_NAL_UNIT_TYPE_UNSPECIFIED, 49}, m = "execute", n = {"callable"}, s = {"L$0"})
+final class CoroutinesRoom$Companion$execute$1<R> extends ContinuationImpl {
+    Object L$0;
+    int label;
+    /* synthetic */ Object result;
+    final /* synthetic */ CoroutinesRoom.Companion this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    CoroutinesRoom$Companion$execute$1(CoroutinesRoom.Companion companion, Continuation<? super CoroutinesRoom$Companion$execute$1> continuation) {
+        super(continuation);
+        this.this$0 = companion;
+    }
+
+    public final Object invokeSuspend(Object obj) {
+        this.result = obj;
+        this.label |= Integer.MIN_VALUE;
+        return this.this$0.execute(null, false, null, (Continuation) this);
+    }
+}

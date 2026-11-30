@@ -1,0 +1,829 @@
+[
+  {
+    "title": "2-Hour Guided Kayaking Excursion",
+    "subtitle": "2-Hour Guided Kayaking Excursion",
+    "price": "200",
+    "mediaIcon": {
+      "mediaType": "jpg",
+      "resource": "https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/aulani/special-offers/fy18q2-winter-special/aulani-father-son-grotto-1x1.jpg?1593532611691",
+      "altText": null
+    },
+    "schedule": {
+      "title": "Schedule",
+      "dates": {
+        "2024-03-12": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403120900",
+            "originalActivityId": "19588350",
+            "startTime": 1710270000000,
+            "startTimeInTzISO": "2024-03-12T09:00:00-10:00",
+            "endTime": 1710270000000,
+            "endTimeInTzISO": "2024-03-12T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403121000",
+            "originalActivityId": "19588350",
+            "startTime": 1710273600000,
+            "startTimeInTzISO": "2024-03-12T10:00:00-10:00",
+            "endTime": 1710273600000,
+            "endTimeInTzISO": "2024-03-12T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403121100",
+            "originalActivityId": "19588350",
+            "startTime": 1710277200000,
+            "startTimeInTzISO": "2024-03-12T11:00:00-10:00",
+            "endTime": 1710277200000,
+            "endTimeInTzISO": "2024-03-12T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403120600",
+            "originalActivityId": "19588350",
+            "startTime": 1710302400000,
+            "startTimeInTzISO": "2024-03-12T18:00:00-10:00",
+            "endTime": 1710302400000,
+            "endTimeInTzISO": "2024-03-12T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403120700",
+            "originalActivityId": "19588350",
+            "startTime": 1710306000000,
+            "startTimeInTzISO": "2024-03-12T19:00:00-10:00",
+            "endTime": 1710306000000,
+            "endTimeInTzISO": "2024-03-12T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-13": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403130900",
+            "originalActivityId": "19588350",
+            "startTime": 1710356400000,
+            "startTimeInTzISO": "2024-03-13T09:00:00-10:00",
+            "endTime": 1710356400000,
+            "endTimeInTzISO": "2024-03-13T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403131000",
+            "originalActivityId": "19588350",
+            "startTime": 1710360000000,
+            "startTimeInTzISO": "2024-03-13T10:00:00-10:00",
+            "endTime": 1710360000000,
+            "endTimeInTzISO": "2024-03-13T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403131100",
+            "originalActivityId": "19588350",
+            "startTime": 1710363600000,
+            "startTimeInTzISO": "2024-03-13T11:00:00-10:00",
+            "endTime": 1710363600000,
+            "endTimeInTzISO": "2024-03-13T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403130600",
+            "originalActivityId": "19588350",
+            "startTime": 1710388800000,
+            "startTimeInTzISO": "2024-03-13T18:00:00-10:00",
+            "endTime": 1710388800000,
+            "endTimeInTzISO": "2024-03-13T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403130700",
+            "originalActivityId": "19588350",
+            "startTime": 1710392400000,
+            "startTimeInTzISO": "2024-03-13T19:00:00-10:00",
+            "endTime": 1710392400000,
+            "endTimeInTzISO": "2024-03-13T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-14": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403140900",
+            "originalActivityId": "19588350",
+            "startTime": 1710442800000,
+            "startTimeInTzISO": "2024-03-14T09:00:00-10:00",
+            "endTime": 1710442800000,
+            "endTimeInTzISO": "2024-03-14T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403141000",
+            "originalActivityId": "19588350",
+            "startTime": 1710446400000,
+            "startTimeInTzISO": "2024-03-14T10:00:00-10:00",
+            "endTime": 1710446400000,
+            "endTimeInTzISO": "2024-03-14T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403141100",
+            "originalActivityId": "19588350",
+            "startTime": 1710450000000,
+            "startTimeInTzISO": "2024-03-14T11:00:00-10:00",
+            "endTime": 1710450000000,
+            "endTimeInTzISO": "2024-03-14T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403140600",
+            "originalActivityId": "19588350",
+            "startTime": 1710475200000,
+            "startTimeInTzISO": "2024-03-14T18:00:00-10:00",
+            "endTime": 1710475200000,
+            "endTimeInTzISO": "2024-03-14T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403140700",
+            "originalActivityId": "19588350",
+            "startTime": 1710478800000,
+            "startTimeInTzISO": "2024-03-14T19:00:00-10:00",
+            "endTime": 1710478800000,
+            "endTimeInTzISO": "2024-03-14T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-15": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403150900",
+            "originalActivityId": "19588350",
+            "startTime": 1710529200000,
+            "startTimeInTzISO": "2024-03-15T09:00:00-10:00",
+            "endTime": 1710529200000,
+            "endTimeInTzISO": "2024-03-15T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403151000",
+            "originalActivityId": "19588350",
+            "startTime": 1710532800000,
+            "startTimeInTzISO": "2024-03-15T10:00:00-10:00",
+            "endTime": 1710532800000,
+            "endTimeInTzISO": "2024-03-15T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403151100",
+            "originalActivityId": "19588350",
+            "startTime": 1710536400000,
+            "startTimeInTzISO": "2024-03-15T11:00:00-10:00",
+            "endTime": 1710536400000,
+            "endTimeInTzISO": "2024-03-15T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403150600",
+            "originalActivityId": "19588350",
+            "startTime": 1710561600000,
+            "startTimeInTzISO": "2024-03-15T18:00:00-10:00",
+            "endTime": 1710561600000,
+            "endTimeInTzISO": "2024-03-15T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403150700",
+            "originalActivityId": "19588350",
+            "startTime": 1710565200000,
+            "startTimeInTzISO": "2024-03-15T19:00:00-10:00",
+            "endTime": 1710565200000,
+            "endTimeInTzISO": "2024-03-15T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-16": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403160900",
+            "originalActivityId": "19588350",
+            "startTime": 1710615600000,
+            "startTimeInTzISO": "2024-03-16T09:00:00-10:00",
+            "endTime": 1710615600000,
+            "endTimeInTzISO": "2024-03-16T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403161000",
+            "originalActivityId": "19588350",
+            "startTime": 1710619200000,
+            "startTimeInTzISO": "2024-03-16T10:00:00-10:00",
+            "endTime": 1710619200000,
+            "endTimeInTzISO": "2024-03-16T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403161100",
+            "originalActivityId": "19588350",
+            "startTime": 1710622800000,
+            "startTimeInTzISO": "2024-03-16T11:00:00-10:00",
+            "endTime": 1710622800000,
+            "endTimeInTzISO": "2024-03-16T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403160600",
+            "originalActivityId": "19588350",
+            "startTime": 1710648000000,
+            "startTimeInTzISO": "2024-03-16T18:00:00-10:00",
+            "endTime": 1710648000000,
+            "endTimeInTzISO": "2024-03-16T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403160700",
+            "originalActivityId": "19588350",
+            "startTime": 1710651600000,
+            "startTimeInTzISO": "2024-03-16T19:00:00-10:00",
+            "endTime": 1710651600000,
+            "endTimeInTzISO": "2024-03-16T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-17": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403170900",
+            "originalActivityId": "19588350",
+            "startTime": 1710702000000,
+            "startTimeInTzISO": "2024-03-17T09:00:00-10:00",
+            "endTime": 1710702000000,
+            "endTimeInTzISO": "2024-03-17T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403171000",
+            "originalActivityId": "19588350",
+            "startTime": 1710705600000,
+            "startTimeInTzISO": "2024-03-17T10:00:00-10:00",
+            "endTime": 1710705600000,
+            "endTimeInTzISO": "2024-03-17T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403171100",
+            "originalActivityId": "19588350",
+            "startTime": 1710709200000,
+            "startTimeInTzISO": "2024-03-17T11:00:00-10:00",
+            "endTime": 1710709200000,
+            "endTimeInTzISO": "2024-03-17T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403170600",
+            "originalActivityId": "19588350",
+            "startTime": 1710734400000,
+            "startTimeInTzISO": "2024-03-17T18:00:00-10:00",
+            "endTime": 1710734400000,
+            "endTimeInTzISO": "2024-03-17T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403170700",
+            "originalActivityId": "19588350",
+            "startTime": 1710738000000,
+            "startTimeInTzISO": "2024-03-17T19:00:00-10:00",
+            "endTime": 1710738000000,
+            "endTimeInTzISO": "2024-03-17T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-18": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403180900",
+            "originalActivityId": "19588350",
+            "startTime": 1710788400000,
+            "startTimeInTzISO": "2024-03-18T09:00:00-10:00",
+            "endTime": 1710788400000,
+            "endTimeInTzISO": "2024-03-18T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403181000",
+            "originalActivityId": "19588350",
+            "startTime": 1710792000000,
+            "startTimeInTzISO": "2024-03-18T10:00:00-10:00",
+            "endTime": 1710792000000,
+            "endTimeInTzISO": "2024-03-18T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403181100",
+            "originalActivityId": "19588350",
+            "startTime": 1710795600000,
+            "startTimeInTzISO": "2024-03-18T11:00:00-10:00",
+            "endTime": 1710795600000,
+            "endTimeInTzISO": "2024-03-18T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403180600",
+            "originalActivityId": "19588350",
+            "startTime": 1710820800000,
+            "startTimeInTzISO": "2024-03-18T18:00:00-10:00",
+            "endTime": 1710820800000,
+            "endTimeInTzISO": "2024-03-18T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403180700",
+            "originalActivityId": "19588350",
+            "startTime": 1710824400000,
+            "startTimeInTzISO": "2024-03-18T19:00:00-10:00",
+            "endTime": 1710824400000,
+            "endTimeInTzISO": "2024-03-18T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-19": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403190900",
+            "originalActivityId": "19588350",
+            "startTime": 1710874800000,
+            "startTimeInTzISO": "2024-03-19T09:00:00-10:00",
+            "endTime": 1710874800000,
+            "endTimeInTzISO": "2024-03-19T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403191000",
+            "originalActivityId": "19588350",
+            "startTime": 1710878400000,
+            "startTimeInTzISO": "2024-03-19T10:00:00-10:00",
+            "endTime": 1710878400000,
+            "endTimeInTzISO": "2024-03-19T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403191100",
+            "originalActivityId": "19588350",
+            "startTime": 1710882000000,
+            "startTimeInTzISO": "2024-03-19T11:00:00-10:00",
+            "endTime": 1710882000000,
+            "endTimeInTzISO": "2024-03-19T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403190600",
+            "originalActivityId": "19588350",
+            "startTime": 1710907200000,
+            "startTimeInTzISO": "2024-03-19T18:00:00-10:00",
+            "endTime": 1710907200000,
+            "endTimeInTzISO": "2024-03-19T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403190700",
+            "originalActivityId": "19588350",
+            "startTime": 1710910800000,
+            "startTimeInTzISO": "2024-03-19T19:00:00-10:00",
+            "endTime": 1710910800000,
+            "endTimeInTzISO": "2024-03-19T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-20": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403200900",
+            "originalActivityId": "19588350",
+            "startTime": 1710961200000,
+            "startTimeInTzISO": "2024-03-20T09:00:00-10:00",
+            "endTime": 1710961200000,
+            "endTimeInTzISO": "2024-03-20T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403201000",
+            "originalActivityId": "19588350",
+            "startTime": 1710964800000,
+            "startTimeInTzISO": "2024-03-20T10:00:00-10:00",
+            "endTime": 1710964800000,
+            "endTimeInTzISO": "2024-03-20T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403201100",
+            "originalActivityId": "19588350",
+            "startTime": 1710968400000,
+            "startTimeInTzISO": "2024-03-20T11:00:00-10:00",
+            "endTime": 1710968400000,
+            "endTimeInTzISO": "2024-03-20T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403200600",
+            "originalActivityId": "19588350",
+            "startTime": 1710993600000,
+            "startTimeInTzISO": "2024-03-20T18:00:00-10:00",
+            "endTime": 1710993600000,
+            "endTimeInTzISO": "2024-03-20T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403200700",
+            "originalActivityId": "19588350",
+            "startTime": 1710997200000,
+            "startTimeInTzISO": "2024-03-20T19:00:00-10:00",
+            "endTime": 1710997200000,
+            "endTimeInTzISO": "2024-03-20T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-21": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403210900",
+            "originalActivityId": "19588350",
+            "startTime": 1711047600000,
+            "startTimeInTzISO": "2024-03-21T09:00:00-10:00",
+            "endTime": 1711047600000,
+            "endTimeInTzISO": "2024-03-21T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403211000",
+            "originalActivityId": "19588350",
+            "startTime": 1711051200000,
+            "startTimeInTzISO": "2024-03-21T10:00:00-10:00",
+            "endTime": 1711051200000,
+            "endTimeInTzISO": "2024-03-21T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403211100",
+            "originalActivityId": "19588350",
+            "startTime": 1711054800000,
+            "startTimeInTzISO": "2024-03-21T11:00:00-10:00",
+            "endTime": 1711054800000,
+            "endTimeInTzISO": "2024-03-21T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403210600",
+            "originalActivityId": "19588350",
+            "startTime": 1711080000000,
+            "startTimeInTzISO": "2024-03-21T18:00:00-10:00",
+            "endTime": 1711080000000,
+            "endTimeInTzISO": "2024-03-21T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403210700",
+            "originalActivityId": "19588350",
+            "startTime": 1711083600000,
+            "startTimeInTzISO": "2024-03-21T19:00:00-10:00",
+            "endTime": 1711083600000,
+            "endTimeInTzISO": "2024-03-21T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-22": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403220900",
+            "originalActivityId": "19588350",
+            "startTime": 1711134000000,
+            "startTimeInTzISO": "2024-03-22T09:00:00-10:00",
+            "endTime": 1711134000000,
+            "endTimeInTzISO": "2024-03-22T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403221000",
+            "originalActivityId": "19588350",
+            "startTime": 1711137600000,
+            "startTimeInTzISO": "2024-03-22T10:00:00-10:00",
+            "endTime": 1711137600000,
+            "endTimeInTzISO": "2024-03-22T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403221100",
+            "originalActivityId": "19588350",
+            "startTime": 1711141200000,
+            "startTimeInTzISO": "2024-03-22T11:00:00-10:00",
+            "endTime": 1711141200000,
+            "endTimeInTzISO": "2024-03-22T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403220600",
+            "originalActivityId": "19588350",
+            "startTime": 1711166400000,
+            "startTimeInTzISO": "2024-03-22T18:00:00-10:00",
+            "endTime": 1711166400000,
+            "endTimeInTzISO": "2024-03-22T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403220700",
+            "originalActivityId": "19588350",
+            "startTime": 1711170000000,
+            "startTimeInTzISO": "2024-03-22T19:00:00-10:00",
+            "endTime": 1711170000000,
+            "endTimeInTzISO": "2024-03-22T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-23": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403230900",
+            "originalActivityId": "19588350",
+            "startTime": 1711220400000,
+            "startTimeInTzISO": "2024-03-23T09:00:00-10:00",
+            "endTime": 1711220400000,
+            "endTimeInTzISO": "2024-03-23T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403231000",
+            "originalActivityId": "19588350",
+            "startTime": 1711224000000,
+            "startTimeInTzISO": "2024-03-23T10:00:00-10:00",
+            "endTime": 1711224000000,
+            "endTimeInTzISO": "2024-03-23T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403231100",
+            "originalActivityId": "19588350",
+            "startTime": 1711227600000,
+            "startTimeInTzISO": "2024-03-23T11:00:00-10:00",
+            "endTime": 1711227600000,
+            "endTimeInTzISO": "2024-03-23T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403230600",
+            "originalActivityId": "19588350",
+            "startTime": 1711252800000,
+            "startTimeInTzISO": "2024-03-23T18:00:00-10:00",
+            "endTime": 1711252800000,
+            "endTimeInTzISO": "2024-03-23T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403230700",
+            "originalActivityId": "19588350",
+            "startTime": 1711256400000,
+            "startTimeInTzISO": "2024-03-23T19:00:00-10:00",
+            "endTime": 1711256400000,
+            "endTimeInTzISO": "2024-03-23T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-24": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403240900",
+            "originalActivityId": "19588350",
+            "startTime": 1711306800000,
+            "startTimeInTzISO": "2024-03-24T09:00:00-10:00",
+            "endTime": 1711306800000,
+            "endTimeInTzISO": "2024-03-24T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403241000",
+            "originalActivityId": "19588350",
+            "startTime": 1711310400000,
+            "startTimeInTzISO": "2024-03-24T10:00:00-10:00",
+            "endTime": 1711310400000,
+            "endTimeInTzISO": "2024-03-24T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403241100",
+            "originalActivityId": "19588350",
+            "startTime": 1711314000000,
+            "startTimeInTzISO": "2024-03-24T11:00:00-10:00",
+            "endTime": 1711314000000,
+            "endTimeInTzISO": "2024-03-24T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403240600",
+            "originalActivityId": "19588350",
+            "startTime": 1711339200000,
+            "startTimeInTzISO": "2024-03-24T18:00:00-10:00",
+            "endTime": 1711339200000,
+            "endTimeInTzISO": "2024-03-24T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403240700",
+            "originalActivityId": "19588350",
+            "startTime": 1711342800000,
+            "startTimeInTzISO": "2024-03-24T19:00:00-10:00",
+            "endTime": 1711342800000,
+            "endTimeInTzISO": "2024-03-24T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-25": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403250900",
+            "originalActivityId": "19588350",
+            "startTime": 1711393200000,
+            "startTimeInTzISO": "2024-03-25T09:00:00-10:00",
+            "endTime": 1711393200000,
+            "endTimeInTzISO": "2024-03-25T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403251000",
+            "originalActivityId": "19588350",
+            "startTime": 1711396800000,
+            "startTimeInTzISO": "2024-03-25T10:00:00-10:00",
+            "endTime": 1711396800000,
+            "endTimeInTzISO": "2024-03-25T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403251100",
+            "originalActivityId": "19588350",
+            "startTime": 1711400400000,
+            "startTimeInTzISO": "2024-03-25T11:00:00-10:00",
+            "endTime": 1711400400000,
+            "endTimeInTzISO": "2024-03-25T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403250600",
+            "originalActivityId": "19588350",
+            "startTime": 1711425600000,
+            "startTimeInTzISO": "2024-03-25T18:00:00-10:00",
+            "endTime": 1711425600000,
+            "endTimeInTzISO": "2024-03-25T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403250700",
+            "originalActivityId": "19588350",
+            "startTime": 1711429200000,
+            "startTimeInTzISO": "2024-03-25T19:00:00-10:00",
+            "endTime": 1711429200000,
+            "endTimeInTzISO": "2024-03-25T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ],
+        "2024-03-26": [
+          {
+            "subtitle": "",
+            "activityId": "19588350202403260900",
+            "originalActivityId": "19588350",
+            "startTime": 1711479600000,
+            "startTimeInTzISO": "2024-03-26T09:00:00-10:00",
+            "endTime": 1711479600000,
+            "endTimeInTzISO": "2024-03-26T09:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403261000",
+            "originalActivityId": "19588350",
+            "startTime": 1711483200000,
+            "startTimeInTzISO": "2024-03-26T10:00:00-10:00",
+            "endTime": 1711483200000,
+            "endTimeInTzISO": "2024-03-26T10:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403261100",
+            "originalActivityId": "19588350",
+            "startTime": 1711486800000,
+            "startTimeInTzISO": "2024-03-26T11:00:00-10:00",
+            "endTime": 1711486800000,
+            "endTimeInTzISO": "2024-03-26T11:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403260600",
+            "originalActivityId": "19588350",
+            "startTime": 1711512000000,
+            "startTimeInTzISO": "2024-03-26T18:00:00-10:00",
+            "endTime": 1711512000000,
+            "endTimeInTzISO": "2024-03-26T18:00:00-10:00",
+            "atCapacity": false
+          },
+          {
+            "subtitle": "",
+            "activityId": "19588350202403260700",
+            "originalActivityId": "19588350",
+            "startTime": 1711515600000,
+            "startTimeInTzISO": "2024-03-26T19:00:00-10:00",
+            "endTime": 1711515600000,
+            "endTimeInTzISO": "2024-03-26T19:00:00-10:00",
+            "atCapacity": false
+          }
+        ]
+      }
+    },
+    "friendsSectionTitle": "Who is this reservation for?",
+    "primaryCta": {
+      "ctaType": "button",
+      "text": "Review Reservation",
+      "destination": {
+        "destinationType": "",
+        "url": ""
+      }
+    },
+    "maxGuests" : 1,
+    "configurationItems" : [
+      {
+        "title" : "Technician",
+        "configurationOptions" : [
+          {
+            "id" : "1",
+            "selected" : false,
+            "description" : "No preference"
+          },
+          {
+            "id" : "2",
+            "selected" : false,
+            "description" : "Male"
+          },
+          {
+            "id" : "3",
+            "selected" : true,
+            "description" : "Female"
+          }
+        ]
+      }
+    ]
+  }
+]

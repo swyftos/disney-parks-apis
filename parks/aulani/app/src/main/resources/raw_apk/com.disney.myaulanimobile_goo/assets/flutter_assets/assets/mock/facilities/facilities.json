@@ -1,0 +1,256 @@
+[
+  {
+    "id": "15547816",
+    "categoryId": "resort-locations",
+    "title": "Auntie's Beach House",
+    "type": "Beaches, Lakes & Rivers",
+    "subType": "Beaches, Lakes & Rivers",
+    "operationalStatus": "Operating",
+    "coordinates": {
+      "latitude": "21.338173",
+      "longitude": "-158.123816"
+    },
+    "nameHtml": "Aunty's Beach House",
+    "nameText": "Aunty's Beach House",
+    "operatingHours": {
+      "timePeriods": null
+    },
+    "card": {
+      "widgetType": "FinderCard",
+      "categoryTitle": null,
+      "categoryId": "resort-locations",
+      "title": "Auntie's Beach House",
+      "ageLabel": null,
+      "locationLabel": null,
+      "experienceLabel": null,
+      "mediaIcon": {
+        "mediaType": "jpg",
+        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/360/360/75/dam/aulani/activitie/excursions/blue-skies-oahu-helicopter-tour/blue-hawaiian-helicopter-oahu-hanauma-bay-1x1.jpg?1589555948633",
+        "altText": null
+      },
+      "priceLabel": {
+        "price": null,
+        "guestLabel": null
+      },
+      "reservationLabel": null,
+      "primaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      },
+      "secondaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      }
+    }
+  },
+  {
+    "id": "15547747",
+    "categoryId": "dining",
+    "title": "The Olelo Room",
+    "operationalStatus": "Operating",
+    "coordinates": {
+      "latitude": "21.339352",
+      "longitude": "-158.123267"
+    },
+    "nameHtml": "The ‘Ōlelo Room",
+    "nameText": "The Olelo Room",
+    "operatingHours": {
+      "timePeriods": [
+        {
+          "scheduleDate": 20200612,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200613,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200614,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200615,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200616,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200617,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200618,
+          "startTime": "5:00 PM",
+          "endTime": "11:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        }
+      ]
+    },
+    "card": {
+      "widgetType": "FinderCard",
+      "categoryTitle": null,
+      "categoryId": "dining",
+      "title": "The Olelo Room",
+      "ageLabel": null,
+      "locationLabel": null,
+      "experienceLabel": null,
+      "mediaIcon": {
+        "mediaType": "jpg",
+        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/360/360/75/dam/aulani/activitie/excursions/blue-skies-oahu-helicopter-tour/blue-hawaiian-helicopter-oahu-hanauma-bay-1x1.jpg?1591137821128",
+        "altText": null
+      },
+      "priceLabel": {
+        "price": null,
+        "guestLabel": null
+      },
+      "reservationLabel": null,
+      "primaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      },
+      "secondaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      }
+    }
+  },
+  {
+    "id": "16017249",
+    "categoryId": "spa-and-fitness",
+    "title": "Laniwai - A Disney Spa",
+    "type": "Health Club & Spa",
+    "subType": "Health Club & Spa",
+    "operationalStatus": "Operating",
+    "coordinates": {
+      "latitude": "21.339965",
+      "longitude": "-158.124355"
+    },
+    "nameHtml": "Laniwai - A Disney Spa",
+    "nameText": "Laniwai - A Disney Spa",
+    "operatingHours": {
+      "timePeriods": [
+        {
+          "scheduleDate": 20200612,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200613,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200614,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200615,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200616,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200617,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        },
+        {
+          "scheduleDate": 20200618,
+          "startTime": "8:00 AM",
+          "endTime": "7:00 PM",
+          "subScheduleTypeName": "Operating",
+          "timeZone": "EST"
+        }
+      ]
+    },
+    "card": {
+      "widgetType": "FinderCard",
+      "categoryTitle": null,
+      "categoryId": "spa-and-fitness",
+      "title": "Laniwai - A Disney Spa",
+      "ageLabel": null,
+      "locationLabel": null,
+      "experienceLabel": null,
+      "mediaIcon": {
+        "mediaType": "jpg",
+        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/360/360/75/dam/aulani/activitie/excursions/blue-skies-oahu-helicopter-tour/blue-hawaiian-helicopter-oahu-hanauma-bay-1x1.jpg?1589555947909",
+        "altText": null
+      },
+      "priceLabel": {
+        "price": null,
+        "guestLabel": null
+      },
+      "reservationLabel": null,
+      "primaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      },
+      "secondaryCta": {
+        "ctaType": null,
+        "text": null,
+        "destination": {
+          "destinationType": null,
+          "url": null
+        }
+      }
+    }
+  }
+]

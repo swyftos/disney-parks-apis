@@ -1,0 +1,411 @@
+{
+  "map": {
+    "longitude": "-157.975187",
+    "latitude": "21.467101",
+    "longitudeMobile": "-158.123390",
+    "latitudeMobile": "21.338856",
+    "initialZoom": "11",
+    "initialZoomMobile": "11",
+    "markers": [
+      {
+        "id": "46178",
+        "latitude": "21.261518",
+        "longitude": "-157.805874",
+        "icon": "star",
+        "title": "Diamond Head",
+        "link": "http://www.disneyaulani.com/activities/excursions/majestic-circle-island-tour/",
+        "target": "_blank",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46491",
+        "latitude": "21.594950",
+        "longitude": "-158.106035",
+        "icon": "star",
+        "title": "Haleiwa Beach",
+        "link": "http://www.disneyaulani.com/activities/excursions/north-shore-adventure/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46493",
+        "latitude": "21.430715",
+        "longitude": "-157.832238",
+        "icon": "star",
+        "title": "Byodo-In Temple",
+        "link": "http://www.disneyaulani.com/activities/excursions/majestic-circle-island-tour/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46499",
+        "latitude": "21.397562",
+        "longitude": "-157.727098",
+        "icon": "star",
+        "title": "Kailua Beach Park",
+        "link": "http://www.disneyaulani.com/activities/excursions/twin-islands-guided-kayak-tour/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46500",
+        "latitude": "21.367146",
+        "longitude": "-157.793208",
+        "icon": "star",
+        "title": "Nu'Uanu Pali Lookout",
+        "link": "http://www.disneyaulani.com/aulani-hawaii-resort/activities/excursions/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": ",",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46501",
+        "latitude": "21.282263",
+        "longitude": "-157.676724",
+        "icon": "star",
+        "title": "Halona Blowhole",
+        "link": "http://www.disneyaulani.com/aulani-hawaii-resort/activities/excursions/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": ",",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46502",
+        "latitude": "21.270816",
+        "longitude": "-157.697056",
+        "icon": "star",
+        "title": "Hanauma Bay Nature Preserve",
+        "link": "http://www.disneyaulani.com/activities/excursions/majestic-circle-island-tour/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46504",
+        "latitude": "21.280411",
+        "longitude": "-157.841668",
+        "icon": "star",
+        "title": "Waikiki Beach",
+        "link": "http://www.disneyaulani.com/activities/excursions/magic-of-polynesia/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46505",
+        "latitude": "21.525789",
+        "longitude": "-158.037843",
+        "icon": "star",
+        "title": "Dole Plantation",
+        "link": "http://www.disneyaulani.com/activities/excursions/north-shore-adventure/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "47595",
+        "latitude": "21.367606",
+        "longitude": "-157.959164",
+        "icon": "star",
+        "title": "Pearl Harbor Excursion Ko Olina",
+        "link": "http://www.disneyaulani.com/activities/excursions/pearl-harbor-excursion-koolina/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46507",
+        "latitude": "21.367606",
+        "longitude": "-157.934947",
+        "icon": "star",
+        "title": "Pearl Harbor Remembered Ko Olina",
+        "link": "http://www.disneyaulani.com/activities/excursions/pearl-harbor-remembered-koolina/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46508",
+        "latitude": "21.324543",
+        "longitude": "-157.925082",
+        "icon": "star",
+        "title": "Honolulu International Airport",
+        "link": "http://www.disneyaulani.com/aulani-hawaii-resort/activities/excursions/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": ",",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          {
+            "p": "Visit the Pleasant Activities excursions website."
+          },
+          []
+        ]
+      },
+      {
+        "id": "46509",
+        "latitude": "21.607164",
+        "longitude": "-158.100432",
+        "icon": "star",
+        "title": "Laniakea Beach",
+        "link": "http://www.disneyaulani.com/activities/excursions/north-shore-adventure/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46511",
+        "latitude": "21.307074",
+        "longitude": "-157.858397",
+        "icon": "star",
+        "title": "Honolulu",
+        "link": "http://www.disneyaulani.com/activities/excursions/majestic-circle-island-tour/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46510",
+        "latitude": "21.674283",
+        "longitude": "-158.040291",
+        "icon": "star",
+        "title": "Sunset Beach",
+        "link": "http://www.disneyaulani.com/activities/excursions/aulani-north-shore-experience/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46513",
+        "latitude": "21.520698",
+        "longitude": "-157.837265",
+        "icon": "star",
+        "title": "Kualoa Ranch",
+        "link": "http://www.disneyaulani.com/activities/excursions/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46514",
+        "latitude": "21.639454",
+        "longitude": "-158.062937",
+        "icon": "star",
+        "title": "Waimea Bay Beach Park",
+        "link": "http://www.disneyaulani.com/activities/excursions/aulani-north-shore-experience/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_WaimeaBayBeach",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46490",
+        "latitude": "21.345135",
+        "longitude": "-158.128894",
+        "icon": "star",
+        "title": "Paradise Cove",
+        "link": "http://www.disneyaulani.com/aulani-hawaii-resort/activities/excursions/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "island-activities",
+        "filter": "",
+        "analytics": "",
+        "maxVisibleZoom": "11",
+        "minVisibleZoom": "13",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      }
+    ]
+  }
+}

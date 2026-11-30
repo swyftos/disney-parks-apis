@@ -1,0 +1,10 @@
+package com.google.android.gms.internal.p000firebaseiid;
+
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ThreadFactory;
+
+/* JADX INFO: compiled from: com.google.firebase:firebase-iid@@20.2.3 */
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+public interface zzb {
+    ScheduledExecutorService zza(int i, ThreadFactory threadFactory, int i2);
+}

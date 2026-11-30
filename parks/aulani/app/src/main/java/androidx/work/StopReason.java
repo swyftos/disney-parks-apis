@@ -1,0 +1,15 @@
+package androidx.work;
+
+import androidx.media3.container.NalUnitUtil;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import kotlin.Metadata;
+import kotlin.annotation.AnnotationRetention;
+
+/* JADX INFO: compiled from: WorkInfo.kt */
+/* JADX INFO: loaded from: aulani-dex\classes3.dex */
+@Retention(RetentionPolicy.SOURCE)
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0010\u001b\n\u0000\b\u0081\u0002\u0018\u00002\u00020\u0001B\u0000¨\u0006\u0002"}, d2 = {"Landroidx/work/StopReason;", "", "work-runtime_release"}, k = 1, mv = {1, 8, 0}, xi = NalUnitUtil.H265_NAL_UNIT_TYPE_UNSPECIFIED)
+@kotlin.annotation.Retention(AnnotationRetention.SOURCE)
+public @interface StopReason {
+}

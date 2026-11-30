@@ -1,0 +1,23 @@
+INSERT
+  OR REPLACE INTO resort_activity (
+  card,
+  categoryId,
+  facilityId,
+  id,
+  originalActivityId,
+  startTime,
+  title,
+  moduleSubOrder,
+  )
+VALUES
+  (
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?
+  )

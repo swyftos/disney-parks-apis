@@ -1,0 +1,30 @@
+INSERT
+  OR REPLACE INTO plan (
+  isOffResort,
+  offResortLabel,
+  iconData,
+  cancelled,
+  primaryCta,
+  mediaIcon,
+  originalId,
+  startTime,
+  time,
+  title,
+  id,
+  labelIndicator
+  )
+VALUES
+  (
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?
+  )

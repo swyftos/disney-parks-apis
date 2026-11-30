@@ -1,0 +1,103 @@
+{
+  "title": "Your MagicBands",
+  "widgets": [
+    {
+      "title": "My bands (2)",
+      "bands": [
+        {
+          "widgetType": "magicBandCard",
+          "body": "First magic band",
+          "xbandId": "E0DD0B22-41A8-45B1-B032-07BB6AB802B9",
+          "visualId": "367102140142",
+          "ownedBy": "C3CAC8AD-44A4-47D2-A57D-0C4F6091562A",
+          "productId": "CH0200",
+          "mediaIcon": {
+            "mediaType": null,
+            "resource": null,
+            "title": null,
+            "description": null
+          },
+          "primaryCta": {
+            "ctaType": "button",
+            "text": "Link Magic Band",
+            "destination": {
+              "destinationType": "",
+              "url": "",
+              "headers": {},
+              "preDestinationCheck": {}
+            }
+          },
+          "secondaryCta": {}
+        },
+        {
+          "widgetType": "magicBandCard",
+          "body": "Second magic band",
+          "xbandId": "5F072033-5AB1-4074-AE75-BD832583FC9E",
+          "visualId": "809134110168",
+          "ownedBy": "95C139CC-4799-4186-B5F9-651872043038",
+          "productId": "B2I01347",
+          "mediaIcon": {
+            "mediaType": "png",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/dam/Ops-Comm/MB/FR-IZ/MagicBand_60x100_IAmMickey_B2_01347.png",
+            "title": "MagicBand IAmMickey Small Active",
+            "description": "IAmMickey MagicBand"
+          },
+          "primaryCta": {
+            "ctaType": "button",
+            "text": "Link Magic Band",
+            "destination": {
+              "destinationType": "",
+              "url": "",
+              "headers": {},
+              "preDestinationCheck": {}
+            }
+          },
+          "secondaryCta": {}
+        }
+      ]
+    },
+    {
+      "title": "Guests Managed by me (1)",
+      "bands": [
+        {
+          "widgetType": "magicBandCard",
+          "body": "First manage by me",
+          "xbandId": "8A240ED2-6576-4543-855E-7E8204960648",
+          "visualId": "05403B221075",
+          "ownedBy": "5178CD73-180C-4DB5-9F5C-220B245A442E",
+          "productId": "B10304",
+          "mediaIcon": {
+            "mediaType": "png",
+            "resource": "https://cdn1.parksmedia.wdprapps.disney.com/dam/Ops-Comm/MB/BA-CL/xBand_143x194_LG_blue.png",
+            "title": "IGS Product On Large Image Blue 143x194",
+            "description": "Blue MagicBand"
+          },
+          "primaryCta": {
+            "ctaType": "button",
+            "text": "Link Magic Band",
+            "destination": {
+              "destinationType": "",
+              "url": "",
+              "headers": {},
+              "preDestinationCheck": {}
+            }
+          },
+          "secondaryCta": {}
+        }
+      ]
+    },
+    {
+      "title": "Learn More",
+      "cards": [
+        {
+          "title": "Link a MagicBand",
+          "description": "Description 1"
+        },
+        {
+          "title": "Your Key to a More Carefree Visit",
+          "description": "Description 2"
+        }
+      ]
+    }
+  ]
+}
