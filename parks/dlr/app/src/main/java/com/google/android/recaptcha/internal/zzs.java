@@ -1,0 +1,56 @@
+package com.google.android.recaptcha.internal;
+
+import com.google.android.gms.recaptchabase.InitRequest;
+import com.google.android.gms.recaptchabase.RecaptchaBase;
+import com.google.android.gms.recaptchabase.RecaptchaBaseClient;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: dlr-dex\classes4.dex */
+final class zzs extends SuspendLambda implements Function2 {
+    final /* synthetic */ zzu zza;
+    final /* synthetic */ zzxn zzb;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    zzs(zzu zzuVar, zzxn zzxnVar, Continuation continuation) {
+        super(2, continuation);
+        this.zza = zzuVar;
+        this.zzb = zzxnVar;
+    }
+
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new zzs(this.zza, this.zzb, continuation);
+    }
+
+    public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+        return create((zzhk) obj, (Continuation) obj2).invokeSuspend(Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object obj) {
+        IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        ResultKt.throwOnFailure(obj);
+        zzu zzuVar = this.zza;
+        if (!zzuVar.zza.zzb(zzu.zzl(zzuVar))) {
+            Result.Companion companion = Result.Companion;
+            return Result.box-impl(Result.constructor-impl(ResultKt.createFailure(new zzcg(zzce.zzb, zzcd.zzar, null, null, 12, null))));
+        }
+        zzxn zzxnVar = this.zzb;
+        if (!zzxnVar.zzR() || zzxnVar.zzg().zzf().zzn()) {
+            Result.Companion companion2 = Result.Companion;
+            return Result.box-impl(Result.constructor-impl(ResultKt.createFailure(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null))));
+        }
+        zzuVar.zzb = zzxnVar.zzg().zzf().zzm();
+        InitRequest initRequestBuild = new InitRequest.Builder().build();
+        RecaptchaBaseClient client = RecaptchaBase.getClient(zzu.zzl(zzuVar));
+        Intrinsics.checkNotNull(initRequestBuild);
+        zzuVar.zzc = zzdf.zza(client.init(initRequestBuild));
+        Result.Companion companion3 = Result.Companion;
+        return Result.box-impl(Result.constructor-impl(Unit.INSTANCE));
+    }
+}

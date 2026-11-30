@@ -1,0 +1,48 @@
+package ak;
+
+import java.util.Arrays;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: classes13.dex */
+public final class lm {
+
+    @NotNull
+    public final String a;
+
+    @NotNull
+    public final byte[] b;
+
+    @NotNull
+    public final String c;
+
+    public lm(@NotNull String str, @NotNull byte[] bArr, @NotNull String str2) {
+        Intrinsics.checkNotNullParameter(str, "key");
+        Intrinsics.checkNotNullParameter(bArr, "data");
+        Intrinsics.checkNotNullParameter(str2, "mimeType");
+        this.a = str;
+        this.b = bArr;
+        this.c = str2;
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!Intrinsics.areEqual(lm.class, obj != null ? obj.getClass() : null)) {
+            return false;
+        }
+        Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type com.contentsquare.android.internal.features.srm.SrmResource");
+        return Intrinsics.areEqual(this.a, ((lm) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @NotNull
+    public final String toString() {
+        return "SrmResource(key=" + this.a + ", data=" + Arrays.toString(this.b) + ", mimeType=" + this.c + ')';
+    }
+}

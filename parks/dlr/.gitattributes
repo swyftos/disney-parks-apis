@@ -1,0 +1,3 @@
+app/src/main/java/** text eol=lf -whitespace
+app/src/main/dex/** -text -whitespace
+app/src/main/resources/raw_apk/** -text -whitespace

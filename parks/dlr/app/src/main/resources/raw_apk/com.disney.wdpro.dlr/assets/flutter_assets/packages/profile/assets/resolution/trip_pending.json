@@ -1,0 +1,50 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "A1B2C3D4C5B6A7",
+  "tripBackgroundImageId": 123,
+  "status": "Pending",
+  "issuedDateTime": "2025-01-10T00:00:00Z",
+  "expirationDateTime": "2025-01-20T00:00:00Z",
+  "invitationContextType": "TRIP",
+  "tripId": "trip-id-123",
+  "tripEligibilityStatus": "eligible",
+  "tripName": "Magic Kingdom Adventure",
+  "tripStartDate": "2026-11-15",
+  "tripEndDate": "2026-11-22",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655408"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  },
+  "links": {
+    "accept": {
+      "href": "/received-link-invitation/A1B2C3D4C5B6A7",
+      "post": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "accept"
+        }
+      }
+    },
+    "decline": {
+      "href": "/received-link-invitation/A1B2C3D4C5B6A7",
+      "post": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "decline"
+        }
+      }
+    },
+    "self": {
+      "href": "/received-link-invitation/A1B2C3D4C5B6A7"
+    }
+  }
+}

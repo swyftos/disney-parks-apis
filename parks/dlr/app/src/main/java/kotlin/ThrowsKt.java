@@ -1,0 +1,12 @@
+package kotlin;
+
+import com.snap.camerakit.internal.n36;
+import com.wdpr.ee.ra.rahybrid.util.Constants;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+@Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003*\u001a\b\u0007\u0010\u0000\"\u00020\u00012\u00020\u0001B\f\b\u0002\u0012\b\b\u0003\u0012\u0004\b\b(\u0004¨\u0006\u0005"}, d2 = {"Throws", "Lkotlin/jvm/Throws;", "Lkotlin/SinceKotlin;", Constants.versionKey, "1.4", "kotlin-stdlib"}, k = 2, mv = {2, 3, 0}, xi = n36.LENSSTUDIO_DOCUMENT_RECOVER_FIELD_NUMBER)
+public final class ThrowsKt {
+    @SinceKotlin(version = "1.4")
+    public static /* synthetic */ void Throws$annotations() {
+    }
+}

@@ -1,0 +1,24 @@
+package com.braze.triggers.conditions;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* JADX INFO: loaded from: dlr-dex\classes13.dex */
+public final class f implements d {
+    @Override // com.braze.triggers.conditions.c
+    public final boolean a(com.braze.triggers.events.b bVar) {
+        return bVar instanceof com.braze.triggers.events.e;
+    }
+
+    @Override // com.braze.models.IPutIntoJson
+    /* JADX INFO: renamed from: forJsonPut */
+    public final Object getJsonObject() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("type", "open");
+            return jSONObject;
+        } catch (JSONException unused) {
+            return null;
+        }
+    }
+}

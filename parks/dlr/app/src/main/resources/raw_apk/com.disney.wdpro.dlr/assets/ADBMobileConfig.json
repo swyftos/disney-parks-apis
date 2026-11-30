@@ -1,0 +1,2100 @@
+{
+  "lastModified": "2017-07-20T16:58:44.952Z",
+  "marketingCloud": {
+    "org": "EDA101AC512D2B230A490D4C@AdobeOrg"
+  },
+  "target": {
+    "clientCode": "disney",
+    "timeout": 5
+  },
+  "audienceManager": {
+    "server": "",
+    "analyticsForwardingEnabled": false,
+    "timeout": 5
+  },
+  "acquisition": {
+    "server": "c00.adobe.com",
+    "appid": "47213262d1d62518f41f666678e211ec270b7f86a0bb772b5d7d08bb096198ad"
+  },
+  "analytics": {
+    "rsids": "wdgwdprodlrmobapp",
+    "server": "sw88.go.com",
+    "ssl": true,
+    "offlineEnabled": true,
+    "charset": "UTF-8",
+    "lifecycleTimeout": 300,
+    "privacyDefault": "optedin",
+    "batchLimit": 25,
+    "timezone": "PDT",
+    "timezoneOffset": -420,
+    "referrerTimeout": 5,
+    "backdateSessionInfo": false,
+    "poi": [
+      [
+        "OnProp:Hotel:Disney:Disney's Paradise Pier Hotel",
+        33.806333,
+        -117.924696,
+        75
+      ],
+      [
+        "OnProp:Hotel:Disney:Disneyland Hotel",
+        33.808535,
+        -117.92625,
+        45
+      ],
+      [
+        "OnProp:Hotel:Disney:Disney's Grand Californian Hotel & Spa",
+        33.807655,
+        -117.922234,
+        30
+      ],
+      [
+        "OnProp:DTD:DTD:Downtown Disney",
+        33.808529,
+        -117.921544,
+        100
+      ],
+      [
+        "OnProp:DTD:DTD:Downtown Disney",
+        33.809154,
+        -117.923092,
+        100
+      ],
+      [
+        "OnProp:DTD:DTD:Downtown Disney",
+        33.809005,
+        -117.924825,
+        100
+      ],
+      [
+        "OnProp:::Front Gate Area",
+        33.809101,
+        -117.918995,
+        65
+      ],
+      [
+        "OnProp:::Mickey and Friends Parking",
+        33.814396,
+        -117.926193,
+        200
+      ],
+      [
+        "OnProp:TP:DLR:Disneyland",
+        33.81268,
+        -117.919575,
+        380
+      ],
+      [
+        "OnProp:TP:DCA:Disney California Adventure",
+        33.806028,
+        -117.92082,
+        390
+      ],
+      [
+        "OnProp:TP:DCA:Disney California Adventure",
+        33.807864,
+        -117.91715,
+        110
+      ],
+      [
+        "OffProp:::WDPRO Glendale",
+        34.159613,
+        -118.283203,
+        60
+      ],
+      [
+        "OffProp:::GC3",
+        34.1603473,
+        -118.2861503,
+        150
+      ],
+      [
+        "OffProp:::WDPRO Seattle",
+        47.605715,
+        -122.333129,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Majestic Garden Hotel",
+        33.819479,
+        -117.921479,
+        100
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Marriott Hotel",
+        33.798843,
+        -117.919166,
+        125
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Marriott Suites",
+        33.787746,
+        -117.917142,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Portofino Inn & Suites",
+        33.802368,
+        -117.916079,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Residence Inn Maingate",
+        33.805972,
+        -117.909227,
+        100
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Anaheim Inn",
+        33.808211,
+        -117.914542,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Pavilions",
+        33.802553,
+        -117.927618,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Raffles Inn & Suites",
+        33.797553,
+        -117.914455,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Stovall's Inn",
+        33.802375,
+        -117.924639,
+        90
+      ],
+      [
+        "OffProp:Hotel:GNH:Candy Cane Inn",
+        33.804229,
+        -117.916536,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Clarion Hotel Anaheim",
+        33.799067,
+        -117.916192,
+        45
+      ],
+      [
+        "OffProp:Hotel:GNH:Cortona Inn & Suites",
+        33.798289,
+        -117.916414,
+        20
+      ],
+      [
+        "OffProp:Hotel:GNH:Courtyard by Marriott Anaheim",
+        33.79745,
+        -117.91659,
+        45
+      ],
+      [
+        "OffProp:Hotel:GNH:Desert Palms Hotel & Suites",
+        33.80375,
+        -117.916472,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Doubletree Suites by Hilton",
+        33.78807,
+        -117.891673,
+        70
+      ],
+      [
+        "OffProp:Hotel:GNH:Embassy Suites Hotel Anaheim North",
+        33.847031,
+        -117.852293,
+        60
+      ],
+      [
+        "OffProp:Hotel:GNH:Embassy Suites Hotel Anaheim South",
+        33.791369,
+        -117.916734,
+        70
+      ],
+      [
+        "OffProp:Hotel:GNH:Hampton Inn & Suites",
+        33.792239,
+        -117.915983,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Hilton Anaheim",
+        33.800544,
+        -117.918409,
+        100
+      ],
+      [
+        "OffProp:Hotel:GNH:Hilton Garden Inn",
+        33.790707,
+        -117.91575,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Holiday Inn Anaheim Resort",
+        33.800277,
+        -117.901291,
+        35
+      ],
+      [
+        "OffProp:Hotel:GNH:Holiday Inn Hotel & Suites",
+        33.816622,
+        -117.927428,
+        60
+      ],
+      [
+        "OffProp:Hotel:GNH:Homewood Suites by Hilton",
+        33.788414,
+        -117.917962,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Hotel Menage",
+        33.817324,
+        -117.916221,
+        65
+      ],
+      [
+        "OffProp:Hotel:GNH:Howard Johnson Hotel",
+        33.81349,
+        -117.9142,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Hyatt Place at Anaheim Resort",
+        33.798071,
+        -117.915823,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Hyatt Regency Orange County",
+        33.789445,
+        -117.916691,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Motel 6 Anaheim Maingate",
+        33.805665,
+        -117.907591,
+        45
+      ],
+      [
+        "OffProp:Hotel:GNH:Quality Inn & Suites",
+        33.811606,
+        -117.91253,
+        40
+      ],
+      [
+        "OffProp:Hotel:GNH:Red Lion Hotel Anaheim",
+        33.80177,
+        -117.91455,
+        70
+      ],
+      [
+        "OffProp:Hotel:GNH:Residence Inn Anaheim Resort Area",
+        33.789747,
+        -117.915431,
+        43
+      ],
+      [
+        "OffProp:Hotel:GNH:Sheraton Park Hotel",
+        33.801083,
+        -117.916325,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Springhill Suites Anaheim Maingate",
+        33.81747,
+        -117.92673,
+        35
+      ],
+      [
+        "OffProp:Hotel:GNH:Staybridge Suites Anaheim Resort",
+        33.800964,
+        -117.901506,
+        35
+      ],
+      [
+        "OffProp:Hotel:GNH:Tropicana Inn & Suites",
+        33.810001,
+        -117.914845,
+        28
+      ],
+      [
+        "OffProp:Hotel:GNH:Tropicana Inn & Suites",
+        33.810001,
+        -117.9145,
+        28
+      ],
+      [
+        "OffProp:Hotel:GNH:Tropicana Inn & Suites",
+        33.810001,
+        -117.9141,
+        28
+      ],
+      [
+        "OffProp:Hotel:GNH:Tropicana Inn & Suites",
+        33.810001,
+        -117.9138,
+        28
+      ],
+      [
+        "OffProp:Hotel:GNH:Tropicana Inn & Suites",
+        33.810001,
+        -117.9135,
+        28
+      ],
+      [
+        "OffProp:Hotel:GNH:Wyndham Hotel Anaheim",
+        33.78704567,
+        -117.916359,
+        50
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.9149,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.9146,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.9143,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.914,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.9137,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Best Western Plus Park Place Inn & Mini Suites",
+        33.809574,
+        -117.9135,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.9149,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.9146,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.9143,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.914,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.91367,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Camelot Inn & Suites and Carousel Inn",
+        33.810507,
+        -117.9134,
+        18
+      ],
+      [
+        "OffProp:Hotel:GNH:Anabella Hotel",
+        33.802319,
+        -117.922342,
+        75
+      ],
+      [
+        "OffProp:Hotel:GNH:Anaheim Fairfield Inn by Marriot",
+        33.81134,
+        -117.91378,
+        55
+      ]
+    ]
+  },
+  "messages": [
+    {
+      "messageId": "7b8e2190-0c84-46c2-a467-efe232d86bc3",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507618800,
+      "startDate": 1507532400,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            2,
+            4
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "16c2249c-508e-490a-a74a-2c91637d781b",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507532400,
+      "startDate": 1507446000,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "ef490139-21af-4841-9e7f-6baf06e2f78e",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507446000,
+      "startDate": 1507359600,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "f9bee474-bb17-406d-8c1b-eb686dbada23",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507359600,
+      "startDate": 1507273200,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            6
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "c945ca51-1818-40f0-8eea-5bfe5770550a",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507273200,
+      "startDate": 1507186800,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            5
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "8d692068-39ae-4428-b6af-bbe24ae9dfb9",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507446000,
+      "startDate": 1507359600,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "8dfde219-f76a-4599-8d88-708201aab5c2",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507532400,
+      "startDate": 1507446000,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "86e6acd8-9757-4bfe-919c-9c10ebdf9bb5",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507618800,
+      "startDate": 1507532400,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "151c0d45-afc1-4fce-8393-c06a5eb783e6",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507359600,
+      "startDate": 1507273200,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            6
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "1fa2027c-0478-4ba8-83ec-a1f8a97dd1ef",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507273200,
+      "startDate": 1507186800,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            5
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "6755d475-32ea-4aed-8eca-db135cec5680",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507186800,
+      "startDate": 1507100400,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "b23cda3f-b730-44c8-aa80-94ab287436a6",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507186800,
+      "startDate": 1507100400,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "93228e95-e7fe-4784-90ac-abadd2ffd758",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507100400,
+      "startDate": 1507014000,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "1e5625da-5370-41e6-8789-ddde72d9ca0f",
+      "template": "alert",
+      "payload": {
+        "cancel": "OK",
+        "confirm": "",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507100400,
+      "startDate": 1507014000,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        },
+        {
+          "key": "a.DayOfWeek",
+          "matches": "eq",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "2a8c15cf-a77a-4dad-8e84-ea9b3a319f8c",
+      "template": "alert",
+      "payload": {
+        "cancel": "Dismiss",
+        "confirm": "OK",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "title": "Character Appearances"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507014000,
+      "startDate": 1506927600,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "90a71702-6207-4d20-a3a6-aa2113c97ed9",
+      "template": "alert",
+      "payload": {
+        "title": "Character Appearances",
+        "content": "Character appearance times and information displayed on the app may not be accurate. While we work to fix this issue, please ask a Cast Member for updated information.",
+        "confirm": "",
+        "cancel": "OK"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 1507014000,
+      "startDate": 1506927600,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "4.9"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "entity.type",
+          "matches": "co",
+          "values": [
+            "character",
+            "Character"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/finder"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "a9109653-1f7c-412d-9f1f-e7939cdc229a",
+      "template": "alert",
+      "payload": {
+        "url": "https://support.apple.com/en-us/HT204204",
+        "cancel": "Close",
+        "confirm": "How to Upgrade",
+        "content": "If you encounter difficulties swiping between tickets, please upgrade to iOS 10.\n \nIf your device cannot be upgraded and you do not have a physical ticket, please show your ticket confirmation email at the park Main Entrance or visit Guest Relations.",
+        "title": "Update to iOS 10"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "nc",
+          "values": [
+            "iOS 10"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS",
+            "ios"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "nc",
+          "values": [
+            "iOS 11"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pev2",
+          "matches": "eq",
+          "values": [
+            "AMACTION:MyTickets"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "cbd1df90-9809-44a1-a669-41294131f0e4",
+      "template": "alert",
+      "payload": {
+        "title": "Please Check Showtimes on Disneyland.com",
+        "content": "If an entertainment offering does not have any showtimes displayed, then it may not have any performances scheduled for today. While we work to fix this issue, please check showtimes on disneyland.com before making plans.",
+        "confirm": "Check Web",
+        "cancel": "Close",
+        "url": "https://disneyland.disney.go.com/calendars/day/"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "co",
+          "values": [
+            "DLR 4.8"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/timesguide"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "246609ec-e912-40a9-bfae-8c74bcd91e3a",
+      "template": "alert",
+      "payload": {
+        "title": "Test",
+        "content": "Test with Cancel Button Only",
+        "confirm": "",
+        "cancel": "Close"
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "co",
+          "values": [
+            "content/photopass/home",
+            "content/photopass/gallery"
+          ]
+        },
+        {
+          "key": "guest.swid",
+          "matches": "eq",
+          "values": [
+            "{8848BF6B-7C36-402D-A0FD-16E631012AE4}"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "80319a61-3b2b-4f2b-82bb-9a18ee14795f",
+      "template": "alert",
+      "payload": {
+        "title": "Enjoying the App?",
+        "content": "We would love your feedback. Would you like to rate this app now?",
+        "confirm": "I'd Love To",
+        "cancel": "No, Thanks",
+        "url": "itms-apps://itunes.apple.com/WebObjects/MZStore.woa/wa/viewContentsUserReviews?type=Purple+Software&id=1022164656"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "co",
+          "values": [
+            "DLR 4.8 (20170817.1)"
+          ]
+        },
+        {
+          "key": "a.LaunchesSinceUpgrade",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "sw",
+          "values": [
+            "iOS 9",
+            "iOS 10.0",
+            "iOS 10.1",
+            "iOS 10.2"
+          ]
+        },
+        {
+          "key": "a.DeviceName",
+          "matches": "co",
+          "values": [
+            "iPhone"
+          ]
+        },
+        {
+          "key": "a.DeviceName",
+          "matches": "nc",
+          "values": [
+            "iPhone4,",
+            "iPad"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "a.LaunchEvent",
+          "matches": "ex",
+          "values": null
+        }
+      ]
+    },
+    {
+      "messageId": "694f5b9f-5a58-40e7-b156-515c2591e965",
+      "template": "alert",
+      "payload": {
+        "title": "Enjoying the App?",
+        "content": "We would love your feedback. Would you like to rate this app now?",
+        "confirm": "I'd Love To",
+        "cancel": "No, Thanks",
+        "url": "market://details?id=com.disney.wdpro.dlr"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "eq",
+          "values": [
+            "Disneyland 4.8 (480)",
+            "Disneyland 4.8.1 (481)"
+          ]
+        },
+        {
+          "key": "a.LaunchesSinceUpgrade",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/finder",
+            "tools/signin",
+            "content/dashboard",
+            "content/welcome"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "9a4d6986-db00-4f4a-83fd-396e81df1d45",
+      "template": "alert",
+      "payload": {
+        "url": "market://details?id=com.disney.wdpro.dlr",
+        "cancel": "No, Thanks",
+        "confirm": "I'd Love To",
+        "content": "We would love your feedback. Would you like to rate this app now?",
+        "title": "Enjoying the App?"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "eq",
+          "values": [
+            "Disneyland 4.8 (480)",
+            "Disneyland 4.8.1 (481)"
+          ]
+        },
+        {
+          "key": "a.Launches",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/finder",
+            "content/dashboard",
+            "content/welcome",
+            "tools/signin"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "99125177-27e9-4f55-90ce-044518d78964",
+      "template": "alert",
+      "payload": {
+        "cancel": "Close",
+        "confirm": "Ok",
+        "content": "Please check back to renew your Annual Pass within the Disneyland app.",
+        "title": "Annual Pass Renewals Coming Soon"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS 10",
+            "iOS 11",
+            "Android"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pev2",
+          "matches": "eq",
+          "values": [
+            "AMACTION:MyTickets"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "0bd8ec93-d951-4ac7-83fb-e254e7e2d244",
+      "template": "alert",
+      "payload": {
+        "url": "itms-apps://itunes.apple.com/WebObjects/MZStore.woa/wa/viewContentsUserReviews?type=Purple+Software&id=1022164656",
+        "cancel": "No, Thanks",
+        "confirm": "I'd Love To",
+        "content": "We would love your feedback. Would you like to rate this app now?",
+        "title": "Enjoying the App?"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "eq",
+          "values": [
+            "DLR 4.8 (20170817.1)"
+          ]
+        },
+        {
+          "key": "a.Launches",
+          "matches": "eq",
+          "values": [
+            7
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "sw",
+          "values": [
+            "iOS 9",
+            "iOS 10.1",
+            "iOS 10.2",
+            "iOS 10.0"
+          ]
+        },
+        {
+          "key": "a.DeviceName",
+          "matches": "co",
+          "values": [
+            "iPhone"
+          ]
+        },
+        {
+          "key": "a.DeviceName",
+          "matches": "nc",
+          "values": [
+            "iPhone4,",
+            "iPad"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "a.LaunchEvent",
+          "matches": "ex",
+          "values": null
+        }
+      ]
+    },
+    {
+      "messageId": "7885588c-c541-4e1c-804d-d88ff40f7ac0",
+      "template": "alert",
+      "payload": {
+        "title": "Visit Us Online for Refurbishment Dates",
+        "content": "For a complete list of locations currently closed for refurbishment, please check Disneyland.com.",
+        "confirm": "Open Web",
+        "cancel": "Cancel",
+        "url": "https://disneyland.disney.go.com/calendars/park-hours/"
+      },
+      "showOffline": true,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "co",
+          "values": [
+            "4.7",
+            "4.8"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pev2",
+          "matches": "eq",
+          "values": [
+            "AMACTION:Calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "ded6bab4-20c7-48da-89d7-c1b0e14c0281",
+      "template": "alert",
+      "payload": {
+        "url": "market://details?id=com.disney.wdpro.dlr",
+        "cancel": "Later",
+        "confirm": "Update Now",
+        "content": "This version of the app is no longer available.  Update your app now to access your account and the latest features, or use disneyland.com",
+        "title": "Update This App"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "guest",
+          "matches": "co",
+          "values": [
+            "{A3F45C0F-C817-4E08-9E50-1E61D22A3242}"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pev2",
+          "matches": "eq",
+          "values": [
+            "AMACTION:Foreground"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "b93fc577-5be4-4682-9985-6a066f590489",
+      "template": "fullscreen",
+      "payload": {
+        "html": "<html>\n\t<head>\n\t\t<!-- CUSTOMIZE 1) Title text -->\n\t\t<title>Beat the Heat</title>\n\t\t<meta name=\"viewport\" content=\"width = device-width, initial-scale = 1, user-scalable = no\">\n\t\t<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n\t\t<style>\n\t\t\t@import url(\"https://fast.fonts.com/t/1.css?apiType=css&projectid=2d53ae39-0a64-499f-84fe-a0789b61c2b0\");\n\n\t\t\t@font-face{\n\t\t\t\tfont-family: \"Avenir\";\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9b03718eb995dfcac1a6d3bb3f6bc8b4-avenir55roman.eot?iefix\");\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/3bc6498b548bc2f3ca2d03dcf799e0ce-avenir55roman.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/ea7cf1ce738d2c3f6b54a0c45a865a46-avenir55roman.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/be01afa66e21b5499e04c7944e010343-avenir55roman.svg#avenir55roman\") format(\"svg\");\n\t\t\t\tfont-weight: normal;\n\t\t\t\tfont-style: normal;\n\t\t\t}\n\t\t\t\n\t\t\t@font-face{\n\t\t\t\tfont-family: \"Avenir\";\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/38b17ac1aad5003e2f679c4a5437598a-avenir85heavy.eot?iefix\");\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/1b137251e4ff39c8d7fcc8bc5011f048-avenir85heavy.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/8e22b9f486252570786342c5973a6c8f-avenir85heavy.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/d5535fba00e8b37a901c4b490c938b28-avenir85heavy.svg#avenir85heavy\") format(\"svg\");\n\t\t\t\tfont-weight: bold;\n\t\t\t\tfont-style: normal;\n\t\t\t}\t\n\n\t\t\t@font-face {\n\t\t\t\tfont-family:\"Avenir\";\n\t\t\t\tsrc:url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9e853bdbd404251b55a120153688a0c6-avenir95black.eot?iefix\");\n\t\t\t\tsrc:local('Avenir 95 Black'),local('avenir95black'),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/edf17b4d1d69c62f4afb58ba90150b3a-avenir95black.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/450d6d50c262174cf503231ca9579acd-avenir95black.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/60199acf97d8b8be6e0ef23727c3bc5d-avenir95black.svg#avenir95black\") format(\"svg\");\n\t\t\t\tfont-style:normal;\n\t\t\t\tfont-weight:900;\n\t\t\t}\t\t\t\n\n\t\t\tbody {\n\t\t\t\tbackground: #FFFFFF;\n\t\t\t\tfont-family: 'Avenir', Helvetica, Arial;\n\t\t\t\tmargin: 0px;\n\t\t\t\tpadding 0px;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\ta {\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\t\t\t\n\t\t\tarticle {\n\t\t\t\tbackground: #FFFFFF;\n\t\t\t\tbackground-size: 100% auto;\n\t\t\t\tbackground-position: center bottom;\n\t\t\t\tbackground-repeat: no-repeat;\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding-bottom: 20px;\n\t\t\t\tposition: relative;\n\t\t\t\ttext-align: center;\n\t\t\t\twidth: 100%;\n\t\t\t\tz-index: 1;\n\t\t\t}\n\t\t\t\n\t\t\tmain,\n\t\t\tfooter,\n\t\t\t.one-line,\n\t\t\t.two-line{\n\t\t\t\tpadding-left: 16px;\n\t\t\t\tpadding-right: 16px;\n\t\t\t}\n\t\t\t\n\t\t\t.hero {\n\t\t\t\t/* CUSTOMIZE 2) Image URL */\n\t\t\t\tbackground: url('https://secure.cdn2.wdpromedia.cn/media/shdr/media/app/dorys_deep_blue_sea_cooler_new.jpg') no-repeat center center; \n\t\t\t\t-webkit-background-size: cover;\n\t\t\t\t-moz-background-size: cover;\n\t\t\t\t-o-background-size: cover;\n\t\t\t\tbackground-size: cover;\n\t\t\t\tpadding-bottom: 75%;\n\t\t\t\toverflow: hidden;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\t.spacer {\n\t\t\t\theight: 4px;\n\t\t\t\tdisplay: block;\n\t\t\t}\n\t\t\t\n\t\t\t.one-line,\n\t\t\t.two-line {\n\t\t\t\tcolor: #8294AA;\n\t\t\t\tfont-size: 12px;\n\t\t\t\tline-height: 16px;\n\t\t\t\tfont-weight: bold;\n\t\t\t\tmargin-top: 4px;\n\t\t\t}\n\t\t\t\n\t\t\t.one-line {\n\t\t\t\n\t\t\t}\n\t\t\t\n\t\t\t.two-line {\n\t\t\t\ttext-align: left;\n\t\t\t}\n\t\t\t\n\t\t\tmain {\n\t\t\t\t\n\t\t\t}\n\t\t\n\t\t\th1 {\n\t\t\t\tcolor: #253b56;\n\t\t\t\tfont-size: 20px;\n\t\t\t\tfont-weight: 900;\n\t\t\t\tline-height: 24px;\n\t\t\t\tmargin: 16px 0;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t\t\n\t\t\tsection {\n\t\t\t\tcolor: #8294AA;\n\t\t\t\tfont-size: 16px;\n\t\t\t\tline-height: 20px;\n\t\t\t\tmargin-bottom: 20px;\n\t\t\t}\n\t\t\t\n\t\t\t.button {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\t.button.go {\n\t\t\t\tmargin-bottom: 12px;\n\t\t\t}\n\t\t\t\n\t\t\t.button a {\n\t\t\t\tbackground-color: #ECF1F4;\n\t\t\t\tborder-radius: 5px;\n\t\t\t\tcolor: #1994D7;\n\t\t\t\tdisplay: block;\n\t\t\t\tfont-size: 16px;\n\t\t\t\theight: 44px;\n\t\t\t\tline-height: 44px;\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\t\t\t\n\t\t\t.button.go a {\n\t\t\t\tbackground-color: #1994D7;\n\t\t\t\tcolor: white;\n\t\t\t\tfont-weight: bold;\n\t\t\t}\n\n\t\t\tfooter {\n\t\t\t\tcolor: #8294AA;\n\t\t\t\tfont-size: 12px;\n\t\t\t\tfont-weight: bold;\n\t\t\t\tline-height: 16px;\n\t\t\t\tmargin-top: 20px;\n\t\t\t\ttext-align: left;\n\t\t\t}\n\t\t\t\n\t\t\tfooter ol {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding-left: 16px;\n\t\t\t}\n\t\t\t\n\t\t\tfooter li {\n\t\t\t\tpadding-left: 8px;\n\t\t\t\tmargin-bottom: 8px;\n\t\t\t}\n\t\t\t\n\t\t\tfooter li:last-of-type {\n\t\t\t\tmargin-bottom: 0;\n\t\t\t}\n\t\t</style>\n\t</head>\n\t<body>\n\t\t<article>\n\t\t\t<header>\n\t\t\t\t<div class=\"hero\"></div>\n\t\t\t\t<div class=\"spacer\"></div>\n\t\t\t\t<!-- CUSTOMIZE 3) Keep one-line, two-line, or neither, set text -->\n\t\t\t\t<div class=\"one-line\">Dory’s Deep Blue Sea Cooler at all kiosks in the Park</div>\n\t\t\t\t<div class=\"two-line\"></div>\n\t\t\t</header>\n\t\t\t<main>\n\t\t\t\t<!-- CUSTOMIZE 4) h1 text -->\n\t\t\t\t<h1>Beat the Heat with an Icy-cool Beverage!</h1>\n\t\t\t\t<!-- CUSTOMIZE 5) Section text -->\n\t\t\t\t<section>With refreshing new seasonal beverages designed to beat the heat, you’ll discover little touches of Disney magic in each unique creation.</section>\n\t\t\t\t<!-- CUSTOMIZE 6) Button confirm url, text -->\n\t\t\t\t<div class=\"button go\"><a href=\"adbinapp://confirm/?url=https://www.shanghaidisneyresort.com/en/events/summer-beverages/?CMP=TEST\">Learn More</a></div>        \n\t\t\t\t<!-- CUSTOMIZE 7) Button text -->\n\t\t\t\t<div class=\"button\"><a href=\"adbinapp://cancel\">Continue to the App</a></div> \n\t\t\t</main>\n\t\t</article>\n\t</body>\n</html>",
+        "assets": []
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [],
+      "triggers": [
+        {
+          "key": "guest.swid",
+          "matches": "eq",
+          "values": [
+            "{15061F0F-044A-4C27-A28B-6ADDA8C133AB}"
+          ]
+        },
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "commerce/tktsales/choosetkts"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "32fa0a0b-4b19-41c2-a669-3c7172056c21",
+      "template": "fullscreen",
+      "payload": {
+        "html": "<html>    <head>        <title>Learn More</title>        <meta name = \"viewport\" content = \"width = device-width, initial-scale = 1, user-scalable = no\">        <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">        <style>            @import url(\"https://fast.fonts.com/t/1.css?apiType=css&projectid=2d53ae39-0a64-499f-84fe-a0789b61c2b0\");            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9b03718eb995dfcac1a6d3bb3f6bc8b4-avenir55roman.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/3bc6498b548bc2f3ca2d03dcf799e0ce-avenir55roman.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/ea7cf1ce738d2c3f6b54a0c45a865a46-avenir55roman.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/be01afa66e21b5499e04c7944e010343-avenir55roman.svg#avenir55roman\") format(\"svg\");                font-weight: normal;                font-style: normal;            }            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/38b17ac1aad5003e2f679c4a5437598a-avenir85heavy.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/1b137251e4ff39c8d7fcc8bc5011f048-avenir85heavy.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/8e22b9f486252570786342c5973a6c8f-avenir85heavy.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/d5535fba00e8b37a901c4b490c938b28-avenir85heavy.svg#avenir85heavy\") format(\"svg\");                font-weight: bold;                font-style: normal;            }            @font-face {                font-family:\"Avenir\";                src:url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9e853bdbd404251b55a120153688a0c6-avenir95black.eot?iefix\");                src:local('Avenir 95 Black'),local('avenir95black'),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/edf17b4d1d69c62f4afb58ba90150b3a-avenir95black.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/450d6d50c262174cf503231ca9579acd-avenir95black.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/60199acf97d8b8be6e0ef23727c3bc5d-avenir95black.svg#avenir95black\") format(\"svg\");                font-style:normal;                font-weight:900;            }            body {                margin: 0;                width: 100%;                background: #FFFFFF;                font-family: 'Avenir', Helvetica, Arial;                color: #253b56;            }            a {                color: #2693d1;                text-decoration: none;            }            #swipe-to-dismiss {                width: 100%;                background: #eff2f4;                position: fixed;                top: 0;                left: 0;                z-index: 10;                padding-top: 16pt;            }            #swipe-to-dismiss a {                width: 100%;                height: 26pt;                border: 0;                display: block;                background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABOCAYAAABlsVlbAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyNpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDIxIDc5LjE1NDkxMSwgMjAxMy8xMC8yOS0xMTo0NzoxNiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkM3M0FGOEFDN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkM3M0FGOEFEN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0Q5NzFDMzE3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0Q5NzFDMzI3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7U9gDQAAAILUlEQVR42uyd21Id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');                background-size: 19pt 7pt;                background-repeat: no-repeat;                background-position: center center;            }            #promo-wrapper {                width: 100%;                background: #FFFFFF;                background-size: 100% auto;                background-position: center bottom;                background-repeat: no-repeat;                position: relative;                z-index: 1;                margin: 42pt 0pt 0pt 0pt;            }            #promo-wrapper p {                margin: 0 16pt;                line-height: 18pt;            }            h1 {                font-size: 16pt;                text-align: center;                padding-top: 8pt;                line-height: 24pt;                padding-bottom: 8pt;                font-weight: 900;                margin: 0;                border-bottom: 1pt solid #eff2f4;            }            h2 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 28pt 0;                font-weight: bold;                line-height: 20pt;            }            h3 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 24pt 0;                font-weight: bold;                line-height: 20pt;            }            ul {                margin: 20pt 16pt 0 16pt;                padding: 0;            }            li {                padding-bottom: 20pt;            }            #overlay {                padding-top: 0;                margin: 0 16pt;                z-index: 10;                line-height: 18pt;            }            .disclaimerHeader {                font-weight: bold;            }            .section_style {                padding-bottom: 16pt;            }        </style>    </head>    <body>        <div id=\"swipe-to-dismiss\">            <a href=\"adbinapp://cancel\"></a>        </div>        <div id=\"promo-wrapper\">            <h1>Learn More</h1>            <h2>Maximize Your Disney Experience with Disney MaxPass</h2>            <p>Once you're in a Disneyland Resort park, purchase the Disney MaxPass feature to enjoy unlimited Disney PhotoPass downloads for the day, as well as the ability to make FASTPASS selections right from your phone with the Disneyland App.</p>            <h3>Disney PhotoPass</h3>            <p>The Disney MaxPass feature includes Disney PhotoPass downloads for a day:</p>            <div id=\"overlay\">                <ul>                    <li>Download and share Disney PhotoPass photos with family and friends.</li>                    <li>Capture moments from select attractions, select dining locations and create Magic Shots.</li>                    <li>Download from your Disney account as many times as you want, for 45 days after capture.</li>                </ul>            </div>            <p>Disney PhotoPass is subject to the <a href=\"https://disneyland.disney.go.com/photopass-terms-conditions/\" target=\"_new\">Disney PhotoPass terms and conditions.</a></p>            <h3>Disney FASTPASS</h3>            <p>The Disney MaxPass feature allows you to make Disney FASTPASS selections from your phone once you enter a Disneyland Resort Theme park, using the Disneyland app:</p>            <div id=\"overlay\">                <ul>                    <li>Select available Disney FASTPASS experiences from your phone.</li>                    <li>Get notifications when it's time for your experience&mdash;right on your phone.</li>                    <li>Once at the FASTPASS entrance, scan your ticket code from your phone.</li>                    <li>If your plans change, simply cancel your selection.</li>                </ul>            </div>            <p class=\"section_style\">Guests are strongly advised to check the day's FASTPASS availability and other park details before purchasing Disney MaxPass. FASTPASS selections for popular attractions may not be available at the time of Disney MaxPass purchase as FASTPASS selections are limited and availability is not guaranteed.</p>            <p>An experience that does not have FASTPASS availability at a physical FASTPASS service machine will not be available using the Disney MaxPass feature. FASTPASS selections for entertainment may not be available, and the FASTPASS selections available through Disney MaxPass are subject to change without notice.  Please check the day's FASTPASS availability before purchase.</p>            <h3>Disney MaxPass Details</h3>            <p class=\"section_style\">The Disney MaxPass feature is nonrefundable. No credit will be given towards any ticket upgrade for the amount of the Disney MaxPass feature purchased through the Disneyland app after park entry. If a ticket with Disney MaxPass is upgraded to a ticket without the Disney MaxPass feature, you will no longer be able to make FASTPASS selections from your phone&mdash;please plan your upgrade accordingly.</p>            <p>The Disney MaxPass feature is valid only on the day of purchase if purchased after park entry, or only on the day of theme park ticket use if purchased as part of the theme park ticket. Price, terms and entitlements are subject to change or cancellation without notice. Other restrictions may apply.</p>        </div>        <div id=\"fine-print-wrapper\">            <p></p>        </div>    </body></html>",
+        "assets": []
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [],
+      "triggers": [
+        {
+          "key": "search.results.keyword",
+          "matches": "eq",
+          "values": [
+            "adobe test"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "b9fe1b6b-fd7c-4f37-9817-db44e1c523a9",
+      "template": "fullscreen",
+      "payload": {
+        "html": "<html>    <head>        <title>Learn More</title>        <meta name = \"viewport\" content = \"width = device-width, initial-scale = 1, user-scalable = no\">        <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">        <style>            @import url(\"https://fast.fonts.com/t/1.css?apiType=css&projectid=2d53ae39-0a64-499f-84fe-a0789b61c2b0\");            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9b03718eb995dfcac1a6d3bb3f6bc8b4-avenir55roman.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/3bc6498b548bc2f3ca2d03dcf799e0ce-avenir55roman.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/ea7cf1ce738d2c3f6b54a0c45a865a46-avenir55roman.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/be01afa66e21b5499e04c7944e010343-avenir55roman.svg#avenir55roman\") format(\"svg\");                font-weight: normal;                font-style: normal;            }            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/38b17ac1aad5003e2f679c4a5437598a-avenir85heavy.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/1b137251e4ff39c8d7fcc8bc5011f048-avenir85heavy.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/8e22b9f486252570786342c5973a6c8f-avenir85heavy.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/d5535fba00e8b37a901c4b490c938b28-avenir85heavy.svg#avenir85heavy\") format(\"svg\");                font-weight: bold;                font-style: normal;            }            @font-face {                font-family:\"Avenir\";                src:url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9e853bdbd404251b55a120153688a0c6-avenir95black.eot?iefix\");                src:local('Avenir 95 Black'),local('avenir95black'),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/edf17b4d1d69c62f4afb58ba90150b3a-avenir95black.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/450d6d50c262174cf503231ca9579acd-avenir95black.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/60199acf97d8b8be6e0ef23727c3bc5d-avenir95black.svg#avenir95black\") format(\"svg\");                font-style:normal;                font-weight:900;            }            body {                margin: 0;                width: 100%;                background: #FFFFFF;                font-family: 'Avenir', Helvetica, Arial;                color: #253b56;            }            a {                color: #2693d1;                text-decoration: none;            }            #swipe-to-dismiss {                width: 100%;                background: #eff2f4;                position: fixed;                top: 0;                left: 0;                z-index: 10;                padding-top: 16pt;            }            #swipe-to-dismiss a {                width: 100%;                height: 26pt;                border: 0;                display: block;                background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABOCAYAAABlsVlbAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyNpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDIxIDc5LjE1NDkxMSwgMjAxMy8xMC8yOS0xMTo0NzoxNiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkM3M0FGOEFDN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkM3M0FGOEFEN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0Q5NzFDMzE3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0Q5NzFDMzI3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7U9gDQAAAILUlEQVR42uyd21Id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');                background-size: 19pt 7pt;                background-repeat: no-repeat;                background-position: center center;            }            #promo-wrapper {                width: 100%;                background: #FFFFFF;                background-size: 100% auto;                background-position: center bottom;                background-repeat: no-repeat;                position: relative;                z-index: 1;                margin: 42pt 0pt 0pt 0pt;            }            #promo-wrapper p {                margin: 0 16pt;                line-height: 18pt;            }            h1 {                font-size: 16pt;                text-align: center;                padding-top: 8pt;                line-height: 24pt;                padding-bottom: 8pt;                font-weight: 900;                margin: 0;                border-bottom: 1pt solid #eff2f4;            }            h2 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 28pt 0;                font-weight: bold;                line-height: 20pt;            }            h3 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 24pt 0;                font-weight: bold;                line-height: 20pt;            }            ul {                margin: 20pt 16pt 0 16pt;                padding: 0;            }            li {                padding-bottom: 20pt;            }            #overlay {                padding-top: 0;                margin: 0 16pt;                z-index: 10;                line-height: 18pt;            }            .disclaimerHeader {                font-weight: bold;            }            .section_style {                padding-bottom: 16pt;            }        </style>    </head>    <body>        <div id=\"swipe-to-dismiss\">            <a href=\"adbinapp://cancel\"></a>        </div>        <div id=\"promo-wrapper\">            <h1>Learn More</h1>            <h2>Maximize Your Disney Experience with Disney MaxPass</h2>            <p>Once you're in a Disneyland Resort park, purchase the Disney MaxPass feature to enjoy unlimited Disney PhotoPass downloads for the day, as well as the ability to make FASTPASS selections right from your phone with the Disneyland App.</p>            <h3>Disney PhotoPass</h3>            <p>The Disney MaxPass feature includes Disney PhotoPass downloads for a day:</p>            <div id=\"overlay\">                <ul>                    <li>Download and share Disney PhotoPass photos with family and friends.</li>                    <li>Capture moments from select attractions, select dining locations and create Magic Shots.</li>                    <li>Download from your Disney account as many times as you want, for 45 days after capture.</li>                </ul>            </div>            <p>Disney PhotoPass is subject to the <a href=\"https://disneyland.disney.go.com/photopass-terms-conditions/\" target=\"_new\">Disney PhotoPass terms and conditions.</a></p>            <h3>Disney FASTPASS</h3>            <p>The Disney MaxPass feature allows you to make Disney FASTPASS selections from your phone once you enter a Disneyland Resort Theme park, using the Disneyland app:</p>            <div id=\"overlay\">                <ul>                    <li>Select available Disney FASTPASS experiences from your phone.</li>                    <li>Get notifications when it's time for your experience&mdash;right on your phone.</li>                    <li>Once at the FASTPASS entrance, scan your ticket code from your phone.</li>                    <li>If your plans change, simply cancel your selection.</li>                </ul>            </div>            <p class=\"section_style\">Guests are strongly advised to check the day's FASTPASS availability and other park details before purchasing Disney MaxPass. FASTPASS selections for popular attractions may not be available at the time of Disney MaxPass purchase as FASTPASS selections are limited and availability is not guaranteed.</p>            <p>An experience that does not have FASTPASS availability at a physical FASTPASS service machine will not be available using the Disney MaxPass feature. FASTPASS selections for entertainment may not be available, and the FASTPASS selections available through Disney MaxPass are subject to change without notice.  Please check the day's FASTPASS availability before purchase.</p>            <h3>Disney MaxPass Details</h3>            <p class=\"section_style\">The Disney MaxPass feature is nonrefundable. No credit will be given towards any ticket upgrade for the amount of the Disney MaxPass feature purchased through the Disneyland app after park entry. If a ticket with Disney MaxPass is upgraded to a ticket without the Disney MaxPass feature, you will no longer be able to make FASTPASS selections from your phone&mdash;please plan your upgrade accordingly.</p>            <p>The Disney MaxPass feature is valid only on the day of purchase if purchased after park entry, or only on the day of theme park ticket use if purchased as part of the theme park ticket. Price, terms and entitlements are subject to change or cancellation without notice. Other restrictions may apply.</p>        </div>        <div id=\"fine-print-wrapper\">            <p></p>        </div>    </body></html>",
+        "assets": []
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [],
+      "triggers": [
+        {
+          "key": "search.keyword",
+          "matches": "eq",
+          "values": [
+            "adobe test"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "27293e53-52dc-42f6-aa23-d9ef1aa44292",
+      "template": "fullscreen",
+      "payload": {
+        "html": "<html>\n\t<head>\n\t\t<title>Disney Max Pass</title>\n\t\t<meta name=\"viewport\" content=\"width = device-width, initial-scale = 1, user-scalable = no\">\n\t\t<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n\t\t<style>\n\t\t\t@import url(\"https://fast.fonts.com/t/1.css?apiType=css&projectid=2d53ae39-0a64-499f-84fe-a0789b61c2b0\");\n\n\t\t\t@font-face{\n\t\t\t\tfont-family: \"Avenir\";\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9b03718eb995dfcac1a6d3bb3f6bc8b4-avenir55roman.eot?iefix\");\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/3bc6498b548bc2f3ca2d03dcf799e0ce-avenir55roman.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/ea7cf1ce738d2c3f6b54a0c45a865a46-avenir55roman.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/be01afa66e21b5499e04c7944e010343-avenir55roman.svg#avenir55roman\") format(\"svg\");\n\t\t\t\tfont-weight: normal;\n\t\t\t\tfont-style: normal;\n\t\t\t}\n\t\t\t\n\t\t\t@font-face{\n\t\t\t\tfont-family: \"Avenir\";\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/38b17ac1aad5003e2f679c4a5437598a-avenir85heavy.eot?iefix\");\n\t\t\t\tsrc: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/1b137251e4ff39c8d7fcc8bc5011f048-avenir85heavy.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/8e22b9f486252570786342c5973a6c8f-avenir85heavy.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/d5535fba00e8b37a901c4b490c938b28-avenir85heavy.svg#avenir85heavy\") format(\"svg\");\n\t\t\t\tfont-weight: bold;\n\t\t\t\tfont-style: normal;\n\t\t\t}\t\n\n\t\t\t@font-face {\n\t\t\t\tfont-family:\"Avenir\";\n\t\t\t\tsrc:url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9e853bdbd404251b55a120153688a0c6-avenir95black.eot?iefix\");\n\t\t\t\tsrc:local('Avenir 95 Black'),local('avenir95black'),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/edf17b4d1d69c62f4afb58ba90150b3a-avenir95black.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/450d6d50c262174cf503231ca9579acd-avenir95black.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/60199acf97d8b8be6e0ef23727c3bc5d-avenir95black.svg#avenir95black\") format(\"svg\");\n\t\t\t\tfont-style:normal;\n\t\t\t\tfont-weight:900;\n\t\t\t}\t\t\t\n\n\t\t\tbody {\n\t\t\t\tbackground: #FFFFFF;\n\t\t\t\tfont-family: 'Avenir', Helvetica, Arial;\n\t\t\t\tmargin: 0px;\n\t\t\t\tpadding: 0px;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\ta {\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\t\t\t\n\t\t\t#swipe-to-dismiss {\n\t\t\t\theight: 33px;\n\t\t\t\twidth: 100%;\n\t\t\t\tbackground: transparent;\n\t\t\t\tposition: fixed;\n\t\t\t\ttop: 0px;\n\t\t\t\tleft: 0px;\n\t\t\t\tz-index: 10;\n\t\t\t\tpadding-top: 20px;\n\t\t\t}\n\t\t\t\n\t\t\t#swipe-to-dismiss a {\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 33px;\n\t\t\t\tborder: 0px;\n\t\t\t\tdisplay: block;\n\t\t\t\tbackground: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABOCAYAAABlsVlbAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyNpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDIxIDc5LjE1NDkxMSwgMjAxMy8xMC8yOS0xMTo0NzoxNiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkM3M0FGOEFDN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkM3M0FGOEFEN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0Q5NzFDMzE3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0Q5NzFDMzI3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7U9gDQAAAILUlEQVR42uyd21Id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');\n\t\t\t\tbackground-size: 26px 10px;\n\t\t\t\tbackground-repeat: no-repeat;\n\t\t\t\tbackground-position: center center;\n\t\t\t}\t\t\n\t\t\t\n\t\t\tarticle {\n\t\t\t\tbackground: #FFFFFF;\n\t\t\t\tbackground-size: 100% auto;\n\t\t\t\tbackground-position: center bottom;\n\t\t\t\tbackground-repeat: no-repeat;\n\t\t\t\tmargin: 0;\n\t\t\t\tposition: relative;\n\t\t\t\ttext-align: center;\n\t\t\t\twidth: 100%;\n\t\t\t\tz-index: 1;\n\t\t\t}\n\t\t\t\n\t\t\theader {\n\t\t\t\tmargin-top: 53px;\n\t\t\t}\n\t\t\t\n\t\t\tmain {\n\t\t\t\tpadding-left: 16px;\n\t\t\t\tpadding-right: 16px;\n\t\t\t}\n\t\t\t\n\t\t\t.hero {\n\t\t\t\tbackground: #FFFFFF; \n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\timg {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\tmain {\n\t\t\t\t\n\t\t\t}\n\t\t\n\t\t\th1 {\n\t\t\t\tcolor: #253b56;\n\t\t\t\tfont-size: 20px;\n\t\t\t\tfont-weight: 900;\n\t\t\t\tline-height: 24px;\n\t\t\t\tmargin: 32px 0;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t\t\n\t\t\tsection {\n\t\t\t\tcolor: rgb(130,148,170);\n\t\t\t\tfont-size: 16px;\n\t\t\t\tline-height: 20px;\n\t\t\t\tmargin-bottom: 96px;\n\t\t\t}\n\t\t\t\n\t\t\tfooter {\n\t\t\t\tposition: fixed;\n\t\t\t\tbottom: 0;\n\t\t\t\tleft: 0;\n\t\t\t\tright: 0;\n\t\t\t\tbackground-color: white;\n\t\t\t\tpadding: 20px 16px 32px;\n\t\t\t}\n\t\t\t\n\t\t\t.button {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t\n\t\t\t.button.go {\n\t\t\t}\n\t\t\t\n\t\t\t.button a {\n\t\t\t\tbackground-color: #ECF1F4;\n\t\t\t\tcolor: #1994D7;\n\t\t\t\tdisplay: block;\n\t\t\t\tfont-size: 16px;\n\t\t\t\theight: 44px;\n\t\t\t\tline-height: 44px;\n\t\t\t\ttext-decoration: none;\n\t\t\t\tborder-radius: 2px;\n\t\t\t}\n\t\t\t\n\t\t\t.button.go a {\n\t\t\t\tbackground-color: #1994D7;\n\t\t\t\tcolor: white;\n\t\t\t\tfont-weight: bold;\n\t\t\t}\n\t\t</style>\n\t</head>\n\t<body>\n\t\t<div id=\"swipe-to-dismiss\">\n\t\t\t<a href=\"adbinapp://cancel\"></a>\n\t\t</div>\n\t\t<article>\n\t\t\t<header>\n\t\t\t\t<div class=\"hero\"><img src=\"https://secure.cdn4.wdpromedia.com/media/campaigns/MaxPass_Illustration_xxxhdpi.png\" /></div>\n\t\t\t</header>\n\t\t\t<main>\n\t\t\t\t<h1>Disney MaxPass is Now Available!</h1>\n\t\t\t\t<section>Make FASTPASS picks from your phone and download the day's PhotoPass photos.  Restart the app, then tap \"Get FASTPASS\" to find out more.</section>\n\t\t\t</main>\n\t\t\t<footer>\n\t\t\t\t<div class=\"button go\"><a href=\"adbinapp://cancel\">Continue</a></div>        \n\t\t\t</footer>\n\t\t</article>\n\t</body>\n</html>",
+        "assets": []
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 1500447600,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "nc",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "co",
+          "values": [
+            "4.7"
+          ]
+        },
+        {
+          "key": "a.HourOfDay",
+          "matches": "ge",
+          "values": [
+            6
+          ]
+        },
+        {
+          "key": "a.HourOfDay",
+          "matches": "lt",
+          "values": [
+            24
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/finder",
+            "content/dashboard",
+            "tools/signin",
+            "content/welcome"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "bbf12593-ea83-434e-9090-f96e34127bdc",
+      "template": "fullscreen",
+      "payload": {
+        "html": "<html>    <head>        <title>Learn More</title>        <meta name = \"viewport\" content = \"width = device-width, initial-scale = 1, user-scalable = no\">        <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">        <style>            @import url(\"https://fast.fonts.com/t/1.css?apiType=css&projectid=2d53ae39-0a64-499f-84fe-a0789b61c2b0\");            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9b03718eb995dfcac1a6d3bb3f6bc8b4-avenir55roman.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/3bc6498b548bc2f3ca2d03dcf799e0ce-avenir55roman.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/ea7cf1ce738d2c3f6b54a0c45a865a46-avenir55roman.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/be01afa66e21b5499e04c7944e010343-avenir55roman.svg#avenir55roman\") format(\"svg\");                font-weight: normal;                font-style: normal;            }            @font-face{                font-family: \"Avenir\";                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/38b17ac1aad5003e2f679c4a5437598a-avenir85heavy.eot?iefix\");                src: url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/1b137251e4ff39c8d7fcc8bc5011f048-avenir85heavy.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/8e22b9f486252570786342c5973a6c8f-avenir85heavy.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/d5535fba00e8b37a901c4b490c938b28-avenir85heavy.svg#avenir85heavy\") format(\"svg\");                font-weight: bold;                font-style: normal;            }            @font-face {                font-family:\"Avenir\";                src:url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/9e853bdbd404251b55a120153688a0c6-avenir95black.eot?iefix\");                src:local('Avenir 95 Black'),local('avenir95black'),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/edf17b4d1d69c62f4afb58ba90150b3a-avenir95black.woff\") format(\"woff\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/450d6d50c262174cf503231ca9579acd-avenir95black.ttf\") format(\"truetype\"),url(\"https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/font/60199acf97d8b8be6e0ef23727c3bc5d-avenir95black.svg#avenir95black\") format(\"svg\");                font-style:normal;                font-weight:900;            }            body {                margin: 0;                width: 100%;                background: #FFFFFF;                font-family: 'Avenir', Helvetica, Arial;                color: #253b56;            }            a {                color: #2693d1;                text-decoration: none;            }            #swipe-to-dismiss {                width: 100%;                background: #eff2f4;                position: fixed;                top: 0;                left: 0;                z-index: 10;                padding-top: 16pt;            }            #swipe-to-dismiss a {                width: 100%;                height: 26pt;                border: 0;                display: block;                background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABOCAYAAABlsVlbAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyNpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDIxIDc5LjE1NDkxMSwgMjAxMy8xMC8yOS0xMTo0NzoxNiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkM3M0FGOEFDN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkM3M0FGOEFEN0MyMjExRTU5QkYxQjg5RkI0NzdERkNEIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0Q5NzFDMzE3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0Q5NzFDMzI3QkY4MTFFNTlCRjFCODlGQjQ3N0RGQ0QiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7U9gDQAAAILUlEQVR42uyd21Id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');                background-size: 19pt 7pt;                background-repeat: no-repeat;                background-position: center center;            }            #promo-wrapper {                width: 100%;                background: #FFFFFF;                background-size: 100% auto;                background-position: center bottom;                background-repeat: no-repeat;                position: relative;                z-index: 1;                margin: 42pt 0pt 0pt 0pt;            }            #promo-wrapper p {                margin: 0 16pt;                line-height: 18pt;            }            h1 {                font-size: 16pt;                text-align: center;                padding-top: 8pt;                line-height: 24pt;                padding-bottom: 8pt;                font-weight: 900;                margin: 0;                border-bottom: 1pt solid #eff2f4;            }            h2 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 28pt 0;                font-weight: bold;                line-height: 20pt;            }            h3 {                font-size: 16pt;                text-align: center;                margin: 0 16pt;                padding: 24pt 0;                font-weight: bold;                line-height: 20pt;            }            ul {                margin: 20pt 16pt 0 16pt;                padding: 0;            }            li {                padding-bottom: 20pt;            }            #overlay {                padding-top: 0;                margin: 0 16pt;                z-index: 10;                line-height: 18pt;            }            .disclaimerHeader {                font-weight: bold;            }            .section_style {                padding-bottom: 16pt;            }        </style>    </head>    <body>        <div id=\"swipe-to-dismiss\">            <a href=\"adbinapp://cancel\"></a>        </div>        <div id=\"promo-wrapper\">            <h1>Learn More</h1>            <h2>Maximize Your Disney Experience with Disney MaxPass</h2>            <p>Once you're in a Disneyland Resort park, purchase the Disney MaxPass feature to enjoy unlimited Disney PhotoPass downloads for the day, as well as the ability to make FASTPASS selections right from your phone with the Disneyland App.</p>            <h3>Disney PhotoPass</h3>            <p>The Disney MaxPass feature includes Disney PhotoPass downloads for a day:</p>            <div id=\"overlay\">                <ul>                    <li>Download and share Disney PhotoPass photos with family and friends.</li>                    <li>Capture moments from select attractions, select dining locations and create Magic Shots.</li>                    <li>Download from your Disney account as many times as you want, for 45 days after capture.</li>                </ul>            </div>            <p>Disney PhotoPass is subject to the <a href=\"https://disneyland.disney.go.com/photopass-terms-conditions/\" target=\"_new\">Disney PhotoPass terms and conditions.</a></p>            <h3>Disney FASTPASS</h3>            <p>The Disney MaxPass feature allows you to make Disney FASTPASS selections from your phone once you enter a Disneyland Resort Theme park, using the Disneyland app:</p>            <div id=\"overlay\">                <ul>                    <li>Select available Disney FASTPASS experiences from your phone.</li>                    <li>Get notifications when it's time for your experience&mdash;right on your phone.</li>                    <li>Once at the FASTPASS entrance, scan your ticket code from your phone.</li>                    <li>If your plans change, simply cancel your selection.</li>                </ul>            </div>            <p class=\"section_style\">Guests are strongly advised to check the day's FASTPASS availability and other park details before purchasing Disney MaxPass. FASTPASS selections for popular attractions may not be available at the time of Disney MaxPass purchase as FASTPASS selections are limited and availability is not guaranteed.</p>            <p>An experience that does not have FASTPASS availability at a physical FASTPASS service machine will not be available using the Disney MaxPass feature. FASTPASS selections for entertainment may not be available, and the FASTPASS selections available through Disney MaxPass are subject to change without notice.  Please check the day's FASTPASS availability before purchase.</p>            <h3>Disney MaxPass Details</h3>            <p class=\"section_style\">The Disney MaxPass feature is nonrefundable. No credit will be given towards any ticket upgrade for the amount of the Disney MaxPass feature purchased through the Disneyland app after park entry. If a ticket with Disney MaxPass is upgraded to a ticket without the Disney MaxPass feature, you will no longer be able to make FASTPASS selections from your phone&mdash;please plan your upgrade accordingly.</p>            <p>The Disney MaxPass feature is valid only on the day of purchase if purchased after park entry, or only on the day of theme park ticket use if purchased as part of the theme park ticket. Price, terms and entitlements are subject to change or cancellation without notice. Other restrictions may apply.</p>        </div>        <div id=\"fine-print-wrapper\">            <p></p>        </div>    </body></html>",
+        "assets": []
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [],
+      "triggers": [
+        {
+          "key": "pev2",
+          "matches": "eq",
+          "values": [
+            "AMACTION:LearnMore"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "05ae09d8-8c3a-4f87-ac97-40d353d98bb4",
+      "template": "alert",
+      "payload": {
+        "title": "Update This App",
+        "content": "This version of the app is no longer supported. Update now to access your account and the latest features - or you can use disneyland.com",
+        "confirm": "Update Now",
+        "cancel": "Later",
+        "url": "market://details?id=com.disney.wdpro.dlr"
+      },
+      "showOffline": false,
+      "showRule": "always",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "sw",
+          "values": [
+            "Disneyland 1.0",
+            "Disneyland 1.1",
+            "Disneyland 1.2",
+            "Disneyland 1.3"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "nc",
+          "values": [
+            "4.",
+            "3.",
+            "2.",
+            "1."
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "wdpro/dlrapp/tools/signin",
+            "tools/signin"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "b6c34d1b-8098-4824-8c25-02d7ebd85c09",
+      "template": "alert",
+      "payload": {
+        "title": "Update This App",
+        "content": "This version of the app is no longer supported. Update now to access your account and the latest features - or you can use disneyland.com.",
+        "confirm": "Update Now",
+        "cancel": "Later",
+        "url": "itms-apps://itunes.apple.com/WebObjects/MZStore.woa/wa/viewContentsUserReviews?type=Purple+Software&id=1022164656"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "iOS"
+          ]
+        },
+        {
+          "key": "a.AppID",
+          "matches": "sw",
+          "values": [
+            "DLR 1.0",
+            "DLR 1.2",
+            "DLR 1.1",
+            "DLR 1.3"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "wdpro/dlrapp/tools/signin",
+            "tools/signin"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "61fd9a47-92a0-47c7-8596-c8a5bd7e6725",
+      "template": "alert",
+      "payload": {
+        "url": "https://disneyland.disney.go.com",
+        "cancel": "Later",
+        "confirm": "Use Website",
+        "content": "This version of the app is no longer supported. To access your account, download Android 5.0 or higher, then upgrade the app. Or, you can use disneyland.com",
+        "title": "Android 5.0 Required"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "nc",
+          "values": [
+            "Disneyland 1.4",
+            "Disneyland 4.2",
+            "Disneyland 4.3",
+            "Disneyland 4.4",
+            "Disneyland 4.3.1"
+          ]
+        },
+        {
+          "key": "a.OSVersion",
+          "matches": "co",
+          "values": [
+            "Android 4."
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "wdpro/dlrapp/tools/signin",
+            "tools/signin"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "4ee97c1c-5192-4486-98a4-e3f47b1fc20b",
+      "template": "alert",
+      "payload": {
+        "title": "Update Available",
+        "content": "For new features and bug fixes, we recommend updating your app to the latest version.",
+        "confirm": "Update",
+        "cancel": "Close",
+        "url": "itms-apps://itunes.apple.com/app/id1022164656"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "eq",
+          "values": [
+            "DLR 1.0 (20150723)"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/welcome"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "6c65c77f-bf30-4d57-9110-98cd8bebe23a",
+      "template": "alert",
+      "payload": {
+        "title": "Update Available",
+        "content": "For new features and bug fixes, we recommend updating your app to the latest version.",
+        "confirm": "Update",
+        "cancel": "Close",
+        "url": "itms-apps://itunes.apple.com/app/id1022164656"
+      },
+      "showOffline": false,
+      "showRule": "once",
+      "endDate": 2524730400,
+      "startDate": 0,
+      "audiences": [
+        {
+          "key": "a.AppID",
+          "matches": "eq",
+          "values": [
+            "DLR 1.0 (20150723)"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "key": "pageName",
+          "matches": "eq",
+          "values": [
+            "content/welcome"
+          ]
+        }
+      ]
+    }
+  ],
+  "remotes": {
+    "analytics.poi": "https://assets.adobedtm.com/b213090c5204bf94318f4ef0539a38b487d10368/scripts/satellite-54cadae23837630019b90400.json",
+    "messages": "https://assets.adobedtm.com/b213090c5204bf94318f4ef0539a38b487d10368/scripts/satellite-54cadae233346600b99c0200.json"
+  }
+}

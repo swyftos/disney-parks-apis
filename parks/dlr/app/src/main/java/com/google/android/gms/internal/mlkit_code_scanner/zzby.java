@@ -1,0 +1,55 @@
+package com.google.android.gms.internal.mlkit_code_scanner;
+
+import java.io.IOException;
+import kb0.c;
+import kb0.d;
+
+/* JADX INFO: loaded from: dlr-dex\classes3.dex */
+final class zzby implements d {
+    static final zzby zza = new zzby();
+    private static final c zzb;
+    private static final c zzc;
+    private static final c zzd;
+    private static final c zze;
+    private static final c zzf;
+    private static final c zzg;
+    private static final c zzh;
+
+    static {
+        c.b bVarA = c.a("durationMs");
+        zzad zzadVar = new zzad();
+        zzadVar.zza(1);
+        zzb = bVarA.b(zzadVar.zzb()).a();
+        c.b bVarA2 = c.a("handledErrors");
+        zzad zzadVar2 = new zzad();
+        zzadVar2.zza(2);
+        zzc = bVarA2.b(zzadVar2.zzb()).a();
+        c.b bVarA3 = c.a("partiallyHandledErrors");
+        zzad zzadVar3 = new zzad();
+        zzadVar3.zza(3);
+        zzd = bVarA3.b(zzadVar3.zzb()).a();
+        c.b bVarA4 = c.a("unhandledErrors");
+        zzad zzadVar4 = new zzad();
+        zzadVar4.zza(4);
+        zze = bVarA4.b(zzadVar4.zzb()).a();
+        c.b bVarA5 = c.a("modelNamespace");
+        zzad zzadVar5 = new zzad();
+        zzadVar5.zza(5);
+        zzf = bVarA5.b(zzadVar5.zzb()).a();
+        c.b bVarA6 = c.a("delegateFilter");
+        zzad zzadVar6 = new zzad();
+        zzadVar6.zza(6);
+        zzg = bVarA6.b(zzadVar6.zzb()).a();
+        c.b bVarA7 = c.a("httpResponseCode");
+        zzad zzadVar7 = new zzad();
+        zzadVar7.zza(7);
+        zzh = bVarA7.b(zzadVar7.zzb()).a();
+    }
+
+    private zzby() {
+    }
+
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+        throw null;
+    }
+}

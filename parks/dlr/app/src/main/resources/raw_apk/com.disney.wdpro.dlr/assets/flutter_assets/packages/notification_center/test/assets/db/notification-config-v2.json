@@ -1,0 +1,165 @@
+{
+  "_id": "wdw.notification-center.1_0.en_us.config",
+  "_rev": "11-8bb0ba3cf054e1e4ae04cdc382336727",
+  "channels": [
+    "wdw.notification-center.1_0.en_us"
+  ],
+  "detailScreen": {
+    "backgroundColor": "FFFFFF",
+    "defaultStyle": {
+      "background": {
+        "backgroundColor": "FFFFFF"
+      },
+      "cta": {
+        "defaultColors": {
+          "backgroundColor": "FFFFFF",
+          "borderColor": "0079BC",
+          "textColor": "0079BC"
+        },
+        "filledColors": {
+          "backgroundColor": "083C5D",
+          "borderColor": "083C5D",
+          "textColor": "FFFFFF"
+        }
+      },
+      "imagePlaceHolder": {
+        "backgroundColor": "F1F4F4",
+        "icon": {
+          "accessibility": "Images",
+          "hexCharacter": "e281",
+          "iconColor": "798E99"
+        }
+      },
+      "subtitle": {
+        "textColor": "00233C"
+      },
+      "title": {
+        "textColor": "00233C"
+      }
+    },
+    "screenTitle": {
+      "text": "Notification Details",
+      "accessibility": "Notification Details"
+    }
+  },
+  "listScreen": {
+    "backgroundColor": "FFFFFF",
+    "defaultStyle": {
+      "background": {
+        "backgroundColor": "FFFFFF"
+      },
+      "caret": {
+        "hexCharacter": "e30c",
+        "iconColor": "798E99"
+      },
+      "icon": {
+        "iconColor": "00233C"
+      },
+      "note": {
+        "textColor": "00233C"
+      },
+      "title": {
+        "textColor": "012456"
+      }
+    },
+    "emptyStateView": {
+      "backgroundColor": "F5F5F6",
+      "icon": {
+        "hexCharacter": "e27e",
+        "iconColor": "B6BFC3",
+        "accessibility": "Notification icon"
+      },
+      "subtitle": {
+        "accessibility": "We'll let you know when you have a new notification.",
+        "text": "We'll let you know when you have a new notification.",
+        "textColor": "00233C"
+      },
+      "title": {
+        "accessibility": "You're Up to Date!",
+        "text": "You're Up to Date!",
+        "textColor": "00233C"
+      }
+    },
+    "listSelectorStyle": {
+      "sizeToken": "small",
+      "styleToken": "primary"
+    },
+    "lists": [
+      {
+        "id": "all",
+        "title": {
+          "accessibility": "All Notifications",
+          "text": "All"
+        }
+      },
+      {
+        "id": "updates",
+        "title": {
+          "accessibility": "Operational Notifications",
+          "text": "Updates"
+        }
+      },
+      {
+        "id": "promotions",
+        "title": {
+          "accessibility": "Promotional Notifications",
+          "text": "Promotions"
+        }
+      }
+    ],
+    "screenTitle": {
+      "text": "Notifications",
+      "accessibility": "Notifications"
+    },
+    "swipeToDeleteButton": {
+      "backgroundColor": "FFDBD7",
+      "icon": {
+        "hexCharacter": "e32b",
+        "iconColor": "D34242"
+      },
+      "toast": {
+        "accessibility": "Notification deleted",
+        "text": "Notification deleted"
+      },
+      "title": {
+        "accessibility": "Delete",
+        "text": "Delete",
+        "textColor": "002A3F"
+      }
+    },
+    "pinnedStyle": {
+      "background": {
+        "backgroundColor": "187BB7,389BA0"
+      },
+      "caret": {
+        "iconColor": "FFFFFF"
+      },
+      "icon": {
+        "iconColor": "FFFFFF"
+      },
+      "note": {
+        "textColor": "FFFFFF"
+      },
+      "title": {
+        "textColor": "FFFFFF"
+      }
+    },
+    "unreadStyle": {
+      "background": {
+        "backgroundColor": "FFFFFF,ECF2FF"
+      },
+      "caret": {
+        "iconColor": "798E99"
+      },
+      "icon": {
+        "iconColor": "00233C"
+      },
+      "note": {
+        "textColor": "00233C"
+      },
+      "title": {
+        "textColor": "012456"
+      }
+    }
+  }
+}

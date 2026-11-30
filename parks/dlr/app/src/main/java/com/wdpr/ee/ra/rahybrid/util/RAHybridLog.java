@@ -1,0 +1,64 @@
+package com.wdpr.ee.ra.rahybrid.util;
+
+import android.content.Context;
+import com.newrelic.agent.android.instrumentation.Instrumented;
+import com.newrelic.agent.android.instrumentation.LogInstrumentation;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+@Instrumented
+public class RAHybridLog {
+    private static boolean isDebuggable = false;
+
+    private RAHybridLog() {
+        throw new AssertionError();
+    }
+
+    public static void d(String str, String str2) {
+        if (isDebuggable) {
+            LogInstrumentation.d(str, str2);
+        }
+    }
+
+    public static void e(String str, String str2) {
+        if (isDebuggable) {
+            LogInstrumentation.e(str, str2);
+        }
+    }
+
+    public static void i(String str, String str2) {
+        if (isDebuggable) {
+            longInfo(str, str2);
+        }
+    }
+
+    public static void initRAHybridLog(Context context) {
+        isDebuggable = DebuggableUtil.isAppDebuggable(context);
+    }
+
+    private static void longInfo(String str, String str2) {
+        if (str2.length() <= 4000) {
+            LogInstrumentation.i(str, str2);
+        } else {
+            LogInstrumentation.i(str, str2.substring(0, 4000));
+            longInfo(str, str2.substring(4000));
+        }
+    }
+
+    public static void v(String str, String str2) {
+        if (isDebuggable) {
+            LogInstrumentation.v(str, str2);
+        }
+    }
+
+    public static void w(String str, String str2) {
+        if (isDebuggable) {
+            LogInstrumentation.w(str, str2);
+        }
+    }
+
+    public static void e(String str, String str2, Throwable th) {
+        if (isDebuggable) {
+            LogInstrumentation.e(str, str2, th);
+        }
+    }
+}

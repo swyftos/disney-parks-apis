@@ -1,0 +1,94 @@
+package com.google.firebase;
+
+import androidx.annotation.Keep;
+import com.google.firebase.components.ComponentRegistrar;
+import gb0.d0;
+import gb0.g;
+import gb0.q;
+import java.util.List;
+import java.util.concurrent.Executor;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlinx.coroutines.l0;
+import kotlinx.coroutines.v1;
+import org.jetbrains.annotations.NotNull;
+import ya0.o0;
+
+/* JADX INFO: loaded from: dlr-dex\classes7.dex */
+@Keep
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0019\u0010\u0006\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00050\u0004H\u0016¢\u0006\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lcom/google/firebase/FirebaseCommonKtxRegistrar;", "Lcom/google/firebase/components/ComponentRegistrar;", "<init>", "()V", "", "Lgb0/c;", "getComponents", "()Ljava/util/List;", "com.google.firebase-firebase-common"}, k = 1, mv = {1, 8, o0.UNKNOWN_PREFIX_VALUE}, xi = 48)
+@SourceDebugExtension({"SMAP\nFirebase.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseCommonKtxRegistrar\n+ 2 Firebase.kt\ncom/google/firebase/FirebaseKt\n*L\n1#1,82:1\n76#2,6:83\n76#2,6:89\n76#2,6:95\n76#2,6:101\n*S KotlinDebug\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseCommonKtxRegistrar\n*L\n67#1:83,6\n68#1:89,6\n69#1:95,6\n70#1:101,6\n*E\n"})
+public final class FirebaseCommonKtxRegistrar implements ComponentRegistrar {
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0010\u001b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0006\u001a\n \u0003*\u0004\u0018\u00010\u00050\u0005\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u00002\u000e\u0010\u0004\u001a\n \u0003*\u0004\u0018\u00010\u00020\u0002H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"", "T", "Lgb0/d;", "kotlin.jvm.PlatformType", "c", "Lkotlinx/coroutines/l0;", "b", "(Lgb0/d;)Lkotlinx/coroutines/l0;"}, k = 3, mv = {1, 8, o0.UNKNOWN_PREFIX_VALUE})
+    @SourceDebugExtension({"SMAP\nFirebase.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseKt$coroutineDispatcher$1\n*L\n1#1,82:1\n*E\n"})
+    public static final class a<T> implements g {
+        public static final a<T> a = new a<>();
+
+        @Override // gb0.g
+        /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+        public final l0 a(gb0.d dVar) {
+            Object objD = dVar.d(d0.a(fb0.a.class, Executor.class));
+            Intrinsics.checkNotNullExpressionValue(objD, "c.get(Qualified.qualifie…a, Executor::class.java))");
+            return v1.b((Executor) objD);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0010\u001b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0006\u001a\n \u0003*\u0004\u0018\u00010\u00050\u0005\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u00002\u000e\u0010\u0004\u001a\n \u0003*\u0004\u0018\u00010\u00020\u0002H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"", "T", "Lgb0/d;", "kotlin.jvm.PlatformType", "c", "Lkotlinx/coroutines/l0;", "b", "(Lgb0/d;)Lkotlinx/coroutines/l0;"}, k = 3, mv = {1, 8, o0.UNKNOWN_PREFIX_VALUE})
+    @SourceDebugExtension({"SMAP\nFirebase.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseKt$coroutineDispatcher$1\n*L\n1#1,82:1\n*E\n"})
+    public static final class b<T> implements g {
+        public static final b<T> a = new b<>();
+
+        @Override // gb0.g
+        /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+        public final l0 a(gb0.d dVar) {
+            Object objD = dVar.d(d0.a(fb0.c.class, Executor.class));
+            Intrinsics.checkNotNullExpressionValue(objD, "c.get(Qualified.qualifie…a, Executor::class.java))");
+            return v1.b((Executor) objD);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0010\u001b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0006\u001a\n \u0003*\u0004\u0018\u00010\u00050\u0005\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u00002\u000e\u0010\u0004\u001a\n \u0003*\u0004\u0018\u00010\u00020\u0002H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"", "T", "Lgb0/d;", "kotlin.jvm.PlatformType", "c", "Lkotlinx/coroutines/l0;", "b", "(Lgb0/d;)Lkotlinx/coroutines/l0;"}, k = 3, mv = {1, 8, o0.UNKNOWN_PREFIX_VALUE})
+    @SourceDebugExtension({"SMAP\nFirebase.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseKt$coroutineDispatcher$1\n*L\n1#1,82:1\n*E\n"})
+    public static final class c<T> implements g {
+        public static final c<T> a = new c<>();
+
+        @Override // gb0.g
+        /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+        public final l0 a(gb0.d dVar) {
+            Object objD = dVar.d(d0.a(fb0.b.class, Executor.class));
+            Intrinsics.checkNotNullExpressionValue(objD, "c.get(Qualified.qualifie…a, Executor::class.java))");
+            return v1.b((Executor) objD);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0010\u001b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0006\u001a\n \u0003*\u0004\u0018\u00010\u00050\u0005\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u00002\u000e\u0010\u0004\u001a\n \u0003*\u0004\u0018\u00010\u00020\u0002H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"", "T", "Lgb0/d;", "kotlin.jvm.PlatformType", "c", "Lkotlinx/coroutines/l0;", "b", "(Lgb0/d;)Lkotlinx/coroutines/l0;"}, k = 3, mv = {1, 8, o0.UNKNOWN_PREFIX_VALUE})
+    @SourceDebugExtension({"SMAP\nFirebase.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Firebase.kt\ncom/google/firebase/FirebaseKt$coroutineDispatcher$1\n*L\n1#1,82:1\n*E\n"})
+    public static final class d<T> implements g {
+        public static final d<T> a = new d<>();
+
+        @Override // gb0.g
+        /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+        public final l0 a(gb0.d dVar) {
+            Object objD = dVar.d(d0.a(fb0.d.class, Executor.class));
+            Intrinsics.checkNotNullExpressionValue(objD, "c.get(Qualified.qualifie…a, Executor::class.java))");
+            return v1.b((Executor) objD);
+        }
+    }
+
+    @Override // com.google.firebase.components.ComponentRegistrar
+    @NotNull
+    public List<gb0.c<?>> getComponents() {
+        gb0.c cVarD = gb0.c.c(d0.a(fb0.a.class, l0.class)).b(q.j(d0.a(fb0.a.class, Executor.class))).e(a.a).d();
+        Intrinsics.checkNotNullExpressionValue(cVarD, "builder(Qualified.qualif…cher()\n    }\n    .build()");
+        gb0.c cVarD2 = gb0.c.c(d0.a(fb0.c.class, l0.class)).b(q.j(d0.a(fb0.c.class, Executor.class))).e(b.a).d();
+        Intrinsics.checkNotNullExpressionValue(cVarD2, "builder(Qualified.qualif…cher()\n    }\n    .build()");
+        gb0.c cVarD3 = gb0.c.c(d0.a(fb0.b.class, l0.class)).b(q.j(d0.a(fb0.b.class, Executor.class))).e(c.a).d();
+        Intrinsics.checkNotNullExpressionValue(cVarD3, "builder(Qualified.qualif…cher()\n    }\n    .build()");
+        gb0.c cVarD4 = gb0.c.c(d0.a(fb0.d.class, l0.class)).b(q.j(d0.a(fb0.d.class, Executor.class))).e(d.a).d();
+        Intrinsics.checkNotNullExpressionValue(cVarD4, "builder(Qualified.qualif…cher()\n    }\n    .build()");
+        return CollectionsKt.listOf(new gb0.c[]{cVarD, cVarD2, cVarD3, cVarD4});
+    }
+}

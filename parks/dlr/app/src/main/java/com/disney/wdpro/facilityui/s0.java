@@ -1,0 +1,8 @@
+package com.disney.wdpro.facilityui;
+
+/* JADX INFO: loaded from: dlr-dex\classes35.dex */
+public interface s0 extends dagger.android.b<com.disney.wdpro.facilityui.fragments.o> {
+
+    public interface a extends dagger.android.b.a<com.disney.wdpro.facilityui.fragments.o> {
+    }
+}

@@ -1,0 +1,490 @@
+package com.snap.camerakit.internal;
+
+import android.content.Context;
+import com.snap.camerakit.lenses.LensesComponent;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+public final class wg0 extends u26 {
+    public final yd1 A;
+    public final pm0 A0;
+    public final yd1 A1;
+    public final pm0 B;
+    public final yd1 B0;
+    public final yd1 B1;
+    public final pm0 C;
+    public final yd1 C0;
+    public final yd1 C1;
+    public final yd1 D;
+    public final yd1 D0;
+    public final yd1 D1;
+    public final yd1 E;
+    public final yd1 E0;
+    public final yd1 E1;
+    public final yd1 F;
+    public final yd1 F0;
+    public final yd1 F1;
+    public final yd1 G;
+    public final rb G0;
+    public final yd1 G1;
+    public final yd1 H;
+    public final rw H0;
+    public final yd1 H1;
+    public final o93 I;
+    public final jr4 I0;
+    public final yd1 I1;
+    public final yd1 J;
+    public final yd1 J0;
+    public final yd1 J1;
+    public final yd1 K;
+    public final k15 K0;
+    public final yd1 K1;
+    public final yd1 L;
+    public final yd1 L0;
+    public final yd1 L1;
+    public final yd1 M;
+    public final yd1 M0;
+    public final yd1 M1;
+    public final yd1 N;
+    public final z60 N0;
+    public final yd1 N1;
+    public final pm0 O;
+    public final yd1 O0;
+    public final yd1 O1;
+    public final yd1 P0;
+    public final yd1 P1;
+    public final yd1 Q;
+    public final yd1 Q0;
+    public final yd1 Q1;
+    public final yd1 R;
+    public final pm0 R0;
+    public final yd1 R1;
+    public final yd1 S;
+    public final pm0 S0;
+    public final yd1 S1;
+    public final j54 T;
+    public final yd1 T0;
+    public final yd1 T1;
+    public final yd1 U0;
+    public final pm0 U1;
+    public final yd1 V;
+    public final pm0 V0;
+    public final iu3 V1;
+    public final yd1 W;
+    public final yd1 W0;
+    public final yd1 W1;
+    public final yd1 X;
+    public final yd1 X0;
+    public final yd1 X1;
+    public final yd1 Y;
+    public final cf2 Y0;
+    public final yd1 Y1;
+    public final yd1 Z;
+    public final yd1 Z0;
+    public final yd1 Z1;
+    public final yd1 a1;
+    public final yd1 a2;
+    public final yd1 b1;
+    public final yd1 b2;
+    public final jb5 c1;
+    public final yd1 c2;
+    public final yd1 d1;
+    public final yd1 d2;
+    public final wh0 e;
+    public final yd1 e1;
+    public final yd1 e2;
+    public final AtomicReference f;
+    public final cm f1;
+    public final yd1 f2;
+    public final pm0 g;
+    public final yd1 g1;
+    public final yd1 g2;
+    public final pm0 h;
+    public final yd1 h0;
+    public final yd1 h1;
+    public final yd1 h2;
+    public final yd1 i;
+    public final yd1 i1;
+    public final yd1 i2;
+    public final yd1 j;
+    public final yd1 j1;
+    public final yd1 j2;
+    public final yd1 k;
+    public final yd1 k1;
+    public final yd1 l;
+    public final il5 l1;
+    public final fs3 m;
+    public final yd1 m0;
+    public final yd1 m1;
+    public final yd1 n;
+    public final po3 n0;
+    public final yd1 n1;
+    public final mk3 o;
+    public final po3 o0;
+    public final yd1 o1;
+    public final qz2 p;
+    public final ip2 p0;
+    public final yd1 p1;
+    public final jh4 q;
+    public final pm0 q0;
+    public final yd1 q1;
+    public final kv5 r;
+    public final yd1 r0;
+    public final yd1 r1;
+    public final z1 s;
+    public final yd1 s0;
+    public final m52 s1;
+    public final yd1 t;
+    public final yd1 t0;
+    public final yd1 t1;
+    public final g56 u;
+    public final yd1 u0;
+    public final yd1 u1;
+    public final yd1 v;
+    public final yd1 v0;
+    public final yd1 v1;
+    public final yd1 w;
+    public final yd1 w0;
+    public final yd1 w1;
+    public final yd1 x;
+    public final do2 x0;
+    public final yd1 x1;
+    public final yd1 y;
+    public final yd1 y0;
+    public final yd1 y1;
+    public final yd1 z;
+    public final yd1 z0;
+    public final yd1 z1;
+
+    public wg0(wh0 wh0Var, bd4 bd4Var, bd4 bd4Var2, bd4 bd4Var3, wj3 wj3Var, Boolean bool, cs1 cs1Var, Map map, AtomicReference atomicReference) {
+        this.e = wh0Var;
+        this.f = atomicReference;
+        pm0 pm0VarA = pm0.a(this);
+        this.g = pm0VarA;
+        pm0 pm0VarA2 = pm0.a(atomicReference);
+        this.h = pm0VarA2;
+        z02 z02Var = new z02(new yr3(pm0VarA2));
+        this.i = z02Var;
+        z02 z02Var2 = new z02(i34.a);
+        this.j = z02Var2;
+        z02 z02Var3 = new z02(new j50(pm0VarA, pm0.b(null), z02Var, z02Var2));
+        this.k = z02Var3;
+        z02 z02Var4 = new z02(new w91(z02Var3));
+        this.l = z02Var4;
+        fs3 fs3Var = new fs3(pm0VarA, z02Var4);
+        this.m = fs3Var;
+        z02 z02Var5 = new z02(new q36(z02Var3));
+        this.n = z02Var5;
+        pm0 pm0VarB = pm0.b(null);
+        mk3 mk3Var = new mk3(wh0Var);
+        this.o = mk3Var;
+        qz2 qz2Var = new qz2(wh0Var);
+        this.p = qz2Var;
+        jh4 jh4Var = new jh4(wh0Var);
+        this.q = jh4Var;
+        kv5 kv5Var = new kv5(wh0Var);
+        this.r = kv5Var;
+        z1 z1Var = new z1(wh0Var);
+        this.s = z1Var;
+        z02 z02Var6 = new z02(new d0(pm0VarB, z02Var3, mk3Var, qz2Var, jh4Var, kv5Var, z02Var2, z1Var));
+        this.t = z02Var6;
+        g56 g56Var = new g56(wh0Var);
+        this.u = g56Var;
+        this.v = new z02(new z95(fs3Var, z02Var5, z02Var6, g56Var, z02Var2, z1Var));
+        z02 z02Var7 = new z02(new j91(z02Var2));
+        this.w = z02Var7;
+        z02 z02Var8 = new z02(new bt5(mk3Var, pm0VarA2, z02Var7, jh4Var, z02Var2));
+        this.x = z02Var8;
+        z02 z02Var9 = new z02(yy0.a);
+        this.y = z02Var9;
+        z02 z02Var10 = new z02(new p91(z02Var6, z02Var9, z02Var8, z1Var, z02Var7));
+        this.z = z02Var10;
+        z02 z02Var11 = new z02(new ns3(z02Var3));
+        this.A = z02Var11;
+        pm0 pm0VarB2 = pm0.b(cs1Var);
+        this.B = pm0VarB2;
+        pm0 pm0VarB3 = pm0.b(null);
+        this.C = pm0VarB3;
+        z02 z02Var12 = new z02(new gd4(pm0VarA, z02Var10, z02Var5, z02Var11, z1Var, pm0VarB2, pm0VarB3));
+        this.D = z02Var12;
+        this.E = new z02(new c36(z02Var8, z02Var10, z02Var2, z02Var12));
+        z02 z02Var13 = new z02(new ni3(z02Var2));
+        this.F = z02Var13;
+        this.G = new z02(new vu(z02Var13, z02Var2));
+        z02 z02Var14 = new z02(lp0.a);
+        this.H = z02Var14;
+        o93 o93Var = new o93(wh0Var);
+        this.I = o93Var;
+        z02 z02Var15 = new z02(new v40(o93Var));
+        this.J = z02Var15;
+        z02 z02Var16 = new z02(new fz0(z02Var14, z02Var15));
+        this.K = z02Var16;
+        z02 z02Var17 = new z02(bj3.a);
+        this.L = z02Var17;
+        z02 z02Var18 = new z02(s95.a);
+        this.M = z02Var18;
+        z02 z02Var19 = new z02(new p34(z02Var18));
+        this.N = z02Var19;
+        pm0 pm0VarA3 = pm0.a(bd4Var2);
+        this.O = pm0VarA3;
+        z02 z02Var20 = new z02(ez4.a);
+        this.Q = z02Var20;
+        this.R = new z02(new fp4(pm0VarA3, z02Var20));
+        z02 z02Var21 = new z02(new sz4(mk3Var));
+        this.S = z02Var21;
+        j54 j54Var = new j54(wh0Var);
+        this.T = j54Var;
+        z02 z02Var22 = new z02(new oj1(j54Var));
+        this.V = z02Var22;
+        z02 z02Var23 = new z02(new bk1(z02Var19));
+        this.W = z02Var23;
+        z02 z02Var24 = new z02(new it5(z02Var23));
+        this.X = z02Var24;
+        z02 z02Var25 = new z02(new w36(pm0VarA2));
+        this.Y = z02Var25;
+        z02 z02Var26 = new z02(new wt5(mk3Var, z02Var25));
+        this.Z = z02Var26;
+        z02 z02Var27 = new z02(new ct1(mk3Var));
+        this.h0 = z02Var27;
+        z02 z02Var28 = new z02(new hg4(z02Var25));
+        this.m0 = z02Var28;
+        po3 po3Var = new po3();
+        this.n0 = po3Var;
+        po3 po3Var2 = new po3();
+        this.o0 = po3Var2;
+        ip2 ip2Var = new ip2(wh0Var);
+        this.p0 = ip2Var;
+        pm0 pm0VarB4 = pm0.b(null);
+        this.q0 = pm0VarB4;
+        z02 z02Var29 = new z02(new ze0(po3Var, po3Var2, ip2Var, g56Var, pm0VarB4, pm0VarB2));
+        this.r0 = z02Var29;
+        z02 z02Var30 = new z02(new t73(this.g, this.k, z02Var29, this.j));
+        this.s0 = z02Var30;
+        z02 z02Var31 = new z02(new ui3(z02Var30));
+        this.t0 = z02Var31;
+        z02 z02Var32 = new z02(new ld2(this.p, kv5Var, z1Var));
+        this.u0 = z02Var32;
+        z02 z02Var33 = new z02(new xo0(z1Var, z02Var10, z02Var30));
+        this.v0 = z02Var33;
+        z02 z02Var34 = new z02(new mk(this.g, z02Var33, this.h, z02Var22, g56Var, this.s, this.j, this.q));
+        this.w0 = z02Var34;
+        int i = do2.c;
+        ArrayList arrayList = new ArrayList(3);
+        List list = Collections.EMPTY_LIST;
+        boolean z = wd2.c;
+        arrayList.add(z02Var31);
+        arrayList.add(z02Var32);
+        arrayList.add(z02Var34);
+        if (!z && kw.b(arrayList)) {
+            throw new AssertionError("Codegen error?  Duplicates in the provider list");
+        }
+        if (!z && kw.b(list)) {
+            throw new AssertionError("Codegen error?  Duplicates in the provider list");
+        }
+        do2 do2Var = new do2(arrayList, list);
+        this.x0 = do2Var;
+        z02 z02Var35 = new z02(new ia(this.p, this.r, this.s));
+        this.y0 = z02Var35;
+        z02 z02Var36 = new z02(new ou(this.h, z02Var17));
+        this.z0 = z02Var36;
+        pm0 pm0VarA4 = pm0.a(map);
+        this.A0 = pm0VarA4;
+        z02 z02Var37 = new z02(new c50(this.j, z02Var35, z02Var36, this.s, pm0VarA4));
+        this.B0 = z02Var37;
+        z02 z02Var38 = new z02(new y34(this.j, z02Var17));
+        this.C0 = z02Var38;
+        z02 z02Var39 = new z02(new ga5(this.s, z02Var38, z02Var19));
+        this.D0 = z02Var39;
+        z02 z02Var40 = new z02(new a05(this.u, ip2Var));
+        this.E0 = z02Var40;
+        z02 z02Var41 = new z02(new c91(this.g, z02Var21, this.l, z02Var22, z02Var24, z02Var26, z02Var27, z02Var28, do2Var, z02Var37, z02Var39, z02Var40, this.j, ip2Var, this.q, pm0VarA4));
+        this.F0 = z02Var41;
+        rb rbVar = new rb(wh0Var);
+        this.G0 = rbVar;
+        rw rwVar = new rw(wh0Var);
+        this.H0 = rwVar;
+        jr4 jr4Var = new jr4(wh0Var);
+        this.I0 = jr4Var;
+        z02 z02Var42 = new z02(new pt5(z02Var41, z02Var21, rbVar, rwVar, jr4Var, z02Var20, z02Var22, z02Var26, z02Var27, this.s, z02Var16));
+        if (po3Var.a != null) {
+            throw new IllegalStateException();
+        }
+        po3Var.a = z02Var42;
+        z02 z02Var43 = new z02(new aq4(pm0.b(null), this.o, this.s));
+        this.J0 = z02Var43;
+        k15 k15Var = new k15(wh0Var);
+        this.K0 = k15Var;
+        z02 z02Var44 = new z02(new p32(k15Var));
+        this.L0 = z02Var44;
+        z02 z02Var45 = new z02(new yx2(z02Var44));
+        this.M0 = z02Var45;
+        z60 z60Var = new z60(wh0Var);
+        this.N0 = z60Var;
+        z02 z02Var46 = new z02(new k73(z60Var));
+        this.O0 = z02Var46;
+        z02 z02Var47 = new z02(new fk(z02Var46));
+        this.P0 = z02Var47;
+        z02 z02Var48 = new z02(new j36(z02Var43, z02Var45, z02Var47));
+        this.Q0 = z02Var48;
+        pm0 pm0VarA5 = pm0.a(bd4Var3);
+        this.R0 = pm0VarA5;
+        pm0 pm0VarA6 = pm0.a(wj3Var);
+        this.S0 = pm0VarA6;
+        z02 z02Var49 = new z02(new ep0(pm0VarA5, pm0VarA6, z02Var30, this.s));
+        this.T0 = z02Var49;
+        ArrayList arrayList2 = new ArrayList(2);
+        arrayList2.add(z02Var48);
+        arrayList2.add(z02Var49);
+        if (!z && kw.b(arrayList2)) {
+            throw new AssertionError("Codegen error?  Duplicates in the provider list");
+        }
+        if (!z && kw.b(list)) {
+            throw new AssertionError("Codegen error?  Duplicates in the provider list");
+        }
+        z02 z02Var50 = new z02(new tp4(new do2(arrayList2, list)));
+        this.U0 = z02Var50;
+        pm0 pm0VarB5 = pm0.b(null);
+        this.V0 = pm0VarB5;
+        z02 z02Var51 = new z02(new kt1(po3Var, pm0VarB5, z02Var50, z02Var30));
+        if (po3Var2.a != null) {
+            throw new IllegalStateException();
+        }
+        po3Var2.a = z02Var51;
+        z02 z02Var52 = new z02(l95.a);
+        this.W0 = z02Var52;
+        z02 z02Var53 = new z02(new mp4(z02Var52));
+        this.X0 = z02Var53;
+        cf2 cf2Var = new cf2(wh0Var);
+        this.Y0 = cf2Var;
+        z02 z02Var54 = new z02(new hj1(cf2Var));
+        this.Z0 = z02Var54;
+        this.a1 = new z02(new gi3(z02Var54));
+        this.b1 = new z02(new g05(z02Var46));
+        jb5 jb5Var = new jb5(wh0Var);
+        this.c1 = jb5Var;
+        z02 z02Var55 = new z02(new ed2(jb5Var, this.N));
+        this.d1 = z02Var55;
+        this.e1 = new z02(new rz0(z02Var55));
+        cm cmVar = new cm(wh0Var);
+        this.f1 = cmVar;
+        z02 z02Var56 = new z02(new ej5(this.R));
+        this.g1 = z02Var56;
+        z02 z02Var57 = new z02(h83.a);
+        this.h1 = z02Var57;
+        z02 z02Var58 = new z02(new go2(z02Var57));
+        this.i1 = z02Var58;
+        z02 z02Var59 = new z02(new rx2(cmVar, z02Var56, z02Var58));
+        this.j1 = z02Var59;
+        this.k1 = new z02(new k42(z02Var59));
+        il5 il5Var = new il5(wh0Var);
+        this.l1 = il5Var;
+        z02 z02Var60 = new z02(new rt1(this.q, this.h, this.j));
+        this.m1 = z02Var60;
+        z02 z02Var61 = new z02(new ln2(il5Var, this.N, z02Var60, this.s));
+        this.n1 = z02Var61;
+        this.o1 = new z02(new sd2(z02Var61));
+        this.p1 = new z02(new sn2(pm0.b(null), z02Var44));
+        this.q1 = new z02(new le0(this.s0));
+        z02 z02Var62 = new z02(n9.a);
+        this.r1 = z02Var62;
+        pm0 pm0VarA7 = pm0.a(bd4Var);
+        m52 m52Var = new m52(wh0Var);
+        this.s1 = m52Var;
+        z02 z02Var63 = new z02(new se0(pm0VarA7, m52Var, this.s));
+        this.t1 = z02Var63;
+        this.u1 = new z02(new b34(this.x, this.R, this.n, z02Var53, this.s, z02Var62, this.D, this.N, this.w, this.z, z02Var63, this.g));
+        this.v1 = new z02(new gq4(z02Var46));
+        this.w1 = new z02(new tp0(z02Var55));
+        z02 z02Var64 = new z02(new kx2(this.g, z02Var63, m52Var));
+        this.x1 = z02Var64;
+        this.y1 = new z02(new w32(z02Var63, z02Var58, new z02(new zj5(z02Var64)), this.s));
+        this.z1 = new z02(new vs1(this.q, this.N));
+        this.A1 = new z02(new h32(this.q, this.z));
+        this.B1 = new z02(new yt1(z02Var59));
+        this.C1 = new z02(new d42(z02Var61));
+        this.D1 = new z02(new nf0(this.N, this.R, this.u));
+        this.E1 = new z02(new aq0(this.N, this.p0));
+        z02 z02Var65 = new z02(new k0(this.N));
+        this.F1 = z02Var65;
+        this.G1 = new z02(new q50(z02Var65, this.u));
+        this.H1 = new z02(new yz0(this.N, this.z, this.R, z02Var65, this.p0, this.s, this.O, this.o));
+        this.I1 = new z02(new en2(this.W));
+        this.J1 = new z02(new xt(this.h, this.x, z02Var63, this.D));
+        this.K1 = new z02(new kj(this.x, this.D));
+        this.L1 = new z02(new o40(this.S0, this.s0));
+        this.M1 = new z02(new hu(this.O, this.J0, this.K));
+        z02 z02Var66 = new z02(new oy2(z02Var57));
+        this.N1 = z02Var66;
+        this.O1 = new z02(new zd2(this.g, z02Var56, z02Var66));
+        this.P1 = new z02(new cv(this.g, this.v0, this.l));
+        z02 z02Var67 = new z02(new lz4(this.W0));
+        this.Q1 = z02Var67;
+        this.R1 = new z02(new ag4(this.m, this.z, z02Var67));
+        this.S1 = new z02(new xc2(this.s, this.J0, this.N));
+        this.T1 = new z02(new r0(this.N, this.s, this.B));
+        pm0 pm0VarA8 = pm0.a(bool);
+        this.U1 = pm0VarA8;
+        iu3 iu3Var = new iu3(wh0Var);
+        this.V1 = iu3Var;
+        this.W1 = new z02(new tf4(pm0VarA8, this.N, iu3Var));
+        this.X1 = new z02(new zi1(this.q, this.N, this.j, this.s));
+        z02 z02Var68 = new z02(new zn2(z02Var61));
+        this.Y1 = z02Var68;
+        z02 z02Var69 = new z02(new uj1(this.g, this.m1, z02Var68));
+        this.Z1 = z02Var69;
+        this.a2 = new z02(new w(this.g, m52Var, this.x, z02Var63, this.h, this.w, this.q, this.j, z02Var62, z02Var69, this.s));
+        z02 z02Var70 = new z02(new a83(this.F));
+        this.b2 = z02Var70;
+        z02 z02Var71 = new z02(new hy2(this.F));
+        this.c2 = z02Var71;
+        this.d2 = new z02(new d73(this.g, this.R, this.Z0, z02Var70, z02Var71, this.s));
+        this.e2 = new z02(new f44(this.g, this.h, z02Var63));
+        z02 z02Var72 = new z02(new yj(this.h));
+        this.f2 = z02Var72;
+        this.g2 = new z02(new u9(this.o, this.g, this.t1, z02Var72));
+        this.h2 = new z02(new ct3(z02Var64));
+        z02 z02Var73 = new z02(new gf0(this.h));
+        this.i2 = z02Var73;
+        this.j2 = new z02(new ba(this.g, this.t1, this.n, this.D, z02Var73, this.s));
+    }
+
+    @Override // com.snap.camerakit.internal.u26
+    public final b56 b() {
+        return (b56) this.z.get();
+    }
+
+    @Override // com.snap.camerakit.lenses.LensesComponent
+    public final LensesComponent.Audio getAudio() {
+        return (LensesComponent.Audio) this.G.get();
+    }
+
+    @Override // com.snap.camerakit.lenses.LensesComponent
+    public final LensesComponent.Carousel getCarousel() {
+        return (LensesComponent.Carousel) this.E.get();
+    }
+
+    @Override // com.snap.camerakit.lenses.LensesComponent
+    public final LensesComponent.Prefetcher getPrefetcher() {
+        return (LensesComponent.Prefetcher) this.v.get();
+    }
+
+    public final Context n() {
+        return (Context) vi0.a(((h11) this.e).e);
+    }
+
+    public final lk q() {
+        return (lk) this.K.get();
+    }
+
+    public final ou4 u() {
+        return (ou4) vi0.a((ou4) ((h11) this.e).u.get());
+    }
+
+    public final yq5 w() {
+        return (yq5) vi0.a((yq5) ((h11) this.e).H.get());
+    }
+}

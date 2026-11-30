@@ -1,0 +1,15 @@
+package com.disney.wdpro.ma.orion.hub;
+
+import androidx.fragment.app.Fragment;
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes9.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\b\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/disney/wdpro/ma/orion/hub/OrionHubTabSource;", "", "createFragment", "Landroidx/fragment/app/Fragment;", "getType", "Lcom/disney/wdpro/ma/orion/hub/OrionHubTabType;", "orion-hub_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public interface OrionHubTabSource {
+    @NotNull
+    Fragment createFragment();
+
+    @NotNull
+    OrionHubTabType getType();
+}

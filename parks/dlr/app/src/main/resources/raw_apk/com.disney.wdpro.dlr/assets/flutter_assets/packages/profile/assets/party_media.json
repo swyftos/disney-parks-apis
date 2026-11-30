@@ -1,0 +1,109 @@
+{
+    "_id": "wdw.gluetext.1_0.en_us.party_media",
+    "channels": ["wdw.gluetext.1_0.en_us"],
+    "desktopMedia": {
+        "alreadyConnectedDesktop": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_Already_Connected_Landscape_Desktop.png",
+            "type": "image"
+        },
+        "bookedTripDesktop": {
+            "abc": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_WDW_Trip_Connect_Mobile_2-3_Castle.png",
+                "type": "image"
+            },
+            "def": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Trip_Connect_Mobile_2-3_Balloons.png",
+                "type": "image"
+            },
+            "ghi": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Trip_Connect_Mobile_2-3_Mickey_v2.png",
+                "type": "image"
+            }
+        },
+        "errorDesktop": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Link_Alert_Landscape_Desktop.png",
+            "type": "image"
+        },
+        "fnfDefaultDesktop": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_New_Invite_Portrait_Desktop.png",
+            "type": "image"
+        },
+        "fnfInviteAcceptedDesktop": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_New_Connected_Portrait_Desktop.png",
+            "type": "image"
+        },
+        "linkError": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Link_Alert_Landscape_Desktop.png",
+            "type": "image"
+        },
+        "overlappingDesktop": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_Overlap_Invite_Landscape_Desktop.png",
+            "type": "image"
+        },
+        "somethingWentWrong": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Medium_Art_Page_Failure.png",
+            "type": "image"
+        }
+    },
+    "images": {
+        "wdwLogo": {
+            "src": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-standard-assets/media/pep/live/site/img/style/navigation/383b56b59ad37a7eb6c3db089a7b4998-walt-disney-world-logo.png",
+            "type": "image"
+        }
+    },
+    "lottieFiles": {
+        "fireworks390x550": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/place/FireworksTest_390x550.json",
+            "type": "animation"
+        },
+        "fireworks390x844": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/place/FireworksTest_390x844.json",
+            "type": "animation"
+        }
+    },
+    "mobileMedia": {
+        "alreadyConnectedMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_New_Connected_1x1_Mobile.png",
+            "type": "image"
+        },
+        "bookedTripMobile": {
+            "abc": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_WDW_Trip_Invite_Mobile_4-5_Castle.png",
+                "type": "image"
+            },
+            "def": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Trip_Invite_Mobile_4-5_Balloons.png",
+                "type": "image"
+            },
+            "ghi": {
+                "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Trip_Invite_Mobile_4-5_Mickey.png",
+                "type": "image"
+            }
+        },
+        "errorMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Link_Alert_1x1_Mobile.png",
+            "type": "image"
+        },
+        "fnfDefaultMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_Overlap_Invite_1x1_Mobile.png",
+            "type": "image"
+        },
+        "fnfInviteAcceptedMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_New_Connected_1x1_Mobile.png",
+            "type": "image"
+        },
+        "linkErrorMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Link_Alert_1x1_Mobile.png",
+            "type": "image"
+        },
+        "overlappingMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Parks_Art_Profile_Overlap_Invite_1x1_Mobile.png",
+            "type": "image"
+        },
+        "somethingWentWrongMobile": {
+            "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/parks/profile/Medium_Art_Page_Failure.png",
+            "type": "image"
+        }
+    },
+    "version": "1.0"
+}

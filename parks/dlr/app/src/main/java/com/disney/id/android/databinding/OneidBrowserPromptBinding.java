@@ -1,0 +1,72 @@
+package com.disney.id.android.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import com.disney.id.android.R;
+import z9.a;
+import z9.b;
+
+/* JADX INFO: loaded from: dlr-dex\classes30.dex */
+public final class OneidBrowserPromptBinding implements a {
+    public final LinearLayout buttonPanel;
+    public final Button cancelButton;
+    public final Button okButton;
+    private final LinearLayout rootView;
+    public final Space spacer;
+    public final TextView target;
+
+    private OneidBrowserPromptBinding(LinearLayout linearLayout, LinearLayout linearLayout2, Button button, Button button2, Space space, TextView textView) {
+        this.rootView = linearLayout;
+        this.buttonPanel = linearLayout2;
+        this.cancelButton = button;
+        this.okButton = button2;
+        this.spacer = space;
+        this.target = textView;
+    }
+
+    public static OneidBrowserPromptBinding bind(View view) {
+        int i = R.id.buttonPanel;
+        LinearLayout linearLayout = (LinearLayout) b.a(view, i);
+        if (linearLayout != null) {
+            i = R.id.cancel_button;
+            Button button = (Button) b.a(view, i);
+            if (button != null) {
+                i = R.id.ok_button;
+                Button button2 = (Button) b.a(view, i);
+                if (button2 != null) {
+                    i = R.id.spacer;
+                    Space space = (Space) b.a(view, i);
+                    if (space != null) {
+                        i = R.id.target;
+                        TextView textView = (TextView) b.a(view, i);
+                        if (textView != null) {
+                            return new OneidBrowserPromptBinding((LinearLayout) view, linearLayout, button, button2, space, textView);
+                        }
+                    }
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static OneidBrowserPromptBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static OneidBrowserPromptBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.oneid_browser_prompt, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public LinearLayout getRoot() {
+        return this.rootView;
+    }
+}

@@ -1,0 +1,8 @@
+package com.wdpr.ee.wallet.ui.fragments;
+
+import com.google.gson.reflect.TypeToken;
+import java.util.Map;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+class WalletHybridFragment$2 extends TypeToken<Map<String, String>> {
+}

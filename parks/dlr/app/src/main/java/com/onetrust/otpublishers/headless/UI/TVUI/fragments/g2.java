@@ -1,0 +1,23 @@
+package com.onetrust.otpublishers.headless.UI.TVUI.fragments;
+
+import android.os.Bundle;
+import android.view.View;
+
+/* JADX INFO: loaded from: dlr-dex\classes9.dex */
+public final class g2 extends View.AccessibilityDelegate {
+    public final /* synthetic */ r1 a;
+
+    public g2(r1 r1Var) {
+        this.a = r1Var;
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (i != 16) {
+            return super.performAccessibilityAction(view, i, bundle);
+        }
+        r1 r1Var = this.a;
+        r1Var.X("G_L", r1Var.q);
+        return true;
+    }
+}

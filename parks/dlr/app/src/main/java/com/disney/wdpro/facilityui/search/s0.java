@@ -1,0 +1,52 @@
+package com.disney.wdpro.facilityui.search;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import com.disney.wdpro.facilityui.l2;
+import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import uo.SuggestedSearchCellModel;
+
+/* JADX INFO: loaded from: dlr-dex\classes35.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J/\u0010\u000e\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\u00022\u0006\u0010\t\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\f\u001a\u00020\nH\u0016¢\u0006\u0004\b\u000e\u0010\u000fJ\u0019\u0010\u0012\u001a\u00020\u00022\b\u0010\u0011\u001a\u0004\u0018\u00010\u0010H\u0016¢\u0006\u0004\b\u0012\u0010\u0013J#\u0010\u0014\u001a\u00020\r2\b\u0010\b\u001a\u0004\u0018\u00010\u00022\b\u0010\t\u001a\u0004\u0018\u00010\u0003H\u0016¢\u0006\u0004\b\u0014\u0010\u0015R\u0017\u0010\u0005\u001a\u00020\u00048\u0006¢\u0006\f\n\u0004\b\u0005\u0010\u0016\u001a\u0004\b\u0017\u0010\u0018¨\u0006\u0019"}, d2 = {"Lcom/disney/wdpro/facilityui/search/s0;", "Lcom/disney/wdpro/facilityui/search/g;", "Lcom/disney/wdpro/facilityui/search/o0;", "Luo/b;", "Lcom/disney/wdpro/facilityui/search/p0$a;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "<init>", "(Lcom/disney/wdpro/facilityui/search/p0$a;)V", "holder", "item", "", "accessibilityPosition", "accessibilityCount", "", "b", "(Lcom/disney/wdpro/facilityui/search/o0;Luo/b;II)V", "Landroid/view/ViewGroup;", "parent", "d", "(Landroid/view/ViewGroup;)Lcom/disney/wdpro/facilityui/search/o0;", "a", "(Lcom/disney/wdpro/facilityui/search/o0;Luo/b;)V", "Lcom/disney/wdpro/facilityui/search/p0$a;", "getListener", "()Lcom/disney/wdpro/facilityui/search/p0$a;", "facility-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class s0 implements g<o0, SuggestedSearchCellModel> {
+
+    @NotNull
+    private final p0.a listener;
+
+    public s0(@NotNull p0.a aVar) {
+        Intrinsics.checkNotNullParameter(aVar, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
+        this.listener = aVar;
+    }
+
+    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+    public void onBindViewHolder(@Nullable o0 holder, @Nullable SuggestedSearchCellModel item) {
+        TextView textViewF;
+        if (holder == null || (textViewF = holder.getSearchSuggestionCellText()) == null) {
+            return;
+        }
+        textViewF.setText(item != null ? item.getText() : null);
+    }
+
+    @Override // com.disney.wdpro.facilityui.search.g
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public void c(@NotNull o0 holder, @NotNull SuggestedSearchCellModel item, int accessibilityPosition, int accessibilityCount) {
+        Intrinsics.checkNotNullParameter(holder, "holder");
+        Intrinsics.checkNotNullParameter(item, "item");
+        holder.d(item, accessibilityPosition, accessibilityCount);
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: d, reason: merged with bridge method [inline-methods] */
+    public o0 onCreateViewHolder(@Nullable ViewGroup parent) {
+        Intrinsics.checkNotNull(parent);
+        View viewInflate = LayoutInflater.from(parent.getContext()).inflate(l2.suggested_search_cell, parent, false);
+        Intrinsics.checkNotNullExpressionValue(viewInflate, "inflate(...)");
+        return new o0(viewInflate, this.listener);
+    }
+}

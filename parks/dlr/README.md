@@ -1,13 +1,17 @@
-# 🇺🇸 Disneyland Resort California (`com.disney.wdpro.dlr`)
+﻿# Disneyland Resort California (DLR)
 
-- **Package ID** : `com.disney.wdpro.dlr` (Google Play: `com.disney.disneyland.android`)
-- **Version analysée** : `8.26.1` (`versionCode 82610`, `minSdkVersion 29`)
-- **Architecture** : Native Android (`35` fichiers DEX, même socle `8.26.1` que WDW)
-- **Google Play** : https://play.google.com/store/apps/details?id=com.disney.disneyland.android
-- **APKPure** : https://apkpure.com/search?q=com.disney.disneyland.android
-- **Statut** : 🔍 *Reconnaissance initiale terminée — extraction détaillée des endpoints DEX/config à faire*
+Analyse non officielle de l'APK Android `com.disney.wdpro.dlr` **8.26.1** et vérification distincte de l'API publique du calendrier Web Disneyland.
 
-## Domaines & Endpoints de Production Extraits
-- **Authentification OneID** : `https://registerdisney.go.com`, `https://cdn.registerdisney.go.com`, `https://login.disney.com`
-- **Plateforme / Wallet / Edge** : `https://wallet.wdprapps.disney.com`, `https://disney.api.edge.bamgrid.com`, `https://env2.nge.api.go.com`
-- **Calendriers & Portail** : `https://disneyland.disney.go.com/calendars/day/`, `https://disneyland.disney.go.com/calendars/park-hours/`, `https://disneyland.disney.go.com/plan/`
+- [Spécification et preuves](DLR_API_SPEC.md) : provenance APK, chemins extraits, limites et résultats HTTP datés.
+- [OpenAPI](openapi.yaml) : contrat **observé** de l'API JSON du calendrier Web.
+- [Requêtes publiques](requests/public.http) et [vérificateur](tools/verify_endpoints.py) : deux vues du calendrier, sans compte.
+
+L'APK contient des chemins de disponibilité, de restauration et de Lightning Lane. Son environnement de production a été déchiffré : il confirme plusieurs bases de services, mais le rattachement de chaque chemin, ses paramètres et son accès anonyme restent à établir. Le calendrier JSON vérifié provient du bundle du **site Web**, pas d'un appel mobile démontré.
+
+Les [classes Java décompilées pertinentes](decompiled/README.md) sont intégrées au dépôt avec leur DEX d'origine et leur portée.
+
+L'[export complet de l'APK, des DEX et des assets de tous les splits](app/README.md) se trouve sous `app/src/main/`.
+
+```powershell
+python parks/dlr/tools/verify_endpoints.py --json
+```

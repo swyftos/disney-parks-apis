@@ -1,0 +1,1035 @@
+{
+  "addNewGuestCta": {
+    "icon": {
+      "hexCharacter": "e500",
+      "accessibility": "Add",
+      "htmlCharacter": "&#58624;"
+    },
+    "label": {
+      "text": "Add New Guest"
+    },
+    "link": {
+      "url": "mdx://addnewguest"
+    }
+  },
+  "cancelInviteConfirmation": {
+    "title": {
+      "text": "Are you sure?"
+    },
+    "description": {
+      "text": "If you continue, this Guest will remain in the party, but you will manage their profile and plans."
+    },
+    "cta": {
+      "continue": {
+        "label": {
+          "text": "Yes, Continue"
+        },
+        "link": {
+          "url": "mdx://cancelinviteconfirmation"
+        }
+      },
+      "cancel": {
+        "label": {
+          "text": "Cancel"
+        },
+        "link": {
+          "url": "mdx://cancelinvite"
+        }
+      }
+    }
+  },
+  "createManagedProfile": {
+    "title": {
+      "text": "Create Managed Profile"
+    },
+    "description": {
+      "text": "This Guest will not be able to log in to the website or app to check wait times, make plans, or view booked activities."
+    },
+    "input": {
+      "FirstName": {
+        "text": "First Name"
+      },
+      "LastName": {
+        "text": "Last Name"
+      },
+      "Age": {
+        "text": "Age"
+      }
+    },
+    "cta": {
+      "label": {
+        "CreateManagedProfile": {
+          "text": "Create Managed Profile"
+        }
+      },
+      "CreateManagedProfile": {
+        "url": "mdx://createmanagedprofile"
+      }
+    }
+  },
+  "partyMemberDetails": {
+    "me": {
+      "text": "Me"
+    },
+    "age": {
+      "infant": {
+        "text": "Infant"
+      },
+      "Number": {
+        "text": "Age {{age}}"
+      },
+      "EighteenPlus": {
+        "text": "Age 18+"
+      }
+    },
+    "secondaryInfo": {
+      "CreatedTrip": {
+        "text": "Created Trip"
+      },
+      "ManagedBy": {
+        "text": "Managed by {{guestName}}"
+      },
+      "ManagedByYou": {
+        "text": "Managed by You"
+      },
+      "ManagedByMe": {
+        "text": "Managed by Me"
+      }
+    }
+  },
+  "partyMenuActions": {
+    "icon": {
+      "ResendInvite": {
+        "hexCharacter": "e321",
+        "accessibility": "Refresh/Reload",
+        "htmlCharacter": "&#58145;",
+        "name": "refresh-reload"
+      },
+      "cancel": {
+        "invite": {
+          "hexCharacter": "e25a",
+          "accessibility": "Restriction",
+          "htmlCharacter": "&#57946;",
+          "name": "restriction"
+        }
+      },
+      "RemoveFromParty": {
+        "hexCharacter": "e330",
+        "accessibility": "Decrease",
+        "htmlCharacter": "&#58160;",
+        "name": "decrease"
+      }
+    },
+    "title": {
+      "ResendInvite": {
+        "text": "Resend Invite"
+      },
+      "CancelInvite": {
+        "text": "Cancel Invite"
+      },
+      "RemoveFromParty": {
+        "text": "Remove from Party"
+      }
+    }
+  },
+  "partyRacView": {
+    "title": {
+      "text": "Who's Coming?"
+    },
+    "sectionHeader": {
+      "selected": {
+        "text": "Selected"
+      },
+      "Me": {
+        "text": "Me"
+      },
+      "YourConnection": {
+        "text": "Your Connections"
+      },
+      "otherGuest": {
+        "text": "Other Guests"
+      },
+      "familyandFriends": {
+        "text": "My Family & Friends"
+      }
+    },
+    "cta": {
+      "ConfirmGuests": {
+        "text": "Confirm Guest"
+      },
+      "Close": {
+        "hexCharacter": "e33e",
+        "accessibility": "Close (Reversed)",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      },
+      "Return": {
+        "hexCharacter": "e527",
+        "accessibility": "Back Thick",
+        "htmlCharacter": "&#58663;",
+        "name": "back-thick"
+      }
+    }
+  },
+  "guestRemoveThemselfConfirmation": {
+    "title": {
+      "text": "Are you sure?"
+    },
+    "description": {
+      "text": "You will lose access to this trip if you continue. If you wish to return, another party member will need to add you back to this party."
+    },
+    "cta": {
+      "continue": {
+        "label": {
+          "text": "Yes, Continue"
+        },
+        "link": {
+          "url": "mdx://removefromparty"
+        }
+      },
+      "cancel": {
+        "label": {
+          "text": "Cancel"
+        },
+        "link": {
+          "url": "mdx://cancelpartyremoval"
+        }
+      }
+    }
+  },
+  "partyView": {
+    "title": {
+      "text": "My Party"
+    },
+    "cta": {
+      "Edit": {
+        "text": "Edit Party"
+      },
+      "Close": {
+        "hexCharacter": "e33e",
+        "accessibility": "Close (Reversed)",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      }
+    },
+    "editPartyButton": {
+      "text": "Edit Party"
+    }
+  },
+  "partyEmptyState": {
+    "subtitle": {
+      "text": "Invite Your Pals!"
+    },
+    "description": {
+      "text": "Want to plan together? Just add everyone joining the trip to your party."
+    },
+    "dismissButton": {
+      "text": "Dismiss"
+    },
+    "editPartyButton": {
+      "text": "Edit Party"
+    },
+    "title": {
+      "text": "My Party"
+    }
+  },
+  "pendingInvite": {
+    "description": {
+      "text": "Invite pending. Link expires on {{expirationDate}}"
+    },
+    "icon": {
+      "hexCharacter": "e249",
+      "accessibility": "Time",
+      "htmlCharacter": "&#57929;",
+      "name": "time"
+    },
+    "manageInviteCta": {
+      "text": "Manage Invite"
+    },
+    "close": {
+      "hexCharacter": "e33e",
+      "accessibility": "Close (Reversed)",
+      "htmlCharacter": "&#58174;",
+      "name": "close-reversed"
+    },
+    "rightArrowCta": {
+      "hexCharacter": "e333",
+      "accessibility": "Next (Caret 2.0)",
+      "htmlCharacter": "&#58163;",
+      "name": "next-caret-2-0"
+    }
+  },
+  "removePartyMemberConfirmation": {
+    "title": {
+      "text": "Are you sure?"
+    },
+    "description": {
+      "text": "{{guestName}} will lose access to this trip if you continue. If they wish to return, a party member will need to add them back to this party."
+    },
+    "cta": {
+      "continue": {
+        "label": {
+          "text": "Yes, Continue"
+        },
+        "link": {
+          "url": "mdx://removepartymemberconfirmation"
+        }
+      },
+      "cancel": {
+        "label": {
+          "text": "Cancel"
+        },
+        "link": {
+          "url": "mdx://cancelremovepartymember"
+        }
+      }
+    }
+  },
+  "shareInviteLinkView": {
+    "title": {
+      "text": "Share Invite Link"
+    },
+    "description": {
+      "text": "The Guest (age 13+) will need to log in to their existing MyDisney account or create one."
+    },
+    "input": {
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      },
+      "Age": {
+        "text": "Age"
+      }
+    },
+    "cta": {
+      "label": {
+        "shareLink": {
+          "text": "Share Link"
+        }
+      },
+      "shareLink": {
+        "url": "mdx://sharelink"
+      },
+      "close": {
+        "hexCharacter": "e33e",
+        "accessibility": "Close (Reversed)",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      },
+      "return": {
+        "hexCharacter": "e527",
+        "accessibility": "Back Thick",
+        "htmlCharacter": "&#58663;",
+        "name": "back-thick"
+      }
+    }
+  },
+  "useQrCode": {
+    "title": {
+      "text": "Use QR Code"
+    },
+    "description": {
+      "text": "Scan the QR code of someone you know or enter the linking code associated with their MyDisney account."
+    },
+    "ctaMoreinfo": {
+      "text": "Where do I find this?"
+    },
+    "linkMoreinfo": {
+      "url": "mdx://locateqrcode"
+    },
+    "iconInformation": {
+      "hexCharacter": "e302",
+      "accessibility": "Information",
+      "htmlCharacter": "&#58114;",
+      "name": "information"
+    },
+    "scanQrCode": {
+      "text": "Scan QR Code"
+    },
+    "enterCode": {
+      "text": "Enter Code Manually"
+    },
+    "ctaClose": {
+      "hexCharacter": "e33e",
+      "accessibility": "Close (Reversed)",
+      "htmlCharacter": "&#58174;",
+      "name": "close-reversed"
+    },
+    "ctaReturn": {
+      "hexCharacter": "e300",
+      "accessibility": "Close",
+      "htmlCharacter": "&#58112;",
+      "name": "close"
+    },
+    "cameraGuidance": {
+      "text": "Center the Code Here"
+    },
+    "typeID": {
+      "text": "Type ID"
+    },
+    "idCode": {
+      "text": "Linking Code"
+    },
+    "qrCodeIcon": {
+      "hexCharacter": "e33d",
+      "accessibility": "Scan QR Code",
+      "htmlCharacter": "&#58173;",
+      "name": "scan-qr-code"
+    }
+  },
+  "loggedInGuestCard": {
+    "me": {
+      "text": "(Me)"
+    },
+    "age": {
+      "Number": {
+        "text": "Age {{age}}"
+      },
+      "EighteenPlus": {
+        "text": "Age 18+"
+      },
+      "Infant": {
+        "text": "Infant"
+      }
+    },
+    "secondaryInfo": {
+      "CreatedTrip": {
+        "text": "Created Trip"
+      }
+    },
+    "action": {
+      "Close": {
+        "accessibility": "Close (Reversed)",
+        "hexCharacter": "e33e",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      },
+      "Default": {
+        "accessibility": "Empty Checkbox",
+        "hexCharacter": "e26c",
+        "htmlCharacter": "&#57964;",
+        "name": "empty-checkbox"
+      },
+      "Edit": {
+        "accessibility": "Guest Entered Schedule Item",
+        "hexCharacter": "e10a",
+        "htmlCharacter": "&#57610;",
+        "name": "guest-entered-schedule-item"
+      },
+      "Elipse": {
+        "accessibility": "More",
+        "hexCharacter": "e313",
+        "htmlCharacter": "&#58131;",
+        "name": "more"
+      },
+      "Select": {
+        "text": "Select"
+      },
+      "Selected": {
+        "accessibility": "Selected Solid Checkbox",
+        "hexCharacter": "e26d",
+        "htmlCharacter": "&#57965;",
+        "name": "selected-solid-checkbox"
+      }
+    },
+    "avatar": {
+      "text": "{{avatar}}"
+    },
+    "name": {
+      "text": "{{guestName}}"
+    }
+  },
+  "guidGuestCard": {
+    "age": {
+      "infant": {
+        "text": "Infant"
+      },
+      "Number": {
+        "text": "Age {{age}}"
+      },
+      "EighteenPlus": {
+        "text": "Age 18+"
+      }
+    },
+    "secondaryInfo": {
+      "ManagedBy": {
+        "text": "Managed by {{guestName}}"
+      },
+      "ManagedByMe": {
+        "text": "Managed by Me"
+      }
+    },
+    "action": {
+      "Close": {
+        "accessibility": "Close (Reversed)",
+        "hexCharacter": "e33e",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      },
+      "Default": {
+        "accessibility": "Empty Checkbox",
+        "hexCharacter": "e26c",
+        "htmlCharacter": "&#57964;",
+        "name": "empty-checkbox"
+      },
+      "Edit": {
+        "accessibility": "Guest Entered Schedule Item",
+        "hexCharacter": "e10a",
+        "htmlCharacter": "&#57610;",
+        "name": "guest-entered-schedule-item"
+      },
+      "Elipse": {
+        "accessibility": "More",
+        "hexCharacter": "e313",
+        "htmlCharacter": "&#58131;",
+        "name": "more"
+      },
+      "Select": {
+        "text": "Select"
+      },
+      "Selected": {
+        "accessibility": "Selected Solid Checkbox",
+        "hexCharacter": "e26d",
+        "htmlCharacter": "&#57965;",
+        "name": "selected-solid-checkbox"
+      },
+      "elipseAccessibility": {
+        "text": "More Options for {{guestName}}"
+      }
+    },
+    "avatar": {
+      "text": "{{avatar}}"
+    },
+    "name": {
+      "text": "{{guestName}}"
+    }
+  },
+  "swidGuestCard": {
+    "age": {
+      "Number": {
+        "text": "Age {{age}}"
+      },
+      "EighteenPlus": {
+        "text": "Age 18+"
+      },
+      "Infant": {
+        "text": "Infant"
+      }
+    },
+    "action": {
+      "Close": {
+        "accessibility": "Close",
+        "hexCharacter": "e300",
+        "htmlCharacter": "&#58112;",
+        "name": "close"
+      },
+      "Default": {
+        "accessibility": "Empty Checkbox",
+        "hexCharacter": "e26c",
+        "htmlCharacter": "&#57964;",
+        "name": "empty-checkbox"
+      },
+      "Edit": {
+        "accessibility": "Guest Entered Schedule Item",
+        "hexCharacter": "e10a",
+        "htmlCharacter": "&#57610;",
+        "name": "guest-entered-schedule-item"
+      },
+      "Elipse": {
+        "accessibility": "More",
+        "hexCharacter": "e313",
+        "htmlCharacter": "&#58131;",
+        "name": "more"
+      },
+      "Select": {
+        "text": "Select"
+      },
+      "Selected": {
+        "accessibility": "Selected Solid Checkbox",
+        "hexCharacter": "e26d",
+        "htmlCharacter": "&#57965;",
+        "name": "selected-solid-checkbox"
+      }
+    },
+    "avatar": {
+      "text": "{{avatar}}"
+    },
+    "name": {
+      "text": "{{guestName}}"
+    }
+  },
+  "addNewGuestView": {
+    "title": {
+      "text": "Add New Guest"
+    },
+    "sectionHeader": {
+      "connectWithSomeone": {
+        "text": "Connect with Someone"
+      },
+      "createNewProfile": {
+        "text": "Create New Profile"
+      }
+    },
+    "description": {
+      "connectWithSomeone": {
+        "text": "For adults and teens (13+) who want to check wait times in the My Disney Experience app, make plans and view itineraries for their trip."
+      },
+      "createNewProfile": {
+        "text": "For kids under 13 or those who don't want to log in and manage their own plans. You will manage this profile."
+      }
+    },
+    "cta": {
+      "learnMore": {
+        "text": "Learn More"
+      },
+      "Return": {
+        "hexCharacter": "e527",
+        "accessibility": "Back Thick",
+        "htmlCharacter": "&#58663;",
+        "name": "back-thick"
+      }
+    },
+    "icon": {
+      "information": {
+        "hexCharacter": "e302",
+        "accessibility": "Information",
+        "htmlCharacter": "&#58114;",
+        "name": "information"
+      },
+      "Close": {
+        "hexCharacter": "e33e",
+        "accessibility": "Close (Reversed)",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      }
+    },
+    "link": {
+      "learnMore": {
+        "url": "mdx://learnmorecreatenewprofile"
+      }
+    }
+  },
+  "formFields": {
+    "placeholder": {
+      "title": {
+        "text": "Title"
+      },
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      },
+      "age": {
+        "text": "Age at Time of Travel"
+      },
+      "suffix": {
+        "text": "Suffix"
+      }
+    },
+    "dropdown": {
+      "infant": {
+        "text": "Infant"
+      }
+    }
+  },
+  "formFieldsError": {
+    "error": {
+      "oneField": {
+        "text": "Please enter a valid {{placeholder}}."
+      },
+      "bothFields": {
+        "text": "Please enter a valid {{placeholder}} and {{placeholder}}."
+      },
+      "addSuffix": {
+        "text": "Name in use. Enter a unique name or add a suffix."
+      },
+      "age": {
+        "text": "Please enter a valid Age."
+      }
+    }
+  },
+  "cta": {
+    "next": {
+      "text": "Next"
+    },
+    "shareInviteLink": {
+      "text": "Share Invite Link"
+    },
+    "search": {
+      "text": "Search"
+    },
+    "backToSearch": {
+      "text": "Back to Search"
+    },
+    "addGuest": {
+      "text": "Add Guest"
+    },
+    "yesCreate": {
+      "text": "Yes, Create"
+    },
+    "yesContinue": {
+      "text": "Yes, Continue"
+    },
+    "cancel": {
+      "text": "Cancel"
+    }
+  },
+  "matchingResultsView": {
+    "title": {
+      "text": "Matching Results"
+    },
+    "sectionHeaderNotConnected": {
+      "text": "Not Connected"
+    },
+    "sectionHeaderAlreadyConnected": {
+      "text": "Already Connected"
+    },
+    "ctaClose": {
+      "hexCharacter": "e33e",
+      "accessibility": "Close (Reversed)",
+      "htmlCharacter": "&#58174;",
+      "name": "close-reversed"
+    },
+    "ctaReturn": {
+      "hexCharacter": "e527",
+      "accessibility": "Back Thick",
+      "htmlCharacter": "&#58663;",
+      "name": "back-thick"
+    },
+    "ctaInvite": {
+      "text": "Invite"
+    },
+    "ctaBackToSearch": {
+      "text": "Back to Search"
+    }
+  },
+  "searchForGuestView": {
+    "title": {
+      "text": "Search for a Guest"
+    },
+    "description": {
+      "text": "Search for someone with a MyDisney account or find a Guest through a room reservation."
+    },
+    "input": {
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      },
+      "emailPhoneNumber": {
+        "text": "Enter Name and Email or Phone"
+      }
+    },
+    "cta": {
+      "search": {
+        "text": "Search"
+      },
+      "close": {
+        "hexCharacter": "e33e",
+        "accessibility": "Close (Reversed)",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      },
+      "return": {
+        "hexCharacter": "e527",
+        "accessibility": "Back Thick",
+        "htmlCharacter": "&#58663;",
+        "name": "back-thick"
+      }
+    }
+  },
+  "swidGuestCardTripCreator": {
+    "age": {
+      "Number": {
+        "text": "Age {{age}}"
+      },
+      "EighteenPlus": {
+        "text": "Age 18+"
+      },
+      "Infant": {
+        "text": "Infant"
+      }
+    },
+    "secondaryInfo": {
+      "CreatedTrip": {
+        "text": "Created Trip"
+      }
+    },
+    "action": {
+      "Close": {
+        "accessibility": "Close",
+        "hexCharacter": "e300",
+        "htmlCharacter": "&#58112;",
+        "name": "close"
+      },
+      "Default": {
+        "accessibility": "Empty Checkbox",
+        "hexCharacter": "e26c",
+        "htmlCharacter": "&#57964;",
+        "name": "empty-checkbox"
+      },
+      "Edit": {
+        "accessibility": "Time",
+        "hexCharacter": "e249",
+        "htmlCharacter": "&#57929;",
+        "name": "time"
+      },
+      "Elipse": {
+        "accessibility": "More",
+        "hexCharacter": "e313",
+        "htmlCharacter": "&#58131;",
+        "name": "more"
+      },
+      "Select": {
+        "text": "Select"
+      },
+      "Selected": {
+        "accessibility": "Selected Solid Checkbox",
+        "hexCharacter": "e26d",
+        "htmlCharacter": "&#57965;",
+        "name": "selected-solid-checkbox"
+      }
+    },
+    "avatar": {
+      "text": "{{avatar}}"
+    },
+    "name": {
+      "text": "{{guestName}}"
+    }
+  },
+  "partyMemberLoggedInGuest": {
+    "me": {
+      "text": "Me"
+    },
+    "age": {
+      "number": {
+        "text": "Age {{age}}"
+      },
+      "eighteenPlus": {
+        "text": "Age 18+"
+      }
+    },
+    "secondaryInfo": {
+      "createdTrip": {
+        "text": "Created Trip"
+      }
+    },
+    "moreCTA": {
+      "hexCharacter": "e313",
+      "accessibility": "More",
+      "htmlCharacter": "&#58131;",
+      "name": "more"
+    },
+    "avatar": {
+      "text": "{{avatar}}"
+    }
+  },
+  "somethingWentWrongView": {
+    "title": {
+      "text": "Something Went Wrong!"
+    },
+    "description": {
+      "text": "Or for some other reason, the page you're looking for cannot be located. Just in case please check the URL or refresh the page."
+    },
+    "refreshCta": {
+      "text": "Refresh"
+    }
+  },
+  "_id": "wdw.gluetext.1_0.en_us.party_cards",
+  "_rev": "9-e15568a3cb7fa448bbd8c75ea168d1f5",
+  "ageUp": {
+    "cta": {
+      "goBack": {
+        "text": "Go Back"
+      },
+      "update": {
+        "text": "Update"
+      }
+    },
+    "prompt": {
+      "description": {
+        "text": "It looks like the age listed for this profile might be out of date. Would you like us to update it to match what you selected?"
+      },
+      "detail": {
+        "text": "Profile Age: {{age}} | Reservation Age: {{reservationAge}}"
+      },
+      "title": {
+        "text": "Update Age"
+      }
+    }
+  },
+  "channels": [
+    "wdw.gluetext.1_0.en_us"
+  ],
+  "eaRac": {
+    "anyoneElse": {
+      "text": "Anyone Else?"
+    },
+    "cancelSelection": {
+      "text": "Cancel Selection"
+    },
+    "cancelSelectionCopy": {
+      "text": "You may select individual Guests to remove or cancel your entire booking by selecting all. Changes cannot be undone."
+    },
+    "createYourParty": {
+      "text": "Create Your Party"
+    },
+    "heightInfo": {
+      "text": "{{heightInfo}}"
+    },
+    "llppModStates": {
+      "text": "Whose Lightning Lane Premier Pass are you changing?"
+    },
+    "loadingFnfError": {
+      "text": "We're having trouble loading your Family and Friends."
+    },
+    "modifySinglePass": {
+      "text": "Modify Your Single Pass"
+    },
+    "modifyingModStates": {
+      "text": "Who are you modifying for?"
+    },
+    "newSelection": {
+      "text": "New Selections"
+    },
+    "partySelection": {
+      "text": "Party Selection"
+    },
+    "refresh": {
+      "text": "Refresh"
+    },
+    "selectAllEligible": {
+      "text": "Select All Eligible"
+    },
+    "selectNumber": {
+      "text": "Selected ({{number}})"
+    },
+    "selectWhosComing": {
+      "text": "Select Who's Coming"
+    },
+    "somethingWentWrong": {
+      "text": "Something Went Wrong!"
+    },
+    "unableToFindGuestError": {
+      "text": "We were unable to find your Guests. Please try again."
+    },
+    "yourFnfLabel": {
+      "text": "Your Family & Friends"
+    },
+    "yourTripPartyLabel": {
+      "text": "Your Trip Party ({{selectedNumber}})"
+    },
+    "yourTripPartyOthersLabel": {
+      "text": "Your Trip Party & Others ({{selectedNumber}})"
+    }
+  },
+  "lastUpdate": "2026-07-31T19:08:41.284897070Z",
+  "maxAppVersion": "8.25",
+  "minAppVersion": "8.21",
+  "ucRac": {
+    "CtaNext": {
+      "text": "Next"
+    },
+    "CtaUpdate": {
+      "text": "Update"
+    },
+    "eventTicket": {
+      "text": "{{eventTicket}}"
+    },
+    "experienceName": {
+      "text": "{{experienceName}}"
+    },
+    "guestAgeRange": [
+      {
+        "text": "Guest Age {age}"
+      },
+      {
+        "text": "Guest Age {age}+"
+      },
+      {
+        "text": "Guest Age {{Age Range}}"
+      }
+    ],
+    "hotel": {
+      "text": "{{hotel}}"
+    },
+    "roomInfo": {
+      "text": "{{roomInfo}}"
+    },
+    "ticketInfo": {
+      "text": "{{ticketInfo}}"
+    },
+    "ticketType": {
+      "text": "{{ticketType}}"
+    }
+  },
+  "ucRacTypeAheadView": {
+    "guestCard": {
+      "ageFacet": [
+        {
+          "text": "Age {{age}}"
+        },
+        {
+          "text": "Infant"
+        },
+        {
+          "text": "Age {{ageNumber}}+"
+        }
+      ],
+      "avatar": {
+        "text": "{{avatar}}"
+      },
+      "fullName": {
+        "text": "{{guestName}}"
+      },
+      "guestInfo": [
+        {
+          "text": "Managed by Me"
+        },
+        {
+          "text": "Managed by {{guestName}}"
+        }
+      ],
+      "select": {
+        "text": "Select"
+      }
+    },
+    "subsection": {
+      "ageDoesntMatch": {
+        "text": "Age Doesn't Match"
+      },
+      "alreadyAssigned": {
+        "text": "Already Assigned"
+      },
+      "connections": {
+        "text": "Your Family & Friends"
+      },
+      "guestNotOldEnough": {
+        "text": "Guest is not old enough"
+      },
+      "ineligible": {
+        "text": "Cannot Be Selected"
+      },
+      "otherConnections": {
+        "text": "Others Connections"
+      },
+      "suggested": {
+        "text": "Suggested"
+      },
+      "tripParties": {
+        "text": "Your Parties"
+      },
+      "tripParty": {
+        "text": "Your Party"
+      },
+      "unavailable": {
+        "text": "Unavailable"
+      }
+    }
+  },
+  "version": "1.0"
+}

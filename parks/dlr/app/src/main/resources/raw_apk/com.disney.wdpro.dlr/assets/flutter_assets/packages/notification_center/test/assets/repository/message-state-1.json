@@ -1,0 +1,19 @@
+{
+  "_id": "{B208072E-104F-4D22-BC94-1FF789E7A82B}.wdw.userdata.1_0.en_us.notification-1",
+  "_rev": "1-320318b16f9e02ab1adffb4e983209cb",
+  "channels": [
+    "{B208072E-104F-4D22-BC94-1FF789E7A82B}.wdw.userdata.1_0.en_us"
+  ],
+  "status": {
+    "isRead": true,
+    "isDeleted": false
+  },
+  "dashMeta": {
+    "docId": "notification-1",
+    "docType": "notification",
+    "ownerId": "{B208072E-104F-4D22-BC94-1FF789E7A82B}",
+    "brand": "dlr",
+    "locale": "en_us"
+  },
+  "type": "PUBLIC"
+}

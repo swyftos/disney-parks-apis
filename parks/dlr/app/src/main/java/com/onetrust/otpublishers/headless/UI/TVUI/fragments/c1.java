@@ -1,0 +1,199 @@
+package com.onetrust.otpublishers.headless.UI.TVUI.fragments;
+
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+
+/* JADX INFO: loaded from: dlr-dex\classes9.dex */
+public class c1 extends com.google.android.material.bottomsheet.b implements View.OnKeyListener, View.OnFocusChangeListener {
+    public TextView a;
+    public androidx.fragment.app.r b;
+    public r1 c;
+    public RecyclerView d;
+    public com.onetrust.otpublishers.headless.UI.TVUI.datautils.c e;
+    public com.onetrust.otpublishers.headless.UI.TVUI.datautils.d f;
+    public ArrayList g = new ArrayList();
+    public Button h;
+    public Button i;
+    public com.onetrust.otpublishers.headless.UI.TVUI.adapter.r j;
+    public ImageButton k;
+
+    public class a implements View.OnLayoutChangeListener {
+        public a() {
+        }
+
+        @Override // android.view.View.OnLayoutChangeListener
+        public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+            c1.this.d.removeOnLayoutChangeListener(this);
+            if (c1.this.d.getChildCount() > 0) {
+                c1.this.d.getChildAt(0).requestFocus();
+            }
+        }
+    }
+
+    public final void R(DialogInterface dialogInterface) {
+        com.google.android.material.bottomsheet.a aVar = (com.google.android.material.bottomsheet.a) dialogInterface;
+        if (com.onetrust.otpublishers.headless.UI.mobiledatautils.d.j(getActivity(), "OT_PConCreateDialog")) {
+            com.onetrust.otpublishers.headless.UI.Helper.m.u(requireActivity(), aVar);
+        }
+        aVar.setCancelable(false);
+        aVar.setCanceledOnTouchOutside(false);
+        aVar.setTitle(this.f.f.o);
+    }
+
+    public final /* synthetic */ boolean S(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
+            return false;
+        }
+        dismiss();
+        return true;
+    }
+
+    public final void onCreate(Bundle bundle) {
+        super/*androidx.fragment.app.l*/.onCreate(bundle);
+        this.b = getActivity();
+        setStyle(0, tg0.g.b);
+        this.e = com.onetrust.otpublishers.headless.UI.TVUI.datautils.c.h();
+        this.f = com.onetrust.otpublishers.headless.UI.TVUI.datautils.d.a();
+    }
+
+    public final Dialog onCreateDialog(Bundle bundle) {
+        Dialog dialogOnCreateDialog = super.onCreateDialog(bundle);
+        dialogOnCreateDialog.setOnShowListener(new DialogInterface.OnShowListener() { // from class: com.onetrust.otpublishers.headless.UI.TVUI.fragments.a1
+            @Override // android.content.DialogInterface.OnShowListener
+            public final void onShow(DialogInterface dialogInterface) {
+                this.a.R(dialogInterface);
+            }
+        });
+        dialogOnCreateDialog.setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: com.onetrust.otpublishers.headless.UI.TVUI.fragments.b1
+            @Override // android.content.DialogInterface.OnKeyListener
+            public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+                return this.a.S(dialogInterface, i, keyEvent);
+            }
+        });
+        return dialogOnCreateDialog;
+    }
+
+    public final View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+        androidx.fragment.app.r rVar = this.b;
+        int i = tg0.e.I;
+        View viewInflate = com.onetrust.otpublishers.headless.Internal.d.E(rVar) ? layoutInflater.cloneInContext(new androidx.appcompat.view.d(rVar, tg0.g.d)).inflate(i, viewGroup, false) : layoutInflater.inflate(i, viewGroup, false);
+        this.a = (TextView) viewInflate.findViewById(tg0.d.R3);
+        this.d = viewInflate.findViewById(tg0.d.P3);
+        this.i = (Button) viewInflate.findViewById(tg0.d.L3);
+        this.h = (Button) viewInflate.findViewById(tg0.d.K3);
+        this.a.requestFocus();
+        this.k = (ImageButton) viewInflate.findViewById(tg0.d.d7);
+        ((LinearLayout) viewInflate.findViewById(tg0.d.O3)).setBackgroundColor(Color.parseColor(this.e.a()));
+        this.h.setOnKeyListener(this);
+        this.i.setOnKeyListener(this);
+        this.h.setOnFocusChangeListener(this);
+        this.i.setOnFocusChangeListener(this);
+        this.k.setOnKeyListener(this);
+        this.k.setOnFocusChangeListener(this);
+        String strL = this.e.l();
+        com.onetrust.otpublishers.headless.UI.Helper.j.n(false, this.h, this.e.j.N);
+        com.onetrust.otpublishers.headless.UI.Helper.j.n(false, this.i, this.e.j.N);
+        this.a.setText(this.f.f.o);
+        this.a.setTextColor(Color.parseColor(strL));
+        com.onetrust.otpublishers.headless.UI.TVUI.datautils.c cVar = this.e;
+        com.onetrust.otpublishers.headless.UI.Helper.j.k(false, cVar.j.N, this.k, cVar.l());
+        try {
+            this.i.setText(this.f.d);
+            this.h.setText(this.f.c);
+            if (this.g == null) {
+                this.g = new ArrayList();
+            }
+            this.j = new com.onetrust.otpublishers.headless.UI.TVUI.adapter.r(this.f.e(this.b), this.e.l(), this.g, this);
+            this.d.setLayoutManager(new LinearLayoutManager(this.b));
+            this.d.setAdapter(this.j);
+            return viewInflate;
+        } catch (Exception e) {
+            com.onetrust.otpublishers.headless.Internal.Helper.c0.a(e, new StringBuilder("error while populating SDK List fields"), 6, "TVVendorListFilter");
+            return viewInflate;
+        }
+    }
+
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        if (view.getId() == tg0.d.L3) {
+            com.onetrust.otpublishers.headless.UI.Helper.j.n(z, this.i, this.e.j.N);
+        }
+        if (view.getId() == tg0.d.K3) {
+            com.onetrust.otpublishers.headless.UI.Helper.j.n(z, this.h, this.e.j.N);
+        }
+        if (view.getId() == tg0.d.d7) {
+            com.onetrust.otpublishers.headless.UI.TVUI.datautils.c cVar = this.e;
+            com.onetrust.otpublishers.headless.UI.Helper.j.k(z, cVar.j.N, this.k, cVar.l());
+        }
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (view.getId() == tg0.d.L3 && com.onetrust.otpublishers.headless.UI.Helper.j.a(i, keyEvent) == 21) {
+            this.j.d = new ArrayList();
+            this.j.notifyDataSetChanged();
+            this.g = new ArrayList();
+            com.onetrust.otpublishers.headless.accessibility.d.g(this.b, this.e.j.r);
+            return true;
+        }
+        if (view.getId() == tg0.d.K3 && com.onetrust.otpublishers.headless.UI.Helper.j.a(i, keyEvent) == 21) {
+            this.c.a0(this.g);
+            dismiss();
+            return true;
+        }
+        if (i == 4 && keyEvent.getAction() == 1) {
+            dismiss();
+            return true;
+        }
+        if (view.getId() != tg0.d.d7 || com.onetrust.otpublishers.headless.UI.Helper.j.a(i, keyEvent) != 21) {
+            return false;
+        }
+        dismiss();
+        return true;
+    }
+
+    public final void onStart() {
+        Window window;
+        super/*androidx.fragment.app.l*/.onStart();
+        if (getDialog() == null || (window = getDialog().getWindow()) == null) {
+            return;
+        }
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.gravity = 8388613;
+        attributes.width = getResources().getDimensionPixelSize(tg0.b.b);
+        attributes.height = -1;
+        window.setAttributes(attributes);
+        window.setWindowAnimations(tg0.g.a);
+        window.getDecorView().setBackgroundColor(Color.parseColor(com.onetrust.otpublishers.headless.UI.Helper.j.l(this.e.a())));
+    }
+
+    public final void onViewCreated(View view, Bundle bundle) {
+        super/*androidx.fragment.app.Fragment*/.onViewCreated(view, bundle);
+        if (com.onetrust.otpublishers.headless.accessibility.d.a(this.b) != null) {
+            androidx.core.view.r0.o0(this.a, true);
+            this.h.setAccessibilityDelegate(new d1(this));
+            this.i.setAccessibilityDelegate(new e1(this));
+            this.k.setContentDescription(this.e.r);
+            this.k.setAccessibilityDelegate(new f1(this));
+            if (com.onetrust.otpublishers.headless.accessibility.d.n(this.b)) {
+                com.onetrust.otpublishers.headless.accessibility.d.e(this.b, this.a.getText().toString() + ". " + com.onetrust.otpublishers.headless.UI.TVUI.datautils.a.g().f.u);
+            }
+        }
+        this.d.addOnLayoutChangeListener(new a());
+    }
+}

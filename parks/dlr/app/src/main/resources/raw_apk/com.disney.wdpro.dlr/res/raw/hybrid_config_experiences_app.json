@@ -1,0 +1,52 @@
+{
+  "id": "experience-app",
+  "entryPoints": [
+    {
+      "id": "woc70",
+      "startUrl": "https://{EnvironmentURLSubdomain}woc70.disney.io/?{QueryParams}",
+      "requiresSSO": true
+    },
+    {
+      "id": "woc70-local",
+      "startUrl": "https://localhost:8626/",
+      "requiresSSO": true
+    },
+    {
+      "id": "falcon",
+      "startUrl": "https://{EnvironmentURLSubdomain}disneydigital.com/falcon/?{QueryParams}",
+      "requiresSSO": true
+    },
+    {
+      "id": "falcon-local",
+      "startUrl": "https://localhost:8626/",
+      "requiresSSO": true
+    }
+  ],
+  "plugins": [
+    {
+      "id": "SSOPlugin",
+      "config": {
+        "tokenUrl": "https://(.*).api.wdprapps.disney.com/profile-service/v4/clients/(*.*)/guests/refresh-auth/{refreshToken}?generateJwt=true",
+        "loginUrlRegEx": "(^http.?://(.*)?disneyland.disney.go.com/login/(.*))",
+        "replaceReturnUrlKey": "/login/?returnUrl="
+      }
+    },
+    {
+      "id": "WebViewLoadPlugin",
+      "config": {
+        "access": [
+          "http://*",
+          "https://*"
+        ],
+        "intent": [
+          "mdx://*",
+          "wdw://*",
+          "dlr://*"
+        ]
+      }
+    },
+    {
+      "id": "WebViewLifeCyclePlugin"
+    }
+  ]
+}

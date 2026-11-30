@@ -1,0 +1,32 @@
+/*
+This schema contains the properties allowing to identify the replay of a specific user.
+These properties will be used by the Heap platform to retrieve and display the matching replay.
+*/
+
+syntax = "proto3";
+
+package io.heap.contentsquare.csbridge.proto;
+option java_package = "io.heap.contentsquare.csbridge.proto.replayproperties.v1";
+
+/*
+A list of properties identifying a replay
+*/
+message ReplayProperties {
+
+  // `schema_version` should always be field 1 even across schema versions.
+  string schema_version = 1; // DO NOT CHANGE THIS FIELD NUMBER.
+
+  // pid on CS platform
+  uint32 project_id = 2;
+
+  // uuid as explained on confluence https://contentsquare.atlassian.net/wiki/x/nYNN3?focusedCommentId=3701867299
+  string visitor_id = 3;
+
+  uint32 session_number = 4;
+
+  // screenview number in mobile SDKs
+  uint32 pageview_number = 5;
+
+  // time at which the API is called relative to the current screen view
+  uint64 relative_time_ms = 6;
+}

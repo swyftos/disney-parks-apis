@@ -1,0 +1,28 @@
+package com.snap.camerakit.internal;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+public enum u55 implements yp3 {
+    CAMERA_KIT_FLAVOR_UNKNOWN(0),
+    CAMERA_KIT_FLAVOR_DEBUG(1),
+    CAMERA_KIT_FLAVOR_RELEASE(2),
+    UNRECOGNIZED(-1);
+
+    public static final int CAMERA_KIT_FLAVOR_DEBUG_VALUE = 1;
+    public static final int CAMERA_KIT_FLAVOR_RELEASE_VALUE = 2;
+    public static final int CAMERA_KIT_FLAVOR_UNKNOWN_VALUE = 0;
+    private static final e04 internalValueMap = new e04() { // from class: com.snap.camerakit.internal.tv4
+    };
+    private final int value;
+
+    u55(int i) {
+        this.value = i;
+    }
+
+    @Override // com.snap.camerakit.internal.yp3
+    public final int a() {
+        if (this != UNRECOGNIZED) {
+            return this.value;
+        }
+        throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
+    }
+}

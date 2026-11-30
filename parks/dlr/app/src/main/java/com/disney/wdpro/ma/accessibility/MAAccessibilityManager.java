@@ -1,0 +1,10 @@
+package com.disney.wdpro.ma.accessibility;
+
+import com.google.ar.core.ImageMetadata;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: dlr-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&¨\u0006\u0004À\u0006\u0003"}, d2 = {"Lcom/disney/wdpro/ma/accessibility/MAAccessibilityManager;", "", "isScreenReaderOn", "", "ma-accessibility_release"}, k = ImageMetadata.COLOR_CORRECTION_TRANSFORM, mv = {ImageMetadata.COLOR_CORRECTION_GAINS, ImageMetadata.COLOR_CORRECTION_GAINS, ImageMetadata.COLOR_CORRECTION_MODE}, xi = 48)
+public interface MAAccessibilityManager {
+    boolean isScreenReaderOn();
+}

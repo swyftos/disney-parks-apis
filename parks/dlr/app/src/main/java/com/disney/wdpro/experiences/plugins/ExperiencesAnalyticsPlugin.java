@@ -1,0 +1,109 @@
+package com.disney.wdpro.experiences.plugins;
+
+import com.wdpr.ee.ra.rahybrid.CallbackHandler;
+import com.wdpr.ee.ra.rahybrid.model.PluginConfig;
+import com.wdpr.ee.ra.rahybrid.plugin.Plugin;
+import com.wdpr.ee.ra.rahybrid.plugin.capabilities.WebMessageReceivable;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.collections.MapsKt;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: dlr-dex\classes34.dex */
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\b\u0007\u0018\u0000 \u00172\u00020\u00012\u00020\u0002:\u0001\u0018B\u000f\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u000f\u0010\b\u001a\u00020\u0007H\u0016¢\u0006\u0004\b\b\u0010\tJ!\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\f0\u000b0\nH\u0016¢\u0006\u0004\b\r\u0010\u000eR\u0014\u0010\u0004\u001a\u00020\u00038\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0004\u0010\u000fR$\u0010\u0011\u001a\u0004\u0018\u00010\u00108\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006\u0019"}, d2 = {"Lcom/disney/wdpro/experiences/plugins/ExperiencesAnalyticsPlugin;", "Lcom/wdpr/ee/ra/rahybrid/plugin/Plugin;", "Lcom/wdpr/ee/ra/rahybrid/plugin/capabilities/WebMessageReceivable;", "Lcom/wdpr/ee/ra/rahybrid/model/PluginConfig;", "config", "<init>", "(Lcom/wdpr/ee/ra/rahybrid/model/PluginConfig;)V", "", "getId", "()Ljava/lang/String;", "", "Lcom/wdpr/ee/ra/rahybrid/CallbackHandler;", "", "getWebMessageHandlers", "()Ljava/util/Map;", "Lcom/wdpr/ee/ra/rahybrid/model/PluginConfig;", "Lcom/disney/wdpro/experiences/plugins/i;", "listener", "Lcom/disney/wdpro/experiences/plugins/i;", "b", "()Lcom/disney/wdpro/experiences/plugins/i;", "c", "(Lcom/disney/wdpro/experiences/plugins/i;)V", "Companion", "a", "experiences-android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class ExperiencesAnalyticsPlugin extends Plugin implements WebMessageReceivable {
+
+    @NotNull
+    private final PluginConfig config;
+
+    @Nullable
+    private i listener;
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    @NotNull
+    public static final Companion INSTANCE = new Companion(null);
+    public static final int $stable = 8;
+
+    @NotNull
+    private static final String CommandAnalytics = "analytics";
+
+    @NotNull
+    private static final String CommandEvent = "event";
+
+    @NotNull
+    private static final String ID = "ExperiencesAnalyticsPlugin";
+
+    /* JADX INFO: renamed from: com.disney.wdpro.experiences.plugins.ExperiencesAnalyticsPlugin$a, reason: from kotlin metadata */
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0005\u001a\u00020\u00048\u0006X\u0086D¢\u0006\f\n\u0004\b\u0005\u0010\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lcom/disney/wdpro/experiences/plugins/ExperiencesAnalyticsPlugin$a;", "", "<init>", "()V", "", "ID", "Ljava/lang/String;", "a", "()Ljava/lang/String;", "experiences-android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @NotNull
+        public final String a() {
+            return ExperiencesAnalyticsPlugin.ID;
+        }
+
+        private Companion() {
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001J#\u0010\u0007\u001a\u00020\u00062\b\u0010\u0004\u001a\u0004\u0018\u00010\u00032\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002H\u0016¢\u0006\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"com/disney/wdpro/experiences/plugins/ExperiencesAnalyticsPlugin$b", "Lcom/wdpr/ee/ra/rahybrid/CallbackHandler;", "", "", "commandName", "data", "", "onMessage", "(Ljava/lang/String;Ljava/lang/Object;)V", "experiences-android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class b extends CallbackHandler<Object> {
+        b() {
+        }
+
+        public void onMessage(String commandName, Object data) {
+            i listener = ExperiencesAnalyticsPlugin.this.getListener();
+            if (listener != null) {
+                listener.r(commandName, data);
+            }
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001J#\u0010\u0007\u001a\u00020\u00062\b\u0010\u0004\u001a\u0004\u0018\u00010\u00032\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002H\u0016¢\u0006\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"com/disney/wdpro/experiences/plugins/ExperiencesAnalyticsPlugin$c", "Lcom/wdpr/ee/ra/rahybrid/CallbackHandler;", "", "", "commandName", "data", "", "onMessage", "(Ljava/lang/String;Ljava/lang/Object;)V", "experiences-android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class c extends CallbackHandler<Object> {
+        c() {
+        }
+
+        public void onMessage(String commandName, Object data) {
+            i listener = ExperiencesAnalyticsPlugin.this.getListener();
+            if (listener != null) {
+                listener.z(commandName, data);
+            }
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ExperiencesAnalyticsPlugin(@NotNull PluginConfig pluginConfig) {
+        super(pluginConfig);
+        Intrinsics.checkNotNullParameter(pluginConfig, "config");
+        this.config = pluginConfig;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: b, reason: from getter */
+    public final i getListener() {
+        return this.listener;
+    }
+
+    public final void c(@Nullable i iVar) {
+        this.listener = iVar;
+    }
+
+    @NotNull
+    public String getId() {
+        return ID;
+    }
+
+    @NotNull
+    public Map<String, CallbackHandler<Object>> getWebMessageHandlers() {
+        return MapsKt.mutableMapOf(new Pair[]{TuplesKt.to(CommandAnalytics, new b()), TuplesKt.to(CommandEvent, new c())});
+    }
+}

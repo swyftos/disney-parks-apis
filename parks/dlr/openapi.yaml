@@ -1,0 +1,110 @@
+﻿openapi: 3.1.0
+info:
+  title: Disneyland Resort California — calendrier Web public (non officiel)
+  version: "2026-11-28"
+  summary: Contrat JSON du calendrier Web observé, distinct des chemins extraits de l'APK Android 8.26.1.
+  description: |
+    Source : bundle Web advanced-finder-spa/v8.10.0-5076 et réponses anonymes en production.
+    Les routes mobiles de disponibilité, de restauration et de Lightning Lane ne sont pas
+    incluses ici, faute de contrat réseau confirmé. Voir DLR_API_SPEC.md.
+servers:
+  - url: https://disneyland.disney.go.com
+    description: Site Web Disneyland
+paths:
+  /finder/api/v1/explorer-service/calendar/{siteId}/{destinationId}/{date}/{viewType}/:
+    get:
+      tags: [CalendrierWeb]
+      operationId: getDisneylandResortCalendar
+      summary: Horaires et événements du Disneyland Resort pour une date et une vue
+      description: |
+        Réponse du site Web. Les heures sont des libellés, sans fuseau explicite
+        dans le champ `time`. Aucun compte n'était requis lors des essais du 28 novembre 2026 UTC.
+      x-source: observed-web-bundle-and-live
+      x-last-verified: "2026-11-28T04:26:51Z"
+      parameters:
+        - name: siteId
+          in: path
+          required: true
+          schema: {type: string, enum: [dlr]}
+        - name: destinationId
+          in: path
+          required: true
+          description: Identifiant DLR exposé par le bundle Web.
+          schema: {type: string, enum: ["80008297;entityType=destination"]}
+        - name: date
+          in: path
+          required: true
+          schema: {type: string, format: date}
+        - name: viewType
+          in: path
+          required: true
+          schema: {type: string, enum: [day, five-day]}
+      responses:
+        "200":
+          description: Calendrier JSON ; contenu variable selon la date et la vue.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalendarResponse"
+        default:
+          description: Erreur HTTP ; le contrat d'erreur n'a pas été établi.
+components:
+  schemas:
+    CalendarResponse:
+      type: object
+      required: [viewType, locations]
+      properties:
+        viewType: {type: string, enum: [day, five-day]}
+        locations:
+          type: array
+          items: {$ref: "#/components/schemas/Location"}
+        labels: {type: object, additionalProperties: true}
+        links: {type: object, additionalProperties: true}
+        datePicker: {type: object, additionalProperties: true}
+        icons: {type: object, additionalProperties: true}
+        switchButton: {type: object, additionalProperties: true}
+        showFilters: {type: boolean}
+        filters: {type: object, additionalProperties: true}
+        expandClosedFacilities: {type: boolean}
+        locales: {type: object, additionalProperties: true}
+      additionalProperties: true
+    Location:
+      type: object
+      required: [id, title, schedules]
+      properties:
+        id: {type: string, example: "330339;entityType=theme-park"}
+        title: {type: string, example: Disneyland Park}
+        urlFriendlyId: {type: string}
+        schedules:
+          type: array
+          items: {$ref: "#/components/schemas/ScheduleGroup"}
+        closedFacilities:
+          type: array
+          items: {type: object, additionalProperties: true}
+        events:
+          type: array
+          items: {type: object, additionalProperties: true}
+      additionalProperties: true
+    ScheduleGroup:
+      type: object
+      required: [group, schedules]
+      properties:
+        group: {type: string, example: operating}
+        name: {type: string, example: Park Hours}
+        schedules:
+          type: object
+          description: Clés de date YYYY-MM-DD vers les horaires ou représentations programmés.
+          additionalProperties:
+            type: array
+            items: {$ref: "#/components/schemas/ScheduleEntry"}
+      additionalProperties: true
+    ScheduleEntry:
+      type: object
+      properties:
+        type: {type: string, example: Operating}
+        date: {type: string, format: date}
+        time:
+          type: string
+          description: Libellé affichable, sans fuseau horaire explicite.
+          example: "8:00 AM to 12:00 AM"
+      additionalProperties: true

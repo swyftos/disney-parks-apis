@@ -1,0 +1,10 @@
+package com.disney.wdpro.opp.dine.mvvm.home.presentation.list.mapwidget.di;
+
+import com.disney.wdpro.opp.dine.mvvm.home.domain.location.FetchHomeLocationsUseCaseImpl;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: dlr-dex\classes14.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/opp/dine/mvvm/home/presentation/list/mapwidget/di/MobileOrderHomeMapWidgetModule;", FetchHomeLocationsUseCaseImpl.EMPTY_STRING, "<init>", "()V", "opp-dine-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class MobileOrderHomeMapWidgetModule {
+    public static final int $stable = 0;
+}

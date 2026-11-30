@@ -1,0 +1,17 @@
+package com.braze.models.response;
+
+import kotlin.jvm.functions.Function1;
+import org.json.JSONArray;
+
+/* JADX INFO: loaded from: dlr-dex\classes13.dex */
+public final class k implements Function1 {
+    public final /* synthetic */ JSONArray a;
+
+    public k(JSONArray jSONArray) {
+        this.a = jSONArray;
+    }
+
+    public final Object invoke(Object obj) {
+        return Boolean.valueOf(this.a.opt(((Number) obj).intValue()) instanceof String);
+    }
+}

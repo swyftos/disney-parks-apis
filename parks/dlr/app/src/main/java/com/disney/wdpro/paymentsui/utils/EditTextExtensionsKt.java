@@ -1,0 +1,56 @@
+package com.disney.wdpro.paymentsui.utils;
+
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes21.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a\u001e\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0012\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003\u001a\u001e\u0010\u0005\u001a\u00020\u0001*\u00020\u00022\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003¨\u0006\u0006"}, d2 = {"afterTextChanged", "", "Landroid/widget/EditText;", "Lkotlin/Function1;", "", "onTextChanged", "dpay-ui_release"}, k = 2, mv = {2, 2, 0}, xi = 48)
+public final class EditTextExtensionsKt {
+    public static final void afterTextChanged(@NotNull EditText editText, @NotNull final Function1<? super String, Unit> function1) {
+        Intrinsics.checkNotNullParameter(editText, "<this>");
+        Intrinsics.checkNotNullParameter(function1, "afterTextChanged");
+        editText.addTextChangedListener(new TextWatcher() { // from class: com.disney.wdpro.paymentsui.utils.EditTextExtensionsKt.afterTextChanged.1
+            @Override // android.text.TextWatcher
+            public void afterTextChanged(Editable editable) {
+                function1.invoke(String.valueOf(editable));
+            }
+
+            @Override // android.text.TextWatcher
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                Intrinsics.checkNotNullParameter(s, "s");
+            }
+
+            @Override // android.text.TextWatcher
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                Intrinsics.checkNotNullParameter(s, "s");
+            }
+        });
+    }
+
+    public static final void onTextChanged(@NotNull EditText editText, @NotNull final Function1<? super String, Unit> function1) {
+        Intrinsics.checkNotNullParameter(editText, "<this>");
+        Intrinsics.checkNotNullParameter(function1, "onTextChanged");
+        editText.addTextChangedListener(new TextWatcher() { // from class: com.disney.wdpro.paymentsui.utils.EditTextExtensionsKt.onTextChanged.1
+            @Override // android.text.TextWatcher
+            public void afterTextChanged(Editable editable) {
+            }
+
+            @Override // android.text.TextWatcher
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                Intrinsics.checkNotNullParameter(s, "s");
+            }
+
+            @Override // android.text.TextWatcher
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                Intrinsics.checkNotNullParameter(s, "s");
+                function1.invoke(s.toString());
+            }
+        });
+    }
+}

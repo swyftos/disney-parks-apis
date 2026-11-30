@@ -1,0 +1,78 @@
+package com.disney.wdpro.hawkeye.ui.hub.manage.media.admission.adapter;
+
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.r;
+import com.disney.wdpro.ma.support.assets.view.MAAssetView;
+import com.disney.wdpro.ma.support.assets.view.factory.MAAssetTypeRendererFactory;
+import com.disney.wdpro.ma.support.core.extensions.ViewExtensionsKt;
+import com.disney.wdpro.ma.support.images.MADrawable;
+import com.disney.wdpro.ma.support.images.drawable.spec.factory.MADrawableFactoryProvider;
+import gu.l;
+import gu.n;
+import javax.inject.Inject;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes32.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0006\b\u0001\u0018\u00002\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0001\u0019B!\b\u0007\u0012\u0006\u0010\u0005\u001a\u00020\u0004\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\n\u0010\u000bJ#\u0010\u0010\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u000f\u001a\u00020\u000eH\u0016¢\u0006\u0004\b\u0010\u0010\u0011J#\u0010\u0015\u001a\u00020\u00142\n\u0010\u0012\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u000eH\u0016¢\u0006\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0005\u001a\u00020\u00048\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010\u0017R\u0014\u0010\u0007\u001a\u00020\u00068\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0007\u0010\u0018¨\u0006\u001a"}, d2 = {"Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a;", "Landroidx/recyclerview/widget/r;", "Lvw/a;", "Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a$a;", "Lcom/disney/wdpro/ma/support/assets/view/factory/MAAssetTypeRendererFactory;", "renderersFactory", "Lcom/disney/wdpro/ma/support/images/MADrawable;", "placeholderDrawable", "Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/simple/r;", "callback", "<init>", "(Lcom/disney/wdpro/ma/support/assets/view/factory/MAAssetTypeRendererFactory;Lcom/disney/wdpro/ma/support/images/MADrawable;Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/simple/r;)V", "Landroid/view/ViewGroup;", "parent", "", "viewType", "L", "(Landroid/view/ViewGroup;I)Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a$a;", "holder", "position", "", "K", "(Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a$a;I)V", "Lcom/disney/wdpro/ma/support/assets/view/factory/MAAssetTypeRendererFactory;", "Lcom/disney/wdpro/ma/support/images/MADrawable;", "a", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class a extends r<vw.a, C0060a> {
+    public static final int $stable = 8;
+
+    @NotNull
+    private final MADrawable placeholderDrawable;
+
+    @NotNull
+    private final MAAssetTypeRendererFactory renderersFactory;
+
+    /* JADX INFO: renamed from: com.disney.wdpro.hawkeye.ui.hub.manage.media.admission.adapter.a$a, reason: collision with other inner class name */
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\t\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\t\u0010\nR\u001c\u0010\r\u001a\n \f*\u0004\u0018\u00010\u000b0\u000b8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a$a;", "Landroidx/recyclerview/widget/RecyclerView$g0;", "Landroid/view/ViewGroup;", "parent", "<init>", "(Lcom/disney/wdpro/hawkeye/ui/hub/manage/media/admission/adapter/a;Landroid/view/ViewGroup;)V", "Lvw/a;", "model", "", "c", "(Lvw/a;)V", "Lcom/disney/wdpro/ma/support/assets/view/MAAssetView;", "kotlin.jvm.PlatformType", "admissionCardAssetView", "Lcom/disney/wdpro/ma/support/assets/view/MAAssetView;", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public final class C0060a extends RecyclerView.g0 {
+        private final MAAssetView admissionCardAssetView;
+        final /* synthetic */ a this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public C0060a(@NotNull a aVar, ViewGroup viewGroup) {
+            super(ViewExtensionsKt.inflate$default(viewGroup, n.hawkeye_item_admission_card, false, 2, (Object) null));
+            Intrinsics.checkNotNullParameter(viewGroup, "parent");
+            this.this$0 = aVar;
+            MAAssetView mAAssetViewFindViewById = ((RecyclerView.g0) this).itemView.findViewById(l.admissionCardAssetView);
+            this.admissionCardAssetView = mAAssetViewFindViewById;
+            mAAssetViewFindViewById.configure(new MAAssetView.MAAssetViewConfig(aVar.renderersFactory, aVar.placeholderDrawable, (MADrawableFactoryProvider) null, 4, (DefaultConstructorMarker) null));
+        }
+
+        public final void c(@NotNull vw.a model) {
+            Intrinsics.checkNotNullParameter(model, "model");
+            ((RecyclerView.g0) this).itemView.setAlpha(model instanceof vw.a.HawkeyeSimpleMediaActive ? 1.0f : 0.5f);
+            ((RecyclerView.g0) this).itemView.setContentDescription(model.getMediaTabAccessibility());
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    @Inject
+    public a(@NotNull MAAssetTypeRendererFactory mAAssetTypeRendererFactory, @NotNull MADrawable mADrawable, @NotNull com.disney.wdpro.hawkeye.ui.hub.manage.media.simple.r rVar) {
+        super(rVar);
+        Intrinsics.checkNotNullParameter(mAAssetTypeRendererFactory, "renderersFactory");
+        Intrinsics.checkNotNullParameter(mADrawable, "placeholderDrawable");
+        Intrinsics.checkNotNullParameter(rVar, "callback");
+        this.renderersFactory = mAAssetTypeRendererFactory;
+        this.placeholderDrawable = mADrawable;
+    }
+
+    /* JADX INFO: renamed from: K, reason: merged with bridge method [inline-methods] */
+    public void onBindViewHolder(@NotNull C0060a holder, int position) {
+        Intrinsics.checkNotNullParameter(holder, "holder");
+        Object item = getItem(position);
+        Intrinsics.checkNotNullExpressionValue(item, "getItem(...)");
+        holder.c((vw.a) item);
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: L, reason: merged with bridge method [inline-methods] */
+    public C0060a onCreateViewHolder(@NotNull ViewGroup parent, int viewType) {
+        Intrinsics.checkNotNullParameter(parent, "parent");
+        return new C0060a(this, parent);
+    }
+}
