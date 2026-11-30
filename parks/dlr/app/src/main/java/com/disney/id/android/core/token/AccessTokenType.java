@@ -1,0 +1,39 @@
+package com.disney.id.android.core.token;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import kotlin.Metadata;
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes30.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\b\u0080\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\n\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\t¨\u0006\u000b"}, d2 = {"Lcom/disney/id/android/core/token/AccessTokenType;", "", "value", "", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "getValue", "()Ljava/lang/String;", "ACCOUNT", "DEVICE", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public enum AccessTokenType {
+    ACCOUNT("account"),
+    DEVICE("device");
+
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
+
+    @NotNull
+    private final String value;
+
+    AccessTokenType(String str) {
+        this.value = str;
+    }
+
+    @NotNull
+    public static EnumEntries<AccessTokenType> getEntries() {
+        return $ENTRIES;
+    }
+
+    @NotNull
+    public final String getValue() {
+        return this.value;
+    }
+
+    @Override // java.lang.Enum
+    @NotNull
+    public String toString() {
+        return this.value;
+    }
+}

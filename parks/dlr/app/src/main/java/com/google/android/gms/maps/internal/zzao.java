@@ -1,0 +1,20 @@
+package com.google.android.gms.maps.internal;
+
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* JADX INFO: loaded from: dlr-dex\classes4.dex */
+public abstract class zzao extends com.google.android.gms.internal.maps.zzb implements zzap {
+    public zzao() {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback");
+    }
+
+    protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+        if (i != 1) {
+            return false;
+        }
+        zzb();
+        parcel2.writeNoException();
+        return true;
+    }
+}

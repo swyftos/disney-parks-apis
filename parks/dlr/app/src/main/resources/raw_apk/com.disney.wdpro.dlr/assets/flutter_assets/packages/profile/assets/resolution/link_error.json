@@ -1,0 +1,13 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "L1N2K3E4R5R6O7",
+  "status": "Expired",
+  "issuedDateTime": "2024-01-10T00:00:00Z",
+  "expirationDateTime": "2024-01-20T00:00:00Z",
+  "invitationContextType": "FNF",
+  "issuedBy": {
+    "firstName": "Goofy",
+    "lastName": "Goof",
+    "avatarId": "15655410"
+  }
+}

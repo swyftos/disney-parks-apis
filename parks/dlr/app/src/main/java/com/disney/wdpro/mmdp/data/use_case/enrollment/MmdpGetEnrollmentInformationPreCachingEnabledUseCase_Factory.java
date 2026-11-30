@@ -1,0 +1,33 @@
+package com.disney.wdpro.mmdp.data.use_case.enrollment;
+
+import com.disney.wdpro.httpclient.authentication.f;
+import com.disney.wdpro.mmdp.data.cache.MmdpEnrollmentFlowCompletionCache;
+import com.disney.wdpro.mmdp.data.repositories.content.configuration.MmdpConfigurationProvider;
+import tk0.e;
+import tk0.j;
+
+/* JADX INFO: loaded from: dlr-dex\classes20.dex */
+public final class MmdpGetEnrollmentInformationPreCachingEnabledUseCase_Factory implements e<MmdpGetEnrollmentInformationPreCachingEnabledUseCase> {
+    private final j<f> authenticationManagerProvider;
+    private final j<MmdpEnrollmentFlowCompletionCache> completionCacheProvider;
+    private final j<MmdpConfigurationProvider> configurationProvider;
+
+    private MmdpGetEnrollmentInformationPreCachingEnabledUseCase_Factory(j<MmdpConfigurationProvider> jVar, j<MmdpEnrollmentFlowCompletionCache> jVar2, j<f> jVar3) {
+        this.configurationProvider = jVar;
+        this.completionCacheProvider = jVar2;
+        this.authenticationManagerProvider = jVar3;
+    }
+
+    public static MmdpGetEnrollmentInformationPreCachingEnabledUseCase_Factory create(j<MmdpConfigurationProvider> jVar, j<MmdpEnrollmentFlowCompletionCache> jVar2, j<f> jVar3) {
+        return new MmdpGetEnrollmentInformationPreCachingEnabledUseCase_Factory(jVar, jVar2, jVar3);
+    }
+
+    public static MmdpGetEnrollmentInformationPreCachingEnabledUseCase newInstance(MmdpConfigurationProvider mmdpConfigurationProvider, MmdpEnrollmentFlowCompletionCache mmdpEnrollmentFlowCompletionCache, f fVar) {
+        return new MmdpGetEnrollmentInformationPreCachingEnabledUseCase(mmdpConfigurationProvider, mmdpEnrollmentFlowCompletionCache, fVar);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public MmdpGetEnrollmentInformationPreCachingEnabledUseCase m128get() {
+        return newInstance((MmdpConfigurationProvider) this.configurationProvider.get(), (MmdpEnrollmentFlowCompletionCache) this.completionCacheProvider.get(), (f) this.authenticationManagerProvider.get());
+    }
+}

@@ -1,0 +1,160 @@
+package com.google.android.material.internal;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.Gravity;
+import androidx.appcompat.widget.LinearLayoutCompat;
+
+/* JADX INFO: loaded from: dlr-dex\classes4.dex */
+public class ForegroundLinearLayout extends LinearLayoutCompat {
+    private Drawable a;
+    private final Rect b;
+    private final Rect c;
+    private int d;
+    protected boolean e;
+    boolean f;
+
+    public ForegroundLinearLayout(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public void draw(Canvas canvas) {
+        super/*android.view.View*/.draw(canvas);
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            if (this.f) {
+                this.f = false;
+                Rect rect = this.b;
+                Rect rect2 = this.c;
+                int right = getRight() - getLeft();
+                int bottom = getBottom() - getTop();
+                if (this.e) {
+                    rect.set(0, 0, right, bottom);
+                } else {
+                    rect.set(getPaddingLeft(), getPaddingTop(), right - getPaddingRight(), bottom - getPaddingBottom());
+                }
+                Gravity.apply(this.d, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), rect, rect2);
+                drawable.setBounds(rect2);
+            }
+            drawable.draw(canvas);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public void drawableHotspotChanged(float f, float f2) {
+        super/*android.view.View*/.drawableHotspotChanged(f, f2);
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    protected void drawableStateChanged() {
+        super/*android.view.View*/.drawableStateChanged();
+        Drawable drawable = this.a;
+        if (drawable == null || !drawable.isStateful()) {
+            return;
+        }
+        this.a.setState(getDrawableState());
+    }
+
+    public Drawable getForeground() {
+        return this.a;
+    }
+
+    public int getForegroundGravity() {
+        return this.d;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public void jumpDrawablesToCurrentState() {
+        super/*android.view.View*/.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.f = z | this.f;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    protected void onSizeChanged(int i, int i2, int i3, int i4) {
+        super/*android.view.View*/.onSizeChanged(i, i2, i3, i4);
+        this.f = true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public void setForeground(Drawable drawable) {
+        Drawable drawable2 = this.a;
+        if (drawable2 != drawable) {
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
+                unscheduleDrawable(this.a);
+            }
+            this.a = drawable;
+            this.f = true;
+            if (drawable != null) {
+                setWillNotDraw(false);
+                drawable.setCallback(this);
+                if (drawable.isStateful()) {
+                    drawable.setState(getDrawableState());
+                }
+                if (this.d == 119) {
+                    drawable.getPadding(new Rect());
+                }
+            } else {
+                setWillNotDraw(true);
+            }
+            requestLayout();
+            invalidate();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public void setForegroundGravity(int i) {
+        if (this.d != i) {
+            if ((8388615 & i) == 0) {
+                i |= 8388611;
+            }
+            if ((i & 112) == 0) {
+                i |= 48;
+            }
+            this.d = i;
+            if (i == 119 && this.a != null) {
+                this.a.getPadding(new Rect());
+            }
+            requestLayout();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    protected boolean verifyDrawable(Drawable drawable) {
+        return super/*android.view.View*/.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    public ForegroundLinearLayout(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        this.b = new Rect();
+        this.c = new Rect();
+        this.d = 119;
+        this.e = true;
+        this.f = false;
+        TypedArray typedArrayI = l.i(context, attributeSet, i90.m.Y2, i, 0, new int[0]);
+        this.d = typedArrayI.getInt(i90.m.a3, this.d);
+        Drawable drawable = typedArrayI.getDrawable(i90.m.Z2);
+        if (drawable != null) {
+            setForeground(drawable);
+        }
+        this.e = typedArrayI.getBoolean(i90.m.b3, true);
+        typedArrayI.recycle();
+    }
+}

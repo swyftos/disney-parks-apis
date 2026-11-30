@@ -1,0 +1,31 @@
+package com.disney.wdpro.opp.dine.ui.cart.adapter.decorator;
+
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* JADX INFO: loaded from: dlr-dex\classes15.dex */
+public class StickyFooterItemDecoration extends RecyclerView.p {
+    public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.c0 c0Var) {
+        super.getItemOffsets(rect, view, recyclerView, c0Var);
+        RecyclerView.h adapter = recyclerView.getAdapter();
+        if (recyclerView.getChildCount() <= 0 || adapter.getItemCount() <= 0 || recyclerView.getChildAdapterPosition(view) != adapter.getItemCount() - 1 || adapter.getItemViewType(recyclerView.getChildAdapterPosition(view)) != 2018) {
+            return;
+        }
+        if (view.getLayoutParams() == null) {
+            view.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        }
+        view.measure(ViewGroup.getChildMeasureSpec(View.MeasureSpec.makeMeasureSpec(recyclerView.getWidth(), 1073741824), recyclerView.getPaddingLeft() + recyclerView.getPaddingRight(), view.getLayoutParams().width), ViewGroup.getChildMeasureSpec(View.MeasureSpec.makeMeasureSpec(recyclerView.getHeight(), 0), recyclerView.getPaddingTop() + recyclerView.getPaddingBottom(), view.getLayoutParams().height));
+        View childAt = recyclerView.getChildAt(recyclerView.getChildCount() - 2);
+        if (childAt == null) {
+            return;
+        }
+        ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
+        int bottom = childAt.getBottom() + (layoutParams instanceof ViewGroup.MarginLayoutParams ? ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin : 0);
+        int height = recyclerView.getHeight() - view.getMeasuredHeight();
+        if (bottom < height) {
+            rect.top = Math.max((height - bottom) - recyclerView.computeVerticalScrollOffset(), 0);
+        }
+    }
+}

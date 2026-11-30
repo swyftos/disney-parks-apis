@@ -1,0 +1,21 @@
+package androidx.camera.core.impl;
+
+import android.content.Context;
+import android.util.Pair;
+import android.util.Size;
+import androidx.camera.core.InitializationException;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/* JADX INFO: loaded from: dlr-dex\classes.dex */
+public interface CameraDeviceSurfaceManager {
+
+    public interface Provider {
+        CameraDeviceSurfaceManager newInstance(Context context, Object obj, Set<String> set) throws InitializationException;
+    }
+
+    Pair<Map<UseCaseConfig<?>, StreamSpec>, Map<AttachedSurfaceInfo, StreamSpec>> getSuggestedStreamSpecs(int i6, String str, List<AttachedSurfaceInfo> list, Map<UseCaseConfig<?>, List<Size>> map, boolean z5, boolean z6);
+
+    SurfaceConfig transformSurfaceConfig(int i6, String str, int i7, Size size);
+}

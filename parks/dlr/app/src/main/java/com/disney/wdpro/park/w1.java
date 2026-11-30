@@ -1,0 +1,25 @@
+package com.disney.wdpro.park;
+
+/* JADX INFO: loaded from: dlr-dex\classes21.dex */
+public final class w1 implements tk0.e<com.disney.wdpro.dash.dao.s> {
+    private final tk0.j<com.disney.wdpro.dash.couchbase.w> finderDBProvider;
+    private final n1 module;
+
+    private w1(n1 n1Var, tk0.j<com.disney.wdpro.dash.couchbase.w> jVar) {
+        this.module = n1Var;
+        this.finderDBProvider = jVar;
+    }
+
+    public static w1 a(n1 n1Var, tk0.j<com.disney.wdpro.dash.couchbase.w> jVar) {
+        return new w1(n1Var, jVar);
+    }
+
+    public static com.disney.wdpro.dash.dao.s c(n1 n1Var, com.disney.wdpro.dash.couchbase.w wVar) {
+        return (com.disney.wdpro.dash.dao.s) tk0.i.e(n1Var.H(wVar));
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public com.disney.wdpro.dash.dao.s get() {
+        return c(this.module, (com.disney.wdpro.dash.couchbase.w) this.finderDBProvider.get());
+    }
+}

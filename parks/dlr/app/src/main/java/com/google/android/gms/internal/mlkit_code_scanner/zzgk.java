@@ -1,0 +1,45 @@
+package com.google.android.gms.internal.mlkit_code_scanner;
+
+import java.io.IOException;
+import kb0.c;
+import kb0.d;
+
+/* JADX INFO: loaded from: dlr-dex\classes3.dex */
+final class zzgk implements d {
+    static final zzgk zza = new zzgk();
+    private static final c zzb;
+    private static final c zzc;
+    private static final c zzd;
+    private static final c zze;
+    private static final c zzf;
+
+    static {
+        c.b bVarA = c.a("inferenceCommonLogEvent");
+        zzad zzadVar = new zzad();
+        zzadVar.zza(1);
+        zzb = bVarA.b(zzadVar.zzb()).a();
+        c.b bVarA2 = c.a("imageInfo");
+        zzad zzadVar2 = new zzad();
+        zzadVar2.zza(2);
+        zzc = bVarA2.b(zzadVar2.zzb()).a();
+        c.b bVarA3 = c.a("captionCount");
+        zzad zzadVar3 = new zzad();
+        zzadVar3.zza(4);
+        zzd = bVarA3.b(zzadVar3.zzb()).a();
+        c.b bVarA4 = c.a("highestScore");
+        zzad zzadVar4 = new zzad();
+        zzadVar4.zza(5);
+        zze = bVarA4.b(zzadVar4.zzb()).a();
+        c.b bVarA5 = c.a("imageType");
+        zzad zzadVar5 = new zzad();
+        zzadVar5.zza(6);
+        zzf = bVarA5.b(zzadVar5.zzb()).a();
+    }
+
+    private zzgk() {
+    }
+
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+        throw null;
+    }
+}

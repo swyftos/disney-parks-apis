@@ -1,0 +1,76 @@
+package com.google.crypto.tink.shaded.protobuf;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: dlr-dex\classes7.dex */
+final class o0 implements n0 {
+    o0() {
+    }
+
+    private static <K, V> int i(int i, Object obj, Object obj2) {
+        m0 m0Var = (m0) obj;
+        l0 l0Var = (l0) obj2;
+        int iA = 0;
+        if (m0Var.isEmpty()) {
+            return 0;
+        }
+        for (Map.Entry<K, V> entry : m0Var.entrySet()) {
+            iA += l0Var.a(i, entry.getKey(), entry.getValue());
+        }
+        return iA;
+    }
+
+    private static <K, V> m0<K, V> j(Object obj, Object obj2) {
+        m0<K, V> m0VarO = (m0) obj;
+        m0<K, V> m0Var = (m0) obj2;
+        if (!m0Var.isEmpty()) {
+            if (!m0VarO.k()) {
+                m0VarO = m0VarO.o();
+            }
+            m0VarO.n(m0Var);
+        }
+        return m0VarO;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public Object a(Object obj, Object obj2) {
+        return j(obj, obj2);
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public l0.a<?, ?> b(Object obj) {
+        ((l0) obj).c();
+        return null;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public Object c(Object obj) {
+        ((m0) obj).l();
+        return obj;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public int d(int i, Object obj, Object obj2) {
+        return i(i, obj, obj2);
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public Map<?, ?> e(Object obj) {
+        return (m0) obj;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public Object f(Object obj) {
+        return m0.e().o();
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public Map<?, ?> g(Object obj) {
+        return (m0) obj;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.n0
+    public boolean h(Object obj) {
+        return !((m0) obj).k();
+    }
+}

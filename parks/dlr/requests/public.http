@@ -1,0 +1,16 @@
+﻿# Requêtes publiques du calendrier Web Disneyland (aucun compte requis).
+# Source : bundle advanced-finder-spa/v8.10.0-5076, distinct de l'APK Android.
+# Remplacer @date par une date YYYY-MM-DD actuelle ; le vérificateur Python la calcule.
+# REST Client (VS Code) ou JetBrains HTTP Client.
+
+@date = 2026-11-28
+
+### Horaires et événements du jour : Disneyland Resort
+GET https://disneyland.disney.go.com/finder/api/v1/explorer-service/calendar/dlr/80008297;entityType=destination/{{date}}/day/
+Accept: application/json
+User-Agent: Mozilla/5.0
+
+### Horaires sur cinq jours : Disneyland Resort
+GET https://disneyland.disney.go.com/finder/api/v1/explorer-service/calendar/dlr/80008297;entityType=destination/{{date}}/five-day/
+Accept: application/json
+User-Agent: Mozilla/5.0

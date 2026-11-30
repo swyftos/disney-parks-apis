@@ -1,0 +1,23 @@
+package p000kotlin.sequences;
+
+import java.util.Iterator;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: Add missing generic type declarations: [R] */
+/* JADX INFO: loaded from: dlr-dex\classes32.dex */
+@Metadata(k = 3, mv = {2, 3, 0}, xi = 48)
+final /* synthetic */ class SequencesKt___SequencesKt$flatMapIndexed$2<R> extends FunctionReferenceImpl implements Function1<Sequence<? extends R>, Iterator<? extends R>> {
+    public static final SequencesKt___SequencesKt$flatMapIndexed$2 INSTANCE = new SequencesKt___SequencesKt$flatMapIndexed$2();
+
+    SequencesKt___SequencesKt$flatMapIndexed$2() {
+        super(1, Sequence.class, "iterator", "iterator()Ljava/util/Iterator;", 0);
+    }
+
+    public final Iterator<R> invoke(Sequence<? extends R> sequence) {
+        Intrinsics.checkNotNullParameter(sequence, "p0");
+        return sequence.iterator();
+    }
+}

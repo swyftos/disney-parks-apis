@@ -1,0 +1,46 @@
+package com.disney.wdpro.family_and_friends_ui.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import com.disney.wdpro.family_and_friends_ui.R;
+import z9.a;
+import z9.b;
+
+/* JADX INFO: loaded from: dlr-dex\classes35.dex */
+public final class ItemEmptyFriendSuggestionsBinding implements a {
+    public final ImageView ivProfileAddGuestNoConnectedGuests;
+    private final RelativeLayout rootView;
+
+    private ItemEmptyFriendSuggestionsBinding(RelativeLayout relativeLayout, ImageView imageView) {
+        this.rootView = relativeLayout;
+        this.ivProfileAddGuestNoConnectedGuests = imageView;
+    }
+
+    public static ItemEmptyFriendSuggestionsBinding bind(View view) {
+        int i = R.id.iv_profile_add_guest_no_connected_guests;
+        ImageView imageView = (ImageView) b.a(view, i);
+        if (imageView != null) {
+            return new ItemEmptyFriendSuggestionsBinding((RelativeLayout) view, imageView);
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static ItemEmptyFriendSuggestionsBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static ItemEmptyFriendSuggestionsBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.item_empty_friend_suggestions, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public RelativeLayout getRoot() {
+        return this.rootView;
+    }
+}

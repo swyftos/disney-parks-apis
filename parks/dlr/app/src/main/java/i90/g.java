@@ -1,0 +1,55 @@
+package i90;
+
+/* JADX INFO: loaded from: dlr-dex\classes4.dex */
+public final class g {
+    public static int A = 2131431738;
+    public static int B = 2131431739;
+    public static int C = 2131431742;
+    public static int D = 2131431743;
+    public static int E = 2131431744;
+    public static int F = 2131431745;
+    public static int G = 2131431749;
+    public static int H = 2131431751;
+    public static int I = 2131431755;
+    public static int J = 2131433176;
+    public static int K = 2131433467;
+    public static int L = 2131433546;
+    public static int M = 2131433547;
+    public static int N = 2131433952;
+    public static int O = 2131433953;
+    public static int P = 2131434000;
+    public static int Q = 2131434001;
+    public static int R = 2131434002;
+    public static int S = 2131434003;
+    public static int T = 2131434004;
+    public static int U = 2131434005;
+    public static int V = 2131434404;
+    public static int W = 2131434902;
+    public static int X = 2131435088;
+    public static int a = 2131428542;
+    public static int b = 2131428734;
+    public static int c = 2131428771;
+    public static int d = 2131428950;
+    public static int e = 2131429213;
+    public static int f = 2131429445;
+    public static int g = 2131429447;
+    public static int h = 2131429448;
+    public static int i = 2131430315;
+    public static int j = 2131430796;
+    public static int k = 2131431562;
+    public static int l = 2131431563;
+    public static int m = 2131431564;
+    public static int n = 2131431567;
+    public static int o = 2131431569;
+    public static int p = 2131431570;
+    public static int q = 2131431572;
+    public static int r = 2131431579;
+    public static int s = 2131431716;
+    public static int t = 2131431718;
+    public static int u = 2131431719;
+    public static int v = 2131431720;
+    public static int w = 2131431721;
+    public static int x = 2131431735;
+    public static int y = 2131431736;
+    public static int z = 2131431737;
+}

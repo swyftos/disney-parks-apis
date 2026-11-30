@@ -1,0 +1,81 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: Dhs9FRb9azFNuk8d2A/AIIcfxBw=
+
+Name: lib/arm64-v8a/libBlinkCard.so
+SHA1-Digest: WpMyBtn7cJIz1hhRmgPa0j/O2/Q=
+
+Name: lib/arm64-v8a/libLiteCore.so
+SHA1-Digest: ZrPeWin8oxTPBBCTvpiqVHKLJkk=
+
+Name: lib/arm64-v8a/libLiteCoreJNI.so
+SHA1-Digest: woZj6nlgPLJleltTzBD7Y1vhYUM=
+
+Name: lib/arm64-v8a/libakamaibap.so
+SHA1-Digest: vz4KOkgC8WiQnHkA3ODH43PyfE8=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: 18F/y0SzCm7+idQ2qhAqvlLgCKY=
+
+Name: lib/arm64-v8a/libapp.so
+SHA1-Digest: 9BRalgb4m3QVfFvs+gGLsDGbJcc=
+
+Name: lib/arm64-v8a/libarcore_sdk_c.so
+SHA1-Digest: ivdZ/buQJ/MAUzKncdzgu5Fei+c=
+
+Name: lib/arm64-v8a/libarcore_sdk_jni.so
+SHA1-Digest: EzaWJI6QquY+PXQ/EcV6LSA3u10=
+
+Name: lib/arm64-v8a/libb8d6.so
+SHA1-Digest: RKIVe6Pgvy3KOqX7n1b05Q2wGOY=
+
+Name: lib/arm64-v8a/libbarhopper_v3.so
+SHA1-Digest: uHDsT9xT6obbMJTZT5usErweuv4=
+
+Name: lib/arm64-v8a/libc++_shared.so
+SHA1-Digest: ygmiIpiV4sbhWoUW/tzi9ywXrb4=
+
+Name: lib/arm64-v8a/libcamplat+.camkit.production.cfbc19fb6e743046f09d
+ 4fe19c714e2162e637ac.so
+SHA1-Digest: DS2gmwDITX624ssrPsQ3Uk7t6/4=
+
+Name: lib/arm64-v8a/libcronet.143.0.7445.0.so
+SHA1-Digest: to0+wkkSpFt6mexB9xMMpB32zHg=
+
+Name: lib/arm64-v8a/libdartjni.so
+SHA1-Digest: QkFUB2ajWm8wZ5YM4S3Uw69+a0k=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: CV4WlQQMDBlkJLNYR0xKgZjKOsk=
+
+Name: lib/arm64-v8a/libdpep_core_ffi.so
+SHA1-Digest: zfp526si2a1EvOVtdF9VCTcv5mY=
+
+Name: lib/arm64-v8a/libdpep_database_ffi.so
+SHA1-Digest: R6+dBOPYGyLTbS/NrGpbVhmwo4E=
+
+Name: lib/arm64-v8a/libflutter.so
+SHA1-Digest: 2DbQC1wJxlawX3C7ucQbOOj1qBY=
+
+Name: lib/arm64-v8a/libimage_processing_util_jni.so
+SHA1-Digest: vUJZDlsVpdNx2vtRqx8qA3UafRw=
+
+Name: lib/arm64-v8a/libnloader.so
+SHA1-Digest: jglbkrPjFYLp2MOxkVl7orv/HaY=
+
+Name: lib/arm64-v8a/librive_native.so
+SHA1-Digest: rYaiPogCnhq+NDByd3LaZsK263k=
+
+Name: lib/arm64-v8a/libsqlcipher.so
+SHA1-Digest: Pd25r4YCtKN1UFPHxOlQYP+Bbfk=
+
+Name: lib/arm64-v8a/libsurface_util_jni.so
+SHA1-Digest: RuucNBozK+K0qZYKOrzqdSR1QCQ=
+
+Name: lib/arm64-v8a/libvncore-lib.so
+SHA1-Digest: XhtCrA16tZd2p9RyXCVimmYl3cc=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

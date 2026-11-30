@@ -1,0 +1,24 @@
+package p000kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors;
+
+import kotlin.reflect.jvm.internal.impl.descriptors.DeserializedDescriptor;
+import kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver;
+import kotlin.reflect.jvm.internal.impl.metadata.deserialization.TypeTable;
+import kotlin.reflect.jvm.internal.impl.protobuf.MessageLite;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: dlr-dex\classes32.dex */
+public interface DeserializedMemberDescriptor extends DeserializedDescriptor, DescriptorWithContainerSource {
+    @Nullable
+    DeserializedContainerSource getContainerSource();
+
+    @NotNull
+    NameResolver getNameResolver();
+
+    @NotNull
+    /* JADX INFO: renamed from: getProto */
+    MessageLite mo655getProto();
+
+    @NotNull
+    TypeTable getTypeTable();
+}

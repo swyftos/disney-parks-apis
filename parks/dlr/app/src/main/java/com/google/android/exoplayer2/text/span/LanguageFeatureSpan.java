@@ -1,0 +1,5 @@
+package com.google.android.exoplayer2.text.span;
+
+/* JADX INFO: loaded from: dlr-dex\classes35.dex */
+public interface LanguageFeatureSpan {
+}

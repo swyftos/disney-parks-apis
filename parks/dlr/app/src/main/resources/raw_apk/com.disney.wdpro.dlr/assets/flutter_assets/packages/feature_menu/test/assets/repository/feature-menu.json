@@ -1,0 +1,424 @@
+{
+  "_id": "dlr.feature-menu.8_19.en_us.feature-menu",
+  "_rev": "1-0ff5106bdc0ed2cbb0acc2bf6d0b491c",
+  "channels": [
+    "dlr.feature-menu.8_19.en_us"
+  ],
+  "header": {
+    "changeAvatarCTA": {
+      "accessibility": "Tap to select a new avatar",
+      "deeplink": "dlr://profile/avatarselection?src=moreScreen"
+    },
+    "title": "Welcome"
+  },
+  "id": "feature-menu",
+  "lastUpdate": "2025-11-10T19:56:06.374270289Z",
+  "maxAppVersion": "8.19",
+  "minAppVersion": "8.19",
+  "name": "feature-menu(version 8.19)",
+  "sections": [
+    {
+      "tiles": [
+        {
+          "accessibilityTitle": "My Tickets & Passes",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_TicketsAndPasses",
+          "deeplink": "dlr://tickets",
+          "icon": "E0E7",
+          "id": "tickets_and_passes",
+          "minAppVersion": "4.14",
+          "title": "My Tickets & Passes",
+          "url": "dlr://tickets"
+        },
+        {
+          "accessibilityTitle": "Lightning Lane Passes",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_MyLightningLaneEntry",
+          "deeplink": "dlr://magicaccess/planning/hub",
+          "icon": "e566",
+          "id": "lightning_lane_entry",
+          "minAppVersion": "7.0",
+          "title": "Lightning Lane Passes",
+          "url": "dlr://magicaccess/planning/hub"
+        },
+        {
+          "accessibilityTitle": "Order Food",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_MobileOrders",
+          "deeplink": "dlr://OPP/Restaurant_List",
+          "icon": "E1AB",
+          "id": "mobile_food_orders",
+          "minAppVersion": "4.14",
+          "title": "Order Food",
+          "url": "dlr://OPP/Restaurant_List"
+        },
+        {
+          "accessibilityTitle": "Merchandise Checkout",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_MerchandiseMobileCheckout",
+          "deeplink": "dlr://mobile-checkout/stores",
+          "icon": "E555",
+          "id": "merchandise_mobile_checkout",
+          "minAppVersion": "6.8",
+          "title": "Merchandise Checkout",
+          "url": "dlr://mobile-checkout/stores"
+        },
+        {
+          "accessibilityTitle": "Link Photos",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_LinkPhotos",
+          "deeplink": "dlr://photopass/link",
+          "icon": "E10D",
+          "id": "LinkPhotos",
+          "minAppVersion": "4.14",
+          "title": "Link Photos",
+          "url": "dlr://photopass/link"
+        },
+        {
+          "accessibilityTitle": "Notifications",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_NotificationCenter",
+          "deeplink": "dlr://notification-center",
+          "icon": "E27E",
+          "id": "notifications",
+          "minAppVersion": "8.7",
+          "title": "Notifications",
+          "url": "dlr://notification-center"
+        },
+        {
+          "accessibilityTitle": "Disability Access Service",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "Primary_DAS",
+          "deeplink": "dlr://fds/list",
+          "icon": "E55A",
+          "id": "disability_access_service_tile",
+          "minAppVersion": "7.0",
+          "title": "Disability Access Service",
+          "url": "dlr://fds/list"
+        }
+      ]
+    },
+    {
+      "accessibilityTitle": "My Visit",
+      "rows": [
+        {
+          "accessibilityTitle": "Wait Times & Showtimes",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_TipBoard",
+          "deeplink": "dlr://magicaccess/mygenieday?tab=tip&CMP=ILC_DLRapp_geniellhublink1",
+          "icon": "E519",
+          "id": "mygenie_day",
+          "minAppVersion": "8.5",
+          "title": "Wait Times & Showtimes",
+          "url": "dlr://magicaccess/mygenieday?tab=tip&CMP=ILC_DLRapp_geniellhublink1"
+        },
+        {
+          "accessibilityTitle": "Today's Plans",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_MyGeniePlans",
+          "deeplink": "dlr://magicaccess/mygenieday?tab=day",
+          "icon": "e028",
+          "id": "my_genie_plans",
+          "minAppVersion": "7.0",
+          "title": "Today's Plans",
+          "url": "dlr://magicaccess/mygenieday?tab=day"
+        },
+        {
+          "accessibilityTitle": "Future Plans",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_MyPlans",
+          "deeplink": "dlr://finder/myplans",
+          "icon": "e24e",
+          "id": "my_plans",
+          "minAppVersion": "5.0",
+          "title": "Future Plans",
+          "url": "dlr://finder/myplans"
+        },
+        {
+          "accessibilityTitle": "Reserve Dining",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_Dining",
+          "deeplink": "dlr://dining",
+          "icon": "e181",
+          "id": "reserveDining",
+          "minAppVersion": "4.14",
+          "title": "Reserve Dining",
+          "url": "dlr://dining"
+        },
+        {
+          "accessibilityTitle": "Hotel Reservations",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_Resort",
+          "deeplink": "dlr://resort/summaryList",
+          "icon": "E049",
+          "id": "resort_hotel",
+          "minAppVersion": "6.21",
+          "title": "Hotel Reservations",
+          "url": "dlr://resort/summaryList"
+        },
+        {
+          "accessibilityTitle": "Virtual Queues",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_vqMyQueues",
+          "deeplink": "dlr://virtualqueue/myqueues",
+          "icon": "E472",
+          "id": "virtual_queues",
+          "minAppVersion": "5.10",
+          "title": "Virtual Queues",
+          "url": "dlr://virtualqueue/myqueues"
+        },
+        {
+          "accessibilityTitle": "Park Hours & Info",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_Hours",
+          "deeplink": "dlr://parkhours/&resultStyle=list",
+          "icon": "E248",
+          "id": "hours",
+          "minAppVersion": "4.14",
+          "title": "Park Hours & Info",
+          "url": "dlr://parkhours/&resultStyle=list"
+        },
+        {
+          "accessibilityTitle": "Car Locator",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "MyVisit_CarLocator",
+          "deeplink": "dlr://transportation/car_locator",
+          "icon": "E2D3",
+          "id": "car_locator",
+          "minAppVersion": "7.16",
+          "title": "Car Locator",
+          "url": "dlr://transportation/car_locator"
+        }
+      ],
+      "title": "My Visit"
+    },
+    {
+      "accessibilityTitle": "Disney PhotoPass",
+      "rows": [
+        {
+          "accessibilityTitle": "Photo Gallery",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "DisneyPhotoPass_Photos",
+          "deeplink": "dlr://photopass",
+          "icon": "e281",
+          "id": "photos",
+          "minAppVersion": "4.14",
+          "title": "Photo Gallery",
+          "url": "dlr://photopass"
+        },
+        {
+          "accessibilityTitle": "PhotoPass Lenses",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "DisneyPhotoPass_ARPlus",
+          "deeplink": "dlr://photopass_camera/lenses?permissions=ARPlus",
+          "icon": "E290",
+          "id": "ARPlus",
+          "minAppVersion": "7.13",
+          "title": "PhotoPass Lenses",
+          "url": "dlr://photopass_camera/lenses?permissions=ARPlus"
+        }
+      ],
+      "title": "Disney PhotoPass"
+    },
+    {
+      "accessibilityTitle": "Plan My Next Visit",
+      "rows": [
+        {
+          "accessibilityTitle": "Buy Tickets",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "PlanYourNextVisit_BuyTicketsAndPasses",
+          "deeplink": "dlr://choosetickets",
+          "icon": "e0c2",
+          "id": "buyTickets",
+          "minAppVersion": "4.14",
+          "title": "Buy Tickets",
+          "url": "dlr://choosetickets"
+        },
+        {
+          "accessibilityTitle": "Park Reservations",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "PlanYourNextVisit_MakeParkReservation",
+          "deeplink": "dlr://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fcdn1.parksmedia.wdprapps.disney.com%2Fmedia%2Fstatic%2Fdlr%2Fkbyg%2Fpark-reservations.html",
+          "icon": "E272",
+          "id": "MakeParkReservation",
+          "minAppVersion": "4.14",
+          "title": "Park Reservations",
+          "url": "dlr://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fcdn1.parksmedia.wdprapps.disney.com%2Fmedia%2Fstatic%2Fdlr%2Fkbyg%2Fpark-reservations.html"
+        },
+        {
+          "accessibilityTitle": "Magic Key Passes",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "PlanYourNextVisit_MagicKeyPasses",
+          "deeplink": "dlr://web_link?url=dlr%3A%2F%2Fhybridpage%3Ffoundation%3Dtrue%26hideTitle%3Dtrue%26url%3Dhttps%3A%2F%2Fcdn2.parksmedia.wdprapps.disney.com%2Fmedia%2Fstatic%2Fdlr%2Fmagic-key%2Findex.html",
+          "icon": "e0cc",
+          "id": "magic_key_passes",
+          "minAppVersion": "4.14",
+          "title": "Magic Key Passes",
+          "url": "dlr://web_link?url=dlr%3A%2F%2Fhybridpage%3Ffoundation%3Dtrue%26hideTitle%3Dtrue%26url%3Dhttps%3A%2F%2Fcdn2.parksmedia.wdprapps.disney.com%2Fmedia%2Fstatic%2Fdlr%2Fmagic-key%2Findex.html"
+        }
+      ],
+      "title": "Plan My Next Visit"
+    },
+    {
+      "accessibilityTitle": "Account",
+      "rows": [
+        {
+          "accessibilityTitle": "My Profile",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "DisneyAccount_MyProfile",
+          "deeplink": "dlr://profile/myaccount",
+          "icon": "E101",
+          "id": "my_profile",
+          "minAppVersion": "6.1",
+          "title": "My Profile",
+          "url": "dlr://profile/myaccount"
+        },
+        {
+          "accessibilityTitle": "Link to Account",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "DisneyAccount_LinkTickets",
+          "deeplink": "dlr://finder/linktoaccount",
+          "icon": "E287",
+          "id": "link_to_account",
+          "minAppVersion": "6.1",
+          "title": "Link to Account",
+          "url": "dlr://finder/linktoaccount"
+        },
+        {
+          "accessibilityTitle": "MagicBand+",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "DisneyAccount_MagicBandPlus",
+          "deeplink": "dlr://magicaccess/media/list",
+          "icon": "E11A",
+          "id": "magic_band_plus",
+          "minAppVersion": "7.16",
+          "title": "MagicBand+",
+          "url": "dlr://magicaccess/media/list"
+        }
+      ],
+      "title": "Account"
+    },
+    {
+      "accessibilityTitle": "Help and Feedback",
+      "rows": [
+        {
+          "accessibilityTitle": "Help",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "HelpAndFeedback_HelpCenter",
+          "deeplink": "dlr://hub?id=help-hub",
+          "icon": "E33A",
+          "id": "help",
+          "minAppVersion": "6.1",
+          "title": "Help",
+          "url": "dlr://hub?id=help-hub"
+        },
+        {
+          "accessibilityTitle": "Chat with Us",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "HelpAndFeedback_AsyncMessage",
+          "deeplink": "dlr://asyncMessaging",
+          "icon": "E25B",
+          "id": "chat_with_us",
+          "minAppVersion": "7.37",
+          "title": "Chat with Us",
+          "url": "dlr://asyncMessaging"
+        },
+        {
+          "accessibilityTitle": "Accessibility",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "HelpAndFeedback_Accessibility",
+          "deeplink": "dlr://finder/home?section=guest-services&filter-names=accessibility-services&resultStyle=list",
+          "icon": "e24c",
+          "id": "accessibility",
+          "minAppVersion": "6.1",
+          "title": "Accessibility",
+          "url": "dlr://finder/home?section=guest-services&filter-names=accessibility-services&resultStyle=list"
+        },
+        {
+          "accessibilityTitle": "Cast Compliments",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "HelpAndFeedback_CastCompliment",
+          "deeplink": "dlr://contactus/zendesk?variant=castCompliment&foundation=true",
+          "icon": "E38B",
+          "id": "cast_compliment",
+          "minAppVersion": "5.14",
+          "title": "Cast Compliments",
+          "url": "dlr://contactus/zendesk?variant=castCompliment&foundation=true"
+        },
+        {
+          "accessibilityTitle": "Privacy & Legal",
+          "analyticsActionData": {
+            "link.category": "GlobalNavMenu"
+          },
+          "analyticsActionName": "HelpAndFeedback_PrivacyAndLegal",
+          "deeplink": "dlr://finder/privacy",
+          "icon": "E24A",
+          "id": "privacy_and_legal",
+          "minAppVersion": "6.1",
+          "title": "Privacy & Legal",
+          "url": "dlr://finder/privacy"
+        }
+      ],
+      "title": "Help & Feedback"
+    }
+  ],
+  "sign_out": {
+    "title": "Log Out"
+  },
+  "version": "8.19"
+}
+

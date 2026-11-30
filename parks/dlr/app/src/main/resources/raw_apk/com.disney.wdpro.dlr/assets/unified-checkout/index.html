@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>UnifiedCheckout</title><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><link href="https://secure.cdn4.wdpromedia.com/media/pep/live/media/site/img/content/970cb21335194838b9f94d126c58759b-favicon.ico" rel="shortcut icon" type="image/x-icon"><script type="text/javascript">/* NR REPLACE */</script><!-- Webcomponent Polyfills --><script src="/assets/webcomponentsjs/webcomponents-bundle.js" charset="utf-8"></script><script src="/assets/web-animations-js/web-animations-next-lite.min.js" charset="utf-8"></script><!-- SCRIPT REPLACE TOP --><link href="/media/wdpr-ecommerce-uc-spa/1.19.0-1007/styles.310ceaaa775551f7a4f8.bundle.css" rel="stylesheet"/></head><body><style include="com-theme"></style><app-uc-root class="dprd-modal-hide-on-full-screen"></app-uc-root><script>/**
+     * Set allow responseive flag to bypass forceDesktop flag in dprd-adaptive
+     */
+    window.PEP = window.PEP || {};
+    window.PEP.Config = window.PEP.Config || {};
+    window.PEP.Config.allowResponsive = true;
+
+    window._UC = { initStatTime: Date.now(), pl: [] };
+
+    if (navigator.userAgent.indexOf('DisneyRAWebView') >= 0 && typeof Promise === 'function') {
+      const langType = window.location.hostname.indexOf('disneyland') >= 0 ? 'dlr' : 'wdw';
+      let apiList = [
+        { method: 'GET', key: 'app-config', url: '/uc/api/v1/app-config/'} ,
+        { method: 'GET', key: 'spa-config', url: '/uc/config/'},
+        { method: 'GET', key: 'app-content', url: '/uc/api/v1/get-translations/' + langType + '/secure-checkout'}
+      ];
+      apiList.forEach(api => {
+        const Http = new XMLHttpRequest();
+        let dataResponseResolve;
+        let dataResponseReject;
+        let dataDetail = {
+          apiInfo: api,
+          response: new Promise(function(resolve, reject) {
+            dataResponseResolve = resolve;
+            dataResponseReject = reject;
+          }),
+          onLoad: true
+        }
+        window._UC.pl.push(dataDetail);
+        Http.open(api.method, api.url);
+        Http.send();
+        Http.onreadystatechange=(e)=>{
+          if (e.target.readyState === XMLHttpRequest.DONE) {
+            if (e.target.status === 200) {
+
+              dataResponseResolve(JSON.parse(e.target.responseText));
+
+              if (api.key === 'get-store') {
+                if (!window._comShared) {
+                  window._comShared = {};
+                }
+                window._comShared = {
+                  store: JSON.parse(e.target.responseText)
+                }
+              }
+            } else {
+              dataResponseReject( {status: e.target.status} );
+            }
+          }
+        };
+      });
+    }</script><!-- SCRIPT REPLACE BOTTOM --><script type="text/javascript" src="inline.1c9a4ea7d0ca423dfa9f.bundle.js"></script><script type="text/javascript" src="polyfills.3989554e4b7c7b52d48e.bundle.js"></script><script type="text/javascript" src="main.14df0cc0d05af8269d91.bundle.js"></script></body></html>

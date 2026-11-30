@@ -1,0 +1,42 @@
+package com.disney.wdpro.paymentsui.barcodescanner.camera;
+
+import android.graphics.Rect;
+import com.disney.wdpro.paymentsui.barcodescanner.DpayBarcodeSize;
+import com.newrelic.agent.android.instrumentation.Instrumented;
+import com.newrelic.agent.android.instrumentation.LogInstrumentation;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/* JADX INFO: loaded from: dlr-dex\classes21.dex */
+@Instrumented
+public abstract class PreviewScalingStrategy {
+    private static final String TAG = "PreviewScalingStrategy";
+
+    public List<DpayBarcodeSize> getBestPreviewOrder(List<DpayBarcodeSize> list, final DpayBarcodeSize dpayBarcodeSize) {
+        if (dpayBarcodeSize == null) {
+            return list;
+        }
+        Collections.sort(list, new Comparator<DpayBarcodeSize>() { // from class: com.disney.wdpro.paymentsui.barcodescanner.camera.PreviewScalingStrategy.1
+            @Override // java.util.Comparator
+            public int compare(DpayBarcodeSize dpayBarcodeSize2, DpayBarcodeSize dpayBarcodeSize3) {
+                return Float.compare(PreviewScalingStrategy.this.getScore(dpayBarcodeSize3, dpayBarcodeSize), PreviewScalingStrategy.this.getScore(dpayBarcodeSize2, dpayBarcodeSize));
+            }
+        });
+        return list;
+    }
+
+    public DpayBarcodeSize getBestPreviewSize(List<DpayBarcodeSize> list, DpayBarcodeSize dpayBarcodeSize) {
+        List<DpayBarcodeSize> bestPreviewOrder = getBestPreviewOrder(list, dpayBarcodeSize);
+        String str = TAG;
+        LogInstrumentation.i(str, "Viewfinder size: " + dpayBarcodeSize);
+        LogInstrumentation.i(str, "Preview in order of preference: " + bestPreviewOrder);
+        return bestPreviewOrder.get(0);
+    }
+
+    protected float getScore(DpayBarcodeSize dpayBarcodeSize, DpayBarcodeSize dpayBarcodeSize2) {
+        return 0.5f;
+    }
+
+    public abstract Rect scalePreview(DpayBarcodeSize dpayBarcodeSize, DpayBarcodeSize dpayBarcodeSize2);
+}

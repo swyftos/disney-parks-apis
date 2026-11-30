@@ -1,0 +1,22 @@
+/* (c) Disney. All rights reserved. */
+@font-face {
+    font-family: 'Inspire-Roman';
+    src: url('file:///android_asset/fonts/inspiretwdc_roman.ttf')
+}
+
+@font-face {
+    font-family: 'Inspire-Heavy';
+    src: url('file:///android_asset/fonts/inspiretwdc_heavy.ttf')
+}
+
+body {
+    font-family: 'Inspire-Roman'; font-size: 12pt; color: #253b56
+}
+
+h2 {
+    font-family: 'Inspire-Heavy'; font-size: 15pt;
+}
+
+h3 {
+    font-family: 'Inspire-Heavy'; font-size: 12pt;
+}

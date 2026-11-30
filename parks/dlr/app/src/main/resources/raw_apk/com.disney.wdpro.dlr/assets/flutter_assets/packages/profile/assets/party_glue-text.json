@@ -1,0 +1,673 @@
+{
+  "_id": "wdw.gluetext.8_21.en_us.party_glue-text",
+  "_rev": "2-e5321f0264709e7e7412dfc97c0064e1",
+  "channels": [
+    "wdw.gluetext.8_21.en_us"
+  ],
+  "createManagedGuest": {
+    "cta": {
+      "create": {
+        "text": "Create"
+      },
+      "createProfile": {
+        "text": "Create Profile"
+      }
+    },
+    "description": {
+      "text": "This Guest will not be able to log in to the website or app to check wait times, make plans, or view booked activities."
+    },
+    "inputs": {
+      "age": {
+        "text": "Age"
+      },
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      }
+    },
+    "title": {
+      "text": "Create Managed Profile"
+    },
+    "loader": {
+      "ariaLabel": "Loading, please wait"
+    },
+    "icon": {
+      "dropDown": {
+        "hexCharacter": "e32e"
+      }
+    }
+  },
+  "duplicateNotice": {
+    "cta": {
+      "cancel": {
+        "text": "No, Cancel"
+      },
+      "yesAdd": {
+        "text": "Yes, Add"
+      },
+      "yesContinue": {
+        "text": "Yes, Continue"
+      },
+      "yesSend": {
+        "text": "Yes, Send"
+      }
+    },
+    "guestCard": {
+      "name": {
+        "text": "{{guestName}}"
+      },
+      "ageFacetInfant": {
+        "text": "Infant"
+      },
+      "ageFacetNumber": {
+        "text": "Age {{age}}"
+      },
+      "ageFacetEighteenPlus": {
+        "text": "Age 18+"
+      },
+      "managedBy": {
+        "text": "Managed by {{guestName}}"
+      },
+      "managedByMe": {
+        "text": "Managed by Me"
+      }
+    },
+    "description": {
+      "text": "You're already connected with a Guest with the same name. To avoid issues with tickets and plans, please be sure you add each Guest only once."
+    },
+    "subtitle": {
+      "AlreadyonList": {
+        "text": "Already on Your List"
+      },
+      "newGuest": {
+        "text": "New Guest"
+      }
+    },
+    "title": {
+      "text": "Are you sure?"
+    },
+    "close": {
+      "accessibility": "Close (Reversed)",
+      "hexCharacter": "e33e",
+      "htmlCharacter": "&#58174;",
+      "name": "close-reversed"
+    },
+    "return": {
+      "accessibility": "Back Thick",
+      "hexCharacter": "e527",
+      "htmlCharacter": "&#58663;",
+      "name": "back-thick"
+    }
+  },
+  "fnfPrivacyInfo": {
+    "bullets": {
+      "bulletOne": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Add each other to trips and plan together"
+      },
+      "bulletTwo": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Link reservations, tickets, and purchases"
+      },
+      "bulletThree": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Add and manage activities for each other"
+      },
+      "bulletFour": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "subBullets": {
+          "subBulletOne": {
+            "text": "Full name"
+          },
+          "subBulletTwo": {
+            "text": "Age (or 18+)"
+          },
+          "subBulletThree": {
+            "text": "Selected character image"
+          },
+          "subBulletFour": {
+            "text": "Disney PhotoPass photos and other digital content*"
+          }
+        },
+        "text": "View each other's:"
+      },
+      "bulletFive": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "See the full name, character images and ages of each other's family and friends. The family and friends of your connection will also be able to see the full names, character images and ages of you and the Guests you manage.*"
+      },
+      "bulletSix": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Selected character image"
+      }
+    },
+    "disclaimer": {
+      "text": "*You can choose whether to share your Family & Friends list and Disney PhotoPass photos by visiting your settings on your Family & Friends list."
+    },
+    "subtext": {
+      "text": "While connected, you can:"
+    },
+    "title": {
+      "text": "What Information Can My Family & Friends See?"
+    }
+  },
+  "lastUpdate": "2026-03-09T17:43:41.351459912Z",
+  "maxAppVersion": "8.25",
+  "minAppVersion": "8.21",
+  "overview": {
+    "connectWithSomeone": {
+      "description": {
+        "text": "For adults and teens (13+) who want to check wait times in the My Disney Experience app, make plans and view itineraries for their trip."
+      },
+      "title": {
+        "text": "Connect with Someone"
+      }
+    },
+    "createNewProfile": {
+      "title": {
+        "text": "Create New Profile"
+      },
+      "description": {
+        "text": "For kids under 13 or those who don’t want to log in and manage their own plans. You will manage this profile."
+      }
+    },
+    "title": {
+      "text": "Add New Guest"
+    },
+    "qrCode": {
+      "title": {
+        "text": "Use QR Code"
+      },
+      "icon": {
+        "hexCharacter": "e33d"
+      }
+    },
+    "close": {
+      "icon": {
+        "hexCharacter": "e33e"
+      }
+    },
+    "createManagedProfileIcon": {
+      "icon": {
+        "hexCharacter": "e269"
+      },
+      "title": {
+        "text": "Create Managed Profile"
+      }
+    },
+    "or": {
+      "text": "OR"
+    },
+    "search": {
+      "icon": {
+        "hexCharacter": "e310"
+      },
+      "title": {
+        "text": "Search"
+      }
+    },
+    "shareLink": {
+      "icon": {
+        "hexCharacter": "e32a"
+      },
+      "title": {
+        "text": "Share Invite Link"
+      }
+    },
+    "toolTip": {
+      "icon": {
+        "hexCharacter": "e201"
+      },
+      "label": {
+        "text": "Learn More"
+      }
+    }
+  },
+  "qrCode": {
+    "cameraScanner": {
+      "message": {
+        "text": "Center the Code Here"
+      }
+    },
+    "cameraAccessDisabled": {
+      "text": "Camera Access Disabled"
+    },
+    "description": {
+      "text": "Scan the QR code of someone you know or enter the linking code associated with their MyDisney account."
+    },
+    "toolTipModal": {
+      "description": {
+        "text": "Ask the Guest to open the My Disney Experience app, tap the \"More\" menu (☰), navigate to Profile and tap \"Show My Linking Code\"."
+      }
+    },
+    "toolTip": {
+      "icon": {
+        "hexCharacter": "e302"
+      },
+      "label": {
+        "text": "Where do I find this?"
+      }
+    },
+    "manualCode": {
+      "button": {
+        "text": "Confirm"
+      },
+      "description": {
+        "text": "Manually enter code below"
+      },
+      "hint": {
+        "text": "Enter the 6-character alphanumeric linking code"
+      },
+      "input": {
+        "text": "Linking Code"
+      },
+      "title": {
+        "text": "Type ID"
+      }
+    },
+    "allowAccess": {
+      "button": {
+        "text": "Open Settings"
+      },
+      "description": {
+        "text": "To scan, open your device’s settings and allow camera access."
+      },
+      "icon": {
+        "hexCharacter": "e21e"
+      },
+      "label": {
+        "text": "Allow Camera Access"
+      }
+    },
+    "enterCode": {
+      "icon": {
+        "hexCharacter": "e31b"
+      },
+      "label": {
+        "text": "Enter Code Manually"
+      }
+    },
+    "removeGuest": {
+      "ariaLabel": "Remove Guest"
+    },
+    "scanCode": {
+      "icon": {
+        "hexCharacter": "e33d"
+      },
+      "label": {
+        "text": "Scan QR Code"
+      }
+    },
+    "title": {
+      "text": "Use QR Code"
+    },
+    "addGuest": {
+      "title": {
+        "text": "Add Guest"
+      },
+      "description": {
+        "text": "Is this the guest you want to add?"
+      },
+      "mergeDescription": {
+        "text": "If you continue, any plans you've made on their behalf will transfer to their MyDisney account."
+      },
+      "cta": {
+        "addGuest": {
+          "text": "Add Guest"
+        },
+        "noCancel": {
+          "text": "No, Cancel"
+        },
+        "merge": {
+          "text": "Yes, Merge"
+        }
+      }
+    },
+    "scanByIdDuplicate": {
+      "title": {
+        "text": "Are these the same {{guestName}}?"
+      },
+      "description": {
+        "text": "You can combine profiles to help avoid issues. Everything will transfer to {{ownerName}}'s account, including all plans, purchases, affiliations and Family & Friends connections."
+      },
+      "cta": {
+        "yesCombine": {
+          "text": "Yes, Combine"
+        },
+        "noContinueToAdd": {
+          "text": "No, Continue to Add"
+        }
+      },
+      "subtitle": {
+        "scannedGuest": {
+          "text": "Scanned Guest"
+        },
+        "alreadyOnList": {
+          "text": "Already on Your Family & Friends List"
+        }
+      }
+    }
+  },
+  "alreadyConnectedView": {
+    "title": {
+      "text": "Already Connected"
+    },
+    "cta": {
+      "scanAnotherCode": {
+        "text": "Scan Another Code"
+      }
+    }
+  },
+  "confirmGuestView": {
+    "title": {
+      "text": "Confirm Guest"
+    },
+    "description": {
+      "text": "Is this the guest you want to add?"
+    },
+    "cta": {
+      "addGuest": {
+        "text": "Add Guest"
+      }
+    }
+  },
+  "matchingResults": {
+    "title": {
+      "text": "Matching Results"
+    },
+    "description": {
+      "text": "Select everyone you'd like to invite."
+    },
+    "cta": {
+      "backToSearch": {
+        "text": "Back to Search"
+      },
+      "invite": {
+        "text": "Invite"
+      },
+      "search": {
+        "text": "Search"
+      }
+    },
+    "subtitle": {
+      "alreadyConnected": {
+        "text": "Already Connected"
+      },
+      "notConnected": {
+        "text": "Not Connected"
+      }
+    }
+  },
+  "search": {
+    "cta": {
+      "search": {
+        "text": "Search"
+      }
+    },
+    "description": {
+      "text": "Search for someone with a MyDisney account or find a Guest through a Disney Resort hotel reservation."
+    },
+    "inputsResortConfirmationNumber": {
+      "confirmationNumber": {
+        "text": "Resort Confirmation Number"
+      },
+      "reservationLastName": {
+        "text": "Last Name on Reservation"
+      }
+    },
+    "radioButtons": {
+      "nameAndEmail": {
+        "text": "Enter Name and Email or Phone"
+      },
+      "resortConfirmationNumber": {
+        "text": "Enter Resort Information"
+      }
+    },
+    "title": {
+      "text": "Search for a Guest"
+    },
+    "input": {
+      "emailPhoneNumber": {
+        "text": "Enter Name and Email or Phone"
+      },
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      }
+    }
+  },
+  "typeAheadView": {
+    "alreadyConnected": {
+      "title": {
+        "text": "Already Connected"
+      }
+    },
+    "guestsYouMayKnow": {
+      "title": {
+        "text": "Guest You May Know"
+      }
+    }
+  },
+  "shareOptions": {
+    "subPage": {
+      "description": {
+        "text": "How would you like to send your link?"
+      }
+    },
+    "title": {
+      "text": "Sharing Options"
+    },
+    "copyLink": {
+      "icon": {
+        "hexCharacter": "e109"
+      },
+      "title": {
+        "text": "Copy Link"
+      }
+    },
+    "email": {
+      "icon": {
+        "hexCharacter": "e252"
+      },
+      "title": {
+        "text": "Email"
+      }
+    },
+    "sms": {
+      "icon": {
+        "hexCharacter": "e245"
+      },
+      "title": {
+        "text": "Message"
+      }
+    },
+    "close": {
+      "icon": {
+        "hexCharacter": "e33e"
+      }
+    }
+  },
+  "shareInviteLink": {
+    "title": {
+      "text": "Share Invite Link"
+    },
+    "description": {
+      "text": "The Guest (age 13+) will need to log in to their existing MyDisney account or create one."
+    },
+    "input": {
+      "firstName": {
+        "text": "First Name"
+      },
+      "lastName": {
+        "text": "Last Name"
+      },
+      "age": {
+        "text": "Age"
+      }
+    },
+    "icon": {
+      "dropDown": {
+        "hexCharacter": "e32e"
+      }
+    },
+    "button": {
+      "shareLink": {
+        "text": "Share Link"
+      }
+    },
+    "removeGuest": {
+      "ariaLabel": "Remove Guest"
+    }
+  },
+  "sendInvite": {
+    "cta": {
+      "shareLink": {
+        "text": "Share Invite Link (Age 13+)"
+      },
+      "legacyInvite": {
+        "text": "Send Invite Through Disney"
+      }
+    },
+    "description": {
+      "text": "This Guest will need to log in to their existing MyDisney account or create one."
+    },
+    "title": {
+      "text": "Invite to Connect"
+    }
+  },
+  "inviteToSignIn": {
+    "shareLink": {
+      "icon": {
+        "hexCharacter": "e32a"
+      },
+      "title": {
+        "text": "Share Link"
+      }
+    },
+    "qrCode": {
+      "icon": {
+        "hexCharacter": "e33d"
+      },
+      "title": {
+        "text": "Use QR Code"
+      }
+    },
+    "title": {
+      "text": "Invite {{guestName}} to Sign In"
+    },
+    "description": {
+      "text": "If this Guest accepts your invite to connect, any plans you've made on their behalf will transfer to their MyDisney account."
+    }
+  },
+  "guestCard": {
+    "name": {
+      "text": "{{guestName}}"
+    },
+    "me": {
+      "text": "(Me)"
+    },
+    "ageFacet": {
+      "infant": {
+        "text": "Infant"
+      },
+      "number": {
+        "text": "Age {{age}}"
+      },
+      "eighteenPlus": {
+        "text": "Age 18+"
+      }
+    },
+    "subText": {
+      "managedBy": {
+        "text": "Managed by {{guestName}}"
+      },
+      "managedByMe": {
+        "text": "Managed by Me"
+      },
+      "createdTrip": {
+        "text": "Created Trip"
+      }
+    },
+    "banner": {
+      "alreadyConnectedIcon": {
+        "hexCharacter": "e102"
+      },
+      "alreadyConnectedDescription": {
+        "text": "You are already connected with this Guest."
+      },
+      "invitePendingIcon": {
+        "hexCharacter": "e249"
+      },
+      "invitePendingDescription": {
+        "text": "Invite pending. Add them to automatically connect."
+      }
+    },
+    "action": {
+      "close": {
+        "hexCharacter": "e300"
+      },
+      "select": {
+        "text": "Select"
+      },
+      "checkbox": {
+        "hexCharacter": "e26d"
+      },
+      "emptyCheckbox": {
+        "hexCharacter": "e26c"
+      }
+    }
+  },
+  "version": "8.21",
+  "navigation": {
+    "back": {
+      "ariaLabel": "Back"
+    },
+    "close": {
+      "ariaLabel": "Close"
+    },
+    "closeModal": {
+      "ariaLabel": "Close Modal"
+    },
+    "dismissOverlay": {
+      "ariaLabel": "Dismiss"
+    }
+  },
+  "inviteResolutionMessages": {
+    "nativeShareSheet": {
+      "text": "Invite {{guestName}} to connect!"
+    }
+  }
+}

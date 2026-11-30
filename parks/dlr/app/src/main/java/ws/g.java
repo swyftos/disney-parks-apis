@@ -1,0 +1,63 @@
+package ws;
+
+import android.util.Base64;
+import com.disney.wdpro.hawkeye.headless.agt.proto.disney.GestureListenDirectivePayloadKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.disney.Messages;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EndpointKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EndpointOuterClass;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EnvelopeKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EnvelopeOuterClass;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.HeaderKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.HeaderOuterClass;
+import com.google.protobuf.v2;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.text.StringsKt;
+import org.apache.tika.utils.StringUtils;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0017\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lws/g;", "Lws/e;", "Lcom/disney/wdpro/hawkeye/headless/agt/directive/f$o;", "<init>", "()V", "directive", StringUtils.EMPTY, "a", "(Lcom/disney/wdpro/hawkeye/headless/agt/directive/f$o;)[B", "hawkeye-headless-agt_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nHawkeyeAGTGestureListenDirectiveComposer.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HawkeyeAGTGestureListenDirectiveComposer.kt\ncom/disney/wdpro/hawkeye/headless/agt/directive/composer/HawkeyeAGTGestureListenDirectiveComposer\n+ 2 HeaderKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/HeaderKtKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 GestureListenDirectivePayloadKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/disney/GestureListenDirectivePayloadKtKt\n+ 5 EnvelopeKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/EnvelopeKtKt\n+ 6 EndpointKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/EndpointKtKt\n*L\n1#1,40:1\n8#2:41\n1#3:42\n1#3:44\n1#3:46\n1#3:48\n8#4:43\n8#5:45\n8#6:47\n*S KotlinDebug\n*F\n+ 1 HawkeyeAGTGestureListenDirectiveComposer.kt\ncom/disney/wdpro/hawkeye/headless/agt/directive/composer/HawkeyeAGTGestureListenDirectiveComposer\n*L\n17#1:41\n17#1:42\n25#1:44\n31#1:46\n33#1:48\n25#1:43\n31#1:45\n33#1:47\n*E\n"})
+public final class g implements e<com.disney.wdpro.hawkeye.headless.agt.directive.f.ListenForGestures> {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.protobuf.v2 */
+    @NotNull
+    public byte[] a(@NotNull com.disney.wdpro.hawkeye.headless.agt.directive.f.ListenForGestures directive) throws v2 {
+        Intrinsics.checkNotNullParameter(directive, "directive");
+        HeaderKt.Dsl.Companion companion = HeaderKt.Dsl.INSTANCE;
+        HeaderOuterClass.Header.Builder builderNewBuilder = HeaderOuterClass.Header.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder(...)");
+        HeaderKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        us.a aVar = us.a.INSTANCE;
+        dsl_create.setMessageId(aVar.e());
+        dsl_create.setCorrelationToken(aVar.d());
+        dsl_create.setPayloadVersion(us.a.INTERFACE_VERSION);
+        dsl_create.setName(directive.getDescriptor().getDirectiveName());
+        dsl_create.setNamespace(directive.getDescriptor().getDirectiveNamespace());
+        HeaderOuterClass.Header header_build = dsl_create._build();
+        GestureListenDirectivePayloadKt.Dsl.Companion companion2 = GestureListenDirectivePayloadKt.Dsl.INSTANCE;
+        Messages.GestureListenDirectivePayload.Builder builderNewBuilder2 = Messages.GestureListenDirectivePayload.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder2, "newBuilder(...)");
+        GestureListenDirectivePayloadKt.Dsl dsl_create2 = companion2._create(builderNewBuilder2);
+        dsl_create2.setGestureBitmap(directive.getDisableGestures() ? 0 : 2046);
+        String strTrimIndent = StringsKt.trimIndent("{\"data\":" + Base64.encodeToString(dsl_create2._build().toByteArray(), 0) + "}");
+        EnvelopeKt.Dsl.Companion companion3 = EnvelopeKt.Dsl.INSTANCE;
+        EnvelopeOuterClass.Envelope.Builder builderNewBuilder3 = EnvelopeOuterClass.Envelope.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder3, "newBuilder(...)");
+        EnvelopeKt.Dsl dsl_create3 = companion3._create(builderNewBuilder3);
+        dsl_create3.setHeader(header_build);
+        EndpointKt.Dsl.Companion companion4 = EndpointKt.Dsl.INSTANCE;
+        EndpointOuterClass.Endpoint.Builder builderNewBuilder4 = EndpointOuterClass.Endpoint.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder4, "newBuilder(...)");
+        EndpointKt.Dsl dsl_create4 = companion4._create(builderNewBuilder4);
+        dsl_create4.setId(directive.getGadget().getEndpointId());
+        dsl_create3.setEndpoint(dsl_create4._build());
+        com.google.protobuf.j jVarQ = com.google.protobuf.j.q(strTrimIndent);
+        Intrinsics.checkNotNullExpressionValue(jVarQ, "copyFromUtf8(...)");
+        dsl_create3.setPayload(jVarQ);
+        byte[] byteArray = dsl_create3._build().toByteArray();
+        Intrinsics.checkNotNullExpressionValue(byteArray, "toByteArray(...)");
+        return byteArray;
+    }
+}

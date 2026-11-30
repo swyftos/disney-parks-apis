@@ -1,0 +1,53 @@
+package t8;
+
+/* JADX INFO: loaded from: dlr-dex\classes13.dex */
+public final class q {
+    public static int A = 2131429964;
+    public static int B = 2131429965;
+    public static int C = 2131429966;
+    public static int D = 2131429969;
+    public static int E = 2131429970;
+    public static int F = 2131429971;
+    public static int G = 2131429972;
+    public static int H = 2131429973;
+    public static int I = 2131429974;
+    public static int J = 2131429975;
+    public static int K = 2131429976;
+    public static int L = 2131429977;
+    public static int M = 2131429978;
+    public static int N = 2131429980;
+    public static int O = 2131429981;
+    public static int P = 2131429982;
+    public static int Q = 2131429983;
+    public static int R = 2131429984;
+    public static int S = 2131429985;
+    public static int T = 2131429986;
+    public static int U = 2131429987;
+    public static int V = 2131429989;
+    public static int a = 2131429938;
+    public static int b = 2131429939;
+    public static int c = 2131429940;
+    public static int d = 2131429941;
+    public static int e = 2131429942;
+    public static int f = 2131429943;
+    public static int g = 2131429944;
+    public static int h = 2131429945;
+    public static int i = 2131429946;
+    public static int j = 2131429947;
+    public static int k = 2131429948;
+    public static int l = 2131429949;
+    public static int m = 2131429950;
+    public static int n = 2131429951;
+    public static int o = 2131429952;
+    public static int p = 2131429953;
+    public static int q = 2131429954;
+    public static int r = 2131429955;
+    public static int s = 2131429956;
+    public static int t = 2131429957;
+    public static int u = 2131429958;
+    public static int v = 2131429959;
+    public static int w = 2131429960;
+    public static int x = 2131429961;
+    public static int y = 2131429962;
+    public static int z = 2131429963;
+}

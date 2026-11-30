@@ -1,0 +1,14 @@
+package com.wdpr.ee.ra.rahybrid.plugin;
+
+import com.wdpr.ee.ra.rahybrid.model.PluginConfig;
+
+/* JADX INFO: loaded from: dlr-dex\classes29.dex */
+public abstract class Plugin {
+    private PluginConfig config;
+
+    public Plugin(PluginConfig pluginConfig) {
+        this.config = pluginConfig;
+    }
+
+    public abstract String getId();
+}

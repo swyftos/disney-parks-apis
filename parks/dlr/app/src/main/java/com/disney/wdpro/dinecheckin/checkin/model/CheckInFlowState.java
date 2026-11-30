@@ -1,0 +1,54 @@
+package com.disney.wdpro.dinecheckin.checkin.model;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: dlr-dex\classes33.dex */
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u00002\u00020\u0001:\u0003\u0004\u0005\u0006B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0003\u0007\b\t¨\u0006\n"}, d2 = {"Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState;", "", "<init>", "()V", "Questionnaire", "Confirmation", "Error", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Confirmation;", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Error;", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Questionnaire;", "dinecheckin_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public abstract class CheckInFlowState {
+    public static final int $stable = 0;
+
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Confirmation;", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState;", "<init>", "()V", "dinecheckin_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Confirmation extends CheckInFlowState {
+        public static final int $stable = 0;
+
+        @NotNull
+        public static final Confirmation INSTANCE = new Confirmation();
+
+        private Confirmation() {
+            super(null);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Error;", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState;", "<init>", "()V", "dinecheckin_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Error extends CheckInFlowState {
+        public static final int $stable = 0;
+
+        @NotNull
+        public static final Error INSTANCE = new Error();
+
+        private Error() {
+            super(null);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState$Questionnaire;", "Lcom/disney/wdpro/dinecheckin/checkin/model/CheckInFlowState;", "<init>", "()V", "dinecheckin_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Questionnaire extends CheckInFlowState {
+        public static final int $stable = 0;
+
+        @NotNull
+        public static final Questionnaire INSTANCE = new Questionnaire();
+
+        private Questionnaire() {
+            super(null);
+        }
+    }
+
+    public /* synthetic */ CheckInFlowState(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    private CheckInFlowState() {
+    }
+}

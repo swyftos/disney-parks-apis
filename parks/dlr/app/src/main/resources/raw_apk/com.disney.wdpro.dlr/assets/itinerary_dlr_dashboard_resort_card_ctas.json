@@ -1,0 +1,74 @@
+[
+  {
+    "displayMessageCheckmark": false,
+    "message": "",
+    "primaryCTAAction": "NONE",
+    "primaryCTATitle": "",
+    "secondaryCTATitle": "View Room Details",
+    "value": "DASHBOARD_RESORT_OLCI_UNAVAILABLE"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "Save time at the Front Desk—begin your check-in now!",
+    "primaryCTAAction": "OLCI",
+    "primaryCTATitle": "Start Check-In",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_OLCI_ELIGIBLE"
+  },
+  {
+    "displayMessageCheckmark": true,
+    "message": "Check-In Complete",
+    "primaryCTAAction": "NONE",
+    "primaryCTATitle": "",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_OLCI_COMPLETE"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "Access Common Doors with Digital Key",
+    "primaryCTAAction": "UNLOCK_DOOR",
+    "primaryCTATitle": "Unlock Door",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_ROOM_ASSIGNED"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "Your Room is Ready!",
+    "primaryCTAAction": "UNLOCK_DOOR",
+    "primaryCTATitle": "Unlock Door",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_ROOM_READY_DAY_OF_ARRIVAL"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "",
+    "primaryCTAAction": "UNLOCK_DOOR",
+    "primaryCTATitle": "Unlock Door",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_ROOM_READY"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "View Details to Check-Out",
+    "primaryCTAAction": "UNLOCK_DOOR",
+    "primaryCTATitle": "Unlock Door",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_OLCO_ELIGIBLE"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "Checkout complete!",
+    "primaryCTAAction": "UNLOCK_DOOR",
+    "primaryCTATitle": "Unlock Door",
+    "secondaryCTATitle": "My Resort",
+    "value": "DASHBOARD_RESORT_CHECKED_OUT"
+  },
+  {
+    "displayMessageCheckmark": false,
+    "message": "",
+    "primaryCTAAction": "NONE",
+    "primaryCTATitle": "",
+    "secondaryCTATitle": "View Room Details",
+    "value": "DASHBOARD_RESORT_UNKNOWN"
+  }
+]

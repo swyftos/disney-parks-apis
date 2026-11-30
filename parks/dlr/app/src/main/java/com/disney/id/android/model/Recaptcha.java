@@ -1,0 +1,88 @@
+package com.disney.id.android.model;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.id.android.uxproxy.UXProxyConstants;
+import com.google.gson.annotations.SerializedName;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: dlr-dex\classes30.dex */
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000e\n\u0002\u0010\b\n\u0002\b\u0002\b\u0081\b\u0018\u00002\u00020\u0001B\u001b\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\tJ\u000b\u0010\u000e\u001a\u0004\u0018\u00010\u0005HÆ\u0003J&\u0010\u000f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0013\u0010\u0011\u001a\u00020\u00032\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001J\t\u0010\u0015\u001a\u00020\u0005HÖ\u0001R\u001a\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\b\u0010\tR\u0018\u0010\u0004\u001a\u0004\u0018\u00010\u00058\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0016"}, d2 = {"Lcom/disney/id/android/model/Recaptcha;", "", "enabled", "", UXProxyConstants.InvisibleChallenge.SITE_KEY_KEY, "", "<init>", "(Ljava/lang/Boolean;Ljava/lang/String;)V", "getEnabled", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getSiteKey", "()Ljava/lang/String;", "component1", "component2", "copy", "(Ljava/lang/Boolean;Ljava/lang/String;)Lcom/disney/id/android/model/Recaptcha;", "equals", "other", "hashCode", "", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public final /* data */ class Recaptcha {
+    public static final int $stable = 0;
+
+    @SerializedName("enabled")
+    @Nullable
+    private final Boolean enabled;
+
+    @SerializedName(UXProxyConstants.InvisibleChallenge.SITE_KEY_KEY)
+    @Nullable
+    private final String siteKey;
+
+    public Recaptcha(@Nullable Boolean bool, @Nullable String str) {
+        this.enabled = bool;
+        this.siteKey = str;
+    }
+
+    public static /* synthetic */ Recaptcha copy$default(Recaptcha recaptcha, Boolean bool, String str, int i, Object obj) {
+        if ((i & 1) != 0) {
+            bool = recaptcha.enabled;
+        }
+        if ((i & 2) != 0) {
+            str = recaptcha.siteKey;
+        }
+        return recaptcha.copy(bool, str);
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final Boolean getEnabled() {
+        return this.enabled;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getSiteKey() {
+        return this.siteKey;
+    }
+
+    @NotNull
+    public final Recaptcha copy(@Nullable Boolean enabled, @Nullable String siteKey) {
+        return new Recaptcha(enabled, siteKey);
+    }
+
+    public boolean equals(@Nullable Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Recaptcha)) {
+            return false;
+        }
+        Recaptcha recaptcha = (Recaptcha) other;
+        return Intrinsics.areEqual(this.enabled, recaptcha.enabled) && Intrinsics.areEqual(this.siteKey, recaptcha.siteKey);
+    }
+
+    @Nullable
+    public final Boolean getEnabled() {
+        return this.enabled;
+    }
+
+    @Nullable
+    public final String getSiteKey() {
+        return this.siteKey;
+    }
+
+    public int hashCode() {
+        Boolean bool = this.enabled;
+        int iHashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        String str = this.siteKey;
+        return iHashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    @NotNull
+    public String toString() {
+        return "Recaptcha(enabled=" + this.enabled + ", siteKey=" + this.siteKey + ")";
+    }
+}

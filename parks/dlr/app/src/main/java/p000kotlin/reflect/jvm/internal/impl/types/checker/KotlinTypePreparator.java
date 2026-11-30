@@ -1,0 +1,144 @@
+package p000kotlin.reflect.jvm.internal.impl.types.checker;
+
+import com.disney.wdpro.dine.util.DineCrashHelper;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.CallableReference;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.reflect.jvm.internal.impl.resolve.calls.inference.CapturedTypeConstructorImpl;
+import kotlin.reflect.jvm.internal.impl.resolve.constants.IntegerValueTypeConstructor;
+import org.jetbrains.annotations.NotNull;
+import p000kotlin.reflect.jvm.internal.impl.types.AbstractTypePreparator;
+import p000kotlin.reflect.jvm.internal.impl.types.FlexibleType;
+import p000kotlin.reflect.jvm.internal.impl.types.IntersectionTypeConstructor;
+import p000kotlin.reflect.jvm.internal.impl.types.KotlinType;
+import p000kotlin.reflect.jvm.internal.impl.types.KotlinTypeFactory;
+import p000kotlin.reflect.jvm.internal.impl.types.SimpleType;
+import p000kotlin.reflect.jvm.internal.impl.types.TypeProjection;
+import p000kotlin.reflect.jvm.internal.impl.types.TypeUtils;
+import p000kotlin.reflect.jvm.internal.impl.types.TypeWithEnhancementKt;
+import p000kotlin.reflect.jvm.internal.impl.types.UnwrappedType;
+import p000kotlin.reflect.jvm.internal.impl.types.Variance;
+import p000kotlin.reflect.jvm.internal.impl.types.model.CaptureStatus;
+import p000kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
+import p000kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
+
+/* JADX INFO: loaded from: dlr-dex\classes32.dex */
+@SourceDebugExtension({"SMAP\nKotlinTypePreparator.kt\nKotlin\n*S Kotlin\n*F\n+ 1 KotlinTypePreparator.kt\norg/jetbrains/kotlin/types/checker/KotlinTypePreparator\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 IntersectionTypeConstructor.kt\norg/jetbrains/kotlin/types/IntersectionTypeConstructorKt\n+ 5 IntersectionTypeConstructor.kt\norg/jetbrains/kotlin/types/IntersectionTypeConstructorKt$transformComponents$1\n*L\n1#1,76:1\n1#2:77\n1563#3:78\n1634#3,3:79\n1563#3:82\n1634#3,3:83\n1563#3:92\n1634#3,2:93\n1636#3:102\n98#4,6:86\n104#4:95\n105#4,5:97\n112#4,7:103\n99#5:96\n*S KotlinDebug\n*F\n+ 1 KotlinTypePreparator.kt\norg/jetbrains/kotlin/types/checker/KotlinTypePreparator\n*L\n27#1:78\n27#1:79,3\n37#1:82\n37#1:83,3\n48#1:92\n48#1:93,2\n48#1:102\n48#1:86,6\n48#1:95\n48#1:97,5\n48#1:103,7\n48#1:96\n*E\n"})
+public abstract class KotlinTypePreparator extends AbstractTypePreparator {
+
+    public static final class Default extends KotlinTypePreparator {
+
+        @NotNull
+        public static final Default INSTANCE = new Default();
+
+        private Default() {
+        }
+    }
+
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypePreparator$prepareType$1, reason: invalid class name */
+    static final /* synthetic */ class AnonymousClass1 extends FunctionReferenceImpl implements Function1<KotlinTypeMarker, UnwrappedType> {
+        AnonymousClass1(Object obj) {
+            super(1, obj, KotlinTypePreparator.class, "prepareType", "prepareType(Lorg/jetbrains/kotlin/types/model/KotlinTypeMarker;)Lorg/jetbrains/kotlin/types/UnwrappedType;", 0);
+        }
+
+        public final UnwrappedType invoke(KotlinTypeMarker kotlinTypeMarker) {
+            Intrinsics.checkNotNullParameter(kotlinTypeMarker, "p0");
+            return ((KotlinTypePreparator) ((CallableReference) this).receiver).prepareType(kotlinTypeMarker);
+        }
+    }
+
+    private final SimpleType transformToNewType(SimpleType simpleType) {
+        KotlinType type;
+        CapturedTypeConstructorImpl constructor = simpleType.getConstructor();
+        IntersectionTypeConstructor alternative = null;
+        unwrappedTypeUnwrap = null;
+        UnwrappedType unwrappedTypeUnwrap = null;
+        if (constructor instanceof CapturedTypeConstructorImpl) {
+            CapturedTypeConstructorImpl capturedTypeConstructorImpl = constructor;
+            TypeProjection projection = capturedTypeConstructorImpl.getProjection();
+            if (projection.getProjectionKind() != Variance.IN_VARIANCE) {
+                projection = null;
+            }
+            if (projection != null && (type = projection.getType()) != null) {
+                unwrappedTypeUnwrap = type.unwrap();
+            }
+            UnwrappedType unwrappedType = unwrappedTypeUnwrap;
+            if (capturedTypeConstructorImpl.getNewTypeConstructor() == null) {
+                TypeProjection projection2 = capturedTypeConstructorImpl.getProjection();
+                Collection supertypes = capturedTypeConstructorImpl.getSupertypes();
+                ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(supertypes, 10));
+                Iterator it = supertypes.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((KotlinType) it.next()).unwrap());
+                }
+                capturedTypeConstructorImpl.setNewTypeConstructor(new NewCapturedTypeConstructor(projection2, arrayList, null, 4, null));
+            }
+            CaptureStatus captureStatus = CaptureStatus.FOR_SUBTYPING;
+            NewCapturedTypeConstructor newTypeConstructor = capturedTypeConstructorImpl.getNewTypeConstructor();
+            Intrinsics.checkNotNull(newTypeConstructor);
+            return new NewCapturedType(captureStatus, newTypeConstructor, unwrappedType, simpleType.getAttributes(), simpleType.isMarkedNullable(), false, 32, null);
+        }
+        boolean z = false;
+        if (constructor instanceof IntegerValueTypeConstructor) {
+            Collection supertypes2 = ((IntegerValueTypeConstructor) constructor).getSupertypes();
+            ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(supertypes2, 10));
+            Iterator it2 = supertypes2.iterator();
+            while (it2.hasNext()) {
+                KotlinType kotlinTypeMakeNullableAsSpecified = TypeUtils.makeNullableAsSpecified((KotlinType) it2.next(), simpleType.isMarkedNullable());
+                Intrinsics.checkNotNullExpressionValue(kotlinTypeMakeNullableAsSpecified, "makeNullableAsSpecified(...)");
+                arrayList2.add(kotlinTypeMakeNullableAsSpecified);
+            }
+            return KotlinTypeFactory.simpleTypeWithNonTrivialMemberScope(simpleType.getAttributes(), new IntersectionTypeConstructor(arrayList2), CollectionsKt.emptyList(), false, simpleType.getMemberScope());
+        }
+        if (!(constructor instanceof IntersectionTypeConstructor) || !simpleType.isMarkedNullable()) {
+            return simpleType;
+        }
+        IntersectionTypeConstructor intersectionTypeConstructor = (IntersectionTypeConstructor) constructor;
+        Collection<KotlinType> supertypes3 = intersectionTypeConstructor.getSupertypes();
+        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(supertypes3, 10));
+        Iterator<T> it3 = supertypes3.iterator();
+        while (it3.hasNext()) {
+            arrayList3.add(TypeUtilsKt.makeNullable((KotlinType) it3.next()));
+            z = true;
+        }
+        if (z) {
+            KotlinType alternativeType = intersectionTypeConstructor.getAlternativeType();
+            alternative = new IntersectionTypeConstructor(arrayList3).setAlternative(alternativeType != null ? TypeUtilsKt.makeNullable(alternativeType) : null);
+        }
+        if (alternative != null) {
+            intersectionTypeConstructor = alternative;
+        }
+        return intersectionTypeConstructor.createType();
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    @Override // p000kotlin.reflect.jvm.internal.impl.types.AbstractTypePreparator
+    @NotNull
+    public UnwrappedType prepareType(@NotNull KotlinTypeMarker kotlinTypeMarker) throws NoWhenBranchMatchedException {
+        UnwrappedType unwrappedTypeFlexibleType;
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, DineCrashHelper.DINE_RESERVATION_TYPE);
+        if (!(kotlinTypeMarker instanceof KotlinType)) {
+            throw new IllegalArgumentException("Failed requirement.");
+        }
+        UnwrappedType unwrappedTypeUnwrap = ((KotlinType) kotlinTypeMarker).unwrap();
+        if (unwrappedTypeUnwrap instanceof SimpleType) {
+            unwrappedTypeFlexibleType = transformToNewType((SimpleType) unwrappedTypeUnwrap);
+        } else {
+            if (!(unwrappedTypeUnwrap instanceof FlexibleType)) {
+                throw new NoWhenBranchMatchedException();
+            }
+            FlexibleType flexibleType = (FlexibleType) unwrappedTypeUnwrap;
+            SimpleType simpleTypeTransformToNewType = transformToNewType(flexibleType.getLowerBound());
+            SimpleType simpleTypeTransformToNewType2 = transformToNewType(flexibleType.getUpperBound());
+            unwrappedTypeFlexibleType = (simpleTypeTransformToNewType == flexibleType.getLowerBound() && simpleTypeTransformToNewType2 == flexibleType.getUpperBound()) ? unwrappedTypeUnwrap : KotlinTypeFactory.flexibleType(simpleTypeTransformToNewType, simpleTypeTransformToNewType2);
+        }
+        return TypeWithEnhancementKt.inheritEnhancement(unwrappedTypeFlexibleType, unwrappedTypeUnwrap, new AnonymousClass1(this));
+    }
+}

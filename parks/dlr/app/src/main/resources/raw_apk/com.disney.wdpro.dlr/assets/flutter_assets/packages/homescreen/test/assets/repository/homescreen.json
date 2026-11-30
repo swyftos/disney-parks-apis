@@ -1,0 +1,17 @@
+{
+    "key": "homescreen",
+    "variant": ["homescreen"],
+    "hero": {
+        "key": "hero",
+        "variant": ["hero"],
+        "title": {
+            "text": "Test Homescreen",
+            "accessibility": "Test Homescreen"
+        }
+    },
+    "quickActions": {
+        "key": "quickActions",
+        "variant": ["quickActions"],
+        "actions": []
+    }
+}

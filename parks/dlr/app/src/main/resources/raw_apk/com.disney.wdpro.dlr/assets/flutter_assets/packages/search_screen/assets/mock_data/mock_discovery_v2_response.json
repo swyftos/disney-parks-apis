@@ -1,0 +1,2108 @@
+{
+  "context": {
+    "query": "mobile order",
+    "resolvedLocale": "en-US"
+  },
+  "resolution": {
+    "requestedMode": "SEARCH_AND_ANSWER",
+    "resolvedMode": "SEARCH_AND_ANSWER",
+    "resolutionReason": "ANSWERABLE",
+    "effectiveQuery": "mobile order at Walt Disney World",
+    "message": "Resolved to SEARCH_AND_ANSWER (ANSWERABLE). The answer accurately describes the Mobile Food and Beverage Ordering service, including its availability at select locations, the ability to use dining plans, the automatic application of specific discounts, and the disclaimer that not all locations participate and menus may vary. All claims are supported by the provided Knowledge Chunks."
+  },
+  "modules": [
+    {
+      "id": "answer-86cf440efe",
+      "type": "answer",
+      "content": {
+        "contextualLabel": "AI Overview"
+      },
+      "body": {
+        "text": "You can use the Mobile Food and Beverage Ordering feature in the My Disney Experience app to order ahead and pay at select quick-service restaurants, as well as for to-go orders at certain table-service and candy locations. This service helps you avoid the line, and you can even use your Disney dining plan for these purchases. When placing an order, any applicable discounts\u2014such as those for Disney Visa Cardmembers, Annual Passholders, Golden Oak Residents, or Disney Vacation Club Members\u2014will be automatically reflected in your total. Please note that not all restaurants offer mobile ordering, and mobile menu offerings may vary from in-restaurant menus. You can find a full list of participating locations and manage your orders directly within the My Disney Experience app.",
+        "format": "plain"
+      }
+    },
+    {
+      "id": "faq-f698a8676a",
+      "content": {
+        "title": "Parties, Celebrations, and Special Occasions",
+        "description": "Learn about celebrating a special occasion while visiting Walt Disney World Resort in Florida.",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "group-planDisney-71a46f1fba",
+      "content": {
+        "title": "planDisney Q&A"
+      },
+      "display": {
+        "component": "CAROUSEL"
+      },
+      "items": [
+        {
+          "id": "qa-26fc7076e6",
+          "content": {
+            "title": "Do you still make the free package planning preparation for your first trip at disney world florida? Iam currently preparing my second trip but it has been a while and I want a DVD or Video of all the new things in the parks and new hotels.",
+            "description": "Welcome to planDisney, Angie. With each and every visit, no matter how long it's been, there is always something new to learn and enjoy. Disney is constantly updating rides, adding new experiences, creating shows, changing menus, and welcoming new places to stay. But no matter how much changes, the same Disney magic you remember is still there waiting for you.You are right to miss the old planning DVDs, and unfortunately, they are a thing of the past. I remember my parents ordering them every year just to rewatch the parks and dream about the next trip, and while they are no longer part of the official offering, that nostalgia is understandable.If you want something similar today, there are a few easy alternatives. Some classic planning videos have been uploaded to YouTube by fans and former promo channels. planDisney also keeps a growing video library of short planning clips that cover hotels, tickets, dining, and park tips, and the Disney Parks Blog is a great place to read about the latest openings and updates straight from the source.If you want a hands-on way to catch up, clicking around the official Walt Disney World site can be surprisingly helpful. I usually tell guests to start in the top left with Parks and Tickets and then work your way across to Places to Stay and Things to Do. Those menu drop-downs walk you through everything from where to stay to what kinds of tickets are available and where to eat, which is a great Disney 101 refresher.When you are ready to get concrete, head back to the main planning page, enter your travel dates and the number of Guests, then hit search to see which Disney Resorts Collection hotels meet your needs. From there, you can choose a room-only reservation or a Vacation Package that bundles room and theme park tickets, and you can also look for seasonal offers such as Stay Longer and Save More. Choosing a Vacation Package will let you move forward to customize theme park tickets, consider a dining plan if you want one, and add Memory Maker for your photos.A couple of practical booking things to keep in mind. Advance dining reservations generally open 60 days ahead, so mark your calendar for the restaurants you want. And for Lightning Lane reservations, Guests staying at Disney Resort hotels can purchase passes up to seven days in advance for the length of their stay, while other Guests can purchase them up to three days in advance. Those windows can make a big difference in snagging top experiences, so it is worth planning around them.Angie, why don't you do some online clicking and poking around, and then come back to planDisney with anything specific you want to tackle. I can help you pick the right resort for your budget and travel style, recommend which type of ticket makes the most sense for the length of stay, suggest restaurants and must-try snacks, and walk you through Lightning Lane choices. Think of me as your own personal planDisney helper, right there to guide you step by step.Hope that helps, and I cannot wait to hear more about what you are dreaming up for this next trip.Brent",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-26fc7076e6-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "618742",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-e8183e4879",
+          "content": {
+            "title": "HI! I am looking at planning a Disney vacation in 2026, are you booking that far out? Also, is there someone that I can book the vacation with and also set up dining reservations and a reservation to the BBB boutique?",
+            "description": "Hey there, Karlina! Thanks for bringing your question to planDisney! I love that you're looking ahead to 2026. I often say that planning a Walt Disney World vacation is nearly as fun as actually going on it (emphasis on nearly). The possibilities and combinations of experiences for your vacation seem endless! So many rides! So many snacks! It's a magical choose-your-own adventure! Reservations for 2026 are not currently available for booking, so you have a bit more time to research and plan. In the past, vacation and hotel packages have become available for the next year in early to mid-summer, but last year, guests were able to begin making 2025 reservations earlier than usual in February 2024. My best recommendation is to keep an eye on the Disney Parks Blog for updates. They'll be a great resource for staying up-to-date on all the happenings and new offerings at Walt Disney World. Speaking of great resources, there are a plethora of tools and tips available to help you plan your Disney vacation. You've already found planDisney, one of the best vacation planning websites in the World! Great job! There's also planDisney on Instagram, which has pocket guides, tips from planDisney panelists, and a ton more. The Walt Disney World website makes it easy to book and compare different hotel and ticket packages. Once you add a package to your cart, you can scroll down to find a link to &ldquo;Compare Vacation Offers&rdquo; near the cart subtotal. This allows you to easily compare up to 3 different versions of your vacation. Remember that there are also friendly cast members available through the website's chat feature or available over the phone to answer your questions. When it comes to booking dining or experiences in the Enchanted Extras Collection, you'll need to wait until 60 days ahead of your visit to make reservations. Walt Disney World Resort hotel guests have the perk of making reservations for their entire stay (up to 10 days) at the 60-day mark, which really helps streamline the planning process. Certain restaurants and experiences like Bibbidi Bobbidi Boutique are very popular, so you'll want to make sure that you mark your calendar (and maybe set a couple of alarms). Karlina, I'm sure you'll be prepped and ready to plan a magical vacation whenever the 2026 packages become available. Come right back to planDisney if you have any other questions. We're always happy to help! Magical travels! Matt ",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-e8183e4879-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "599625",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-5a7d32f1e7",
+          "content": {
+            "title": "Need to plan a trip",
+            "description": "Hi there Shrishti, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort, Shrishti! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-5a7d32f1e7-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "582371",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-7ea13d0715",
+          "content": {
+            "title": "We are wanting to plan a trip to Disney World with our granddaughters and family from Montana, so it a big deal. Is there a vacation planner that we can get so we can start making plans? If there is, how do we get one?",
+            "description": "Hi there Lyle, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Lyle, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-7ea13d0715-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "579996",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-6459d7448f",
+          "content": {
+            "title": "how do i start planning for my disney vacation? i dont know where to start.",
+            "description": "Hiya Shelby, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!While a trip to The Most Magical Place on Earth is exciting, I understand that the process of booking your stay can be a little overwhelming. Luckily, there are many resources available to you to with the planning process. Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another option to help alleviate feeling overwhelmed, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Shelby, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-6459d7448f-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "577182",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-b0d307861c",
+          "content": {
+            "title": "We are wanting to stay at a Disney resort. It would be our first time. We are a military family and wanted to see if they have military discounts for resorts as well? If so I’d like to book one",
+            "description": "Welcome to planDisney, Gabriela!Thanks for stopping by, we are so happy to meet you, and thank you for trusting us with your question! The good news is you've not only come to the right spot but the right person. I'm a military spouse myself and can help you navigate this incredible offer and maybe even find a few others that might work out better depending on your family's needs.To take advantage of the military resort offerings, you'll want to call the Walt Disney World Resort. A Cast Member will then be able to share all the resorts that offer the discount and that are available during the time you wish to visit as well. Tip: Ask them to run your dates for any other available offers as well. Sometimes, the Walt Disney World special offers are better than the military rate. So ask the Cast Member to check on those offerings for you, too! If you also need theme park tickets, I highly recommend checking out the Military Salute promotional ticket. They are a fantastic deal and one my family takes advantage of every year it has been offered. We usually purchase the 6-day ticket and spread out our visits throughout the ticket's eligibility dates. We have 2-days left after visiting last month for spring break, so I'm currently trying to work our school schedule to match my husband's so that we can squeeze in another visit sometime this month. Gabriela, I also recommend taking advantage of the military rate for Memory Maker for your upcoming visit as well. As a military family, I understand the importance of reconnecting and bringing the family back together again during our trips. One of the easiest ways to do that is by creating new memories and capturing them with photos. Memory Maker is the perfect way to get everyone in the photo with Disney PhotoPass Photographers available throughout the theme parks. Some of our best family photos have been taken at Walt Disney World, those who know us have nicknamed us &ldquo;The Disney Family&rdquo; because of how many family photos we have taken in the parks.I hope this helps answer your question and kick-starts your planning so that you can book your visit. If there's anything else you need help with, please ask away! We here at planDisney are always more than happy to provide you with some of our best tips and must-dos. Until then, happy planning and see ya real soon!Shantel",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-b0d307861c-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "608000",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        }
+      ],
+      "type": "group"
+    },
+    {
+      "id": "group-planDisney-71a46f1fba",
+      "content": {
+        "title": "planDisney Q&A"
+      },
+      "display": {
+        "component": "CAROUSEL"
+      },
+      "items": [
+        {
+          "id": "qa-26fc7076e6",
+          "content": {
+            "title": "Do you still make the free package planning preparation for your first trip at disney world florida? Iam currently preparing my second trip but it has been a while and I want a DVD or Video of all the new things in the parks and new hotels.",
+            "description": "Welcome to planDisney, Angie. With each and every visit, no matter how long it's been, there is always something new to learn and enjoy. Disney is constantly updating rides, adding new experiences, creating shows, changing menus, and welcoming new places to stay. But no matter how much changes, the same Disney magic you remember is still there waiting for you.You are right to miss the old planning DVDs, and unfortunately, they are a thing of the past. I remember my parents ordering them every year just to rewatch the parks and dream about the next trip, and while they are no longer part of the official offering, that nostalgia is understandable.If you want something similar today, there are a few easy alternatives. Some classic planning videos have been uploaded to YouTube by fans and former promo channels. planDisney also keeps a growing video library of short planning clips that cover hotels, tickets, dining, and park tips, and the Disney Parks Blog is a great place to read about the latest openings and updates straight from the source.If you want a hands-on way to catch up, clicking around the official Walt Disney World site can be surprisingly helpful. I usually tell guests to start in the top left with Parks and Tickets and then work your way across to Places to Stay and Things to Do. Those menu drop-downs walk you through everything from where to stay to what kinds of tickets are available and where to eat, which is a great Disney 101 refresher.When you are ready to get concrete, head back to the main planning page, enter your travel dates and the number of Guests, then hit search to see which Disney Resorts Collection hotels meet your needs. From there, you can choose a room-only reservation or a Vacation Package that bundles room and theme park tickets, and you can also look for seasonal offers such as Stay Longer and Save More. Choosing a Vacation Package will let you move forward to customize theme park tickets, consider a dining plan if you want one, and add Memory Maker for your photos.A couple of practical booking things to keep in mind. Advance dining reservations generally open 60 days ahead, so mark your calendar for the restaurants you want. And for Lightning Lane reservations, Guests staying at Disney Resort hotels can purchase passes up to seven days in advance for the length of their stay, while other Guests can purchase them up to three days in advance. Those windows can make a big difference in snagging top experiences, so it is worth planning around them.Angie, why don't you do some online clicking and poking around, and then come back to planDisney with anything specific you want to tackle. I can help you pick the right resort for your budget and travel style, recommend which type of ticket makes the most sense for the length of stay, suggest restaurants and must-try snacks, and walk you through Lightning Lane choices. Think of me as your own personal planDisney helper, right there to guide you step by step.Hope that helps, and I cannot wait to hear more about what you are dreaming up for this next trip.Brent",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-26fc7076e6-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "618742",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-e8183e4879",
+          "content": {
+            "title": "HI! I am looking at planning a Disney vacation in 2026, are you booking that far out? Also, is there someone that I can book the vacation with and also set up dining reservations and a reservation to the BBB boutique?",
+            "description": "Hey there, Karlina! Thanks for bringing your question to planDisney! I love that you're looking ahead to 2026. I often say that planning a Walt Disney World vacation is nearly as fun as actually going on it (emphasis on nearly). The possibilities and combinations of experiences for your vacation seem endless! So many rides! So many snacks! It's a magical choose-your-own adventure! Reservations for 2026 are not currently available for booking, so you have a bit more time to research and plan. In the past, vacation and hotel packages have become available for the next year in early to mid-summer, but last year, guests were able to begin making 2025 reservations earlier than usual in February 2024. My best recommendation is to keep an eye on the Disney Parks Blog for updates. They'll be a great resource for staying up-to-date on all the happenings and new offerings at Walt Disney World. Speaking of great resources, there are a plethora of tools and tips available to help you plan your Disney vacation. You've already found planDisney, one of the best vacation planning websites in the World! Great job! There's also planDisney on Instagram, which has pocket guides, tips from planDisney panelists, and a ton more. The Walt Disney World website makes it easy to book and compare different hotel and ticket packages. Once you add a package to your cart, you can scroll down to find a link to &ldquo;Compare Vacation Offers&rdquo; near the cart subtotal. This allows you to easily compare up to 3 different versions of your vacation. Remember that there are also friendly cast members available through the website's chat feature or available over the phone to answer your questions. When it comes to booking dining or experiences in the Enchanted Extras Collection, you'll need to wait until 60 days ahead of your visit to make reservations. Walt Disney World Resort hotel guests have the perk of making reservations for their entire stay (up to 10 days) at the 60-day mark, which really helps streamline the planning process. Certain restaurants and experiences like Bibbidi Bobbidi Boutique are very popular, so you'll want to make sure that you mark your calendar (and maybe set a couple of alarms). Karlina, I'm sure you'll be prepped and ready to plan a magical vacation whenever the 2026 packages become available. Come right back to planDisney if you have any other questions. We're always happy to help! Magical travels! Matt ",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-e8183e4879-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "599625",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-5a7d32f1e7",
+          "content": {
+            "title": "Need to plan a trip",
+            "description": "Hi there Shrishti, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort, Shrishti! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-5a7d32f1e7-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "582371",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-7ea13d0715",
+          "content": {
+            "title": "We are wanting to plan a trip to Disney World with our granddaughters and family from Montana, so it a big deal. Is there a vacation planner that we can get so we can start making plans? If there is, how do we get one?",
+            "description": "Hi there Lyle, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Lyle, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-7ea13d0715-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "579996",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-6459d7448f",
+          "content": {
+            "title": "how do i start planning for my disney vacation? i dont know where to start.",
+            "description": "Hiya Shelby, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!While a trip to The Most Magical Place on Earth is exciting, I understand that the process of booking your stay can be a little overwhelming. Luckily, there are many resources available to you to with the planning process. Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another option to help alleviate feeling overwhelmed, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Shelby, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-6459d7448f-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "577182",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-b0d307861c",
+          "content": {
+            "title": "We are wanting to stay at a Disney resort. It would be our first time. We are a military family and wanted to see if they have military discounts for resorts as well? If so I’d like to book one",
+            "description": "Welcome to planDisney, Gabriela!Thanks for stopping by, we are so happy to meet you, and thank you for trusting us with your question! The good news is you've not only come to the right spot but the right person. I'm a military spouse myself and can help you navigate this incredible offer and maybe even find a few others that might work out better depending on your family's needs.To take advantage of the military resort offerings, you'll want to call the Walt Disney World Resort. A Cast Member will then be able to share all the resorts that offer the discount and that are available during the time you wish to visit as well. Tip: Ask them to run your dates for any other available offers as well. Sometimes, the Walt Disney World special offers are better than the military rate. So ask the Cast Member to check on those offerings for you, too! If you also need theme park tickets, I highly recommend checking out the Military Salute promotional ticket. They are a fantastic deal and one my family takes advantage of every year it has been offered. We usually purchase the 6-day ticket and spread out our visits throughout the ticket's eligibility dates. We have 2-days left after visiting last month for spring break, so I'm currently trying to work our school schedule to match my husband's so that we can squeeze in another visit sometime this month. Gabriela, I also recommend taking advantage of the military rate for Memory Maker for your upcoming visit as well. As a military family, I understand the importance of reconnecting and bringing the family back together again during our trips. One of the easiest ways to do that is by creating new memories and capturing them with photos. Memory Maker is the perfect way to get everyone in the photo with Disney PhotoPass Photographers available throughout the theme parks. Some of our best family photos have been taken at Walt Disney World, those who know us have nicknamed us &ldquo;The Disney Family&rdquo; because of how many family photos we have taken in the parks.I hope this helps answer your question and kick-starts your planning so that you can book your visit. If there's anything else you need help with, please ask away! We here at planDisney are always more than happy to provide you with some of our best tips and must-dos. Until then, happy planning and see ya real soon!Shantel",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-b0d307861c-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "608000",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        }
+      ],
+      "type": "group"
+    },
+    {
+      "id": "group-planDisney-71a46f1fba",
+      "content": {
+        "title": "planDisney Q&A"
+      },
+      "display": {
+        "component": "CAROUSEL"
+      },
+      "items": [
+        {
+          "id": "qa-26fc7076e6",
+          "content": {
+            "title": "Do you still make the free package planning preparation for your first trip at disney world florida? Iam currently preparing my second trip but it has been a while and I want a DVD or Video of all the new things in the parks and new hotels.",
+            "description": "Welcome to planDisney, Angie. With each and every visit, no matter how long it's been, there is always something new to learn and enjoy. Disney is constantly updating rides, adding new experiences, creating shows, changing menus, and welcoming new places to stay. But no matter how much changes, the same Disney magic you remember is still there waiting for you.You are right to miss the old planning DVDs, and unfortunately, they are a thing of the past. I remember my parents ordering them every year just to rewatch the parks and dream about the next trip, and while they are no longer part of the official offering, that nostalgia is understandable.If you want something similar today, there are a few easy alternatives. Some classic planning videos have been uploaded to YouTube by fans and former promo channels. planDisney also keeps a growing video library of short planning clips that cover hotels, tickets, dining, and park tips, and the Disney Parks Blog is a great place to read about the latest openings and updates straight from the source.If you want a hands-on way to catch up, clicking around the official Walt Disney World site can be surprisingly helpful. I usually tell guests to start in the top left with Parks and Tickets and then work your way across to Places to Stay and Things to Do. Those menu drop-downs walk you through everything from where to stay to what kinds of tickets are available and where to eat, which is a great Disney 101 refresher.When you are ready to get concrete, head back to the main planning page, enter your travel dates and the number of Guests, then hit search to see which Disney Resorts Collection hotels meet your needs. From there, you can choose a room-only reservation or a Vacation Package that bundles room and theme park tickets, and you can also look for seasonal offers such as Stay Longer and Save More. Choosing a Vacation Package will let you move forward to customize theme park tickets, consider a dining plan if you want one, and add Memory Maker for your photos.A couple of practical booking things to keep in mind. Advance dining reservations generally open 60 days ahead, so mark your calendar for the restaurants you want. And for Lightning Lane reservations, Guests staying at Disney Resort hotels can purchase passes up to seven days in advance for the length of their stay, while other Guests can purchase them up to three days in advance. Those windows can make a big difference in snagging top experiences, so it is worth planning around them.Angie, why don't you do some online clicking and poking around, and then come back to planDisney with anything specific you want to tackle. I can help you pick the right resort for your budget and travel style, recommend which type of ticket makes the most sense for the length of stay, suggest restaurants and must-try snacks, and walk you through Lightning Lane choices. Think of me as your own personal planDisney helper, right there to guide you step by step.Hope that helps, and I cannot wait to hear more about what you are dreaming up for this next trip.Brent",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-26fc7076e6-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Ffree-package-planning-preparation-first-trip-disney-world-618742%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "618742",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-e8183e4879",
+          "content": {
+            "title": "HI! I am looking at planning a Disney vacation in 2026, are you booking that far out? Also, is there someone that I can book the vacation with and also set up dining reservations and a reservation to the BBB boutique?",
+            "description": "Hey there, Karlina! Thanks for bringing your question to planDisney! I love that you're looking ahead to 2026. I often say that planning a Walt Disney World vacation is nearly as fun as actually going on it (emphasis on nearly). The possibilities and combinations of experiences for your vacation seem endless! So many rides! So many snacks! It's a magical choose-your-own adventure! Reservations for 2026 are not currently available for booking, so you have a bit more time to research and plan. In the past, vacation and hotel packages have become available for the next year in early to mid-summer, but last year, guests were able to begin making 2025 reservations earlier than usual in February 2024. My best recommendation is to keep an eye on the Disney Parks Blog for updates. They'll be a great resource for staying up-to-date on all the happenings and new offerings at Walt Disney World. Speaking of great resources, there are a plethora of tools and tips available to help you plan your Disney vacation. You've already found planDisney, one of the best vacation planning websites in the World! Great job! There's also planDisney on Instagram, which has pocket guides, tips from planDisney panelists, and a ton more. The Walt Disney World website makes it easy to book and compare different hotel and ticket packages. Once you add a package to your cart, you can scroll down to find a link to &ldquo;Compare Vacation Offers&rdquo; near the cart subtotal. This allows you to easily compare up to 3 different versions of your vacation. Remember that there are also friendly cast members available through the website's chat feature or available over the phone to answer your questions. When it comes to booking dining or experiences in the Enchanted Extras Collection, you'll need to wait until 60 days ahead of your visit to make reservations. Walt Disney World Resort hotel guests have the perk of making reservations for their entire stay (up to 10 days) at the 60-day mark, which really helps streamline the planning process. Certain restaurants and experiences like Bibbidi Bobbidi Boutique are very popular, so you'll want to make sure that you mark your calendar (and maybe set a couple of alarms). Karlina, I'm sure you'll be prepped and ready to plan a magical vacation whenever the 2026 packages become available. Come right back to planDisney if you have any other questions. We're always happy to help! Magical travels! Matt ",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-e8183e4879-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Flooking-planning-disney-vacation-booking-far-someone-book-599625%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "599625",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-5a7d32f1e7",
+          "content": {
+            "title": "Need to plan a trip",
+            "description": "Hi there Shrishti, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort, Shrishti! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-5a7d32f1e7-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fneed-plan-trip-582371%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "582371",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-7ea13d0715",
+          "content": {
+            "title": "We are wanting to plan a trip to Disney World with our granddaughters and family from Montana, so it a big deal. Is there a vacation planner that we can get so we can start making plans? If there is, how do we get one?",
+            "description": "Hi there Lyle, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another great option to help plan a Walt Disney World vacation, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Lyle, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-7ea13d0715-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-plan-trip-disney-world-granddaughters-family-579996%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "579996",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-6459d7448f",
+          "content": {
+            "title": "how do i start planning for my disney vacation? i dont know where to start.",
+            "description": "Hiya Shelby, Welcome to planDisney! Thank you for stopping by with your excellent question. I'm thrilled to assist you! How exciting that you're planning a trip to Walt Disney World Resort! You are sure to make awesome memories at The Most Magical Place on Earth!While a trip to The Most Magical Place on Earth is exciting, I understand that the process of booking your stay can be a little overwhelming. Luckily, there are many resources available to you to with the planning process. Here at planDisney we are the place to help guests plan their most magical trips! We are the official digital resource for helpful tips, heartfelt advice, and unique insights from real Guests who have mastered the art of planning Disney vacations. Whether you have a question about a theme park, restaurant, service, shop, hotel or activity, we are here to help you get the most out of your Walt Disney World Resort Vacation! We would be happy to answer any and every planning question you have! From planning in the beginning to the day you checkout and everything in between!Another option to help alleviate feeling overwhelmed, would be using a travel agent to book your trip to Walt Disney World Resort and they are pretty easy to find! Simply type Authorized Disney Vacation Planner into the search engine of your choice. Using the term Authorized Disney Vacation Planner helps ensure that you find a travel agent approved by The Walt Disney Company and knows the ins and outs of planning your magical vacation. These travel agents are well-versed in all things Disney and can help you find the right Disney Resort Hotel or Vacation Package, book park tickets and map out your theme park reservations, book advance dining reservations and suggest activities for your family during your stay.If you would like to start planning on your own, you can rest assured knowing that there is help for this, too! When my family and I start planning, my first step is to jump on the Walt Disney World website and use the Build Your Vacation tool at the top of the Walt Disney World Resort homepage. There you are able to enter your vacation dates, total number of adults and children (if any) in your party and you can search all resorts or just one if you have a favorite. You are then able to see the cost per night and can select the package option. The page will then populate the total cost of resort and tickets. Before checking out, you'll be able to select a base ticket or the Park Hopper Option!Shelby, I hope you find this information helpful as you prepare for an exciting visit to Walt Disney World Resort! Please feel free to reach out to me directly with any specific questions you may have. I would love to help! Thank you again for visiting planDisney. Have a magical day!Kay",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-6459d7448f-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fstart-planning-disney-vacation-dont-know-start-577182%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "577182",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        },
+        {
+          "id": "qa-b0d307861c",
+          "content": {
+            "title": "We are wanting to stay at a Disney resort. It would be our first time. We are a military family and wanted to see if they have military discounts for resorts as well? If so I’d like to book one",
+            "description": "Welcome to planDisney, Gabriela!Thanks for stopping by, we are so happy to meet you, and thank you for trusting us with your question! The good news is you've not only come to the right spot but the right person. I'm a military spouse myself and can help you navigate this incredible offer and maybe even find a few others that might work out better depending on your family's needs.To take advantage of the military resort offerings, you'll want to call the Walt Disney World Resort. A Cast Member will then be able to share all the resorts that offer the discount and that are available during the time you wish to visit as well. Tip: Ask them to run your dates for any other available offers as well. Sometimes, the Walt Disney World special offers are better than the military rate. So ask the Cast Member to check on those offerings for you, too! If you also need theme park tickets, I highly recommend checking out the Military Salute promotional ticket. They are a fantastic deal and one my family takes advantage of every year it has been offered. We usually purchase the 6-day ticket and spread out our visits throughout the ticket's eligibility dates. We have 2-days left after visiting last month for spring break, so I'm currently trying to work our school schedule to match my husband's so that we can squeeze in another visit sometime this month. Gabriela, I also recommend taking advantage of the military rate for Memory Maker for your upcoming visit as well. As a military family, I understand the importance of reconnecting and bringing the family back together again during our trips. One of the easiest ways to do that is by creating new memories and capturing them with photos. Memory Maker is the perfect way to get everyone in the photo with Disney PhotoPass Photographers available throughout the theme parks. Some of our best family photos have been taken at Walt Disney World, those who know us have nicknamed us &ldquo;The Disney Family&rdquo; because of how many family photos we have taken in the parks.I hope this helps answer your question and kick-starts your planning so that you can book your visit. If there's anything else you need help with, please ask away! We here at planDisney are always more than happy to provide you with some of our best tips and must-dos. Until then, happy planning and see ya real soon!Shantel",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+            },
+            "ctas": [
+              {
+                "id": "qa-b0d307861c-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Fwanting-stay-disney-resort-first-time-military-family-608000%2F"
+                },
+                "display": {
+                  "component": "LINK"
+                },
+                "label": "Visit planDisney.com"
+              }
+            ]
+          },
+          "metadata": {
+            "entityType": "planDisneyQa",
+            "entityId": "608000",
+            "sourceName": "plan_disney_wdw",
+            "dataStore": "kb_ds_plan_disney"
+          },
+          "display": {
+            "component": "BROWSE"
+          },
+          "type": "item"
+        }
+      ],
+      "type": "group"
+    },
+    {
+      "id": "dlc-325273fedd",
+      "content": {
+        "title": "Lightning Lane",
+        "media": [
+          {
+            "icon": {
+              "hex": "0xE302"
+            },
+            "position": "leading"
+          }
+        ],
+        "icon": {
+          "name": "next-caret-2.0",
+          "position": "trailing"
+        },
+        "action": {
+          "type": "navigate",
+          "value": "mdx://hub?id=genie-hub"
+        }
+      },
+      "metadata": {
+        "entityType": "dlc",
+        "entityId": "genie_hub",
+        "relevance": "medium",
+        "sourceName": "dscribe_deep_link_containers_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_deep_link_containers"
+      },
+      "display": {
+        "component": "SMALL"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-d223b6bee9",
+      "content": {
+        "title": "Using Lightning Lane with Toddler | FAQ",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "medium",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "dlc-cf6ecf4170",
+      "content": {
+        "title": "Lightning Lane Premier Passes",
+        "media": [
+          {
+            "icon": {
+              "hex": "0xE302"
+            },
+            "position": "leading"
+          }
+        ],
+        "icon": {
+          "name": "next-caret-2.0",
+          "position": "trailing"
+        },
+        "action": {
+          "type": "navigate",
+          "value": "mdx://hub?id=lightning-lane-premier-hub"
+        }
+      },
+      "metadata": {
+        "entityType": "dlc",
+        "entityId": "lightning_lane_premier_hub",
+        "relevance": "medium",
+        "sourceName": "dscribe_deep_link_containers_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_deep_link_containers"
+      },
+      "display": {
+        "component": "SMALL"
+      },
+      "type": "item"
+    },
+    {
+      "id": "guestService-d81c8a2786",
+      "content": {
+        "title": "Disney PhotoPass Lenses",
+        "description": "Unlock access to Disney-themed Lenses in the My Disney Experience app!",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-standard-assets/photopass/ar/DPLBanner3.jpg?2022-10-31T14:48:44+00:00&smartcrop=1",
+            "alt": "3 panels featuring Guests using Disney PhotoPass Lenses including Marvel, Star Wars and Pixar themed filters",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=411495738;entityType=guest-service"
+        }
+      },
+      "metadata": {
+        "entityType": "guestService",
+        "entityId": "411495738;entityType=guest-service",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "SMALL"
+      },
+      "type": "item"
+    },
+    {
+      "id": "specialOffer-91a8420484",
+      "content": {
+        "title": "Specially Priced After 2 PM Ticket for Early Summer",
+        "description": "Enjoy magical afternoons and evenings in the Walt Disney World theme parks with a specially priced ticket that provides admission to one theme park each day, after 2 PM .",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/experience/adults/0922ZL_1111KCM_JB-16x9.jpg?2026-03-05T15:52:56+00:00&smartcrop=1",
+            "alt": "A group of 4 friends gathered together while holding balloons in front of Cinderella Castle at night",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Flatest.disneyworld.disney.go.com%2Fspecial-offers%2F2026-summer-afternoon-ticket%2F"
+        }
+      },
+      "metadata": {
+        "entityType": "specialOffer",
+        "entityId": "FY26After2PMTicketOffer_type_packager",
+        "relevance": "low",
+        "dataStore": "kb_ds_dx0021_source_dscribe_special_offers"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "guestService-4be23460bc",
+      "content": {
+        "title": "Disney Genie",
+        "description": "<strong>Unleash the Magic of Disney Genie Service</strong><p>Make your theme park visit easier and more fun by harnessing the power of Disney Genie service, our complimentary digital service for Walt Disney World Resort.</p><p><strong>You’ve Never Had a Friend Like This!</strong></p><p>Ever wish you had a Disney friend along with you in the parks? A digital friend who could show you the best ways to enjoy popular attractions? Or see beloved Characters? Or even find fan-favorite foods? Well, here’s a way that wish can come true!</p><p>Tap into Disney Genie service, conveniently built into this very app. It’s like having a genie in the palm of your hand.</p><p>Whether you’re a first-timer or a seasoned pro, Disney Genie service can help you get the most out of your visit to Walt Disney World Resort.</p><p><strong>You Have the Fun While Disney Genie Service Does the Work</strong></p><p>Our complimentary Disney Genie service creates your best Disney day inspired by your party’s top interests. Upon launching Disney Genie service in the app, you’ll have the opportunity to share what you’d like to do in a few easy steps. You can plan specific attractions, foodie experiences and entertainment, to special interests like Disney Princesses, villains, Pixar, <em>Star Wars</em>, thrill rides and more.</p><p>Disney Genie service will then grant you a personalized itinerary that seamlessly and smartly maps out your special day—with updates that continue from morning to night. And, Disney Genie service can even remind you when you’re eligible to make dining and activity reservations in advance.</p><p>When you let Disney Genie service be your guide, you’ll have quicker access to up-to-date park information, so you can be more spontaneous and have more fun—in the moment and on the go.</p><p>Be sure to download the latest version of the My Disney Experience app, so you can take advantage of all of these features:</p><ul><li><strong>Tailored Recommendations</strong> – You’ll receive attraction and dining recommendations inspired by what you told Disney Genie service you’re most interested in doing. It even suggests a good time to go to an experience and an idea of the forecasted wait. Need to swap out an option? No problem. Like many popular navigation apps, Disney Genie service will continue to offer new suggestions throughout the day, so you can make the most of your time during your visit.</li><li><strong>A Personalized Daily Itinerary</strong> – Disney Genie service continuously updates your “My Plans” itinerary with recommendations and scheduling suggestions based on the latest ride and show availability and plans you’ve made—including dining reservations and activity bookings like Lightning Lane selections. Got a question or need help? Use “Chat with Us” to ask a Disney Cast Member.</li><li><strong>Your Very Own Map</strong> – Navigate your day with ease with an interactive map that shows you where Disney Genie service recommendations are in relation to your booked plans.</li></ul><p><a href=\"mdx://hub?id=genie-hub\">Learn more about our Lightning Lane entrances.</a></p>",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-standard-assets/disney-world/DisneyGenie_AnnouncementBanner-16x9.png?2021-08-25T17:30:47+00:00&smartcrop=1",
+            "alt": "Disney Genie logo featuring the face of Disney Genie",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=411486415;entityType=guest-service"
+        }
+      },
+      "metadata": {
+        "entityType": "guestService",
+        "entityId": "411486415;entityType=guest-service",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "SMALL"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-4b72a6f7c8",
+      "content": {
+        "contextualLabel": "EPCOT Resort Area",
+        "title": "Walt Disney World Swan Reserve",
+        "description": "Escape to a luxurious yet tranquil oasis—and convenient home base for your Walt Disney World vacation. With EPCOT and Disney’s Hollywood Studios within walking distance, you can flow effortlessly from the excitement of the theme parks to the relaxation of a lavishly appointed hotel room at this Autograph Collection hotel.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/swan-and-dolphin/A176-Exterior-2-16x9.jpg?2022-02-18T19:49:36+00:00&smartcrop=1",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=19621562;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "19621562;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-35457dba6d",
+      "content": {
+        "contextualLabel": "Magic Kingdom Resort Area",
+        "title": "Disney's Lakeshore Lodge",
+        "description": "Enchantment awaits you at a Resort hotel that’s inspired by Europe and imagined by Disney. Here, you can delight in exhilarating activities, delectable dining and stylish accommodations—from cozy Tower Studios to spacious villas with up to 3 bedrooms.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/lakeshore-lodge/Lakeshore_Lodge-Front-16x9.jpg?2026-05-13T19:38:04+00:00&smartcrop=1",
+            "alt": "fpo",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=412438853;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "412438853;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-ff2ee171e5",
+      "content": {
+        "contextualLabel": "Disney's Animal Kingdom Area",
+        "title": "Disney's All-Star Sports Resort",
+        "description": "Get in the game at this Resort hotel that salutes the world of competitive sports, including baseball, basketball, football, surfing and tennis. Go the distance and don’t be afraid to celebrate your inner fan amid sporty décor starring some of your favorite Disney characters.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/places-to-stay/all-star-sports/all-star-sports-resort-00.jpg?1779296080317&smartcrop=1",
+            "alt": "Giant helmets in the football-themed area of Disney's All-Star Sports Resort",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010401;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010401;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-1ff17f1b3c",
+      "content": {
+        "contextualLabel": "Wide World of Sports Resort Area",
+        "title": "Disney's Pop Century Resort",
+        "description": "Experience the unforgettable fads of the 1950s through the 1990s all over again. From yo-yos and Play-Doh® to Rubik's Cube® and rollerblades, this Resort hotel salutes the timeless fashions, catch phrases, toys and dances that captivated the world through the decades.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/disneys-pop-century-resort/experience/WDW_POP_PopShop_ExteriorAngle_BS-16x9.jpg?2026-07-22T18:00:26+00:00&smartcrop=1",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010403;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010403;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-e7ea50e341",
+      "content": {
+        "contextualLabel": "Disney's Animal Kingdom Area",
+        "title": "Disney's Coronado Springs Resort",
+        "description": "Celebrate the unique blend of Spanish, Mexican and Southwest American cultures at Disney’s Coronado Springs Resort. This beautiful lakeside oasis offers classic influences, Disney touches and modern comforts to energize and inspire.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/disney-world/resorts/coronado-springs-resort/coronado-tower-16x9.jpg?1785143373276&smartcrop=1",
+            "alt": "The multistory Disney's Coronado Springs Resort hotel situated on the shores of Lago Dorado",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010396;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010396;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "attraction-dfd936811d",
+      "content": {
+        "title": "Star Wars Photo Opportunities",
+        "description": "Snap a photo in a classic <em>Star Wars</em> setting or pose with movie props straight from a galaxy far, far away.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/guest-services/photopass/star-wars-photo-op/DHS23-Marketing-Minnot-0425-9428-16x9.jpg?2025-06-18T20:23:53+00:00&smartcrop=1",
+            "alt": "A father and 2 boys posing in front of the ship at First Order Cargo",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=18276132;entityType=Attraction"
+        }
+      },
+      "metadata": {
+        "entityType": "attraction",
+        "entityId": "18276132;entityType=Attraction",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-a58ba00f7e",
+      "content": {
+        "contextualLabel": "EPCOT Resort Area",
+        "title": "Disney's Yacht Club Resort",
+        "description": "Delight in the formal grace of a grand New England-style yacht club at this lakeside hotel. Relax in the inviting elegance of a plush lobby replete with nautical touches, explore the whimsical Stormalong Bay and rent a variety of watercraft from Bayside Marina. Sharing many amenities with its pastel-toned sister, Disney’s Beach Club Resort, Disney’s Yacht Club Resort is walking distance to EPCOT and a convenient boat ride to Disney’s Hollywood Studios.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/disneys-yacht-club-resort/experience/478400871_0616AR_8518TA-16x9.jpg?2026-07-22T17:58:11+00:00&smartcrop=1",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010390;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010390;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-df0cbc7ba3",
+      "content": {
+        "contextualLabel": "Disney Springs Resort Area",
+        "title": "Disney's Saratoga Springs Resort & Spa",
+        "description": "Inspired by historic Saratoga Springs—a late-1800s’ New York retreat famous for its spas and horse racing—this charming, Victorian-style Resort hotel is nestled between rolling golf course greens and the shimmering Lake Buena Vista. Delight in stately Studios and multi-bedroom Villas, dazzling pools and a spa.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/disney-world/resorts/saratoga-springs-resort-and-spa/saratoga-springs-water-island-16x9.jpg?1784284016815&smartcrop=1",
+            "alt": "An open aired riverboat sailing alongside the Victorian style Disney's Saratoga Springs Resort and Spa",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010383;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010383;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-65aab4dbad",
+      "content": {
+        "contextualLabel": "Disney's Animal Kingdom Area",
+        "title": "Disney's All-Star Movies Resort",
+        "description": "Imagine yourself sharing the spotlight with some of your favorite Disney friends, as you headline your very own all-star adventure. Stay at a Disney Resort hotel that salutes the legends of Disney films—from the dotted pups of <em>101 Dalmatians</em> to the playful toys of Andy's Room— with whimsical, larger-than-life décor.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/places-to-stay/all-star-movies/all-star-movies-resort-00.jpg?1782232158742&smartcrop=1",
+            "alt": "Perdita and Pongo statues overlooking Disney's All-Star Movies Resort",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010402;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010402;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-bba8171b26",
+      "content": {
+        "contextualLabel": "Disney's Animal Kingdom Area",
+        "title": "Disney's All-Star Music Resort",
+        "description": "Let the rhythm move you at this Resort hotel that pays homage to some of the world’s most popular music genres, including country, jazz, rock ‘n’ roll, calypso and Broadway-style show tunes. Large-sized, music-inspired icons outside and subtle song-and dance surprises inside provide a harmonious setting for music lovers of all ages.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/disneys-all-star-music/experience/Resorts-and-More-88-1-16x9.jpg?2026-07-22T18:00:56+00:00&smartcrop=1",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010400;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010400;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "guestService-2e6532abb4",
+      "content": {
+        "title": "Unlock Your Room Door with the My Disney Experience App",
+        "description": "Guests staying at&nbsp;<a href=\"/faq/resorts/resort-hotel-list/\">Disney Resort hotels</a> can now quickly and conveniently unlock their room door and common area doors using the <a href=\"/plan/my-disney-experience/mobile-apps/\">My Disney Experience app</a> on many popular mobile devices.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/digital-key/Digital_Key_Icon_Thumbnail_16x9_outline.png?1763053310468&smartcrop=1",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=18876113;entityType=guest-service"
+        }
+      },
+      "metadata": {
+        "entityType": "guestService",
+        "entityId": "18876113;entityType=guest-service",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "SMALL"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-d077d3979c",
+      "content": {
+        "contextualLabel": "EPCOT Resort Area",
+        "title": "Disney's Caribbean Beach Resort",
+        "description": "Discover a world where life slows to a leisurely pace and worries melt away amidst Calypso rhythms. Awash with vibrant colors and lush landscapes, Disney’s Caribbean Beach Resort transports Guests to a relaxing paradise that captures the essence of 5 distinct islands: Barbados, Jamaica, Martinique, Trinidad and Aruba. Celebrate the spirit of the Caribbean with blissful sights and fun-filled activities—including colonial forts, lively markets, pristine beaches, splashy florals and swaying hammocks—sure to awaken the imagination",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/resorts/caribbean-beach-resort/experience/0425ZM_0079OK_R1PW-5x2.jpg?2026-05-19T18:08:05+00:00&smartcrop=1",
+            "alt": "Disney’s Caribbean Beach Resort, featuring a tower with a spire and the Skyliner, a gondola lift that runs above the buildings",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=80010399;entityType=resort"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010399;entityType=resort",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "qa-93212d38d7",
+      "content": {
+        "title": "I understand there have been changes to Genie and Lightning Lane.    What is new?",
+        "description": "Hi Luke!Thanks for visiting planDisney!Yes, there have been some big changes to the Lightning Lane system at Disney World! Back in July 2024, Genie+ was replaced with Lightning Lane Multi Pass.  And Individual Lightning Lanes were replaced with Lightning Lane Single Pass. There's also been a brand new system launched called Lightning Lane Premier Pass. Let's do a quick breakdown:Lightning Lane Multi Pass gives you access to book Lightning Lanes via the My Disney Experience app. It includes several attractions at each park. But there are some key differences between the old Genie+ service and Lightning Lane Multi Pass.You are now able to purchase Lightning Lane Multi Pass and pre-select 3 Lightning Lanes for your park day before your trip even begins. So, right off the bat, you know you'll have 3 Lightning Lanes ready to go for your park day. In addition to that, every single time you scan into a Lightning Lane during your park day, you'll be able to book another one pending availability. Lightning Lane Single Pass is an &ldquo;a la carte&rdquo; Lightning Lane that you can book for select attractions in each park. These attractions are not included in Lightning Lane Multi Pass, and you can book up to 2 Lightning Lane Single Passes for each park day. You do not need to purchase Lightning Lane Multi Pass in order to book Lightning Lane Single Pass. But you can purchase both if you'd like. Finally, Lightning Lane Premier Pass allows you to go through any Lightning Lane one time at one park without having to book any reservations. Although it's pricier than the other two options, there's no stress over Lightning Lane availability or worrying about making it to an attraction during a specific timeframe throughout your park day. It's the most flexible option by far! It's good to note, that at the time of writing this, Lightning Lane Premier Pass is only available to Disney World resort guests and select good neighbor hotel guests. Your booking window for these Lightning Lane services varies based on where you're staying during your Disney World vacation. If you're staying at a Disney World resort or select good neighbor hotel, you'll be able to purchase and book your Lightning Lanes for your entire trip beginning at 7 AM Eastern, 7 days prior to your check-in date. If you're staying off property, your booking window opens 3 days in advance of your first park day at 7 AM Eastern. You'll be able to book your Lightning Lanes for your entire trip at that time if you have date-based tickets.The price for each of these services may vary per day. And you can choose which park days you want to purchase them for (you do not need to purchase them for every park day if you don't want to!). You'll do all of your Lightning Lane purchasing and booking right on your My Disney Experience app. Hopefully that helps! Feel free to come back with any questions you have. Jenn J. ",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Funderstand-changes-genie-lightning-lane-new-600201%2F"
+        },
+        "ctas": [
+          {
+            "id": "qa-93212d38d7-cta",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://hybridpage?foundation=true&hideTitle=true&url=https%3A%2F%2Fplandisney.disney.go.com%2Fquestion%2Funderstand-changes-genie-lightning-lane-new-600201%2F"
+            },
+            "display": {
+              "component": "LINK"
+            },
+            "label": "Visit planDisney.com"
+          }
+        ]
+      },
+      "metadata": {
+        "entityType": "planDisneyQa",
+        "entityId": "600201",
+        "sourceName": "plan_disney_wdw",
+        "dataStore": "kb_ds_plan_disney"
+      },
+      "display": {
+        "component": "BROWSE"
+      },
+      "type": "item"
+    },
+    {
+      "id": "restaurant-80ff06ad77",
+      "content": {
+        "contextualLabel": "Disney Springs",
+        "title": "The Edison",
+        "description": "Swing by this lavish, industrial gothic-style hotspot for classic American cuisine, craft cocktails and unique entertainment.",
+        "media": [
+          {
+            "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-springs/dining/the-edison/0725ZM_1266AFN-16x9.jpg?2025-02-24T17:01:06+00:00&smartcrop=1",
+            "alt": "Guests enjoying beverages at a dining table full of dishes at The Edison",
+            "position": "trailing"
+          }
+        ],
+        "facets": [
+          {
+            "label": "American",
+            "category": "cuisine"
+          },
+          {
+            "label": "$$ ($15 to $34.99 per adult)",
+            "category": "priceRange"
+          }
+        ],
+        "attributes": [
+          {
+            "label": "Open 11:30 AM - 10:30 PM",
+            "category": "scheduleHours",
+            "icon": {
+              "name": "time"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=18472966;entityType=restaurant"
+        }
+      },
+      "metadata": {
+        "entityType": "restaurant",
+        "entityId": "18472966;entityType=restaurant",
+        "relevance": "low",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-f99876031a",
+      "content": {
+        "title": "Kid Friendly Offerings",
+        "description": "Learn what you should know about traveling to Walt Disney World Resort in Florida with younger children.",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-f6d70d5235",
+      "content": {
+        "title": "Use MagicMobile and MagicBand+ Together | FAQ | Walt Disney World",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-2868c01ab1",
+      "content": {
+        "title": "My Disney Experience Profile Search | FAQ",
+        "description": "Learn more about what it means for your profile to be \"searchable\" by others in My Disney Experience",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-b126fb1961",
+      "content": {
+        "title": "Change Language In My Disney Experience App | FAQ",
+        "description": "Learn how to change the language in the My Disney Experience app by updating your device's language settings",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "faq-5669d8e65f",
+      "content": {
+        "title": "Prohibited Items | FAQ",
+        "description": "Learn more about the types of personal items permitted inside the theme parks at Walt Disney World Resort",
+        "action": {
+          "type": "navigate",
+          "value": "mdx://finder/detail?facilityId=wdw;entityType=faq"
+        }
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "wdw",
+        "relevance": "low",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_faq"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "restaurant-f3f66af2f6",
+      "type": "item",
+      "content": {
+        "contextualLabel": "Disney's Grand Floridian Resort & Spa",
+        "title": "Gasparilla Island Grill",
+        "subtitle": "Quick Service Restaurant",
+        "description": "Relax and refuel in this casual dining restaurant. Start your day with Mickey Waffles or a breakfast platter. Enjoy a variety of entrees available for lunch and dinner. Selections include an artisan burger, flatbreads and sandwiches featuring bread made fresh daily at the Grand Floridian Bakery. Beer and wine are available.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/dining/gasparilla-island-grill/WDW_GF_Gaspys_CapreseSandwich_Full_DH-984226960465-16x9.jpg?2022-08-24T18:36:21+00:00",
+            "alt": "A caprese sandwich served with an order of fries",
+            "position": "trailing"
+          }
+        ],
+        "badges": [
+          {
+            "label": "Closed for Refurbishment",
+            "intent": "negative"
+          }
+        ],
+        "attributes": [
+          {
+            "label": "Open - 6:00 AM - 12:00 AM",
+            "category": "scheduleHours",
+            "icon": {
+              "name": "watches-time"
+            }
+          }
+        ],
+        "facets": [
+          {
+            "label": "$",
+            "category": "TBD",
+            "intent": "info"
+          },
+          {
+            "label": "American",
+            "category": "TBD",
+            "intent": "info"
+          },
+          {
+            "label": "Mobile Order",
+            "category": "TBD",
+            "intent": "info",
+            "icon": {
+              "name": "mobile-order-food"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://dining/grand-floridian-resort-and-spa/gasparilla-island-grill/"
+        }
+      },
+      "metadata": {
+        "entityType": "restaurant",
+        "entityId": "90001583;entityType=restaurant",
+        "relevance": "low",
+        "sourceName": "dscribe",
+        "dataStore": "kb_ds_product_knowledge_guest",
+        "debug": {
+          "todaySchedules": [
+            {
+              "date": "2026-06-29",
+              "startTime": "06:00:00",
+              "endTime": "00:00:00",
+              "type": "Operating"
+            }
+          ],
+          "derivedFrom": {
+            "title": "title",
+            "contextualLabel": "ancestors.resortName",
+            "description": "briefDescription",
+            "action": "webURL",
+            "entityType": "entityType",
+            "schedule": "schedules"
+          },
+          "sourceFields": {
+            "ancestors.resortName": "Disney's Grand Floridian Resort & Spa",
+            "ancestors.resortArea.name": "Magic Kingdom Resort Area",
+            "title": "Gasparilla Island Grill",
+            "name": "projects/1027113670799/locations/global/collections/default_collection/dataStores/kb_ds_product_knowledge_guest_v0_1/branches/0/documents/90001583_restaurant",
+            "entityType": "restaurant",
+            "recordType": "Dining",
+            "webURL": "mdx://dining/grand-floridian-resort-and-spa/gasparilla-island-grill/"
+          }
+        }
+      },
+      "display": {
+        "component": "MEDIUM"
+      }
+    },
+    {
+      "id": "attraction-smugglers-run-b7c8d9",
+      "type": "item",
+      "content": {
+        "contextualLabel": "Star Wars: Galaxy's Edge",
+        "title": "Millennium Falcon: Smuggler's Run",
+        "subtitle": "Trackless Thrill Ride",
+        "description": "Pilot the fastest hunk of junk in the galaxy on a daring interactive smuggling mission.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/attractions/smugglers-run/Smugglers-Run-Mando-Grogu-Asset-16x9.jpg?2026-02-10T16:53:01+00:00",
+            "alt": "The Millennium Falcon docked at Black Spire Outpost",
+            "position": "trailing"
+          }
+        ],
+        "attributes": [
+          {
+            "label": "Standby - 45 min",
+            "category": "waitTime",
+            "icon": {
+              "name": "watches-time"
+            }
+          }
+        ],
+        "facets": [
+          {
+            "label": "Thrill Ride",
+            "category": "TBD",
+            "intent": "info"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://attractions/hollywood-studios/millennium-falcon-smugglers-run/"
+        }
+      },
+      "metadata": {
+        "entityType": "attraction",
+        "entityId": "80010182;entityType=attraction",
+        "relevance": "medium",
+        "sourceName": "dscribe",
+        "dataStore": "kb_ds_product_knowledge_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      }
+    },
+    {
+      "id": "guestService-2e65ed7020",
+      "type": "item",
+      "content": {
+        "title": "Walt Disney World Resort Dining & Shopping Promo Card",
+        "description": "Shop, snack, dine and unwind when you book a Walt Disney Travel Company  that includes a digital Walt Disney World Resort Dining &amp; Shopping Promo Card.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/shop-disney-parks-mobile-app/Shop-Parks-App-guest-services-icon-00-outline.png?1752143663166",
+            "alt": "An icon of a shopping bag with a Mickey symbol",
+            "position": "trailing"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://guest-services/disney-promo-card/"
+        }
+      },
+      "metadata": {
+        "entityType": "guestService",
+        "entityId": "412404994;entityType=guest-service",
+        "relevance": "low",
+        "sourceName": "dscribe",
+        "dataStore": "kb_ds_product_knowledge_guest",
+        "debug": {
+          "derivedFrom": {
+            "title": "title",
+            "description": "briefDescription",
+            "action": "webURL",
+            "entityType": "entityType"
+          },
+          "sourceFields": {
+            "title": "Walt Disney World Resort Dining & Shopping Promo Card",
+            "name": "projects/1027113670799/locations/global/collections/default_collection/dataStores/kb_ds_product_knowledge_guest_v0_1/branches/0/documents/412404994_guest-service",
+            "entityType": "guest-service",
+            "recordType": "Guest Services",
+            "webURL": "mdx://guest-services/disney-promo-card/"
+          }
+        }
+      },
+      "display": {
+        "component": "SMALL"
+      }
+    },
+    {
+      "id": "guestService-2e65ed7067",
+      "type": "item",
+      "content": {
+        "title": "Walt Disney World Resort Dining & Shopping Promo Card",
+        "description": "Shop, snack, dine and unwind when you book a Walt Disney Travel Company  that includes a digital Walt Disney World Resort Dining &amp; Shopping Promo Card.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/shop-disney-parks-mobile-app/Shop-Parks-App-guest-services-icon-00-outline.png?1752143663166",
+            "alt": "An icon of a shopping bag with a Mickey symbol",
+            "position": "leading"
+          }
+        ],
+        "icon": {
+          "name": "next-caret-2.0",
+          "position": "trailing"
+        },
+        "action": {
+          "type": "navigate",
+          "value": "mdx://guest-services/disney-promo-card/"
+        }
+      },
+      "metadata": {
+        "entityType": "guestService",
+        "entityId": "412404994;entityType=guest-service",
+        "relevance": "low",
+        "sourceName": "dscribe",
+        "dataStore": "kb_ds_product_knowledge_guest",
+        "debug": {
+          "derivedFrom": {
+            "title": "title",
+            "description": "briefDescription",
+            "action": "webURL",
+            "entityType": "entityType"
+          },
+          "sourceFields": {
+            "title": "Walt Disney World Resort Dining & Shopping Promo Card",
+            "name": "projects/1027113670799/locations/global/collections/default_collection/dataStores/kb_ds_product_knowledge_guest_v0_1/branches/0/documents/412404994_guest-service",
+            "entityType": "guest-service",
+            "recordType": "Guest Services",
+            "webURL": "mdx://guest-services/disney-promo-card/"
+          }
+        }
+      },
+      "display": {
+        "component": "SMALL"
+      }
+    },
+    {
+      "id": "event-041ae41672",
+      "content": {
+        "title": "EPCOT International Food & Wine Festival",
+        "description": "Embark on a culinary adventure across 6 different continents\u2014from August 27 to November 21, 2026.&nbsp;",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/digital/parks-platform/parks-global-assets/disney-world/events/food-and-wine/experience/Overview-Hero-0909ZL_04028AFN_mm-16x9.jpg?2026-04-01T16:40:07+00:00",
+            "alt": "Three Guests enjoying food and drinks at the Hawaii booth during the Epcot International Food & Wine Festival",
+            "position": "trailing"
+          }
+        ],
+        "attributes": [
+          {
+            "label": "August 28 - November 22, 2025",
+            "category": "dates",
+            "icon": {
+              "name": "calendar-month"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://events-tours/epcot/epcot-international-food-and-wine-festival"
+        }
+      },
+      "metadata": {
+        "entityType": "event",
+        "entityId": "90004982;entityType=Event",
+        "relevance": "medium",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "resort-db8f13d903",
+      "content": {
+        "contextualLabel": "Magic Kingdom Resort Area",
+        "title": "Disney's Wilderness Lodge",
+        "description": "Escape to the rustic majesty of America\u2019s Great Northwest. Inspired by turn-of-the-century National Park lodges, Disney\u2019s Wilderness Lodge celebrates American craftsmanship and honors the beauty of the untamed wilderness. Soak in the splendor of the great outdoors, from nature trails through pine forests to rocking chairs that overlook a murmuring creek. Inside, discover towering totem poles, headdresses and more, and enjoy the rustic elegance of the stone hearth and roaring fireplace.",
+        "media": [
+          {
+            "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/places-to-stay/wilderness-lodge/wilderness-lodge-resort-00.jpg?1780922048687",
+            "alt": "A creek whose water cascades down rocks in the courtyard at Disney's Wilderness Lodge",
+            "position": "trailing"
+          }
+        ],
+        "attributes": [
+          {
+            "label": "$$$",
+            "category": "priceRange"
+          },
+          {
+            "label": "Deluxe Resort",
+            "category": "resortType"
+          }
+        ],
+        "facets": [
+          {
+            "label": "Boat Transportation",
+            "category": "amenities",
+            "icon": {
+              "name": "boat-ferry"
+            }
+          },
+          {
+            "label": "2 Pools",
+            "category": "amenities",
+            "icon": {
+              "name": "pool-lounge"
+            }
+          },
+          {
+            "label": "Story Book Dining",
+            "category": "amenities",
+            "icon": {
+              "name": "dining"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://resorts/wilderness-lodge-resort/"
+        }
+      },
+      "metadata": {
+        "entityType": "resort",
+        "entityId": "80010394;entityType=resort",
+        "relevance": "medium",
+        "sourceName": "dscribe_facility_guest_wdw",
+        "dataStore": "kb_ds_dx0021_source_dscribe_facility_guest"
+      },
+      "display": {
+        "component": "MEDIUM"
+      },
+      "type": "item"
+    },
+    {
+      "id": "group-faq-13f05df612",
+      "type": "group",
+      "content": {
+        "title": "Frequently Asked Questions (4 cards)",
+        "subtitle": "Common questions about mobile ordering"
+      },
+      "display": {
+        "component": "CAROUSEL"
+      },
+      "items": [
+        {
+          "id": "qa-3517d429c1",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/my-disney-experience/mobile-order-discounts"
+            },
+            "ctas": [
+              {
+                "id": "qa-3517d429c1-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/my-disney-experience/mobile-order-discounts"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "How do I apply discounts to a mobile order?",
+            "description": "At Walt Disney World Resort, you can use the mobile food & beverage ordering feature at select quick-service restaurants and place to-go orders at select table-service restaurants and candy locations with the My Disney Experience mobile app. Mobile menu offerings may vary from in-restaurant offerings. When making a mobile food or beverage order on the app, applicable savings will automatically be reflected in your total. At this time, only Disney Visa Cardmember, Annual Passholder, Golden Oak Resident and Disney Vacation Club Member discounts apply on select purchases. Please keep in mind that not all mobile order-enabled restaurants offer dining discounts and not all restaurants offer mobile or to-go ordering. To view a complete list of dining locations offering discounts, select a link below: Annual PassholdersDisney Vacation Club MembersDisney Visa Card Members Help for Annual PassholdersIf you're an Annual Passholder, to ensure your discount is applied, be sure to link your Annual Pass to your Disney account. To do so from the My Disney Experience app, go to the menu and select Link to Account to add your ID number to your account. Help for Disney Vacation Club MembersFor Guests who do not see their Disney Vacation Club Membership discount or are unable to add it, please call Member Services at (800) 800-9800 for assistance. Help for Disney Visa CardmembersDisney Visa Cardmembers must pay with their Disney Visa Card and/or Disney Rewards Redemption Card to qualify for their Cardmember discount."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661813-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        },
+        {
+          "id": "qa-8bdb627eaa",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/dining-reservations/advance-order-dining-options"
+            },
+            "ctas": [
+              {
+                "id": "qa-8bdb627eaa-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/dining-reservations/advance-order-dining-options"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "Can I order my food using the My Disney Experience app?",
+            "description": "Yes\u2014you can use Mobile Food and Beverage Ordering on the My Disney Experience app at select quick-service restaurants. Mobile Food and Beverage Ordering You can avoid the line to order and pay at select quick-service restaurants by using the My Disney Experience app on your mobile device. Guests can also use their Disney dining plan to make a mobile order purchase. Learn more about Mobile Food and Beverage Ordering\u2014including a list of participating locations."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661426-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        },
+        {
+          "id": "qa-a1c4e902f3",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/my-disney-experience/mobile-order-pickup-times"
+            },
+            "ctas": [
+              {
+                "id": "qa-a1c4e902f3-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/my-disney-experience/mobile-order-pickup-times"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "When will my mobile order be ready for pickup?",
+            "description": "After you place a mobile order in the My Disney Experience app, you'll receive an estimated ready time on the order status screen. When your order is ready, you'll get a notification and can head to the restaurant's mobile order pickup window. Pickup times can vary by location and crowd levels, so keep an eye on the app for updates."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661899-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        },
+        {
+          "id": "qa-b7d2f118e6",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/my-disney-experience/mobile-order-modifications"
+            },
+            "ctas": [
+              {
+                "id": "qa-b7d2f118e6-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/my-disney-experience/mobile-order-modifications"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "Can I modify or cancel a mobile order after placing it?",
+            "description": "In most cases, you can modify or cancel a mobile food and beverage order from the My Disney Experience app before the restaurant begins preparing it. Open your active order in the app and look for modify or cancel options. Once preparation has started, changes may no longer be available\u2014contact a Cast Member at the location if you need assistance."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661905-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-faq-13f05df612",
+      "type": "group",
+      "content": {
+        "title": "Frequently Asked Questions (2 cards)",
+        "subtitle": "Common questions about mobile ordering"
+      },
+      "display": {
+        "component": "CAROUSEL"
+      },
+      "items": [
+        {
+          "id": "qa-3517d429c1",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/my-disney-experience/mobile-order-discounts"
+            },
+            "ctas": [
+              {
+                "id": "qa-3517d429c1-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/my-disney-experience/mobile-order-discounts"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "How do I apply discounts to a mobile order?",
+            "description": "At Walt Disney World Resort, you can use the mobile food & beverage ordering feature at select quick-service restaurants and place to-go orders at select table-service restaurants and candy locations with the My Disney Experience mobile app. Mobile menu offerings may vary from in-restaurant offerings. When making a mobile food or beverage order on the app, applicable savings will automatically be reflected in your total. At this time, only Disney Visa Cardmember, Annual Passholder, Golden Oak Resident and Disney Vacation Club Member discounts apply on select purchases. Please keep in mind that not all mobile order-enabled restaurants offer dining discounts and not all restaurants offer mobile or to-go ordering. To view a complete list of dining locations offering discounts, select a link below: Annual PassholdersDisney Vacation Club MembersDisney Visa Card Members Help for Annual PassholdersIf you're an Annual Passholder, to ensure your discount is applied, be sure to link your Annual Pass to your Disney account. To do so from the My Disney Experience app, go to the menu and select Link to Account to add your ID number to your account. Help for Disney Vacation Club MembersFor Guests who do not see their Disney Vacation Club Membership discount or are unable to add it, please call Member Services at (800) 800-9800 for assistance. Help for Disney Visa CardmembersDisney Visa Cardmembers must pay with their Disney Visa Card and/or Disney Rewards Redemption Card to qualify for their Cardmember discount."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661813-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        },
+        {
+          "id": "qa-8bdb627eaa",
+          "type": "item",
+          "content": {
+            "action": {
+              "type": "navigate",
+              "value": "/faq/dining-reservations/advance-order-dining-options"
+            },
+            "ctas": [
+              {
+                "id": "qa-8bdb627eaa-cta",
+                "action": {
+                  "type": "navigate",
+                  "value": "/faq/dining-reservations/advance-order-dining-options"
+                },
+                "label": "View the Answer",
+                "display": {
+                  "component": "LINK"
+                }
+              }
+            ],
+            "title": "Can I order my food using the My Disney Experience app?",
+            "description": "Yes\u2014you can use Mobile Food and Beverage Ordering on the My Disney Experience app at select quick-service restaurants. Mobile Food and Beverage Ordering You can avoid the line to order and pay at select quick-service restaurants by using the My Disney Experience app on your mobile device. Guests can also use their Disney dining plan to make a mobile order purchase. Learn more about Mobile Food and Beverage Ordering\u2014including a list of participating locations."
+          },
+          "metadata": {
+            "entityType": "faq",
+            "entityId": "tcm:503-1661426-64",
+            "sourceName": "faq_wdw",
+            "dataStore": "kb_ds_faq"
+          },
+          "display": {
+            "component": "BROWSE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qa-cad553380c",
+      "content": {
+        "action": {
+          "type": "navigate",
+          "value": "/faq/lightning-lane-passes/overview"
+        },
+        "ctas": [
+          {
+            "id": "qa-cad553380c-cta",
+            "action": {
+              "type": "navigate",
+              "value": "/faq/lightning-lane-passes/overview"
+            },
+            "label": "View the Full Answer",
+            "display": {
+              "component": "LINK"
+            }
+          }
+        ],
+        "title": "Where can I find information about Lightning Lane passes?",
+        "description": "Learn about our Lightning Lane passes."
+      },
+      "metadata": {
+        "entityType": "faq",
+        "entityId": "2198399",
+        "sourceName": "dscribe_faq_wdw",
+        "dataStore": "kb_ds_source_dscribe_faq"
+      },
+      "display": {
+        "component": "BROWSE"
+      },
+      "type": "item"
+    },
+    {
+      "id": "qa-fa473cf826",
+      "type": "item",
+      "content": {
+        "badges": [
+          {
+            "label": "planDisney Answer",
+            "intent": "positive"
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "value": "mdx://plandisney.disney.go.com/question/lightsaber-millenium-falcon-ride-579536/"
+        },
+        "ctas": [
+          {
+            "id": "qa-fa473cf826-cta",
+            "action": {
+              "type": "navigate",
+              "value": "mdx://plandisney.disney.go.com/question/lightsaber-millenium-falcon-ride-579536/"
+            },
+            "label": "View Answer on planDisney",
+            "display": {
+              "component": "LINK"
+            }
+          }
+        ],
+        "title": "Can I take my lightsaber to the Millenium Falcon ride?",
+        "description": "Bright suns, Victor and welcome to planDisney!As you prepare to set off on your adventure to Batuu and beyond, I'm happy to be one of our Star Wars experts among the planDisney Panelists here to assist you with some special intergalactic intel. I carried my lightsaber around on one of my first visits to Star Wars: Galaxy's Edge, and was pleasantly surprised at how easily I was able to have it accommodated on many attractions despite how long the blade and hilt were together (along with of course, the inherent dangers of wielding something that should cut through most thing besides beskar).You'll be happy to hear that you'll be permitted to hop on board Millennium Falcon: Smuggler's Run with your lightsaber, as long as you're able to safely stow it at your feet for the duration of your flight where it wouldn't bounce around or affect any of the other crew members on your mission. To prevent any damage or scratches during your ride, I highly recommend having a carrying case for it like the ones I spotted at Dok-Ondar's Den of Antiquities. Policies may be subject to change without prior notice and while lightsabers similar in length to what you'd find being crafted over at Savi's Workshop are normally allowed within the cockpit, Cast Members may have to look and determine whether something much longer than that like a double-bladed lightsaber may be acceptable.I hope this helps, Victor! Bear in mind that each attraction may have their own restrictions against what guests can carry with them, so an intense looping ride like Rock 'n' Roller Coaster Starring Aerosmith may require you to leave your lightsaber behind with a non-rider or stored somewhere safe before you can ride. Come back again to planDisney if you're ever in search of more of our knowledge or advice - about Star Wars experiences or otherwise - and we'll be happy to show you the way!May the Force be with you always!Prince "
+      },
+      "metadata": {
+        "entityType": "planDisneyQa",
+        "entityId": "579536",
+        "sourceName": "plan_disney_wdw",
+        "dataStore": "kb_ds_plan_disney"
+      },
+      "display": {
+        "component": "BROWSE"
+      }
+    },
+    {
+      "id": "group-available-at-attraction",
+      "type": "group",
+      "content": {
+        "title": "Available at this Attraction",
+        "subtitle": "Guest services for your visit"
+      },
+      "display": {
+        "component": "LIST"
+      },
+      "items": [
+        {
+          "id": "rider-switch-a1b2c3",
+          "type": "item",
+          "content": {
+            "title": "Rider Switch",
+            "description": "Take turns waiting with youngsters or Guests unable to ride.",
+            "media": [
+              {
+                "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/shop-disney-parks-mobile-app/Shop-Parks-App-guest-services-icon-00-outline.png?1752143663166",
+                "alt": "Rider Switch icon",
+                "position": "trailing"
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "value": "mdx://rider-swap/"
+            }
+          },
+          "display": {
+            "component": "SMALL"
+          }
+        },
+        {
+          "id": "single-rider-d4e5f6",
+          "type": "item",
+          "content": {
+            "title": "Single Rider Option",
+            "description": "Allows groups to split up and embark on select attractions individually.",
+            "media": [
+              {
+                "url": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/shop-disney-parks-mobile-app/Shop-Parks-App-guest-services-icon-00-outline.png?1752143663166",
+                "alt": "Single Rider icon",
+                "position": "trailing"
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "value": "mdx://rider-swap/"
+            }
+          },
+          "display": {
+            "component": "SMALL"
+          }
+        }
+      ]
+    }
+  ]
+}

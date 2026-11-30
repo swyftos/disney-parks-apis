@@ -1,0 +1,23 @@
+package com.assaabloy.mobilekeys.common.tools;
+
+import java.util.Arrays;
+
+/* JADX INFO: loaded from: dlr-dex\classes13.dex */
+public final class ArrayUtils {
+    private ArrayUtils() {
+    }
+
+    public static byte[] copy(byte[] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return Arrays.copyOf(bArr, bArr.length);
+    }
+
+    public static byte[][] copy(byte[][] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return (byte[][]) Arrays.copyOf(bArr, bArr.length);
+    }
+}

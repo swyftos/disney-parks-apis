@@ -1,0 +1,51 @@
+package c90;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: classes28.dex */
+final class b extends f {
+    private final f90.a a;
+    private final Map<t80.e, f.b> b;
+
+    b(f90.a aVar, Map<t80.e, f.b> map) {
+        if (aVar == null) {
+            throw new NullPointerException("Null clock");
+        }
+        this.a = aVar;
+        if (map == null) {
+            throw new NullPointerException("Null values");
+        }
+        this.b = map;
+    }
+
+    @Override // c90.f
+    f90.a e() {
+        return this.a;
+    }
+
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof f) {
+            f fVar = (f) obj;
+            if (this.a.equals(fVar.e()) && this.b.equals(fVar.h())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // c90.f
+    Map<t80.e, f.b> h() {
+        return this.b;
+    }
+
+    public int hashCode() {
+        return this.b.hashCode() ^ ((this.a.hashCode() ^ 1000003) * 1000003);
+    }
+
+    public String toString() {
+        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+    }
+}

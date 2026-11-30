@@ -1,0 +1,143 @@
+package com.couchbase.lite.internal.core;
+
+import com.couchbase.lite.LiteCoreException;
+import com.couchbase.lite.internal.core.impl.NativeC4Blob;
+import com.couchbase.lite.internal.fleece.FLSliceResult;
+import com.couchbase.lite.internal.utils.Fn;
+import java.util.Objects;
+
+/* JADX INFO: loaded from: dlr-dex\classes30.dex */
+public abstract class C4BlobStore extends C4NativePeer {
+    private static final NativeImpl NATIVE_IMPL = new NativeC4Blob();
+    private final NativeImpl impl;
+
+    public interface NativeImpl {
+        void nCloseReadStream(long j);
+
+        void nCloseWriteStream(long j);
+
+        long nComputeBlobKey(long j) throws LiteCoreException;
+
+        long nCreate(long j, byte[] bArr) throws LiteCoreException;
+
+        void nDelete(long j, long j2) throws LiteCoreException;
+
+        long nGetBlobStore(long j) throws LiteCoreException;
+
+        FLSliceResult nGetContents(long j, long j2) throws LiteCoreException;
+
+        String nGetFilePath(long j, long j2) throws LiteCoreException;
+
+        long nGetLength(long j) throws LiteCoreException;
+
+        long nGetSize(long j, long j2);
+
+        void nInstall(long j) throws LiteCoreException;
+
+        long nOpenReadStream(long j, long j2) throws LiteCoreException;
+
+        long nOpenWriteStream(long j) throws LiteCoreException;
+
+        int nRead(long j, byte[] bArr, int i, long j2) throws LiteCoreException;
+
+        void nSeek(long j, long j2) throws LiteCoreException;
+
+        void nWrite(long j, byte[] bArr, int i) throws LiteCoreException;
+    }
+
+    private static final class UnmanagedC4BlobStore extends C4BlobStore {
+        UnmanagedC4BlobStore(NativeImpl nativeImpl, long j) {
+            super(nativeImpl, j);
+        }
+    }
+
+    public static C4BlobStore create(long j) throws LiteCoreException {
+        NativeImpl nativeImpl = NATIVE_IMPL;
+        return new UnmanagedC4BlobStore(nativeImpl, nativeImpl.nGetBlobStore(j));
+    }
+
+    public static /* synthetic */ C4BlobReadStream q(C4BlobStore c4BlobStore, C4BlobKey c4BlobKey, Long l) {
+        c4BlobStore.getClass();
+        NativeImpl nativeImpl = c4BlobStore.impl;
+        return new C4BlobReadStream(nativeImpl, nativeImpl.nOpenReadStream(l.longValue(), c4BlobKey.getHandle()));
+    }
+
+    @Override // java.lang.AutoCloseable
+    public void close() {
+        releasePeer(null, null);
+    }
+
+    public void delete(final C4BlobKey c4BlobKey) throws Exception {
+        withPeer(new Fn.ConsumerThrows() { // from class: com.couchbase.lite.internal.core.k
+            @Override // com.couchbase.lite.internal.utils.Fn.ConsumerThrows
+            public final void accept(Object obj) throws LiteCoreException {
+                this.a.impl.nDelete(((Long) obj).longValue(), c4BlobKey.getHandle());
+            }
+        });
+    }
+
+    public FLSliceResult getContents(final C4BlobKey c4BlobKey) throws LiteCoreException {
+        return (FLSliceResult) withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.i
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return this.a.impl.nGetContents(((Long) obj).longValue(), c4BlobKey.getHandle());
+            }
+        });
+    }
+
+    public String getFilePath(final C4BlobKey c4BlobKey) throws LiteCoreException {
+        return (String) withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.g
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return this.a.impl.nGetFilePath(((Long) obj).longValue(), c4BlobKey.getHandle());
+            }
+        });
+    }
+
+    public long getSize(final C4BlobKey c4BlobKey) {
+        return ((Long) withPeerOrDefault(-1L, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.l
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(this.a.impl.nGetSize(((Long) obj).longValue(), c4BlobKey.getHandle()));
+            }
+        })).longValue();
+    }
+
+    public C4BlobReadStream openReadStream(final C4BlobKey c4BlobKey) throws LiteCoreException {
+        return (C4BlobReadStream) withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.j
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return C4BlobStore.q(this.a, c4BlobKey, (Long) obj);
+            }
+        });
+    }
+
+    public C4BlobWriteStream openWriteStream() throws LiteCoreException {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return new C4BlobWriteStream(nativeImpl, ((Long) withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.m
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(nativeImpl.nOpenWriteStream(((Long) obj).longValue()));
+            }
+        })).longValue());
+    }
+
+    private C4BlobStore(NativeImpl nativeImpl, long j) {
+        super(j);
+        this.impl = nativeImpl;
+    }
+
+    public C4BlobKey create(final byte[] bArr) throws LiteCoreException {
+        return (C4BlobKey) withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.h
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return C4BlobKey.create(this.a.impl.nCreate(((Long) obj).longValue(), bArr));
+            }
+        });
+    }
+
+    C4BlobStore(long j) {
+        this(NATIVE_IMPL, j);
+    }
+}

@@ -1,0 +1,28 @@
+
+app-uc-payment-info #payui-modal {
+  max-width: 700px;
+}
+
+app-uc-payment-info #payui-modal-body {
+  padding-right: 40px;
+}
+
+@media only screen and (max-width: 768px) {
+  app-uc-payment-info #payui-modal-body {
+    padding-right: 20px;
+  }
+}
+
+/**
+ * Need to suppress cart bug from showing on header so that cart can be cleared after page load on conf page
+ */
+.pepSyndicatedComponent .globalNavigationBar .gnbCart {
+  display: none !important;
+}
+
+.preloadedAsset {
+  height: 1px;
+  width: 1px;
+  margin: 0;
+  padding: 0;
+}

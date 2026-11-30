@@ -1,0 +1,9 @@
+{
+  "selectedEnvironment":"production",
+  "dineBookingState":"REMOTE_CONFIG",
+  "dineModsState":"REMOTE_CONFIG",
+  "log":{
+    "level":4
+  },
+  "serviceTimeout":30
+}
