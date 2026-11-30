@@ -1,0 +1,29 @@
+package androidx.compose.ui.text;
+
+import androidx.compose.ui.text.internal.InlineClassHelperKt;
+import java.util.ArrayList;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: compiled from: MultiParagraphIntrinsics.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u001a4\u0010\u0000\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\u0001*\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005H\u0002¨\u0006\u0007"}, d2 = {"getLocalPlaceholders", "", "Landroidx/compose/ui/text/AnnotatedString$Range;", "Landroidx/compose/ui/text/Placeholder;", "start", "", "end", "ui-text_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nMultiParagraphIntrinsics.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MultiParagraphIntrinsics.kt\nandroidx/compose/ui/text/MultiParagraphIntrinsicsKt\n+ 2 ListUtils.kt\nandroidx/compose/ui/util/ListUtilsKt\n+ 3 InlineClassHelper.kt\nandroidx/compose/ui/text/internal/InlineClassHelperKt\n*L\n1#1,157:1\n247#2,6:158\n34#2,4:164\n39#2:176\n253#2:177\n114#3,8:168\n*S KotlinDebug\n*F\n+ 1 MultiParagraphIntrinsics.kt\nandroidx/compose/ui/text/MultiParagraphIntrinsicsKt\n*L\n145#1:158,6\n145#1:164,4\n145#1:176\n145#1:177\n146#1:168,8\n*E\n"})
+public final class MultiParagraphIntrinsicsKt {
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final List<AnnotatedString.Range<Placeholder>> getLocalPlaceholders(List<AnnotatedString.Range<Placeholder>> list, int i, int i2) {
+        ArrayList arrayList = new ArrayList(list.size());
+        int size = list.size();
+        for (int i3 = 0; i3 < size; i3++) {
+            AnnotatedString.Range<Placeholder> range = list.get(i3);
+            if (AnnotatedStringKt.intersect(i, i2, range.getStart(), range.getEnd())) {
+                if (!(i <= range.getStart() && range.getEnd() <= i2)) {
+                    InlineClassHelperKt.throwIllegalArgumentException("placeholder can not overlap with paragraph.");
+                }
+                arrayList.add(new AnnotatedString.Range(range.getItem(), range.getStart() - i, range.getEnd() - i));
+            }
+        }
+        return arrayList;
+    }
+}

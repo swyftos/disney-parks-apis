@@ -1,0 +1,18 @@
+package com.microblink.blinkcard.image;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* JADX INFO: compiled from: line */
+/* JADX INFO: loaded from: classes6.dex */
+public final class llIIlIlIIl implements Parcelable.Creator {
+    @Override // android.os.Parcelable.Creator
+    public final Object createFromParcel(Parcel parcel) {
+        return new Image(parcel);
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final Object[] newArray(int i) {
+        return new Image[i];
+    }
+}

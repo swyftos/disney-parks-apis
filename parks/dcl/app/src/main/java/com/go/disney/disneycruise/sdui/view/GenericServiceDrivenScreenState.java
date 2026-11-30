@@ -1,0 +1,110 @@
+package com.go.disney.disneycruise.sdui.view;
+
+import com.disney.wdpro.commons.adapter.RecyclerViewType;
+import com.go.disney.disneycruise.athome.utils.AnalyticsConstants;
+import com.go.disney.disneycruise.common.model.sdui.templates.Template210;
+import com.go.disney.disneycruise.onboard.analytics.OnBoardMetricsAnalyticsConstants;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: GenericServiceDrivenScreenState.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u00002\u00020\u0001:\u0004\u0004\u0005\u0006\u0007B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0004\b\t\n\u000b¨\u0006\f"}, d2 = {"Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState;", "", "<init>", "()V", "Loading", "Success", AnalyticsConstants.RESERVATION_LIST_ERROR_PAGE_VARIANT, "ClearView", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$ClearView;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Error;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Loading;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Success;", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public abstract class GenericServiceDrivenScreenState {
+    public /* synthetic */ GenericServiceDrivenScreenState(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    /* JADX INFO: compiled from: GenericServiceDrivenScreenState.kt */
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0007\u0018\u00002\u00020\u0001B\u0019\u0012\u0010\b\u0002\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0005\u0010\u0006R\u0019\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Loading;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState;", OnBoardMetricsAnalyticsConstants.SECTIONS, "", "Lcom/disney/wdpro/commons/adapter/RecyclerViewType;", "<init>", "(Ljava/util/List;)V", "getSections", "()Ljava/util/List;", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class Loading extends GenericServiceDrivenScreenState {
+        private final List<RecyclerViewType> sections;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Loading() {
+            this(null, 1, 0 == true ? 1 : 0);
+        }
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Loading(List<? extends RecyclerViewType> list) {
+            super(null);
+            this.sections = list;
+        }
+
+        public /* synthetic */ Loading(List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this((i & 1) != 0 ? null : list);
+        }
+
+        public final List<RecyclerViewType> getSections() {
+            return this.sections;
+        }
+    }
+
+    private GenericServiceDrivenScreenState() {
+    }
+
+    /* JADX INFO: compiled from: GenericServiceDrivenScreenState.kt */
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u0001B!\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\u0004\b\u0007\u0010\bR\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\r"}, d2 = {"Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Success;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState;", OnBoardMetricsAnalyticsConstants.SECTIONS, "", "Lcom/disney/wdpro/commons/adapter/RecyclerViewType;", "header", "Lcom/go/disney/disneycruise/common/model/sdui/templates/Template210;", "<init>", "(Ljava/util/List;Lcom/go/disney/disneycruise/common/model/sdui/templates/Template210;)V", "getSections", "()Ljava/util/List;", "getHeader", "()Lcom/go/disney/disneycruise/common/model/sdui/templates/Template210;", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class Success extends GenericServiceDrivenScreenState {
+        private final Template210 header;
+        private final List<RecyclerViewType> sections;
+
+        public /* synthetic */ Success(List list, Template210 template210, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this(list, (i & 2) != 0 ? null : template210);
+        }
+
+        public final Template210 getHeader() {
+            return this.header;
+        }
+
+        public final List<RecyclerViewType> getSections() {
+            return this.sections;
+        }
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        /* JADX WARN: Multi-variable type inference failed */
+        public Success(List<? extends RecyclerViewType> sections, Template210 template210) {
+            super(null);
+            Intrinsics.checkNotNullParameter(sections, "sections");
+            this.sections = sections;
+            this.header = template210;
+        }
+    }
+
+    /* JADX INFO: compiled from: GenericServiceDrivenScreenState.kt */
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0007\u0018\u00002\u00020\u0001B\u0019\u0012\u0010\b\u0002\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0005\u0010\u0006R\u0019\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$Error;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState;", OnBoardMetricsAnalyticsConstants.SECTIONS, "", "Lcom/disney/wdpro/commons/adapter/RecyclerViewType;", "<init>", "(Ljava/util/List;)V", "getSections", "()Ljava/util/List;", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class Error extends GenericServiceDrivenScreenState {
+        private final List<RecyclerViewType> sections;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Error() {
+            this(null, 1, 0 == true ? 1 : 0);
+        }
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Error(List<? extends RecyclerViewType> list) {
+            super(null);
+            this.sections = list;
+        }
+
+        public /* synthetic */ Error(List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this((i & 1) != 0 ? null : list);
+        }
+
+        public final List<RecyclerViewType> getSections() {
+            return this.sections;
+        }
+    }
+
+    /* JADX INFO: compiled from: GenericServiceDrivenScreenState.kt */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState$ClearView;", "Lcom/go/disney/disneycruise/sdui/view/GenericServiceDrivenScreenState;", "<init>", "()V", "dcl-commons_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class ClearView extends GenericServiceDrivenScreenState {
+        public static final ClearView INSTANCE = new ClearView();
+
+        private ClearView() {
+            super(null);
+        }
+    }
+}

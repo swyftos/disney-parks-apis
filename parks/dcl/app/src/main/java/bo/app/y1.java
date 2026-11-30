@@ -1,0 +1,15 @@
+package bo.app;
+
+import java.util.Collection;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes2.dex */
+public interface y1 {
+    Collection a();
+
+    void a(x1 x1Var);
+
+    void a(Set set);
+
+    void close();
+}

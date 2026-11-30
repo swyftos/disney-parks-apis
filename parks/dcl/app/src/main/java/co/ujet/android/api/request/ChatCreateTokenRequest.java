@@ -1,0 +1,22 @@
+package co.ujet.android.api.request;
+
+import co.ujet.android.commons.libs.uson.SerializedName;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0005\u0018\u00002\u00020\u0001R\"\u0010\u0003\u001a\u00020\u00028\u0006@\u0006X\u0087\u000e¢\u0006\u0012\n\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0005\u0010\u0006\"\u0004\b\u0007\u0010\bR\u001a\u0010\n\u001a\u00020\t8\u0006X\u0087\u0004¢\u0006\f\n\u0004\b\n\u0010\u000b\u001a\u0004\b\f\u0010\r¨\u0006\u000e"}, d2 = {"Lco/ujet/android/api/request/ChatCreateTokenRequest;", "", "", "deviceId", "I", "getDeviceId", "()I", "setDeviceId", "(I)V", "", "providerType", "Ljava/lang/String;", "getProviderType", "()Ljava/lang/String;", "ujet_basicRelease"}, k = 1, mv = {1, 8, 0})
+public final class ChatCreateTokenRequest {
+
+    @SerializedName("device_id")
+    private int deviceId;
+
+    @SerializedName("provider_type")
+    private final String providerType;
+
+    public ChatCreateTokenRequest(int i, String providerType) {
+        Intrinsics.checkNotNullParameter(providerType, "providerType");
+        this.deviceId = i;
+        this.providerType = providerType;
+    }
+}

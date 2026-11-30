@@ -1,0 +1,30 @@
+package com.go.disney.disneycruise.athome.hybrid.plugin;
+
+import com.disney.wdpro.httpclient.authentication.AuthenticationManager;
+import com.go.disney.disneycruise.athome.utils.AtHomeAnalytics;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class AuthTokenStore_Factory implements Factory<AuthTokenStore> {
+    private final Provider<AtHomeAnalytics> atHomeAnalyticsProvider;
+    private final Provider<AuthenticationManager> authenticationManagerProvider;
+
+    private AuthTokenStore_Factory(Provider<AuthenticationManager> authenticationManagerProvider, Provider<AtHomeAnalytics> atHomeAnalyticsProvider) {
+        this.authenticationManagerProvider = authenticationManagerProvider;
+        this.atHomeAnalyticsProvider = atHomeAnalyticsProvider;
+    }
+
+    @Override // javax.inject.Provider
+    public AuthTokenStore get() {
+        return newInstance(this.authenticationManagerProvider.get(), this.atHomeAnalyticsProvider.get());
+    }
+
+    public static AuthTokenStore_Factory create(Provider<AuthenticationManager> authenticationManagerProvider, Provider<AtHomeAnalytics> atHomeAnalyticsProvider) {
+        return new AuthTokenStore_Factory(authenticationManagerProvider, atHomeAnalyticsProvider);
+    }
+
+    public static AuthTokenStore newInstance(AuthenticationManager authenticationManager, AtHomeAnalytics atHomeAnalytics) {
+        return new AuthTokenStore(authenticationManager, atHomeAnalytics);
+    }
+}

@@ -1,0 +1,24 @@
+package com.go.disney.disneycruise.onboard.legacyfolio.analytics;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class FolioMetricsConstants {
+    static final String KEY_EVENT_INFO = "eventInfo";
+
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface EventName {
+        public static final String FAILURE = "failure";
+        public static final String RESPONSE_ERROR = "responseError";
+    }
+
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface EventType {
+        public static final String GET_FOLIO_FAILED = "getFolioFailed";
+        public static final String GET_GUEST_FOLIO_DOWNLOAD_FAILED = "getGuestFolioDownloadFailed";
+    }
+
+    protected FolioMetricsConstants() {
+    }
+}

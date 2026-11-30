@@ -1,0 +1,33 @@
+package com.disney.wdpro.ma.support.images;
+
+import com.disney.wdpro.ma.support.images.peptasia.MAImagePeptasiaLoader;
+import com.disney.wdpro.ma.support.images.resource.MAResourceLoader;
+import com.disney.wdpro.ma.support.images.url.MAImageUrlLoader;
+import dagger.internal.Factory;
+import javax.inject.Provider;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class MADefaultImageLoader_Factory implements Factory<MADefaultImageLoader> {
+    private final Provider<MAImageUrlLoader> imageUrlLoaderProvider;
+    private final Provider<MAImagePeptasiaLoader> peptasiaLoaderProvider;
+    private final Provider<MAResourceLoader> resourceImageLoaderProvider;
+
+    public MADefaultImageLoader_Factory(Provider<MAImageUrlLoader> provider, Provider<MAResourceLoader> provider2, Provider<MAImagePeptasiaLoader> provider3) {
+        this.imageUrlLoaderProvider = provider;
+        this.resourceImageLoaderProvider = provider2;
+        this.peptasiaLoaderProvider = provider3;
+    }
+
+    @Override // javax.inject.Provider
+    public MADefaultImageLoader get() {
+        return newInstance(this.imageUrlLoaderProvider.get(), this.resourceImageLoaderProvider.get(), this.peptasiaLoaderProvider.get());
+    }
+
+    public static MADefaultImageLoader_Factory create(Provider<MAImageUrlLoader> provider, Provider<MAResourceLoader> provider2, Provider<MAImagePeptasiaLoader> provider3) {
+        return new MADefaultImageLoader_Factory(provider, provider2, provider3);
+    }
+
+    public static MADefaultImageLoader newInstance(MAImageUrlLoader mAImageUrlLoader, MAResourceLoader mAResourceLoader, MAImagePeptasiaLoader mAImagePeptasiaLoader) {
+        return new MADefaultImageLoader(mAImageUrlLoader, mAResourceLoader, mAImagePeptasiaLoader);
+    }
+}

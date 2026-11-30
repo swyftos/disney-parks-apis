@@ -1,0 +1,36 @@
+package com.disney.cruise.disneycruise.feature.futurecruise.viewstate;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+
+/* JADX INFO: compiled from: VacationPlanningDeskViewState.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState;", "", "<init>", "()V", "Success", "Failure", "Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState$Failure;", "Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState$Success;", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public abstract class VacationPlanningDeskViewState {
+    public /* synthetic */ VacationPlanningDeskViewState(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    /* JADX INFO: compiled from: VacationPlanningDeskViewState.kt */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState$Success;", "Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState;", "<init>", "()V", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class Success extends VacationPlanningDeskViewState {
+        public static final Success INSTANCE = new Success();
+
+        private Success() {
+            super(null);
+        }
+    }
+
+    private VacationPlanningDeskViewState() {
+    }
+
+    /* JADX INFO: compiled from: VacationPlanningDeskViewState.kt */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState$Failure;", "Lcom/disney/cruise/disneycruise/feature/futurecruise/viewstate/VacationPlanningDeskViewState;", "<init>", "()V", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    public static final class Failure extends VacationPlanningDeskViewState {
+        public static final Failure INSTANCE = new Failure();
+
+        private Failure() {
+            super(null);
+        }
+    }
+}

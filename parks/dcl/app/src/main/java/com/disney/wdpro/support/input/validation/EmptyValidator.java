@@ -1,0 +1,9 @@
+package com.disney.wdpro.support.input.validation;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class EmptyValidator extends AbstractValidator {
+    @Override // com.disney.wdpro.support.input.validation.Validator
+    public boolean validate(String input) {
+        return !input.isEmpty();
+    }
+}

@@ -1,0 +1,39 @@
+package com.go.disney.disneycruise.athome.viewmodel;
+
+import com.disney.wdpro.httpclient.authentication.AuthenticationManager;
+import com.disney.wdpro.service.authentication.UserMinimumProfileProvider;
+import com.go.disney.disneycruise.athome.hybrid.plugin.AuthTokenStore;
+import com.go.disney.disneycruise.athome.utils.AtHomeAnalytics;
+import com.go.disney.disneycruise.util.ResponseErrorHelper;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class WebViewBaseViewModelFactory_Factory implements Factory<WebViewBaseViewModelFactory> {
+    private final Provider<AtHomeAnalytics> atHomeAnalyticsProvider;
+    private final Provider<AuthTokenStore> authTokenStoreProvider;
+    private final Provider<AuthenticationManager> authenticationManagerProvider;
+    private final Provider<ResponseErrorHelper> responseErrorHelperProvider;
+    private final Provider<UserMinimumProfileProvider> userMinimumProfileProvider;
+
+    private WebViewBaseViewModelFactory_Factory(Provider<AuthenticationManager> authenticationManagerProvider, Provider<UserMinimumProfileProvider> userMinimumProfileProvider, Provider<AuthTokenStore> authTokenStoreProvider, Provider<AtHomeAnalytics> atHomeAnalyticsProvider, Provider<ResponseErrorHelper> responseErrorHelperProvider) {
+        this.authenticationManagerProvider = authenticationManagerProvider;
+        this.userMinimumProfileProvider = userMinimumProfileProvider;
+        this.authTokenStoreProvider = authTokenStoreProvider;
+        this.atHomeAnalyticsProvider = atHomeAnalyticsProvider;
+        this.responseErrorHelperProvider = responseErrorHelperProvider;
+    }
+
+    @Override // javax.inject.Provider
+    public WebViewBaseViewModelFactory get() {
+        return newInstance(this.authenticationManagerProvider.get(), this.userMinimumProfileProvider.get(), this.authTokenStoreProvider.get(), this.atHomeAnalyticsProvider.get(), this.responseErrorHelperProvider.get());
+    }
+
+    public static WebViewBaseViewModelFactory_Factory create(Provider<AuthenticationManager> authenticationManagerProvider, Provider<UserMinimumProfileProvider> userMinimumProfileProvider, Provider<AuthTokenStore> authTokenStoreProvider, Provider<AtHomeAnalytics> atHomeAnalyticsProvider, Provider<ResponseErrorHelper> responseErrorHelperProvider) {
+        return new WebViewBaseViewModelFactory_Factory(authenticationManagerProvider, userMinimumProfileProvider, authTokenStoreProvider, atHomeAnalyticsProvider, responseErrorHelperProvider);
+    }
+
+    public static WebViewBaseViewModelFactory newInstance(AuthenticationManager authenticationManager, UserMinimumProfileProvider userMinimumProfileProvider, AuthTokenStore authTokenStore, AtHomeAnalytics atHomeAnalytics, ResponseErrorHelper responseErrorHelper) {
+        return new WebViewBaseViewModelFactory(authenticationManager, userMinimumProfileProvider, authTokenStore, atHomeAnalytics, responseErrorHelper);
+    }
+}

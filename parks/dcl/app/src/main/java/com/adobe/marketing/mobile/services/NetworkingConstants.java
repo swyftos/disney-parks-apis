@@ -1,0 +1,35 @@
+package com.adobe.marketing.mobile.services;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class NetworkingConstants {
+    public static ArrayList<Integer> RECOVERABLE_ERROR_CODES = new ArrayList<>(Arrays.asList(408, 504, Integer.valueOf(C4Constants.HttpError.SERVICE_UNAVAILABLE)));
+
+    private NetworkingConstants() {
+    }
+
+    public class Headers {
+        public static final String ACCEPT = "Accept";
+        public static final String ACCEPT_LANGUAGE = "Accept-Language";
+        public static final String CONTENT_TYPE = "Content-Type";
+        public static final String ETAG = "Etag";
+        public static final String IF_MODIFIED_SINCE = "If-Modified-Since";
+        public static final String IF_NONE_MATCH = "If-None-Match";
+        public static final String LAST_MODIFIED = "Last-Modified";
+
+        private Headers() {
+        }
+    }
+
+    public class HeaderValues {
+        public static final String ACCEPT_TEXT_HTML = "text/html";
+        public static final String CONTENT_TYPE_JSON_APPLICATION = "application/json";
+        public static final String CONTENT_TYPE_URL_ENCODED = "application/x-www-form-urlencoded";
+
+        private HeaderValues() {
+        }
+    }
+}

@@ -1,0 +1,97 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.gateway.handshake_latest_proto_generated;
+
+import com.go.disney.disneycruise.athome.utils.AnalyticsConstants;
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: StopSpeechKt.kt */
+/* JADX INFO: loaded from: classes4.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0003B\u0007\b\u0002¢\u0006\u0002\u0010\u0002¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/StopSpeechKt;", "", "()V", "Dsl", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class StopSpeechKt {
+    public static final StopSpeechKt INSTANCE = new StopSpeechKt();
+
+    /* JADX INFO: compiled from: StopSpeechKt.kt */
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u0012\u001a\u00020\u0013H\u0001J\u0006\u0010\u0014\u001a\u00020\u0015J\u0006\u0010\u0016\u001a\u00020\u0015J\u0006\u0010\u0017\u001a\u00020\u0018R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00068G@GX\u0086\u000e¢\u0006\f\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000bR$\u0010\r\u001a\u00020\f2\u0006\u0010\u0005\u001a\u00020\f8G@GX\u0086\u000e¢\u0006\f\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011¨\u0006\u001a"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/StopSpeechKt$Dsl;", "", "_builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$StopSpeech$Builder;", "(Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$StopSpeech$Builder;)V", "value", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$Dialog;", "dialog", "getDialog", "()Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$Dialog;", "setDialog", "(Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$Dialog;)V", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Common$ErrorCode;", AnalyticsConstants.WEB_FLOW_ERROR_CODE, "getErrorCode", "()Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Common$ErrorCode;", "setErrorCode", "(Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Common$ErrorCode;)V", "_build", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$StopSpeech;", "clearDialog", "", "clearErrorCode", "hasDialog", "", "Companion", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+    public static final class Dsl {
+
+        /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+        public static final Companion INSTANCE = new Companion(null);
+        private final Speech.StopSpeech.Builder _builder;
+
+        public /* synthetic */ Dsl(Speech.StopSpeech.Builder builder, DefaultConstructorMarker defaultConstructorMarker) {
+            this(builder);
+        }
+
+        private Dsl(Speech.StopSpeech.Builder builder) {
+            this._builder = builder;
+        }
+
+        /* JADX INFO: compiled from: StopSpeechKt.kt */
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001¨\u0006\u0007"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/StopSpeechKt$Dsl$Companion;", "", "()V", "_create", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/StopSpeechKt$Dsl;", "builder", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$StopSpeech$Builder;", "hawkeye-headless-agt_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+        public static final class Companion {
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            private Companion() {
+            }
+
+            @PublishedApi
+            public final /* synthetic */ Dsl _create(Speech.StopSpeech.Builder builder) {
+                Intrinsics.checkNotNullParameter(builder, "builder");
+                return new Dsl(builder, null);
+            }
+        }
+
+        @PublishedApi
+        public final /* synthetic */ Speech.StopSpeech _build() {
+            Speech.StopSpeech stopSpeechBuild = this._builder.build();
+            Intrinsics.checkNotNullExpressionValue(stopSpeechBuild, "_builder.build()");
+            return stopSpeechBuild;
+        }
+
+        @JvmName(name = "getErrorCode")
+        public final Common.ErrorCode getErrorCode() {
+            Common.ErrorCode errorCode = this._builder.getErrorCode();
+            Intrinsics.checkNotNullExpressionValue(errorCode, "_builder.getErrorCode()");
+            return errorCode;
+        }
+
+        @JvmName(name = "setErrorCode")
+        public final void setErrorCode(Common.ErrorCode value) {
+            Intrinsics.checkNotNullParameter(value, "value");
+            this._builder.setErrorCode(value);
+        }
+
+        public final void clearErrorCode() {
+            this._builder.clearErrorCode();
+        }
+
+        @JvmName(name = "getDialog")
+        public final Speech.Dialog getDialog() {
+            Speech.Dialog dialog = this._builder.getDialog();
+            Intrinsics.checkNotNullExpressionValue(dialog, "_builder.getDialog()");
+            return dialog;
+        }
+
+        @JvmName(name = "setDialog")
+        public final void setDialog(Speech.Dialog value) {
+            Intrinsics.checkNotNullParameter(value, "value");
+            this._builder.setDialog(value);
+        }
+
+        public final void clearDialog() {
+            this._builder.clearDialog();
+        }
+
+        public final boolean hasDialog() {
+            return this._builder.hasDialog();
+        }
+    }
+
+    private StopSpeechKt() {
+    }
+}

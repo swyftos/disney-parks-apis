@@ -1,0 +1,221 @@
+package com.disney.wdpro.support.widget.video;
+
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import com.disney.wdpro.support.util.ViewUtil;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.math.MathKt;
+
+/* JADX INFO: compiled from: SwipeToCloseHelper.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\u0018\u0000 $2\u00020\u0001:\u0001$B=\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010\u0016\u001a\u00020\u000e2\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u0010\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u000eH\u0002J\u0010\u0010\u001b\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u000eH\u0002J\u000e\u0010\u001c\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u0018J\u000e\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u0018J\u000e\u0010\u001e\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u0018J\u000e\u0010\u001f\u001a\u00020\u000b2\u0006\u0010 \u001a\u00020\u000bJ\b\u0010!\u001a\u00020\u0015H\u0002J\u0010\u0010\"\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u000eH\u0002J\u0010\u0010#\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u000eH\u0002R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lcom/disney/wdpro/support/widget/video/SwipeToCloseHelper;", "", "mediaContainerVw", "Landroid/view/View;", "backgroundVw", "buttonsContainerVw", "chaptersContainerVw", "ctasContainerVw", "swipeCallback", "Lcom/disney/wdpro/support/widget/video/SwipeCallback;", "isLandscapeActive", "", "(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Lcom/disney/wdpro/support/widget/video/SwipeCallback;Z)V", "ctasWrapperYTranslation", "", "currentCornerRadius", "isSwipeInProgress", "maxSwipeDownDelta", "swipeDownInitialVideoContainerRadius", "swipeDownStartY", "animateToDefaultState", "", "computeSwipeProgress", "event", "Landroid/view/MotionEvent;", "fadeOutBackground", "swipeProgress", "fadeOutPlayerControlsAndGradient", "onActionDown", "onActionMove", "onActionUp", "onLandscapeModeActive", "isInLandscape", "performUpwardMovement", "scaleDownAndTranslateVideoContainer", "translateCTAs", "Companion", "disney-support-lib_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+public final class SwipeToCloseHelper {
+    private final View backgroundVw;
+    private final View buttonsContainerVw;
+    private final View chaptersContainerVw;
+    private final View ctasContainerVw;
+    private float ctasWrapperYTranslation;
+    private float currentCornerRadius;
+    private boolean isLandscapeActive;
+    private boolean isSwipeInProgress;
+    private float maxSwipeDownDelta;
+    private final View mediaContainerVw;
+    private final SwipeCallback swipeCallback;
+    private final float swipeDownInitialVideoContainerRadius;
+    private float swipeDownStartY;
+
+    public SwipeToCloseHelper(View mediaContainerVw, View backgroundVw, View buttonsContainerVw, View chaptersContainerVw, View ctasContainerVw, SwipeCallback swipeCallback, boolean z) {
+        Intrinsics.checkNotNullParameter(mediaContainerVw, "mediaContainerVw");
+        Intrinsics.checkNotNullParameter(backgroundVw, "backgroundVw");
+        Intrinsics.checkNotNullParameter(buttonsContainerVw, "buttonsContainerVw");
+        Intrinsics.checkNotNullParameter(chaptersContainerVw, "chaptersContainerVw");
+        Intrinsics.checkNotNullParameter(ctasContainerVw, "ctasContainerVw");
+        Intrinsics.checkNotNullParameter(swipeCallback, "swipeCallback");
+        this.mediaContainerVw = mediaContainerVw;
+        this.backgroundVw = backgroundVw;
+        this.buttonsContainerVw = buttonsContainerVw;
+        this.chaptersContainerVw = chaptersContainerVw;
+        this.ctasContainerVw = ctasContainerVw;
+        this.swipeCallback = swipeCallback;
+        this.isLandscapeActive = z;
+        this.maxSwipeDownDelta = mediaContainerVw.getHeight();
+        this.swipeDownStartY = Float.MIN_VALUE;
+        float fDpToPixels = ViewUtil.dpToPixels(8, mediaContainerVw.getContext());
+        this.swipeDownInitialVideoContainerRadius = fDpToPixels;
+        this.currentCornerRadius = fDpToPixels;
+    }
+
+    public final void onActionDown(MotionEvent event) {
+        Intrinsics.checkNotNullParameter(event, "event");
+        this.swipeDownStartY = event.getRawY();
+        View view = this.ctasContainerVw;
+        this.ctasWrapperYTranslation = (view.getHeight() + this.backgroundVw.getBottom()) - view.getBottom();
+    }
+
+    public final void onActionMove(MotionEvent event) {
+        Intrinsics.checkNotNullParameter(event, "event");
+        if (event.getRawY() > this.swipeDownStartY && !this.isLandscapeActive) {
+            float fComputeSwipeProgress = computeSwipeProgress(event);
+            if (fComputeSwipeProgress <= 0.3f) {
+                scaleDownAndTranslateVideoContainer(fComputeSwipeProgress);
+                translateCTAs(fComputeSwipeProgress);
+                fadeOutBackground(fComputeSwipeProgress);
+                fadeOutPlayerControlsAndGradient(fComputeSwipeProgress);
+            }
+        }
+        if (this.isSwipeInProgress) {
+            return;
+        }
+        this.isSwipeInProgress = true;
+        this.swipeCallback.onSwipeStarted();
+    }
+
+    public final void onActionUp(MotionEvent event) {
+        Intrinsics.checkNotNullParameter(event, "event");
+        if (this.isLandscapeActive) {
+            return;
+        }
+        if (computeSwipeProgress(event) <= 0.3f) {
+            animateToDefaultState();
+        } else {
+            performUpwardMovement();
+        }
+        this.isSwipeInProgress = false;
+    }
+
+    public final boolean onLandscapeModeActive(boolean isInLandscape) {
+        this.isLandscapeActive = isInLandscape;
+        return isInLandscape;
+    }
+
+    private final float computeSwipeProgress(MotionEvent event) {
+        return (event.getRawY() - this.swipeDownStartY) / this.maxSwipeDownDelta;
+    }
+
+    private final void scaleDownAndTranslateVideoContainer(float swipeProgress) {
+        float f = 1.0f - swipeProgress;
+        this.mediaContainerVw.setScaleX(f);
+        this.mediaContainerVw.setScaleY(f);
+        this.mediaContainerVw.setTranslationY(499.99997f * swipeProgress);
+        Drawable background = this.mediaContainerVw.getBackground();
+        GradientDrawable gradientDrawable = background instanceof GradientDrawable ? (GradientDrawable) background : null;
+        if (gradientDrawable != null) {
+            float f2 = ((0.3f - swipeProgress) / 0.3f) * this.swipeDownInitialVideoContainerRadius;
+            this.currentCornerRadius = f2;
+            gradientDrawable.setCornerRadius(f2);
+        }
+    }
+
+    private final void fadeOutBackground(float swipeProgress) {
+        int iRoundToInt = MathKt.roundToInt((1.0f - swipeProgress) * 255.0f);
+        Drawable background = this.backgroundVw.getBackground();
+        ColorDrawable colorDrawable = background instanceof ColorDrawable ? (ColorDrawable) background : null;
+        if (colorDrawable != null) {
+            colorDrawable.setAlpha(iRoundToInt);
+        }
+    }
+
+    private final void fadeOutPlayerControlsAndGradient(float swipeProgress) {
+        float f = 1.0f - (swipeProgress * 3.3333333f);
+        this.buttonsContainerVw.setAlpha(f);
+        this.chaptersContainerVw.setAlpha(f);
+    }
+
+    private final void translateCTAs(float swipeProgress) {
+        this.ctasContainerVw.setTranslationY((swipeProgress * this.ctasWrapperYTranslation) / 0.3f);
+    }
+
+    private final void animateToDefaultState() {
+        ObjectAnimator objectAnimatorOfInt;
+        View view = this.ctasContainerVw;
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) View.TRANSLATION_Y, view.getTranslationY(), 0.0f);
+        objectAnimatorOfFloat.setDuration(300L);
+        View view2 = this.buttonsContainerVw;
+        ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.ALPHA, view2.getAlpha(), 1.0f);
+        objectAnimatorOfFloat2.setDuration(300L);
+        Drawable background = this.backgroundVw.getBackground();
+        ObjectAnimator objectAnimatorOfFloat3 = null;
+        ColorDrawable colorDrawable = background instanceof ColorDrawable ? (ColorDrawable) background : null;
+        if (colorDrawable != null) {
+            objectAnimatorOfInt = ObjectAnimator.ofInt(colorDrawable, "alpha", colorDrawable.getAlpha(), 255);
+            objectAnimatorOfInt.setDuration(300L);
+        } else {
+            objectAnimatorOfInt = null;
+        }
+        Drawable background2 = this.mediaContainerVw.getBackground();
+        GradientDrawable gradientDrawable = background2 instanceof GradientDrawable ? (GradientDrawable) background2 : null;
+        if (gradientDrawable != null) {
+            objectAnimatorOfFloat3 = ObjectAnimator.ofFloat(gradientDrawable, "cornerRadius", this.currentCornerRadius, this.swipeDownInitialVideoContainerRadius);
+            objectAnimatorOfFloat3.setDuration(300L);
+        }
+        final AnimatorSet animatorSet = new AnimatorSet();
+        AnimatorSet.Builder builderWith = animatorSet.play(objectAnimatorOfFloat).with(objectAnimatorOfFloat2).with(objectAnimatorOfInt);
+        if (objectAnimatorOfFloat3 != null) {
+            builderWith.with(objectAnimatorOfFloat3);
+        }
+        this.mediaContainerVw.animate().scaleX(1.0f).scaleY(1.0f).translationY(0.0f).setDuration(300L).withStartAction(new Runnable() { // from class: com.disney.wdpro.support.widget.video.SwipeToCloseHelper$$ExternalSyntheticLambda2
+            @Override // java.lang.Runnable
+            public final void run() {
+                SwipeToCloseHelper.animateToDefaultState$lambda$11(animatorSet);
+            }
+        }).withEndAction(new Runnable() { // from class: com.disney.wdpro.support.widget.video.SwipeToCloseHelper$$ExternalSyntheticLambda3
+            @Override // java.lang.Runnable
+            public final void run() {
+                SwipeToCloseHelper.animateToDefaultState$lambda$12(this.f$0);
+            }
+        }).start();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void animateToDefaultState$lambda$11(AnimatorSet animatorSet) {
+        Intrinsics.checkNotNullParameter(animatorSet, "$animatorSet");
+        animatorSet.start();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void animateToDefaultState$lambda$12(SwipeToCloseHelper this$0) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        this$0.swipeCallback.onSwipeCancelled();
+    }
+
+    private final void performUpwardMovement() {
+        Drawable background = this.backgroundVw.getBackground();
+        final ObjectAnimator objectAnimatorOfInt = null;
+        ColorDrawable colorDrawable = background instanceof ColorDrawable ? (ColorDrawable) background : null;
+        if (colorDrawable != null) {
+            objectAnimatorOfInt = ObjectAnimator.ofInt(colorDrawable, "alpha", colorDrawable.getAlpha(), 0);
+            objectAnimatorOfInt.setDuration(166L);
+        }
+        this.mediaContainerVw.animate().scaleX(0.5f).scaleY(0.5f).translationY(-300.0f).alpha(0.5f).setDuration(166L).withStartAction(new Runnable() { // from class: com.disney.wdpro.support.widget.video.SwipeToCloseHelper$$ExternalSyntheticLambda0
+            @Override // java.lang.Runnable
+            public final void run() {
+                SwipeToCloseHelper.performUpwardMovement$lambda$15(objectAnimatorOfInt);
+            }
+        }).withEndAction(new Runnable() { // from class: com.disney.wdpro.support.widget.video.SwipeToCloseHelper$$ExternalSyntheticLambda1
+            @Override // java.lang.Runnable
+            public final void run() {
+                SwipeToCloseHelper.performUpwardMovement$lambda$16(this.f$0);
+            }
+        }).start();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void performUpwardMovement$lambda$15(ObjectAnimator objectAnimator) {
+        if (objectAnimator != null) {
+            objectAnimator.start();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void performUpwardMovement$lambda$16(SwipeToCloseHelper this$0) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        this$0.swipeCallback.onSwipeCompleted();
+    }
+}

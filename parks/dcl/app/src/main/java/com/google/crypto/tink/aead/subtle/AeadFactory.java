@@ -1,0 +1,11 @@
+package com.google.crypto.tink.aead.subtle;
+
+import com.google.crypto.tink.Aead;
+import java.security.GeneralSecurityException;
+
+/* JADX INFO: loaded from: classes6.dex */
+public interface AeadFactory {
+    Aead createAead(final byte[] symmetricKey) throws GeneralSecurityException;
+
+    int getKeySizeInBytes();
+}

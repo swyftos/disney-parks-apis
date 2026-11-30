@@ -1,0 +1,235 @@
+package com.inmobile.sse.models.appobjectdata;
+
+import com.google.gson.annotations.SerializedName;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B+\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0006¢\u0006\u0002\u0010\u0007J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u0015\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0006HÆ\u0003J3\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\u0014\b\u0002\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0006HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001J\t\u0010\u0016\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0016\u0010\u0004\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u001d\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0017"}, d2 = {"Lcom/inmobile/sse/models/appobjectdata/CustomLogAppObjData;", "", "name", "", "occurredAt", "vars", "", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V", "getName", "()Ljava/lang/String;", "getOccurredAt", "getVars", "()Ljava/util/Map;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "sse_stNormalRelease"}, k = 1, mv = {1, 8, 0}, xi = 48)
+public final /* data */ class CustomLogAppObjData {
+
+    /* JADX INFO: renamed from: Є04040404Є0404Є0404, reason: contains not printable characters */
+    public static int f8840404040404040404 = 2;
+
+    /* JADX INFO: renamed from: Є0404ЄЄ0404Є0404, reason: contains not printable characters */
+    public static int f885040404040404 = 59;
+
+    /* JADX INFO: renamed from: ЄЄ040404040404Є0404, reason: contains not printable characters */
+    public static int f8860404040404040404 = 0;
+
+    /* JADX INFO: renamed from: ЄЄ0404Є0404Є0404, reason: contains not printable characters */
+    public static int f887040404040404 = 1;
+    private final String name;
+
+    @SerializedName("occurred_at")
+    private final String occurredAt;
+    private final Map<String, String> vars;
+
+    public CustomLogAppObjData(String name, String occurredAt, Map<String, String> vars) {
+        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(occurredAt, "occurredAt");
+        Intrinsics.checkNotNullParameter(vars, "vars");
+        this.name = name;
+        this.occurredAt = occurredAt;
+        this.vars = vars;
+    }
+
+    public /* synthetic */ CustomLogAppObjData(String str, String str2, Map map, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? "CustomEvent" : str, str2, map);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ CustomLogAppObjData copy$default(CustomLogAppObjData customLogAppObjData, String str, String str2, Map map, int i, Object obj) {
+        if ((i & 1) != 0) {
+            str = customLogAppObjData.name;
+        }
+        if ((i & 2) != 0) {
+            str2 = customLogAppObjData.occurredAt;
+        }
+        if ((i & 4) != 0) {
+            int i2 = f885040404040404;
+            if ((i2 * (f887040404040404 + i2)) % f8840404040404040404 != 0) {
+                int iM5754040404040404 = m5754040404040404();
+                if ((iM5754040404040404 * (f887040404040404 + iM5754040404040404)) % f8840404040404040404 != 0) {
+                    f885040404040404 = 39;
+                    f8860404040404040404 = m5754040404040404();
+                }
+                f885040404040404 = m5754040404040404();
+                f8860404040404040404 = m5754040404040404();
+            }
+            map = customLogAppObjData.vars;
+        }
+        return customLogAppObjData.copy(str, str2, map);
+    }
+
+    /* JADX INFO: renamed from: Є0404040404040404Є0404, reason: contains not printable characters */
+    public static int m575204040404040404040404() {
+        return 1;
+    }
+
+    /* JADX INFO: renamed from: Є0404Є04040404Є0404, reason: contains not printable characters */
+    public static int m57530404040404040404() {
+        return 0;
+    }
+
+    /* JADX INFO: renamed from: ЄЄЄ04040404Є0404, reason: contains not printable characters */
+    public static int m5754040404040404() {
+        return 4;
+    }
+
+    /* JADX INFO: renamed from: ЄЄЄЄЄ04040404, reason: contains not printable characters */
+    public static int m575504040404() {
+        return 2;
+    }
+
+    public final String component1() {
+        int i = f885040404040404;
+        if ((i * (f887040404040404 + i)) % f8840404040404040404 != 0) {
+            f885040404040404 = m5754040404040404();
+            f8860404040404040404 = m5754040404040404();
+        }
+        String str = this.name;
+        int i2 = f885040404040404;
+        if (((f887040404040404 + i2) * i2) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = 55;
+            f8860404040404040404 = m5754040404040404();
+        }
+        return str;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getOccurredAt() {
+        return this.occurredAt;
+    }
+
+    public final Map<String, String> component3() {
+        Map<String, String> map = this.vars;
+        int i = f885040404040404;
+        if (((f887040404040404 + i) * i) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = m5754040404040404();
+            f8860404040404040404 = 48;
+        }
+        return map;
+    }
+
+    public final CustomLogAppObjData copy(String name, String occurredAt, Map<String, String> vars) {
+        int i = f885040404040404;
+        if ((i * (f887040404040404 + i)) % m575504040404() != 0) {
+            f885040404040404 = 42;
+            f8860404040404040404 = m5754040404040404();
+        }
+        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(occurredAt, "occurredAt");
+        Intrinsics.checkNotNullParameter(vars, "vars");
+        CustomLogAppObjData customLogAppObjData = new CustomLogAppObjData(name, occurredAt, vars);
+        if (((m5754040404040404() + f887040404040404) * m5754040404040404()) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = 57;
+            f8860404040404040404 = m5754040404040404();
+        }
+        return customLogAppObjData;
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof CustomLogAppObjData)) {
+            return false;
+        }
+        CustomLogAppObjData customLogAppObjData = (CustomLogAppObjData) other;
+        if (!Intrinsics.areEqual(this.name, customLogAppObjData.name)) {
+            return false;
+        }
+        String str = this.occurredAt;
+        int i = f885040404040404;
+        if (((f887040404040404 + i) * i) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = m5754040404040404();
+            f8860404040404040404 = m5754040404040404();
+        }
+        if (!Intrinsics.areEqual(str, customLogAppObjData.occurredAt)) {
+            return false;
+        }
+        Map<String, String> map = this.vars;
+        Map<String, String> map2 = customLogAppObjData.vars;
+        int i2 = f885040404040404;
+        if ((i2 * (f887040404040404 + i2)) % f8840404040404040404 != 0) {
+            f885040404040404 = 90;
+            f8860404040404040404 = 61;
+        }
+        return Intrinsics.areEqual(map, map2);
+    }
+
+    public final String getName() {
+        String str = this.name;
+        int i = f885040404040404;
+        int i2 = f887040404040404;
+        int i3 = f8840404040404040404;
+        if (((i + i2) * i) % i3 != 0) {
+            if ((i * (i2 + i)) % i3 != 0) {
+                f885040404040404 = 94;
+                f887040404040404 = 0;
+            }
+            f885040404040404 = m5754040404040404();
+            f887040404040404 = m5754040404040404();
+        }
+        return str;
+    }
+
+    public final String getOccurredAt() {
+        String str = this.occurredAt;
+        int i = f885040404040404;
+        if (((f887040404040404 + i) * i) % f8840404040404040404 != m57530404040404040404()) {
+            f885040404040404 = 89;
+            f887040404040404 = 96;
+        }
+        return str;
+    }
+
+    public final Map<String, String> getVars() {
+        int iM5754040404040404 = m5754040404040404();
+        int i = f885040404040404;
+        if (((f887040404040404 + i) * i) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = 37;
+            f8860404040404040404 = 43;
+        }
+        if ((iM5754040404040404 * (m575204040404040404040404() + iM5754040404040404)) % f8840404040404040404 != 0) {
+            f885040404040404 = 56;
+            f8860404040404040404 = m5754040404040404();
+        }
+        return this.vars;
+    }
+
+    public int hashCode() {
+        String str = this.name;
+        int i = f885040404040404;
+        if (((f887040404040404 + i) * i) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = 12;
+            f8860404040404040404 = 42;
+        }
+        int iHashCode = ((str.hashCode() * 31) + this.occurredAt.hashCode()) * 31;
+        int i2 = f885040404040404;
+        if (((f887040404040404 + i2) * i2) % f8840404040404040404 != f8860404040404040404) {
+            f885040404040404 = m5754040404040404();
+            f8860404040404040404 = m5754040404040404();
+        }
+        return iHashCode + this.vars.hashCode();
+    }
+
+    public String toString() {
+        String str = this.name;
+        int i = f885040404040404;
+        if ((i * (f887040404040404 + i)) % f8840404040404040404 != 0) {
+            f885040404040404 = 77;
+            int iM5754040404040404 = m5754040404040404();
+            f8860404040404040404 = iM5754040404040404;
+            int i2 = f885040404040404;
+            if (((f887040404040404 + i2) * i2) % f8840404040404040404 != iM5754040404040404) {
+                f885040404040404 = 98;
+                f8860404040404040404 = m5754040404040404();
+            }
+        }
+        return "CustomLogAppObjData(name=" + str + ", occurredAt=" + this.occurredAt + ", vars=" + this.vars + ")";
+    }
+}

@@ -1,0 +1,34 @@
+package com.go.disney.disneycruise.unity.api.onboard.avatar.handlers;
+
+import com.disney.ix.sdk.api.avatar.handler.AvatarInitRequestHandler;
+import com.disney.ix.sdk.api.avatar.model.request.AvatarInitRequest;
+import com.disney.ix.sdk.api.avatar.model.response.AvatarInitResponse;
+import com.disney.ix.sdk.api.core.handler.HandlerContext;
+import com.go.disney.disneycruise.unity.api.core.DclHandlerContext;
+import com.go.disney.disneycruise.unity.api.onboard.avatar.domain.usecase.AvatarInitUseCase;
+import javax.inject.Inject;
+import kotlin.Metadata;
+import kotlin.coroutines.Continuation;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: OnboardAvatarInitRequestHandler.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0011\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u001e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\u0002H\u0096@¢\u0006\u0002\u0010\fR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/go/disney/disneycruise/unity/api/onboard/avatar/handlers/OnboardAvatarInitRequestHandler;", "Lcom/disney/ix/sdk/api/avatar/handler/AvatarInitRequestHandler;", "Lcom/go/disney/disneycruise/unity/api/core/DclHandlerContext;", "useCase", "Lcom/go/disney/disneycruise/unity/api/onboard/avatar/domain/usecase/AvatarInitUseCase;", "<init>", "(Lcom/go/disney/disneycruise/unity/api/onboard/avatar/domain/usecase/AvatarInitUseCase;)V", "handle", "Lcom/disney/ix/sdk/api/avatar/model/response/AvatarInitResponse;", "data", "Lcom/disney/ix/sdk/api/avatar/model/request/AvatarInitRequest;", "context", "(Lcom/disney/ix/sdk/api/avatar/model/request/AvatarInitRequest;Lcom/go/disney/disneycruise/unity/api/core/DclHandlerContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onboard_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class OnboardAvatarInitRequestHandler extends AvatarInitRequestHandler<DclHandlerContext> {
+    private final AvatarInitUseCase useCase;
+
+    @Override // com.disney.ix.sdk.api.core.handler.Handler
+    public /* bridge */ /* synthetic */ Object handle(Object obj, HandlerContext handlerContext, Continuation continuation) {
+        return handle((AvatarInitRequest) obj, (DclHandlerContext) handlerContext, (Continuation<? super AvatarInitResponse>) continuation);
+    }
+
+    @Inject
+    public OnboardAvatarInitRequestHandler(AvatarInitUseCase useCase) {
+        Intrinsics.checkNotNullParameter(useCase, "useCase");
+        this.useCase = useCase;
+    }
+
+    public Object handle(AvatarInitRequest avatarInitRequest, DclHandlerContext dclHandlerContext, Continuation<? super AvatarInitResponse> continuation) {
+        return this.useCase.invoke();
+    }
+}

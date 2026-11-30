@@ -1,0 +1,154 @@
+package apptentive.com.android.feedback.enjoyment;
+
+import androidx.lifecycle.ViewModel;
+import apptentive.com.android.concurrent.Executor;
+import apptentive.com.android.concurrent.Executors;
+import apptentive.com.android.core.DependencyProvider;
+import apptentive.com.android.core.LiveEvent;
+import apptentive.com.android.core.MissingProviderException;
+import apptentive.com.android.core.Provider;
+import apptentive.com.android.feedback.engagement.EngagementContext;
+import apptentive.com.android.feedback.engagement.EngagementContextFactory;
+import apptentive.com.android.feedback.engagement.Event;
+import apptentive.com.android.feedback.textmodal.TextModalViewModel;
+import apptentive.com.android.platform.AndroidSharedPrefDataStore;
+import apptentive.com.android.serialization.json.JsonConverter;
+import apptentive.com.android.util.Log;
+import apptentive.com.android.util.LogTags;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: compiled from: EnjoymentDialogViewModel.kt */
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000e\b\u0000\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0014\u001a\u00020\u00072\u0006\u0010\u0015\u001a\u00020\rH\u0002J\u0006\u0010\u0016\u001a\u00020\u0007J\u0006\u0010\u0017\u001a\u00020\u0007J\u0006\u0010\u0018\u001a\u00020\u0007J\u0006\u0010\u0019\u001a\u00020\u0007R\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\f\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0010\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000fR\u0011\u0010\u0012\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000f¨\u0006\u001b"}, d2 = {"Lapptentive/com/android/feedback/enjoyment/EnjoymentDialogViewModel;", "Landroidx/lifecycle/ViewModel;", "()V", "context", "Lapptentive/com/android/feedback/engagement/EngagementContext;", "dismissInteraction", "Lapptentive/com/android/core/LiveEvent;", "", "getDismissInteraction", "()Lapptentive/com/android/core/LiveEvent;", TextModalViewModel.CODE_POINT_INTERACTION, "Lapptentive/com/android/feedback/enjoyment/EnjoymentDialogInteraction;", "noText", "", "getNoText", "()Ljava/lang/String;", "title", "getTitle", "yesText", "getYesText", "engageCodePoint", "name", "onCancel", "onDismiss", "onNoButton", "onYesButton", "Companion", "apptentive-enjoyment-dialog_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class EnjoymentDialogViewModel extends ViewModel {
+    public static final String CODE_POINT_CANCEL = "cancel";
+    public static final String CODE_POINT_DISMISS = "dismiss";
+    public static final String CODE_POINT_NO = "no";
+    public static final String CODE_POINT_YES = "yes";
+    private final EngagementContext context;
+    private final LiveEvent<Unit> dismissInteraction = new LiveEvent<>();
+    private final EnjoymentDialogInteraction interaction;
+    private final String noText;
+    private final String title;
+    private final String yesText;
+
+    public EnjoymentDialogViewModel() throws Exception {
+        EngagementContext engagementContext;
+        EnjoymentDialogInteraction enjoymentDialogInteraction;
+        try {
+            Provider<?> provider = DependencyProvider.INSTANCE.getLookup().get(EngagementContextFactory.class);
+            if (provider == null) {
+                throw new MissingProviderException("Provider is not registered: " + EngagementContextFactory.class, null, 2, null);
+            }
+            Object obj = provider.get();
+            if (obj == null) {
+                throw new NullPointerException("null cannot be cast to non-null type apptentive.com.android.feedback.engagement.EngagementContextFactory");
+            }
+            engagementContext = ((EngagementContextFactory) obj).engagementContext();
+            this.context = engagementContext;
+            try {
+                Provider<?> provider2 = DependencyProvider.INSTANCE.getLookup().get(EnjoymentDialogInteractionFactory.class);
+                if (provider2 == null) {
+                    throw new MissingProviderException("Provider is not registered: " + EnjoymentDialogInteractionFactory.class, null, 2, null);
+                }
+                Object obj2 = provider2.get();
+                if (obj2 == null) {
+                    throw new NullPointerException("null cannot be cast to non-null type apptentive.com.android.feedback.enjoyment.EnjoymentDialogInteractionFactory");
+                }
+                enjoymentDialogInteraction = ((EnjoymentDialogInteractionFactory) obj2).getEnjoymentDialogInteraction();
+                this.interaction = enjoymentDialogInteraction;
+                this.title = enjoymentDialogInteraction.getTitle();
+                this.yesText = enjoymentDialogInteraction.getYesText();
+                this.noText = enjoymentDialogInteraction.getNoText();
+            } catch (Exception unused) {
+                Log.w(LogTags.INSTANCE.getINTERACTIONS(), "Error creating ViewModel. Attempting backup.");
+                try {
+                    Provider<?> provider3 = DependencyProvider.INSTANCE.getLookup().get(AndroidSharedPrefDataStore.class);
+                    if (provider3 == null) {
+                        throw new MissingProviderException("Provider is not registered: " + AndroidSharedPrefDataStore.class, null, 2, null);
+                    }
+                    Object obj3 = provider3.get();
+                    if (obj3 == null) {
+                        throw new NullPointerException("null cannot be cast to non-null type apptentive.com.android.platform.AndroidSharedPrefDataStore");
+                    }
+                    Object objFromJson = JsonConverter.INSTANCE.fromJson(((AndroidSharedPrefDataStore) obj3).getString("APPTENTIVE", "interaction_backup", ""), EnjoymentDialogInteraction.class);
+                    if (objFromJson == null) {
+                        throw new NullPointerException("null cannot be cast to non-null type apptentive.com.android.feedback.enjoyment.EnjoymentDialogInteraction");
+                    }
+                    enjoymentDialogInteraction = (EnjoymentDialogInteraction) objFromJson;
+                } catch (Exception e) {
+                    Log.e(LogTags.INSTANCE.getINTERACTIONS(), "Error creating ViewModel. Backup failed.", e);
+                    throw e;
+                }
+            }
+        } catch (MissingProviderException e2) {
+            this.dismissInteraction.postValue(Unit.INSTANCE);
+            Log.e(LogTags.INSTANCE.getINTERACTIONS(), "EngagementContextFactory is not registered, cannot launch EnjoymentDialogViewModel", e2);
+            engagementContext = null;
+        }
+    }
+
+    public final LiveEvent<Unit> getDismissInteraction() {
+        return this.dismissInteraction;
+    }
+
+    public final String getTitle() {
+        return this.title;
+    }
+
+    public final String getYesText() {
+        return this.yesText;
+    }
+
+    public final String getNoText() {
+        return this.noText;
+    }
+
+    public final void onYesButton() {
+        Log.i(LogTags.INSTANCE.getINTERACTIONS(), "Love Dialog positive button pressed");
+        engageCodePoint(CODE_POINT_YES);
+    }
+
+    public final void onNoButton() {
+        Log.i(LogTags.INSTANCE.getINTERACTIONS(), "Love Dialog negative button pressed");
+        engageCodePoint(CODE_POINT_NO);
+    }
+
+    public final void onDismiss() {
+        Log.i(LogTags.INSTANCE.getINTERACTIONS(), "Love Dialog dismissed");
+        engageCodePoint("dismiss");
+    }
+
+    public final void onCancel() {
+        Log.i(LogTags.INSTANCE.getINTERACTIONS(), "Love Dialog cancelled");
+        engageCodePoint("cancel");
+    }
+
+    private final void engageCodePoint(final String name) {
+        Executors executors;
+        Executor state;
+        EngagementContext engagementContext = this.context;
+        if (engagementContext == null || (executors = engagementContext.getExecutors()) == null || (state = executors.getState()) == null) {
+            return;
+        }
+        state.execute(new Function0<Unit>() { // from class: apptentive.com.android.feedback.enjoyment.EnjoymentDialogViewModel.engageCodePoint.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            @Override // kotlin.jvm.functions.Function0
+            public /* bridge */ /* synthetic */ Unit invoke() {
+                invoke2();
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2() {
+                EngagementContext.engage$default(EnjoymentDialogViewModel.this.context, Event.INSTANCE.internal(name, EnjoymentDialogViewModel.this.interaction.getType()), EnjoymentDialogViewModel.this.interaction.getId(), null, null, null, null, 60, null);
+            }
+        });
+    }
+}

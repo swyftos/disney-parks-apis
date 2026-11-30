@@ -1,0 +1,16 @@
+package org.altbeacon.beacon.logging;
+
+/* JADX INFO: loaded from: classes7.dex */
+public interface Logger {
+    void d(String str, String str2, Object... objArr);
+
+    void e(String str, String str2, Object... objArr);
+
+    void e(Throwable th, String str, String str2, Object... objArr);
+
+    void i(String str, String str2, Object... objArr);
+
+    void w(String str, String str2, Object... objArr);
+
+    void w(Throwable th, String str, String str2, Object... objArr);
+}

@@ -1,0 +1,73 @@
+package com.disney.wdpro.support.views;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.ImageView;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
+import com.disney.wdpro.support.R$color;
+import com.disney.wdpro.support.R$drawable;
+import com.disney.wdpro.support.databinding.ProgressIndicatorBinding;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: compiled from: ProgressIndicator.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u0019\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0015\u0010\u000b\u001a\u00020\n2\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\u000b\u0010\fR\u001a\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00110\r8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0012\u0010\u0010R\u0014\u0010\u0014\u001a\u00020\u00138\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0014\u0010\u0015¨\u0006\u0017"}, d2 = {"Lcom/disney/wdpro/support/views/ProgressIndicator;", "Landroidx/constraintlayout/widget/ConstraintLayout;", "Landroid/content/Context;", "context", "Landroid/util/AttributeSet;", "attrs", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;)V", "", "progress", "", "setProgress", "(I)V", "", "Landroid/widget/ImageView;", "progressImages", "Ljava/util/List;", "Landroid/view/View;", "bars", "Lcom/disney/wdpro/support/databinding/ProgressIndicatorBinding;", "binding", "Lcom/disney/wdpro/support/databinding/ProgressIndicatorBinding;", "Companion", "disney-support-lib_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nProgressIndicator.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ProgressIndicator.kt\ncom/disney/wdpro/support/views/ProgressIndicator\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,64:1\n1#2:65\n1855#3,2:66\n1855#3,2:68\n1855#3,2:70\n1855#3,2:72\n*S KotlinDebug\n*F\n+ 1 ProgressIndicator.kt\ncom/disney/wdpro/support/views/ProgressIndicator\n*L\n49#1:66,2\n52#1:68,2\n56#1:70,2\n59#1:72,2\n*E\n"})
+public final class ProgressIndicator extends ConstraintLayout {
+    private static final int MAX_PROGRESS = 3;
+    private final List<View> bars;
+    private final ProgressIndicatorBinding binding;
+    private final List<ImageView> progressImages;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ProgressIndicator(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(attrs, "attrs");
+        ProgressIndicatorBinding progressIndicatorBindingInflate = ProgressIndicatorBinding.inflate(LayoutInflater.from(getContext()), this, true);
+        Intrinsics.checkNotNullExpressionValue(progressIndicatorBindingInflate, "inflate(LayoutInflater.from(context), this, true)");
+        this.binding = progressIndicatorBindingInflate;
+        ImageView imageView = progressIndicatorBindingInflate.progressIndicatorLevel1;
+        Intrinsics.checkNotNullExpressionValue(imageView, "binding.progressIndicatorLevel1");
+        ImageView imageView2 = progressIndicatorBindingInflate.progressIndicatorLevel2;
+        Intrinsics.checkNotNullExpressionValue(imageView2, "binding.progressIndicatorLevel2");
+        ImageView imageView3 = progressIndicatorBindingInflate.progressIndicatorLevel3;
+        Intrinsics.checkNotNullExpressionValue(imageView3, "binding.progressIndicatorLevel3");
+        this.progressImages = CollectionsKt.listOf((Object[]) new ImageView[]{imageView, imageView2, imageView3});
+        View view = progressIndicatorBindingInflate.progressIndicatorHorizontal1;
+        Intrinsics.checkNotNullExpressionValue(view, "binding.progressIndicatorHorizontal1");
+        View view2 = progressIndicatorBindingInflate.progressIndicatorHorizontal2;
+        Intrinsics.checkNotNullExpressionValue(view2, "binding.progressIndicatorHorizontal2");
+        this.bars = CollectionsKt.listOf((Object[]) new View[]{view, view2});
+    }
+
+    public final void setProgress(int progress) {
+        if (progress < 0 || progress > MAX_PROGRESS) {
+            throw new IllegalArgumentException(("Progress value must be an integer between 1 and " + MAX_PROGRESS).toString());
+        }
+        Iterator it = CollectionsKt.take(this.progressImages, progress).iterator();
+        while (it.hasNext()) {
+            ((ImageView) it.next()).setImageResource(R$drawable.progress_indicator_circle_active);
+        }
+        Iterator it2 = CollectionsKt.takeLast(this.progressImages, MAX_PROGRESS - progress).iterator();
+        while (it2.hasNext()) {
+            ((ImageView) it2.next()).setImageResource(R$drawable.progress_indicator_circle);
+        }
+        Iterator it3 = CollectionsKt.take(this.bars, progress - 1).iterator();
+        while (it3.hasNext()) {
+            ((View) it3.next()).setBackgroundColor(ContextCompat.getColor(getContext(), R$color.snowball_active_blue));
+        }
+        Iterator it4 = CollectionsKt.takeLast(this.bars, MAX_PROGRESS - progress).iterator();
+        while (it4.hasNext()) {
+            ((View) it4.next()).setBackgroundColor(ContextCompat.getColor(getContext(), R$color.snowball_default_grey));
+        }
+    }
+}

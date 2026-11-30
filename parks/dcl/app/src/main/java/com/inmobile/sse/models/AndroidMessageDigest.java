@@ -1,0 +1,220 @@
+package com.inmobile.sse.models;
+
+import com.google.gson.annotations.SerializedName;
+import java.util.List;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes6.dex */
+@kotlin.Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B-\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00030\u0006¢\u0006\u0002\u0010\u0007J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u000e\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00030\u0006HÆ\u0003J1\u0010\u0010\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00030\u0006HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001J\t\u0010\u0016\u001a\u00020\u0003HÖ\u0001R\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00030\u0006¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0018\u0010\u0004\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000b¨\u0006\u0017"}, d2 = {"Lcom/inmobile/sse/models/AndroidMessageDigest;", "", "name", "", "versionCode", "digests", "", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V", "getDigests", "()Ljava/util/List;", "getName", "()Ljava/lang/String;", "getVersionCode", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "sse_stNormalRelease"}, k = 1, mv = {1, 8, 0}, xi = 48)
+public final /* data */ class AndroidMessageDigest {
+
+    /* JADX INFO: renamed from: я044F044F044Fяяя, reason: contains not printable characters */
+    public static int f716044F044F044F = 0;
+
+    /* JADX INFO: renamed from: я044Fяя044Fяя, reason: contains not printable characters */
+    public static int f717044F044F = 2;
+
+    /* JADX INFO: renamed from: яя044F044Fяяя, reason: contains not printable characters */
+    public static int f718044F044F = 1;
+
+    /* JADX INFO: renamed from: яяяя044Fяя, reason: contains not printable characters */
+    public static int f719044F = 1;
+    private final List<String> digests;
+    private final String name;
+
+    @SerializedName("version_code")
+    private final String versionCode;
+
+    public AndroidMessageDigest() {
+        this(null, null, null, 7, null);
+    }
+
+    public AndroidMessageDigest(String str, String str2, List<String> digests) {
+        Intrinsics.checkNotNullParameter(digests, "digests");
+        this.name = str;
+        this.versionCode = str2;
+        this.digests = digests;
+    }
+
+    public /* synthetic */ AndroidMessageDigest(String str, String str2, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : str2, (i & 4) != 0 ? CollectionsKt.emptyList() : list);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ AndroidMessageDigest copy$default(AndroidMessageDigest androidMessageDigest, String str, String str2, List list, int i, Object obj) {
+        int iM5577044F044F = m5577044F044F() + m5575044F044F044F();
+        int iM5577044F044F2 = m5577044F044F();
+        int i2 = f718044F044F;
+        if ((i2 * (m5575044F044F044F() + i2)) % f717044F044F != 0) {
+            f718044F044F = m5577044F044F();
+            f716044F044F044F = 22;
+        }
+        if ((iM5577044F044F * iM5577044F044F2) % f717044F044F != m5576044F044F044F()) {
+            f718044F044F = 98;
+            f716044F044F044F = 67;
+        }
+        if ((i & 1) != 0) {
+            str = androidMessageDigest.name;
+        }
+        if ((i & 2) != 0) {
+            str2 = androidMessageDigest.versionCode;
+        }
+        if ((i & 4) != 0) {
+            list = androidMessageDigest.digests;
+        }
+        return androidMessageDigest.copy(str, str2, list);
+    }
+
+    /* JADX INFO: renamed from: я044F044Fя044Fяя, reason: contains not printable characters */
+    public static int m5575044F044F044F() {
+        return 1;
+    }
+
+    /* JADX INFO: renamed from: я044Fя044F044Fяя, reason: contains not printable characters */
+    public static int m5576044F044F044F() {
+        return 0;
+    }
+
+    /* JADX INFO: renamed from: яя044Fя044Fяя, reason: contains not printable characters */
+    public static int m5577044F044F() {
+        return 71;
+    }
+
+    /* JADX INFO: renamed from: яяя044F044Fяя, reason: contains not printable characters */
+    public static int m5578044F044F() {
+        return 2;
+    }
+
+    public final String component1() {
+        String str = this.name;
+        int i = f718044F044F;
+        if ((i * (f719044F + i)) % f717044F044F != 0) {
+            f718044F044F = 65;
+            f716044F044F044F = m5577044F044F();
+        }
+        int i2 = f718044F044F;
+        if (((f719044F + i2) * i2) % f717044F044F != f716044F044F044F) {
+            f718044F044F = 98;
+            f716044F044F044F = m5577044F044F();
+        }
+        return str;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getVersionCode() {
+        return this.versionCode;
+    }
+
+    public final List<String> component3() {
+        return this.digests;
+    }
+
+    public final AndroidMessageDigest copy(String name, String versionCode, List<String> digests) {
+        int i = f718044F044F;
+        if ((i * (f719044F + i)) % f717044F044F != 0) {
+            f718044F044F = m5577044F044F();
+            int iM5577044F044F = m5577044F044F();
+            f716044F044F044F = iM5577044F044F;
+            int i2 = f718044F044F;
+            if (((f719044F + i2) * i2) % f717044F044F != iM5577044F044F) {
+                f718044F044F = m5577044F044F();
+                f716044F044F044F = m5577044F044F();
+            }
+        }
+        Intrinsics.checkNotNullParameter(digests, "digests");
+        return new AndroidMessageDigest(name, versionCode, digests);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof AndroidMessageDigest)) {
+            return false;
+        }
+        AndroidMessageDigest androidMessageDigest = (AndroidMessageDigest) other;
+        return Intrinsics.areEqual(this.name, androidMessageDigest.name) && Intrinsics.areEqual(this.versionCode, androidMessageDigest.versionCode) && Intrinsics.areEqual(this.digests, androidMessageDigest.digests);
+    }
+
+    public final List<String> getDigests() {
+        int i = f718044F044F;
+        int i2 = f719044F;
+        int i3 = f717044F044F;
+        if (((i + i2) * i) % i3 != 0) {
+            f718044F044F = 46;
+            f716044F044F044F = 96;
+        }
+        if (((i + i2) * f718044F044F) % i3 != f716044F044F044F) {
+            f718044F044F = m5577044F044F();
+            f716044F044F044F = 9;
+        }
+        return this.digests;
+    }
+
+    public final String getName() {
+        int i = f718044F044F;
+        if ((i * (f719044F + i)) % f717044F044F != 0) {
+            f718044F044F = m5577044F044F();
+            f716044F044F044F = 48;
+        }
+        int i2 = f718044F044F;
+        if (((f719044F + i2) * i2) % f717044F044F != f716044F044F044F) {
+            f718044F044F = 8;
+            f716044F044F044F = 94;
+        }
+        return this.name;
+    }
+
+    public final String getVersionCode() {
+        int i = f718044F044F;
+        if ((i * (f719044F + i)) % f717044F044F != 0) {
+            f718044F044F = 38;
+            f716044F044F044F = 36;
+            if (((38 + m5575044F044F044F()) * f718044F044F) % f717044F044F != f716044F044F044F) {
+                f718044F044F = 94;
+                f716044F044F044F = m5577044F044F();
+            }
+        }
+        return this.versionCode;
+    }
+
+    public int hashCode() {
+        String str = this.name;
+        int iHashCode = 0;
+        int iHashCode2 = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.versionCode;
+        if (str2 != null) {
+            iHashCode = str2.hashCode();
+            int i = f718044F044F;
+            if (((f719044F + i) * i) % f717044F044F != f716044F044F044F) {
+                f718044F044F = 29;
+                int iM5577044F044F = m5577044F044F();
+                f716044F044F044F = iM5577044F044F;
+                int i2 = f718044F044F;
+                if (((f719044F + i2) * i2) % f717044F044F != iM5577044F044F) {
+                    f718044F044F = 96;
+                    f716044F044F044F = 43;
+                }
+            }
+        }
+        return ((iHashCode2 + iHashCode) * 31) + this.digests.hashCode();
+    }
+
+    public String toString() {
+        String str = this.name;
+        int i = f718044F044F;
+        if (((f719044F + i) * i) % f717044F044F != f716044F044F044F) {
+            f718044F044F = m5577044F044F();
+            f716044F044F044F = 78;
+        }
+        String str2 = this.versionCode;
+        int i2 = f718044F044F;
+        if ((i2 * (m5575044F044F044F() + i2)) % f717044F044F != 0) {
+            f718044F044F = m5577044F044F();
+            f716044F044F044F = m5577044F044F();
+        }
+        return "AndroidMessageDigest(name=" + str + ", versionCode=" + str2 + ", digests=" + this.digests + ")";
+    }
+}

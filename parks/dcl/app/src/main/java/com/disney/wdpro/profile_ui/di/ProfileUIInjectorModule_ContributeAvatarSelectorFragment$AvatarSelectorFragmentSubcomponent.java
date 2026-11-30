@@ -1,0 +1,17 @@
+package com.disney.wdpro.profile_ui.di;
+
+import com.disney.wdpro.profile_ui.avatar_selector.presentation.view.AvatarSelectorFragment;
+import dagger.BindsInstance;
+import dagger.Subcomponent;
+import dagger.android.AndroidInjector;
+
+/* JADX INFO: loaded from: classes3.dex */
+@Subcomponent
+public interface ProfileUIInjectorModule_ContributeAvatarSelectorFragment$AvatarSelectorFragmentSubcomponent extends AndroidInjector<AvatarSelectorFragment> {
+
+    @Subcomponent.Factory
+    public interface Factory extends AndroidInjector.Factory<AvatarSelectorFragment> {
+        @Override // dagger.android.AndroidInjector.Factory
+        /* synthetic */ AndroidInjector<AvatarSelectorFragment> create(@BindsInstance AvatarSelectorFragment instance);
+    }
+}

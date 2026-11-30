@@ -1,0 +1,41 @@
+package com.go.disney.disneycruise.onboard.feature.virtualqueue.ui.adapters;
+
+import android.content.Context;
+import com.disney.wdpro.commons.adapter.DelegateAdapter;
+import com.go.disney.disneycruise.common.adapter.CommonLottieViewDA;
+import com.go.disney.disneycruise.more.adapter.DclBaseAdapter;
+import com.go.disney.disneycruise.onboard.analytics.AnalyticsConstants;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: VirtualQueueDebarkationTicketAdapter.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B+\u0012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004\u0012\f\u0012\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u00050\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0006\u0010\f\u001a\u00020\rJ\u0006\u0010\u000e\u001a\u00020\rR\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/go/disney/disneycruise/onboard/feature/virtualqueue/ui/adapters/VirtualQueueDebarkationTicketAdapter;", "Lcom/go/disney/disneycruise/more/adapter/DclBaseAdapter;", AnalyticsConstants.DISNEY_PORT_MAP_STATE_SUFFIX, "", "", "Lcom/disney/wdpro/commons/adapter/DelegateAdapter;", "context", "Landroid/content/Context;", "<init>", "(Ljava/util/Map;Landroid/content/Context;)V", "lottieViewDA", "Lcom/go/disney/disneycruise/common/adapter/CommonLottieViewDA;", "resumeAnimation", "", "pauseAnimation", "dcl-onboard_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class VirtualQueueDebarkationTicketAdapter extends DclBaseAdapter {
+    private final CommonLottieViewDA lottieViewDA;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public VirtualQueueDebarkationTicketAdapter(Map<Integer, ? extends DelegateAdapter<?, ?>> map, Context context) {
+        super(map, context);
+        Intrinsics.checkNotNullParameter(map, "map");
+        Intrinsics.checkNotNullParameter(context, "context");
+        DelegateAdapter<?, ?> delegateAdapter = map.get(106);
+        Intrinsics.checkNotNull(delegateAdapter, "null cannot be cast to non-null type com.go.disney.disneycruise.common.adapter.CommonLottieViewDA");
+        this.lottieViewDA = (CommonLottieViewDA) delegateAdapter;
+    }
+
+    public final void resumeAnimation() {
+        CommonLottieViewDA commonLottieViewDA = this.lottieViewDA;
+        if (commonLottieViewDA != null) {
+            commonLottieViewDA.resumeAnimation();
+        }
+    }
+
+    public final void pauseAnimation() {
+        CommonLottieViewDA commonLottieViewDA = this.lottieViewDA;
+        if (commonLottieViewDA != null) {
+            commonLottieViewDA.pauseAnimation();
+        }
+    }
+}

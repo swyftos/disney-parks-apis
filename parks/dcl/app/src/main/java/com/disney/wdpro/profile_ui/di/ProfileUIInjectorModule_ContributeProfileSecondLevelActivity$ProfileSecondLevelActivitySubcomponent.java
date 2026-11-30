@@ -1,0 +1,17 @@
+package com.disney.wdpro.profile_ui.di;
+
+import com.disney.wdpro.profile_ui.ui.activities.ProfileSecondLevelActivity;
+import dagger.BindsInstance;
+import dagger.Subcomponent;
+import dagger.android.AndroidInjector;
+
+/* JADX INFO: loaded from: classes3.dex */
+@Subcomponent
+public interface ProfileUIInjectorModule_ContributeProfileSecondLevelActivity$ProfileSecondLevelActivitySubcomponent extends AndroidInjector<ProfileSecondLevelActivity> {
+
+    @Subcomponent.Factory
+    public interface Factory extends AndroidInjector.Factory<ProfileSecondLevelActivity> {
+        @Override // dagger.android.AndroidInjector.Factory
+        /* synthetic */ AndroidInjector<ProfileSecondLevelActivity> create(@BindsInstance ProfileSecondLevelActivity instance);
+    }
+}

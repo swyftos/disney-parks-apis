@@ -1,0 +1,361 @@
+package com.disney.id.android.dagger;
+
+import android.content.Context;
+import com.adobe.marketing.mobile.internal.CoreConstants;
+import com.disney.id.android.BiometricSupport;
+import com.disney.id.android.ConfigHandler;
+import com.disney.id.android.Connectivity;
+import com.disney.id.android.EnvironmentConfiguration;
+import com.disney.id.android.GuestHandler;
+import com.disney.id.android.HeadlessListenerHolder;
+import com.disney.id.android.InitializationCallbackHolder;
+import com.disney.id.android.MigrationHandler;
+import com.disney.id.android.OneID;
+import com.disney.id.android.OneIDBiometricSupport;
+import com.disney.id.android.OneIDConnectivity;
+import com.disney.id.android.OneIDGuestHandler;
+import com.disney.id.android.OneIDHeadlessListenerHolder;
+import com.disney.id.android.OneIDInitializationCallbackHolder;
+import com.disney.id.android.OneIDMigrationHandler;
+import com.disney.id.android.OneIDRecoveryContext;
+import com.disney.id.android.OneIDSCALPBundle;
+import com.disney.id.android.OneIDSCALPConfigHandler;
+import com.disney.id.android.OneIDSCALPController;
+import com.disney.id.android.OneIDSession;
+import com.disney.id.android.RecoveryContext;
+import com.disney.id.android.SCALPBundle;
+import com.disney.id.android.SCALPConfigHandler;
+import com.disney.id.android.SCALPController;
+import com.disney.id.android.SWID;
+import com.disney.id.android.SWIDController;
+import com.disney.id.android.Session;
+import com.disney.id.android.bundler.Bundler;
+import com.disney.id.android.bundler.OneIDBundler;
+import com.disney.id.android.lightbox.OneIDWebViewFactory;
+import com.disney.id.android.localdata.ExposedStorage;
+import com.disney.id.android.localdata.LocalStorage;
+import com.disney.id.android.localdata.OneIDExposedStorage;
+import com.disney.id.android.localdata.OneIDLocalStorage;
+import com.disney.id.android.logging.Logger;
+import com.disney.id.android.logging.OneIDLogger;
+import com.disney.id.android.services.AuthorizationInterceptor;
+import com.disney.id.android.services.BundlerService;
+import com.disney.id.android.services.GCService;
+import com.disney.id.android.services.GuestControllerResponseInterceptor;
+import com.disney.id.android.services.LogGoService;
+import com.disney.id.android.services.ReportingInterceptor;
+import com.disney.id.android.services.UserAgentInterceptor;
+import com.disney.id.android.tracker.EventQueue;
+import com.disney.id.android.tracker.LogGoSender;
+import com.disney.id.android.tracker.OneIDEventQueue;
+import com.disney.id.android.tracker.OneIDTracker;
+import com.disney.id.android.tracker.Sender;
+import com.disney.id.android.tracker.Tracker;
+import com.disney.id.android.utils.GsonUtils;
+import dagger.Module;
+import dagger.Provides;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import javax.inject.Named;
+import javax.inject.Singleton;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
+import retrofit2.Call;
+import retrofit2.CallAdapter;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
+
+/* JADX INFO: compiled from: OneIDModule.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000Ä\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0011\u0018\u0000 D2\u00020\u0001:\u0001DB\u0005¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0017J\b\u0010\u0005\u001a\u00020\u0006H\u0017J\u0018\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0017J\u0012\u0010\r\u001a\u00020\u000e2\b\b\u0001\u0010\u000f\u001a\u00020\bH\u0017J\b\u0010\u0010\u001a\u00020\u0011H\u0017J\b\u0010\u0012\u001a\u00020\u0013H\u0017J\b\u0010\u0014\u001a\u00020\nH\u0017J\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020\u0011H\u0017J\u0010\u0010\u0018\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0017J,\u0010\u0019\u001a\u00020\u001a2\b\b\u0001\u0010\u000f\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u00112\b\b\u0001\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0017J\u0010\u0010\u001f\u001a\u00020\u001c2\u0006\u0010\u0017\u001a\u00020\u0011H\u0017J\b\u0010 \u001a\u00020!H\u0017J\b\u0010\"\u001a\u00020#H\u0017J\b\u0010$\u001a\u00020%H\u0017J\u0010\u0010&\u001a\u00020'2\u0006\u0010\t\u001a\u00020\nH\u0017J\u0010\u0010(\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0017J\u001c\u0010)\u001a\u00020*2\b\b\u0001\u0010\u000f\u001a\u00020\b2\b\b\u0001\u0010+\u001a\u00020,H\u0017J\u0010\u0010-\u001a\u00020,2\u0006\u0010\u0017\u001a\u00020\u0011H\u0017J\b\u0010.\u001a\u00020\u001eH\u0017J\b\u0010/\u001a\u000200H\u0017J\u0010\u00101\u001a\u00020\f2\u0006\u0010\t\u001a\u00020\nH\u0017J\u0010\u00102\u001a\u0002032\u0006\u0010\t\u001a\u00020\nH\u0017J\b\u00104\u001a\u000205H\u0017J\b\u00106\u001a\u000207H\u0017J\b\u00108\u001a\u000209H\u0017J\b\u0010:\u001a\u00020;H\u0017J\b\u0010<\u001a\u00020=H\u0017J\b\u0010>\u001a\u00020?H\u0017J\b\u0010@\u001a\u00020AH\u0017J\u0010\u0010B\u001a\u00020C2\u0006\u0010\t\u001a\u00020\nH\u0017¨\u0006E"}, d2 = {"Lcom/disney/id/android/dagger/OneIDModule;", "", "()V", "provideBiometricSupport", "Lcom/disney/id/android/BiometricSupport;", "provideBundler", "Lcom/disney/id/android/bundler/Bundler;", "provideBundlerOkHttpClient", "Lokhttp3/OkHttpClient;", "appContext", "Landroid/content/Context;", "exposedStorage", "Lcom/disney/id/android/localdata/ExposedStorage;", "provideBundlerService", "Lcom/disney/id/android/services/BundlerService;", "okHttpClient", "provideConfigHandler", "Lcom/disney/id/android/ConfigHandler;", "provideConnectivity", "Lcom/disney/id/android/Connectivity;", "provideContext", "provideEventQueue", "Lcom/disney/id/android/tracker/EventQueue;", "configHandler", "provideGCOkHttpClient", "provideGCService", "Lcom/disney/id/android/services/GCService;", "baseUrl", "", "logger", "Lcom/disney/id/android/logging/Logger;", "provideGCURL", "provideGuest", "Lcom/disney/id/android/GuestHandler;", "provideHeadlessListenerHolder", "Lcom/disney/id/android/HeadlessListenerHolder;", "provideInitializationCallbackHolder", "Lcom/disney/id/android/InitializationCallbackHolder;", "provideLocalStorage", "Lcom/disney/id/android/localdata/LocalStorage;", "provideLogGoOkHttpClient", "provideLogGoService", "Lcom/disney/id/android/services/LogGoService;", "httpUrl", "Lokhttp3/HttpUrl;", "provideLogGoUrl", "provideLogger", "provideMigrationHandler", "Lcom/disney/id/android/MigrationHandler;", "provideOneIDSharedPreferences", "provideOneIDWebViewFactory", "Lcom/disney/id/android/lightbox/OneIDWebViewFactory;", "provideRecoveryContext", "Lcom/disney/id/android/RecoveryContext;", "provideSCALPBundle", "Lcom/disney/id/android/SCALPBundle;", "provideSCALPConfigHandler", "Lcom/disney/id/android/SCALPConfigHandler;", "provideSCALPController", "Lcom/disney/id/android/SCALPController;", "provideSWID", "Lcom/disney/id/android/SWID;", "provideSender", "Lcom/disney/id/android/tracker/Sender;", "provideSession", "Lcom/disney/id/android/Session;", "provideTracker", "Lcom/disney/id/android/tracker/Tracker;", "Companion", "OneID_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+@Module
+public class OneIDModule {
+    @Provides
+    @Singleton
+    public Context provideContext() {
+        return OneID.INSTANCE.getAppContext$OneID_release();
+    }
+
+    @Provides
+    @Singleton
+    public Connectivity provideConnectivity() {
+        return new OneIDConnectivity();
+    }
+
+    @Provides
+    @Singleton
+    public ConfigHandler provideConfigHandler() {
+        return OneID.INSTANCE.getConfigHandler$OneID_release();
+    }
+
+    @Provides
+    @Singleton
+    public Logger provideLogger() {
+        return new OneIDLogger();
+    }
+
+    @Provides
+    @Singleton
+    public SWID provideSWID() {
+        return new SWIDController();
+    }
+
+    @Provides
+    @Singleton
+    public GuestHandler provideGuest() {
+        return new OneIDGuestHandler();
+    }
+
+    @Provides
+    @Singleton
+    public Tracker provideTracker(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        return new OneIDTracker(appContext);
+    }
+
+    @Provides
+    @Singleton
+    public EventQueue provideEventQueue(Context appContext, ConfigHandler configHandler) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        Intrinsics.checkNotNullParameter(configHandler, "configHandler");
+        return new OneIDEventQueue(appContext);
+    }
+
+    @Provides
+    public Sender provideSender() {
+        return new LogGoSender();
+    }
+
+    @Provides
+    @Singleton
+    public Session provideSession() {
+        return new OneIDSession();
+    }
+
+    @Provides
+    @Singleton
+    public SCALPController provideSCALPController() {
+        return new OneIDSCALPController();
+    }
+
+    @Provides
+    @Singleton
+    public SCALPConfigHandler provideSCALPConfigHandler() {
+        return new OneIDSCALPConfigHandler();
+    }
+
+    @Provides
+    @Singleton
+    public RecoveryContext provideRecoveryContext() {
+        return new OneIDRecoveryContext();
+    }
+
+    @Provides
+    @Singleton
+    @Named("GC")
+    public OkHttpClient provideGCOkHttpClient(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        OkHttpClient.Builder builder = new OkHttpClient.Builder();
+        TimeUnit timeUnit = TimeUnit.SECONDS;
+        OkHttpClient.Builder builderAddInterceptor = builder.connectTimeout(5L, timeUnit).readTimeout(30L, timeUnit).addInterceptor(new AuthorizationInterceptor(appContext)).addInterceptor(new GuestControllerResponseInterceptor()).addInterceptor(new ReportingInterceptor()).addInterceptor(new UserAgentInterceptor());
+        HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
+        httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.NONE);
+        OkHttpClient okHttpClientBuild = builderAddInterceptor.addInterceptor(httpLoggingInterceptor).build();
+        Intrinsics.checkNotNullExpressionValue(okHttpClientBuild, "build(...)");
+        return okHttpClientBuild;
+    }
+
+    @Provides
+    @Named("GC")
+    public String provideGCURL(ConfigHandler configHandler) {
+        Intrinsics.checkNotNullParameter(configHandler, "configHandler");
+        EnvironmentConfiguration environmentConfigurationConfigurationFor = EnvironmentConfiguration.INSTANCE.configurationFor(configHandler.get().getEnvironment());
+        return environmentConfigurationConfigurationFor.getGuestControllerURL() + configHandler.get().getClientId() + "-" + environmentConfigurationConfigurationFor.getClientIDEnvKey() + "/";
+    }
+
+    @Provides
+    @Singleton
+    public GCService provideGCService(@Named("GC") OkHttpClient okHttpClient, ConfigHandler configHandler, @Named("GC") String baseUrl, final Logger logger) {
+        Intrinsics.checkNotNullParameter(okHttpClient, "okHttpClient");
+        Intrinsics.checkNotNullParameter(configHandler, "configHandler");
+        Intrinsics.checkNotNullParameter(baseUrl, "baseUrl");
+        Intrinsics.checkNotNullParameter(logger, "logger");
+        Object objCreate = new Retrofit.Builder().baseUrl(baseUrl).client(okHttpClient).addCallAdapterFactory(new CallAdapter.Factory(logger) { // from class: com.disney.id.android.services.GCErrorHandlingAdapter$GCErrorHandlingCallAdapterFactory
+            private final Logger logger;
+
+            {
+                Intrinsics.checkNotNullParameter(logger, "logger");
+                this.logger = logger;
+            }
+
+            @Override // retrofit2.CallAdapter.Factory
+            public CallAdapter<?, ?> get(Type returnType, Annotation[] annotations, Retrofit retrofit) {
+                Intrinsics.checkNotNullParameter(returnType, "returnType");
+                Intrinsics.checkNotNullParameter(annotations, "annotations");
+                Intrinsics.checkNotNullParameter(retrofit, "retrofit");
+                if (!Intrinsics.areEqual(CallAdapter.Factory.getRawType(returnType), GCErrorHandlingAdapter$GCCall.class)) {
+                    return null;
+                }
+                if (!(returnType instanceof ParameterizedType)) {
+                    throw new IllegalStateException("GCCall must have generic type (e.g., GCCall<ResponseBody>)");
+                }
+                Type parameterUpperBound = CallAdapter.Factory.getParameterUpperBound(0, (ParameterizedType) returnType);
+                Executor executorCallbackExecutor = retrofit.callbackExecutor();
+                Intrinsics.checkNotNull(parameterUpperBound);
+                return new GCErrorHandlingCallAdapter(parameterUpperBound, executorCallbackExecutor, this.logger);
+            }
+
+            /* JADX INFO: compiled from: GCErrorHandlingAdapter.kt */
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u0000*\u0004\b\u0000\u0010\u00012\u0014\u0012\u0004\u0012\u0002H\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u00030\u0002B!\b\u0000\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\u001c\u0010\u000b\u001a\b\u0012\u0004\u0012\u00028\u00000\u00032\f\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00000\rH\u0016J\b\u0010\u0004\u001a\u00020\u0005H\u0016R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/disney/id/android/services/GCErrorHandlingAdapter$GCErrorHandlingCallAdapterFactory$GCErrorHandlingCallAdapter;", CoreConstants.Wrapper.Type.REACT_NATIVE, "Lretrofit2/CallAdapter;", "Lcom/disney/id/android/services/GCErrorHandlingAdapter$GCCall;", "responseType", "Ljava/lang/reflect/Type;", "callbackExecutor", "Ljava/util/concurrent/Executor;", "logger", "Lcom/disney/id/android/logging/Logger;", "(Ljava/lang/reflect/Type;Ljava/util/concurrent/Executor;Lcom/disney/id/android/logging/Logger;)V", "adapt", "call", "Lretrofit2/Call;", "OneID_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+            private static final class GCErrorHandlingCallAdapter<R> implements CallAdapter<R, GCErrorHandlingAdapter$GCCall<R>> {
+                private final Executor callbackExecutor;
+                private final Logger logger;
+                private final Type responseType;
+
+                public GCErrorHandlingCallAdapter(Type responseType, Executor executor, Logger logger) {
+                    Intrinsics.checkNotNullParameter(responseType, "responseType");
+                    Intrinsics.checkNotNullParameter(logger, "logger");
+                    this.responseType = responseType;
+                    this.callbackExecutor = executor;
+                    this.logger = logger;
+                }
+
+                @Override // retrofit2.CallAdapter
+                /* JADX INFO: renamed from: responseType, reason: from getter */
+                public Type getResponseType() {
+                    return this.responseType;
+                }
+
+                @Override // retrofit2.CallAdapter
+                public GCErrorHandlingAdapter$GCCall<R> adapt(Call<R> call) {
+                    Intrinsics.checkNotNullParameter(call, "call");
+                    return new GCErrorHandlingAdapter$GCCallAdapter(call, this.callbackExecutor, this.logger);
+                }
+            }
+        }).addConverterFactory(GsonConverterFactory.create(GsonUtils.Companion.createStandardGson$default(GsonUtils.INSTANCE, false, false, false, 7, null))).build().create(GCService.class);
+        Intrinsics.checkNotNullExpressionValue(objCreate, "create(...)");
+        return (GCService) objCreate;
+    }
+
+    @Provides
+    @Singleton
+    @Named("Bundler")
+    public OkHttpClient provideBundlerOkHttpClient(Context appContext, ExposedStorage exposedStorage) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        Intrinsics.checkNotNullParameter(exposedStorage, "exposedStorage");
+        OkHttpClient.Builder builder = new OkHttpClient.Builder();
+        TimeUnit timeUnit = TimeUnit.SECONDS;
+        builder.connectTimeout(5L, timeUnit).readTimeout(30L, timeUnit).addInterceptor(new UserAgentInterceptor()).addInterceptor(new ReportingInterceptor());
+        HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
+        httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.NONE);
+        OkHttpClient okHttpClientBuild = builder.addInterceptor(httpLoggingInterceptor).build();
+        Intrinsics.checkNotNullExpressionValue(okHttpClientBuild, "build(...)");
+        return okHttpClientBuild;
+    }
+
+    @Provides
+    @Singleton
+    public Bundler provideBundler() {
+        return new OneIDBundler();
+    }
+
+    @Provides
+    @Singleton
+    public BundlerService provideBundlerService(@Named("Bundler") OkHttpClient okHttpClient) {
+        Intrinsics.checkNotNullParameter(okHttpClient, "okHttpClient");
+        Object objCreate = new Retrofit.Builder().baseUrl("http://127.0.0.1").client(okHttpClient).addConverterFactory(GsonConverterFactory.create()).build().create(BundlerService.class);
+        Intrinsics.checkNotNullExpressionValue(objCreate, "create(...)");
+        return (BundlerService) objCreate;
+    }
+
+    @Provides
+    @Singleton
+    @Named("LogGo")
+    public OkHttpClient provideLogGoOkHttpClient(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        OkHttpClient.Builder builder = new OkHttpClient.Builder();
+        TimeUnit timeUnit = TimeUnit.SECONDS;
+        OkHttpClient.Builder builderAddInterceptor = builder.connectTimeout(5L, timeUnit).readTimeout(30L, timeUnit).addInterceptor(new UserAgentInterceptor());
+        HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
+        httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.NONE);
+        OkHttpClient okHttpClientBuild = builderAddInterceptor.addInterceptor(httpLoggingInterceptor).build();
+        Intrinsics.checkNotNullExpressionValue(okHttpClientBuild, "build(...)");
+        return okHttpClientBuild;
+    }
+
+    @Provides
+    @Named("LogGo")
+    public HttpUrl provideLogGoUrl(ConfigHandler configHandler) {
+        Intrinsics.checkNotNullParameter(configHandler, "configHandler");
+        HttpUrl httpUrl = HttpUrl.get(EnvironmentConfiguration.INSTANCE.configurationFor(configHandler.get().getEnvironment()).getLogGoURL());
+        Intrinsics.checkNotNullExpressionValue(httpUrl, "get(...)");
+        return httpUrl;
+    }
+
+    @Provides
+    @Singleton
+    public LogGoService provideLogGoService(@Named("LogGo") OkHttpClient okHttpClient, @Named("LogGo") HttpUrl httpUrl) {
+        Intrinsics.checkNotNullParameter(okHttpClient, "okHttpClient");
+        Intrinsics.checkNotNullParameter(httpUrl, "httpUrl");
+        Object objCreate = new Retrofit.Builder().baseUrl(httpUrl).client(okHttpClient).build().create(LogGoService.class);
+        Intrinsics.checkNotNullExpressionValue(objCreate, "create(...)");
+        return (LogGoService) objCreate;
+    }
+
+    @Provides
+    @Singleton
+    public OneIDWebViewFactory provideOneIDWebViewFactory(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        return new OneIDWebViewFactory(appContext);
+    }
+
+    @Provides
+    @Singleton
+    public LocalStorage provideLocalStorage(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        return new OneIDLocalStorage(appContext);
+    }
+
+    @Provides
+    @Singleton
+    public ExposedStorage provideOneIDSharedPreferences(Context appContext) {
+        Intrinsics.checkNotNullParameter(appContext, "appContext");
+        return new OneIDExposedStorage(appContext);
+    }
+
+    @Provides
+    @Singleton
+    public MigrationHandler provideMigrationHandler() {
+        return new OneIDMigrationHandler();
+    }
+
+    @Provides
+    @Singleton
+    public SCALPBundle provideSCALPBundle() {
+        return new OneIDSCALPBundle();
+    }
+
+    @Provides
+    @Singleton
+    public BiometricSupport provideBiometricSupport() {
+        return new OneIDBiometricSupport();
+    }
+
+    @Provides
+    @Singleton
+    public InitializationCallbackHolder provideInitializationCallbackHolder() {
+        return new OneIDInitializationCallbackHolder();
+    }
+
+    @Provides
+    @Singleton
+    public HeadlessListenerHolder provideHeadlessListenerHolder() {
+        return new OneIDHeadlessListenerHolder();
+    }
+}

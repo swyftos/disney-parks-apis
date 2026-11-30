@@ -1,0 +1,14 @@
+package co.ujet.android.service.chat.push;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001¨\u0006\u0002"}, d2 = {"Lco/ujet/android/service/chat/push/ChatChannelCreated;", "Lco/ujet/android/service/chat/push/ChatPushEvent;", "ujet_basicRelease"}, k = 1, mv = {1, 8, 0})
+public final class ChatChannelCreated extends ChatPushEvent {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ChatChannelCreated(int i, String channelSid) {
+        super(i);
+        Intrinsics.checkNotNullParameter(channelSid, "channelSid");
+    }
+}

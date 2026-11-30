@@ -1,0 +1,20 @@
+package com.twilio.util;
+
+import java.util.UUID;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: commonUtilsAndroid.kt */
+/* JADX INFO: loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a\u0006\u0010\u0000\u001a\u00020\u0001\u001a\u0006\u0010\u0002\u001a\u00020\u0001¨\u0006\u0003"}, d2 = {"generateUUID", "", "getCurrentThreadId", "shared-internal_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
+public final class CommonUtilsAndroidKt {
+    public static final String generateUUID() {
+        String string = UUID.randomUUID().toString();
+        Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+        return string;
+    }
+
+    public static final String getCurrentThreadId() {
+        return String.valueOf(Thread.currentThread().getId());
+    }
+}
