@@ -1,0 +1,37 @@
+package androidx.compose.foundation;
+
+import android.view.Surface;
+import androidx.autofill.HintConstants;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function3;
+import kotlinx.coroutines.CoroutineScope;
+
+/* JADX INFO: compiled from: AndroidExternalSurface.android.kt */
+/* JADX INFO: loaded from: C:\Users\elia\Documents\disney-parks-apis\parks\aulani\app\src\main\dex\classes.dex */
+@Metadata(d1 = {"\u0000?\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003JP\u0010\u0004\u001a\u00020\u0005*\u00020\u00062A\u0010\u0004\u001a=\u0012\u0004\u0012\u00020\u0006\u0012\u0013\u0012\u00110\b¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u00110\b¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\u00050\u0007¢\u0006\u0002\b\rH\u0096\u0001J&\u0010\u000e\u001a\u00020\u0005*\u00020\u00062\u0017\u0010\u000e\u001a\u0013\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00050\u000f¢\u0006\u0002\b\rH\u0096\u0001R\u0012\u0010\u0010\u001a\u00020\u0011X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006\u0014"}, d2 = {"androidx/compose/foundation/BaseAndroidExternalSurfaceState$dispatchSurfaceCreated$1$receiver$1", "Landroidx/compose/foundation/SurfaceCoroutineScope;", "Landroidx/compose/foundation/SurfaceScope;", "Lkotlinx/coroutines/CoroutineScope;", "onChanged", "", "Landroid/view/Surface;", "Lkotlin/Function3;", "", "Lkotlin/ParameterName;", HintConstants.AUTOFILL_HINT_NAME, "width", "height", "Lkotlin/ExtensionFunctionType;", "onDestroyed", "Lkotlin/Function1;", "coroutineContext", "Lkotlin/coroutines/CoroutineContext;", "getCoroutineContext", "()Lkotlin/coroutines/CoroutineContext;", "foundation_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class BaseAndroidExternalSurfaceState$dispatchSurfaceCreated$1$receiver$1 implements SurfaceCoroutineScope, SurfaceScope, CoroutineScope {
+    private final /* synthetic */ BaseAndroidExternalSurfaceState $$delegate_0;
+    private final /* synthetic */ CoroutineScope $$delegate_1;
+
+    public CoroutineContext getCoroutineContext() {
+        return this.$$delegate_1.getCoroutineContext();
+    }
+
+    @Override // androidx.compose.foundation.SurfaceScope
+    public void onChanged(Surface r1, Function3<? super Surface, ? super Integer, ? super Integer, Unit> r2) {
+        this.$$delegate_0.onChanged(r1, r2);
+    }
+
+    @Override // androidx.compose.foundation.SurfaceScope
+    public void onDestroyed(Surface r1, Function1<? super Surface, Unit> r2) {
+        this.$$delegate_0.onDestroyed(r1, r2);
+    }
+
+    BaseAndroidExternalSurfaceState$dispatchSurfaceCreated$1$receiver$1(BaseAndroidExternalSurfaceState r1, CoroutineScope r2) {
+        this.$$delegate_0 = r1;
+        this.$$delegate_1 = r2;
+    }
+}

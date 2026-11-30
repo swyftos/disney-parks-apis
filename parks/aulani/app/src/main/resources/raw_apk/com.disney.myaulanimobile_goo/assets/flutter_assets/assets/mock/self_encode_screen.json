@@ -1,0 +1,39 @@
+{
+    "screenTitle": "MagicBand Room Entry Setup",
+    "mediaIcon": {
+        "mediaType": "jpg",
+        "resource": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/aulani/experience/aulani-app-activity-fish-feeding-3x1.jpg?2024-03-13T18:13:42+00:00",
+        "id": "wideImage"
+    },
+    "title": "Let’s unlock your  Resort hotel room door.",
+    "subtitle": "Follow the steps below to be able to unlock your Resort hotel room door with your MagicBand.",
+    "steps":[
+        {
+            "order": 1,
+            "description": "Select “Open Scanner” below."
+        },
+        {
+            "order": 2,
+            "description": "Touch and hold your MagicBand near the top of this device when prompted "
+        }
+    ],
+    "screenCallOut": "<p>For additional help with MagicBand setup, please call 123-456-7899. Guests younger than 18 years of age must have parent or guardian permission to call. You can also visit the Front Desk. </p>",
+    "primaryCta":{
+        "ctaType": "button",
+        "text": "Open Scanner",
+        "destination": {
+            "destinationType": "openSelfEncodeScanner",
+            "url": null,
+            "headers": {}
+        }
+    },
+    "secondaryCta":{
+        "ctaType": "button",
+        "text": "Go Back",
+        "destination": {
+            "destinationType": "popdestination",
+            "url": null,
+            "headers": {}
+        }
+    }
+}

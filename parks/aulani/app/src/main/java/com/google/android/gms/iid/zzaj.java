@@ -1,0 +1,6 @@
+package com.google.android.gms.iid;
+
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+public interface zzaj<T> {
+    T get();
+}

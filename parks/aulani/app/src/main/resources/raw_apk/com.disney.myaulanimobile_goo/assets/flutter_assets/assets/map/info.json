@@ -1,0 +1,27 @@
+{
+  "center": {
+    "longitude": "-158.123771",
+    "latitude": "21.339059"
+  },
+  "zoom": {
+    "initial": 18,
+    "max": 21,
+    "min": 11
+  },
+  "name": "Aulani",
+  "tiles": "https://cdn6.parksmedia.wdprapps.disney.com/media/maps/prod/aulani/6",
+  "bounds": {
+    "northEast": {
+      "latitude": "21.341400",
+      "longitude": "-158.121341"
+    },
+    "southWest": {
+      "latitude": "21.337428",
+      "longitude": "-158.125241"
+    }
+  },
+  "link": {
+    "title": "View Listing",
+    "url": "https://www.disneyaulani.com"
+  }
+}

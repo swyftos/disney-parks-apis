@@ -1,0 +1,121 @@
+{
+  "id": "12234",
+  "categoryId": "daily-activities",
+  "categoryTitle": "Daily Activities",
+  "facilityId": "15547816",
+  "title": "Auntie's Beach House",
+  "experienceLabel": "Premium Experience",
+  "heroMedia": {
+    "mediaType": "image",
+    "resource": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1280/720/90/media/aulani-resort/images/en/activities/aulani-beach/aulani-beach-detail-authentic-hawaiian-sailing-canoe-experience-sc.jpg",
+    "altText": "Hero image"
+  },
+  "primaryDetailCta": {
+    "ctaType": "link",
+    "text": "Make Reservation",
+    "destination": {
+      "destinationType": "HybridWebView",
+      "url": "https://www.disneyaulani.com/my-aulani/"
+    }
+  },
+  "locationLabel": "Meet at the beach at sunset",
+  "description": "Auntie's beach house description",
+  "reservationEnabled": true,
+  "descriptionBody": "Aunties beach house is the best place to have a good meal in company of you family and friends. Located neat the beach and with an outstanding view, you will not find a better place to hang around",
+  "glanceItems": [
+    {
+      "title": "Download menu",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "&#57938;",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "destinationType": "HybridWebView",
+        "url": "aulani.com/activity.pdf"
+      }
+    },
+    {
+      "title": "Download menu",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "&#57938;",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "destinationType": "HybridWebView",
+        "url": "aulani.com/activity.pdf"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "title": "See in map",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "&#57856;",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "destinationType": "Map",
+        "url": "null"
+      }
+    },
+    {
+      "title": "See in map",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "&#57856;",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "destinationType": "Map",
+        "url": "null"
+      }
+    },
+    {
+      "title": "See in map",
+      "mediaIcon": {
+        "mediaType": "icon",
+        "resource": "&#57856;",
+        "altText": "mapIcon"
+      },
+      "destination": {
+        "destinationType": "Map",
+        "url": "null"
+      }
+    }
+  ],
+  "mealPlan": [
+    {
+      "title": "Beakfast",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    },
+    {
+      "title": "Meal",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    },
+    {
+      "title": "Dinner",
+      "timePeriod": {
+        "startTime": "5:00 am",
+        "endTime": "6:30am"
+      }
+    }
+  ],
+  "callOut": {
+    "title": "In-Person reservation required"
+  },
+  "trays": [
+    {
+      "title": "Accesibility & other information",
+      "content": "Heres the detail for accesibility"
+    }
+  ]
+}

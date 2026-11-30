@@ -1,0 +1,297 @@
+package com.disney.wdpro.support.dashboard;
+
+import android.graphics.Bitmap;
+import android.util.Base64;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.newrelic.agent.android.instrumentation.BitmapFactoryInstrumentation;
+import java.io.ByteArrayOutputStream;
+import java.io.Serializable;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
+
+/* JADX INFO: compiled from: models.kt */
+/* JADX INFO: loaded from: aulani-dex\classes5.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b$\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B\u0091\u0001\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0003\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0003\u0010\u000b\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\u000e\u001a\u00020\b\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0010\u0012\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0012J\u000b\u0010,\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010-\u001a\u00020\bHÆ\u0003J\u000b\u0010.\u001a\u0004\u0018\u00010\u0010HÆ\u0003J\u000b\u0010/\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u00100\u001a\u00020\u0005HÆ\u0003J\u000b\u00101\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u00102\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010&J\u000b\u00103\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u00104\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u00105\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010&J\u000b\u00106\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u00107\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u009a\u0001\u00108\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0003\u0010\u0007\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u00032\n\b\u0003\u0010\u000b\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u000e\u001a\u00020\b2\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00102\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u00109J\u0013\u0010:\u001a\u00020;2\b\u0010<\u001a\u0004\u0018\u00010=HÖ\u0003J\t\u0010>\u001a\u00020\bHÖ\u0001J\b\u0010?\u001a\u0004\u0018\u00010\u0010J\t\u0010@\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\f\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0012\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0017R \u0010\u000f\u001a\u0004\u0018\u00010\u00108\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u001c\u0010\u0011\u001a\u0004\u0018\u00010\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u0014\"\u0004\b\u001d\u0010\u001eR\u0013\u0010\r\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0014R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u0014R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\"R\u0011\u0010\u000e\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b#\u0010$R\u0015\u0010\u000b\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010'\u001a\u0004\b%\u0010&R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0014R\u0013\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b)\u0010\u0014R\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010'\u001a\u0004\b*\u0010&R\u0013\u0010\t\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u0014¨\u0006A"}, d2 = {"Lcom/disney/wdpro/support/dashboard/ImageDefinition;", "Ljava/io/Serializable;", "imageRef", "", "imageType", "Lcom/disney/wdpro/support/dashboard/ImageType;", "placeHolderPeptasia", "placeHolderPeptasiaColor", "", "placeHolderPeptasiaColorHex", "placeHolderPeptasiaBackgroundColorHex", "placeHolderDrawable", "accessibilityText", "imageFallback", "loops", "imageBitmap", "Landroid/graphics/Bitmap;", "imageBitmapBase64", "(Ljava/lang/String;Lcom/disney/wdpro/support/dashboard/ImageType;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ILandroid/graphics/Bitmap;Ljava/lang/String;)V", "getAccessibilityText", "()Ljava/lang/String;", "imageBit", "", "Lkotlin/Unit;", "getImageBitmap", "()Landroid/graphics/Bitmap;", "setImageBitmap", "(Landroid/graphics/Bitmap;)V", "getImageBitmapBase64", "setImageBitmapBase64", "(Ljava/lang/String;)V", "getImageFallback", "getImageRef", "getImageType", "()Lcom/disney/wdpro/support/dashboard/ImageType;", "getLoops", "()I", "getPlaceHolderDrawable", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getPlaceHolderPeptasia", "getPlaceHolderPeptasiaBackgroundColorHex", "getPlaceHolderPeptasiaColor", "getPlaceHolderPeptasiaColorHex", "component1", "component10", "component11", "component12", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "(Ljava/lang/String;Lcom/disney/wdpro/support/dashboard/ImageType;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ILandroid/graphics/Bitmap;Ljava/lang/String;)Lcom/disney/wdpro/support/dashboard/ImageDefinition;", "equals", "", "other", "", "hashCode", "imageBitmapData", "toString", "disney-support-lib_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final /* data */ class ImageDefinition implements Serializable {
+    private final String accessibilityText;
+    private Unit imageBit;
+
+    @JsonIgnoreProperties
+    private Bitmap imageBitmap;
+    private String imageBitmapBase64;
+    private final String imageFallback;
+    private final String imageRef;
+    private final ImageType imageType;
+    private final int loops;
+    private final Integer placeHolderDrawable;
+    private final String placeHolderPeptasia;
+    private final String placeHolderPeptasiaBackgroundColorHex;
+    private final Integer placeHolderPeptasiaColor;
+    private final String placeHolderPeptasiaColorHex;
+
+    public ImageDefinition() {
+        this(null, null, null, null, null, null, null, null, null, 0, null, null, 4095, null);
+    }
+
+    public static /* synthetic */ ImageDefinition copy$default(ImageDefinition imageDefinition, String str, ImageType imageType, String str2, Integer num, String str3, String str4, Integer num2, String str5, String str6, int i, Bitmap bitmap, String str7, int i2, Object obj) {
+        if ((i2 & 1) != 0) {
+            str = imageDefinition.imageRef;
+        }
+        if ((i2 & 2) != 0) {
+            imageType = imageDefinition.imageType;
+        }
+        if ((i2 & 4) != 0) {
+            str2 = imageDefinition.placeHolderPeptasia;
+        }
+        if ((i2 & 8) != 0) {
+            num = imageDefinition.placeHolderPeptasiaColor;
+        }
+        if ((i2 & 16) != 0) {
+            str3 = imageDefinition.placeHolderPeptasiaColorHex;
+        }
+        if ((i2 & 32) != 0) {
+            str4 = imageDefinition.placeHolderPeptasiaBackgroundColorHex;
+        }
+        if ((i2 & 64) != 0) {
+            num2 = imageDefinition.placeHolderDrawable;
+        }
+        if ((i2 & 128) != 0) {
+            str5 = imageDefinition.accessibilityText;
+        }
+        if ((i2 & 256) != 0) {
+            str6 = imageDefinition.imageFallback;
+        }
+        if ((i2 & 512) != 0) {
+            i = imageDefinition.loops;
+        }
+        if ((i2 & 1024) != 0) {
+            bitmap = imageDefinition.imageBitmap;
+        }
+        if ((i2 & 2048) != 0) {
+            str7 = imageDefinition.imageBitmapBase64;
+        }
+        Bitmap bitmap2 = bitmap;
+        String str8 = str7;
+        String str9 = str6;
+        int i3 = i;
+        Integer num3 = num2;
+        String str10 = str5;
+        String str11 = str3;
+        String str12 = str4;
+        return imageDefinition.copy(str, imageType, str2, num, str11, str12, num3, str10, str9, i3, bitmap2, str8);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getImageRef() {
+        return this.imageRef;
+    }
+
+    /* JADX INFO: renamed from: component10, reason: from getter */
+    public final int getLoops() {
+        return this.loops;
+    }
+
+    /* JADX INFO: renamed from: component11, reason: from getter */
+    public final Bitmap getImageBitmap() {
+        return this.imageBitmap;
+    }
+
+    /* JADX INFO: renamed from: component12, reason: from getter */
+    public final String getImageBitmapBase64() {
+        return this.imageBitmapBase64;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final ImageType getImageType() {
+        return this.imageType;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final String getPlaceHolderPeptasia() {
+        return this.placeHolderPeptasia;
+    }
+
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final Integer getPlaceHolderPeptasiaColor() {
+        return this.placeHolderPeptasiaColor;
+    }
+
+    /* JADX INFO: renamed from: component5, reason: from getter */
+    public final String getPlaceHolderPeptasiaColorHex() {
+        return this.placeHolderPeptasiaColorHex;
+    }
+
+    /* JADX INFO: renamed from: component6, reason: from getter */
+    public final String getPlaceHolderPeptasiaBackgroundColorHex() {
+        return this.placeHolderPeptasiaBackgroundColorHex;
+    }
+
+    /* JADX INFO: renamed from: component7, reason: from getter */
+    public final Integer getPlaceHolderDrawable() {
+        return this.placeHolderDrawable;
+    }
+
+    /* JADX INFO: renamed from: component8, reason: from getter */
+    public final String getAccessibilityText() {
+        return this.accessibilityText;
+    }
+
+    /* JADX INFO: renamed from: component9, reason: from getter */
+    public final String getImageFallback() {
+        return this.imageFallback;
+    }
+
+    public final ImageDefinition copy(String imageRef, ImageType imageType, String placeHolderPeptasia, Integer placeHolderPeptasiaColor, String placeHolderPeptasiaColorHex, String placeHolderPeptasiaBackgroundColorHex, Integer placeHolderDrawable, String accessibilityText, String imageFallback, int loops, Bitmap imageBitmap, String imageBitmapBase64) {
+        Intrinsics.checkNotNullParameter(imageType, "imageType");
+        return new ImageDefinition(imageRef, imageType, placeHolderPeptasia, placeHolderPeptasiaColor, placeHolderPeptasiaColorHex, placeHolderPeptasiaBackgroundColorHex, placeHolderDrawable, accessibilityText, imageFallback, loops, imageBitmap, imageBitmapBase64);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof ImageDefinition)) {
+            return false;
+        }
+        ImageDefinition imageDefinition = (ImageDefinition) other;
+        return Intrinsics.areEqual(this.imageRef, imageDefinition.imageRef) && this.imageType == imageDefinition.imageType && Intrinsics.areEqual(this.placeHolderPeptasia, imageDefinition.placeHolderPeptasia) && Intrinsics.areEqual(this.placeHolderPeptasiaColor, imageDefinition.placeHolderPeptasiaColor) && Intrinsics.areEqual(this.placeHolderPeptasiaColorHex, imageDefinition.placeHolderPeptasiaColorHex) && Intrinsics.areEqual(this.placeHolderPeptasiaBackgroundColorHex, imageDefinition.placeHolderPeptasiaBackgroundColorHex) && Intrinsics.areEqual(this.placeHolderDrawable, imageDefinition.placeHolderDrawable) && Intrinsics.areEqual(this.accessibilityText, imageDefinition.accessibilityText) && Intrinsics.areEqual(this.imageFallback, imageDefinition.imageFallback) && this.loops == imageDefinition.loops && Intrinsics.areEqual(this.imageBitmap, imageDefinition.imageBitmap) && Intrinsics.areEqual(this.imageBitmapBase64, imageDefinition.imageBitmapBase64);
+    }
+
+    public int hashCode() {
+        String str = this.imageRef;
+        int iHashCode = (((str == null ? 0 : str.hashCode()) * 31) + this.imageType.hashCode()) * 31;
+        String str2 = this.placeHolderPeptasia;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        Integer num = this.placeHolderPeptasiaColor;
+        int iHashCode3 = (iHashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        String str3 = this.placeHolderPeptasiaColorHex;
+        int iHashCode4 = (iHashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.placeHolderPeptasiaBackgroundColorHex;
+        int iHashCode5 = (iHashCode4 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        Integer num2 = this.placeHolderDrawable;
+        int iHashCode6 = (iHashCode5 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        String str5 = this.accessibilityText;
+        int iHashCode7 = (iHashCode6 + (str5 == null ? 0 : str5.hashCode())) * 31;
+        String str6 = this.imageFallback;
+        int iHashCode8 = (((iHashCode7 + (str6 == null ? 0 : str6.hashCode())) * 31) + Integer.hashCode(this.loops)) * 31;
+        Bitmap bitmap = this.imageBitmap;
+        int iHashCode9 = (iHashCode8 + (bitmap == null ? 0 : bitmap.hashCode())) * 31;
+        String str7 = this.imageBitmapBase64;
+        return iHashCode9 + (str7 != null ? str7.hashCode() : 0);
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder("ImageDefinition(imageRef=");
+        sb.append(this.imageRef).append(", imageType=").append(this.imageType).append(", placeHolderPeptasia=").append(this.placeHolderPeptasia).append(", placeHolderPeptasiaColor=").append(this.placeHolderPeptasiaColor).append(", placeHolderPeptasiaColorHex=").append(this.placeHolderPeptasiaColorHex).append(", placeHolderPeptasiaBackgroundColorHex=").append(this.placeHolderPeptasiaBackgroundColorHex).append(", placeHolderDrawable=").append(this.placeHolderDrawable).append(", accessibilityText=").append(this.accessibilityText).append(", imageFallback=").append(this.imageFallback).append(", loops=").append(this.loops).append(", imageBitmap=").append(this.imageBitmap).append(", imageBitmapBase64=");
+        sb.append(this.imageBitmapBase64).append(')');
+        return sb.toString();
+    }
+
+    public ImageDefinition(String str, ImageType imageType, String str2, Integer num, String str3, String str4, Integer num2, String str5, String str6, int i, Bitmap bitmap, String str7) {
+        Intrinsics.checkNotNullParameter(imageType, "imageType");
+        this.imageRef = str;
+        this.imageType = imageType;
+        this.placeHolderPeptasia = str2;
+        this.placeHolderPeptasiaColor = num;
+        this.placeHolderPeptasiaColorHex = str3;
+        this.placeHolderPeptasiaBackgroundColorHex = str4;
+        this.placeHolderDrawable = num2;
+        this.accessibilityText = str5;
+        this.imageFallback = str6;
+        this.loops = i;
+        this.imageBitmap = bitmap;
+        this.imageBitmapBase64 = str7;
+        Unit unit = null;
+        if (bitmap != null) {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            Bitmap bitmap2 = this.imageBitmap;
+            Intrinsics.checkNotNull(bitmap2);
+            bitmap2.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+            this.imageBitmapBase64 = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+            this.imageBitmap = null;
+            unit = Unit.INSTANCE;
+        }
+        this.imageBit = unit;
+    }
+
+    public final String getImageRef() {
+        return this.imageRef;
+    }
+
+    public /* synthetic */ ImageDefinition(String str, ImageType imageType, String str2, Integer num, String str3, String str4, Integer num2, String str5, String str6, int i, Bitmap bitmap, String str7, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i2 & 1) != 0 ? null : str, (i2 & 2) != 0 ? ImageType.STATIC : imageType, (i2 & 4) != 0 ? null : str2, (i2 & 8) != 0 ? null : num, (i2 & 16) != 0 ? null : str3, (i2 & 32) != 0 ? null : str4, (i2 & 64) != 0 ? null : num2, (i2 & 128) != 0 ? null : str5, (i2 & 256) != 0 ? null : str6, (i2 & 512) != 0 ? 0 : i, (i2 & 1024) != 0 ? null : bitmap, (i2 & 2048) != 0 ? null : str7);
+    }
+
+    public final ImageType getImageType() {
+        return this.imageType;
+    }
+
+    public final String getPlaceHolderPeptasia() {
+        return this.placeHolderPeptasia;
+    }
+
+    public final Integer getPlaceHolderPeptasiaColor() {
+        return this.placeHolderPeptasiaColor;
+    }
+
+    public final String getPlaceHolderPeptasiaColorHex() {
+        return this.placeHolderPeptasiaColorHex;
+    }
+
+    public final String getPlaceHolderPeptasiaBackgroundColorHex() {
+        return this.placeHolderPeptasiaBackgroundColorHex;
+    }
+
+    public final Integer getPlaceHolderDrawable() {
+        return this.placeHolderDrawable;
+    }
+
+    public final String getAccessibilityText() {
+        return this.accessibilityText;
+    }
+
+    public final String getImageFallback() {
+        return this.imageFallback;
+    }
+
+    public final int getLoops() {
+        return this.loops;
+    }
+
+    public final Bitmap getImageBitmap() {
+        return this.imageBitmap;
+    }
+
+    public final void setImageBitmap(Bitmap bitmap) {
+        this.imageBitmap = bitmap;
+    }
+
+    public final String getImageBitmapBase64() {
+        return this.imageBitmapBase64;
+    }
+
+    public final void setImageBitmapBase64(String str) {
+        this.imageBitmapBase64 = str;
+    }
+
+    public final Bitmap imageBitmapData() {
+        Bitmap bitmap = this.imageBitmap;
+        if (bitmap != null) {
+            return bitmap;
+        }
+        String str = this.imageBitmapBase64;
+        if (str == null) {
+            return null;
+        }
+        String strSubstring = str.substring(StringsKt.indexOf$default(str, ",", 0, false, 6, (Object) null) + 1);
+        Intrinsics.checkNotNullExpressionValue(strSubstring, "this as java.lang.String).substring(startIndex)");
+        byte[] bArrDecode = Base64.decode(strSubstring, 0);
+        Intrinsics.checkNotNullExpressionValue(bArrDecode, "decode(imageData.substri…,\") + 1), Base64.DEFAULT)");
+        Bitmap bitmapDecodeByteArray = BitmapFactoryInstrumentation.decodeByteArray(bArrDecode, 0, bArrDecode.length);
+        this.imageBitmap = bitmapDecodeByteArray;
+        return bitmapDecodeByteArray;
+    }
+}

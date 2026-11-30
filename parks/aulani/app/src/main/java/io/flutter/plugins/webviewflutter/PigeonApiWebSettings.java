@@ -1,0 +1,630 @@
+package io.flutter.plugins.webviewflutter;
+
+import android.webkit.WebSettings;
+import io.flutter.plugin.common.BasicMessageChannel;
+import io.flutter.plugin.common.BinaryMessenger;
+import io.flutter.plugin.common.MessageCodec;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: AndroidWebkitLibrary.g.kt */
+/* JADX INFO: loaded from: aulani-dex\classes7.dex */
+@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b&\u0018\u0000 .2\u00020\u0001:\u0001.B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH&J\u0018\u0010\u000e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH&J\u0018\u0010\u000f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0010\u001a\u00020\rH&J\u0018\u0010\u0011\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH&J\u001a\u0010\u0012\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014H&J\u0018\u0010\u0015\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0016\u001a\u00020\rH&J\u0018\u0010\u0017\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0010\u001a\u00020\rH&J\u0018\u0010\u0018\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0019\u001a\u00020\rH&J\u0018\u0010\u001a\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\rH&J\u0018\u0010\u001c\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001d\u001a\u00020\rH&J\u0018\u0010\u001e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001d\u001a\u00020\rH&J\u0018\u0010\u001f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001d\u001a\u00020\rH&J\u0018\u0010 \u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001d\u001a\u00020\rH&J\u0018\u0010!\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001d\u001a\u00020\rH&J\u0018\u0010\"\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010#\u001a\u00020$H&J\u0010\u0010%\u001a\u00020\u00142\u0006\u0010\n\u001a\u00020\u000bH&J\u0018\u0010&\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010'\u001a\u00020(H&J(\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\u000b2\u0018\u0010+\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\t0-\u0012\u0004\u0012\u00020\t0,R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006/"}, d2 = {"Lio/flutter/plugins/webviewflutter/PigeonApiWebSettings;", "", "pigeonRegistrar", "Lio/flutter/plugins/webviewflutter/AndroidWebkitLibraryPigeonProxyApiRegistrar;", "<init>", "(Lio/flutter/plugins/webviewflutter/AndroidWebkitLibraryPigeonProxyApiRegistrar;)V", "getPigeonRegistrar", "()Lio/flutter/plugins/webviewflutter/AndroidWebkitLibraryPigeonProxyApiRegistrar;", "setDomStorageEnabled", "", "pigeon_instance", "Landroid/webkit/WebSettings;", "flag", "", "setJavaScriptCanOpenWindowsAutomatically", "setSupportMultipleWindows", "support", "setJavaScriptEnabled", "setUserAgentString", "userAgentString", "", "setMediaPlaybackRequiresUserGesture", "require", "setSupportZoom", "setLoadWithOverviewMode", "overview", "setUseWideViewPort", "use", "setDisplayZoomControls", "enabled", "setBuiltInZoomControls", "setAllowFileAccess", "setAllowContentAccess", "setGeolocationEnabled", "setTextZoom", "textZoom", "", "getUserAgentString", "setMixedContentMode", "mode", "Lio/flutter/plugins/webviewflutter/MixedContentMode;", "pigeon_newInstance", "pigeon_instanceArg", "callback", "Lkotlin/Function1;", "Lkotlin/Result;", "Companion", "webview_flutter_android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public abstract class PigeonApiWebSettings {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private final AndroidWebkitLibraryPigeonProxyApiRegistrar pigeonRegistrar;
+
+    public abstract String getUserAgentString(WebSettings pigeon_instance);
+
+    public abstract void setAllowContentAccess(WebSettings pigeon_instance, boolean enabled);
+
+    public abstract void setAllowFileAccess(WebSettings pigeon_instance, boolean enabled);
+
+    public abstract void setBuiltInZoomControls(WebSettings pigeon_instance, boolean enabled);
+
+    public abstract void setDisplayZoomControls(WebSettings pigeon_instance, boolean enabled);
+
+    public abstract void setDomStorageEnabled(WebSettings pigeon_instance, boolean flag);
+
+    public abstract void setGeolocationEnabled(WebSettings pigeon_instance, boolean enabled);
+
+    public abstract void setJavaScriptCanOpenWindowsAutomatically(WebSettings pigeon_instance, boolean flag);
+
+    public abstract void setJavaScriptEnabled(WebSettings pigeon_instance, boolean flag);
+
+    public abstract void setLoadWithOverviewMode(WebSettings pigeon_instance, boolean overview);
+
+    public abstract void setMediaPlaybackRequiresUserGesture(WebSettings pigeon_instance, boolean require);
+
+    public abstract void setMixedContentMode(WebSettings pigeon_instance, MixedContentMode mode);
+
+    public abstract void setSupportMultipleWindows(WebSettings pigeon_instance, boolean support);
+
+    public abstract void setSupportZoom(WebSettings pigeon_instance, boolean support);
+
+    public abstract void setTextZoom(WebSettings pigeon_instance, long textZoom);
+
+    public abstract void setUseWideViewPort(WebSettings pigeon_instance, boolean use);
+
+    public abstract void setUserAgentString(WebSettings pigeon_instance, String userAgentString);
+
+    public PigeonApiWebSettings(AndroidWebkitLibraryPigeonProxyApiRegistrar pigeonRegistrar) {
+        Intrinsics.checkNotNullParameter(pigeonRegistrar, "pigeonRegistrar");
+        this.pigeonRegistrar = pigeonRegistrar;
+    }
+
+    public AndroidWebkitLibraryPigeonProxyApiRegistrar getPigeonRegistrar() {
+        return this.pigeonRegistrar;
+    }
+
+    /* JADX INFO: compiled from: AndroidWebkitLibrary.g.kt */
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t¨\u0006\n"}, d2 = {"Lio/flutter/plugins/webviewflutter/PigeonApiWebSettings$Companion;", "", "<init>", "()V", "setUpMessageHandlers", "", "binaryMessenger", "Lio/flutter/plugin/common/BinaryMessenger;", "api", "Lio/flutter/plugins/webviewflutter/PigeonApiWebSettings;", "webview_flutter_android_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final void setUpMessageHandlers(BinaryMessenger binaryMessenger, final PigeonApiWebSettings api) {
+            MessageCodec<Object> codec;
+            AndroidWebkitLibraryPigeonProxyApiRegistrar pigeonRegistrar;
+            Intrinsics.checkNotNullParameter(binaryMessenger, "binaryMessenger");
+            if (api == null || (pigeonRegistrar = api.getPigeonRegistrar()) == null || (codec = pigeonRegistrar.getCodec()) == null) {
+                codec = (MessageCodec) new AndroidWebkitLibraryPigeonCodec();
+            }
+            BasicMessageChannel basicMessageChannel = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setDomStorageEnabled", codec);
+            if (api != null) {
+                basicMessageChannel.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda0
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$1$lambda$0(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel2 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setJavaScriptCanOpenWindowsAutomatically", codec);
+            if (api != null) {
+                basicMessageChannel2.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda15
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$3$lambda$2(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel2.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel3 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setSupportMultipleWindows", codec);
+            if (api != null) {
+                basicMessageChannel3.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda16
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$5$lambda$4(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel3.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel4 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setJavaScriptEnabled", codec);
+            if (api != null) {
+                basicMessageChannel4.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda1
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$7$lambda$6(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel4.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel5 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setUserAgentString", codec);
+            if (api != null) {
+                basicMessageChannel5.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda2
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$9$lambda$8(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel5.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel6 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setMediaPlaybackRequiresUserGesture", codec);
+            if (api != null) {
+                basicMessageChannel6.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda3
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$11$lambda$10(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel6.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel7 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setSupportZoom", codec);
+            if (api != null) {
+                basicMessageChannel7.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda4
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$13$lambda$12(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel7.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel8 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setLoadWithOverviewMode", codec);
+            if (api != null) {
+                basicMessageChannel8.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda5
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$15$lambda$14(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel8.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel9 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setUseWideViewPort", codec);
+            if (api != null) {
+                basicMessageChannel9.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda6
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$17$lambda$16(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel9.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel10 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setDisplayZoomControls", codec);
+            if (api != null) {
+                basicMessageChannel10.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda7
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$19$lambda$18(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel10.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel11 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setBuiltInZoomControls", codec);
+            if (api != null) {
+                basicMessageChannel11.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda8
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$21$lambda$20(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel11.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel12 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setAllowFileAccess", codec);
+            if (api != null) {
+                basicMessageChannel12.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda9
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$23$lambda$22(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel12.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel13 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setAllowContentAccess", codec);
+            if (api != null) {
+                basicMessageChannel13.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda10
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$25$lambda$24(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel13.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel14 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setGeolocationEnabled", codec);
+            if (api != null) {
+                basicMessageChannel14.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda11
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$27$lambda$26(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel14.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel15 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setTextZoom", codec);
+            if (api != null) {
+                basicMessageChannel15.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda12
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$29$lambda$28(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel15.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel16 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.getUserAgentString", codec);
+            if (api != null) {
+                basicMessageChannel16.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda13
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$31$lambda$30(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel16.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+            BasicMessageChannel basicMessageChannel17 = new BasicMessageChannel(binaryMessenger, "dev.flutter.pigeon.webview_flutter_android.WebSettings.setMixedContentMode", codec);
+            if (api != null) {
+                basicMessageChannel17.setMessageHandler(new BasicMessageChannel.MessageHandler() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$Companion$$ExternalSyntheticLambda14
+                    public final void onMessage(Object obj, BasicMessageChannel.Reply reply) {
+                        PigeonApiWebSettings.Companion.setUpMessageHandlers$lambda$33$lambda$32(api, obj, reply);
+                    }
+                });
+            } else {
+                basicMessageChannel17.setMessageHandler((BasicMessageChannel.MessageHandler) null);
+            }
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$1$lambda$0(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setDomStorageEnabled(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$3$lambda$2(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setJavaScriptCanOpenWindowsAutomatically(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$5$lambda$4(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setSupportMultipleWindows(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$7$lambda$6(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setJavaScriptEnabled(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$9$lambda$8(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            try {
+                pigeonApiWebSettings.setUserAgentString((WebSettings) obj2, (String) list.get(1));
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$11$lambda$10(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setMediaPlaybackRequiresUserGesture(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$13$lambda$12(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setSupportZoom(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$15$lambda$14(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setLoadWithOverviewMode(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$17$lambda$16(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setUseWideViewPort(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$19$lambda$18(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setDisplayZoomControls(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$21$lambda$20(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setBuiltInZoomControls(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$23$lambda$22(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setAllowFileAccess(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$25$lambda$24(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setAllowContentAccess(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$27$lambda$26(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Boolean");
+            try {
+                pigeonApiWebSettings.setGeolocationEnabled(webSettings, ((Boolean) obj3).booleanValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$29$lambda$28(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.Long");
+            try {
+                pigeonApiWebSettings.setTextZoom(webSettings, ((Long) obj3).longValue());
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$31$lambda$30(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            Object obj2 = ((List) obj).get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            try {
+                listWrapError = CollectionsKt.listOf(pigeonApiWebSettings.getUserAgentString((WebSettings) obj2));
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final void setUpMessageHandlers$lambda$33$lambda$32(PigeonApiWebSettings pigeonApiWebSettings, Object obj, BasicMessageChannel.Reply reply) {
+            List<Object> listWrapError;
+            Intrinsics.checkNotNullParameter(reply, "reply");
+            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any?>");
+            List list = (List) obj;
+            Object obj2 = list.get(0);
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type android.webkit.WebSettings");
+            WebSettings webSettings = (WebSettings) obj2;
+            Object obj3 = list.get(1);
+            Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type io.flutter.plugins.webviewflutter.MixedContentMode");
+            try {
+                pigeonApiWebSettings.setMixedContentMode(webSettings, (MixedContentMode) obj3);
+                listWrapError = CollectionsKt.listOf((Object) null);
+            } catch (Throwable th) {
+                listWrapError = AndroidWebkitLibraryPigeonUtils.INSTANCE.wrapError(th);
+            }
+            reply.reply(listWrapError);
+        }
+    }
+
+    public final void pigeon_newInstance(WebSettings pigeon_instanceArg, final Function1<? super Result<Unit>, Unit> callback) {
+        Intrinsics.checkNotNullParameter(pigeon_instanceArg, "pigeon_instanceArg");
+        Intrinsics.checkNotNullParameter(callback, "callback");
+        if (getPigeonRegistrar().getIgnoreCallsToDart()) {
+            Result.Companion companion = Result.INSTANCE;
+            callback.invoke(Result.m75boximpl(Result.m76constructorimpl(ResultKt.createFailure(new AndroidWebKitError("ignore-calls-error", "Calls to Dart are being ignored.", "")))));
+        } else if (getPigeonRegistrar().getInstanceManager().containsInstance(pigeon_instanceArg)) {
+            Result.Companion companion2 = Result.INSTANCE;
+            callback.invoke(Result.m75boximpl(Result.m76constructorimpl(Unit.INSTANCE)));
+        } else {
+            final String str = "dev.flutter.pigeon.webview_flutter_android.WebSettings.pigeon_newInstance";
+            new BasicMessageChannel(getPigeonRegistrar().getBinaryMessenger(), "dev.flutter.pigeon.webview_flutter_android.WebSettings.pigeon_newInstance", getPigeonRegistrar().getCodec()).send(CollectionsKt.listOf(Long.valueOf(getPigeonRegistrar().getInstanceManager().addHostCreatedInstance(pigeon_instanceArg))), new BasicMessageChannel.Reply() { // from class: io.flutter.plugins.webviewflutter.PigeonApiWebSettings$$ExternalSyntheticLambda0
+                public final void reply(Object obj) {
+                    PigeonApiWebSettings.pigeon_newInstance$lambda$0(callback, str, obj);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void pigeon_newInstance$lambda$0(Function1 function1, String str, Object obj) {
+        if (obj instanceof List) {
+            List list = (List) obj;
+            if (list.size() > 1) {
+                Result.Companion companion = Result.INSTANCE;
+                Object obj2 = list.get(0);
+                Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type kotlin.String");
+                Object obj3 = list.get(1);
+                Intrinsics.checkNotNull(obj3, "null cannot be cast to non-null type kotlin.String");
+                function1.invoke(Result.m75boximpl(Result.m76constructorimpl(ResultKt.createFailure(new AndroidWebKitError((String) obj2, (String) obj3, (String) list.get(2))))));
+                return;
+            }
+            Result.Companion companion2 = Result.INSTANCE;
+            function1.invoke(Result.m75boximpl(Result.m76constructorimpl(Unit.INSTANCE)));
+            return;
+        }
+        Result.Companion companion3 = Result.INSTANCE;
+        function1.invoke(Result.m75boximpl(Result.m76constructorimpl(ResultKt.createFailure(AndroidWebkitLibraryPigeonUtils.INSTANCE.createConnectionError(str)))));
+    }
+}

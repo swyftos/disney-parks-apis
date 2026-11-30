@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: Aulani Resort Android — public observed API
+  version: "2.4.0"
+  description: >-
+    Unofficial description of anonymous GET endpoints observed on 2026-11-28 UTC.
+    Other paths in AULANI_API_SPEC.md were extracted statically and are not
+    represented here as verified contracts.
+servers:
+  - url: https://ore-m.wdprapps.disney.com
+paths:
+  /api/v1/appconfig:
+    get:
+      summary: Application configuration
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Configuration JSON
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ConfigSettings]
+                properties:
+                  ConfigSettings: { type: object }
+                additionalProperties: true
+  /api/v1/resort/aulani/activities:
+    get:
+      summary: Resort activities
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Activity array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    originalActivityId: { type: string }
+                    categoryId: { type: string }
+                  additionalProperties: true
+  /api/v1/resort/aulani/facilities:
+    get:
+      summary: Resort facilities
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Facility array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    categoryId: { type: string }
+                    title: { type: string }
+                  additionalProperties: true
+  /api/v1/resort/aulani/categories:
+    get:
+      summary: Resort categories
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Category groups
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [resortCategories]
+                properties:
+                  resortCategories: { type: array, items: { type: object } }
+                additionalProperties: true
+  /api/v1/resort/aulani/dashboard:
+    get:
+      summary: Dashboard content
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Dashboard widgets
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [dashboardWidgets]
+                properties:
+                  dashboardWidgets: { type: array, items: { type: object } }
+                additionalProperties: true
+  /api/v1/resort/aulani/feature-gate/app-permissions:
+    get:
+      summary: App permission gates
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Permission entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: object }
+  /api/v1/resort/aulani/prefs-disclosures:
+    get:
+      summary: Preference disclosures
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Tiles and list sections
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tiles, listItemSections]
+                properties:
+                  tiles: { type: array, items: { type: object } }
+                  listItemSections: { type: array, items: { type: object } }
+                additionalProperties: true
+  /api/v1/resort/aulani/bookables/spa/landing:
+    get:
+      summary: Spa landing content
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Spa landing document
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [title, widgets]
+                properties:
+                  title: { type: string }
+                  widgets: { type: array, items: { type: object } }
+                additionalProperties: true
+  /api/v1/mobileorder/config/aul:
+    get:
+      summary: Aulani mobile order configuration
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Mobile order settings
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mobileOrderEnabled, configOverrides]
+                properties:
+                  mobileOrderEnabled: { type: boolean }
+                  configOverrides: { type: object }
+                additionalProperties: true
+  /api/v1/mobileorder/locations/aul:
+    get:
+      summary: Aulani mobile order locations
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Mobile order locations document
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteCode, locations]
+                properties:
+                  siteCode: { type: string }
+                  locations: { type: array, items: { type: object } }
+                additionalProperties: true

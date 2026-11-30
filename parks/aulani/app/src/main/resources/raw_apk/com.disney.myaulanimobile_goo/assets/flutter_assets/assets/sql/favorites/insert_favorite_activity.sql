@@ -1,0 +1,26 @@
+INSERT
+  OR REPLACE INTO favorite_activity (
+  id,
+  isOffResort,
+  offResortLabel,
+  title,
+  icon,
+  mediaIcon,
+  labelIndicator,
+  serviceType,
+  locationId,
+  isBookable
+  )
+VALUES
+  (
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?
+  )

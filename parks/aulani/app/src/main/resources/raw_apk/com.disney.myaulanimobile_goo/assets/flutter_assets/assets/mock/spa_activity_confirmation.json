@@ -1,0 +1,108 @@
+{
+    "heroMedia": {
+        "MediaWidget": {
+            "url": "image"
+        }
+    },
+    "title": "Reservation Confirmed!",
+    "subtitle": "60 Minutes | At <a href='{\"destinationType\": \"map\",\"url\": \"\",\"preDestinationCheck\": {}, \"facilityId\": \"16017249\", \"latitude\":\"21.339876\", \"longitude\": \"-158.12443\"}' style='text-decoration:none;'><strong>Laniwai Spa</strong></a>",
+    "informationItems": [
+        {
+            "title": "Confirmation Number",
+            "type": "text",
+            "content": "123456789"
+        },
+        {
+            "title": "Technician",
+            "type": "text",
+            "content": "Male"
+        },
+        {
+            "title": "notes",
+            "content": "Please arrive one hour early at <strong>9:30 AM</strong> to enjoy our outdoor hydrotherapy garden. Access is included with your purchase."
+        },
+        {
+            "title": "Guest",
+            "type": "guestSection"
+        }
+    ],
+    "guest": {
+        "guestIdentifier": {
+            "swid": "the_swid"
+        },
+        "title": "Mr",
+        "firstName": "Carlos",
+        "middleName": "",
+        "lastName": "Delgado",
+        "suffix": "",
+        "avatar": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/aulani/recreation/laniwai-spa/disney-aulani-spa-fitness-page-video-tablet-235x100-3x1.jpg?2023-10-19T16:38:25+00:00"
+    },
+    "addOns": {
+        "tile": "Add-Ons",
+        "cards": [
+            {
+                "id": 6641681,
+                "selected": false,
+                "title": "Hydrating Eye Lift",
+                "description": "This treatment brightens and refreshes your outer eye area, leaving the area toned, firmed and hydrated.",
+                "priceCents": 6500
+            },
+            {
+                "id": 6641861,
+                "selected": false,
+                "title": "Hydrating Lip Treatment",
+                "description": "This treatment revitalizes your lips, leaving your lips refreshed, hydrated and lightly plumped",
+                "priceCents": 6500
+            }
+        ]
+    },
+    "orderSummary": {
+        "title": "Order Summary",
+        "summaryLineItems": [
+            {
+                "name": "HydraFacial",
+                "priceCents": 25500
+            },
+            {
+                "name": "HydraFacial",
+                "priceCents": 25500
+            },
+            {
+                "name": "HydraFacial",
+                "priceCents": 25500
+            },
+            {
+                "name": "HydraFacial",
+                "priceCents": 25500
+            },
+            {
+                "name": "Hydrating Eye Lift",
+                "priceCents": 6500,
+                "infoDestination": {
+                    "mediaIcon": "mediaWidget",
+                    "destination": "destination"
+                }
+            }
+        ],
+        "totalInCents": 32000,
+        "gratuityHTML": "Gratuity and Tax not included",
+        "disclaimerHTML": "All prices in USD",
+        "totalExpendedTitle": "Total Price"
+    },
+    "confirmationCta": {
+        "ctaType": "button",
+        "text": "Done",
+        "destination": {
+            "destinationType": "HybridWebview",
+            "url": "https://www.disneyaulani.com/my-aulani/reservation/483749247394"
+        }
+    },
+    "secondaryCta": {
+        "ctaType": "button",
+        "text": "Make another reservation",
+        "destination": {
+            "destinationType": "HybridWebview",
+            "url": "https://www.disneyaulani.com/my-aulani/reservation/483749247394"
+        }
+    }
+}

@@ -1,0 +1,152 @@
+package androidx.compose.material.icons.outlined;
+
+import androidx.compose.material.icons.Icons;
+import androidx.compose.ui.graphics.Brush;
+import androidx.compose.ui.graphics.Color;
+import androidx.compose.ui.graphics.SolidColor;
+import androidx.compose.ui.graphics.StrokeCap;
+import androidx.compose.ui.graphics.StrokeJoin;
+import androidx.compose.ui.graphics.vector.ImageVector;
+import androidx.compose.ui.graphics.vector.PathBuilder;
+import androidx.compose.ui.graphics.vector.VectorKt;
+import androidx.compose.ui.unit.Dp;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: EmojiSymbols.kt */
+/* JADX INFO: loaded from: C:\Users\elia\Documents\disney-parks-apis\parks\aulani\app\src\main\dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\"\u0010\u0010\u0000\u001a\u0004\u0018\u00010\u0001X\u0082\u000e¢\u0006\u0002\n\u0000\"\u0015\u0010\u0002\u001a\u00020\u0001*\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, d2 = {"_emojiSymbols", "Landroidx/compose/ui/graphics/vector/ImageVector;", "EmojiSymbols", "Landroidx/compose/material/icons/Icons$Outlined;", "getEmojiSymbols", "(Landroidx/compose/material/icons/Icons$Outlined;)Landroidx/compose/ui/graphics/vector/ImageVector;", "material-icons-extended_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
+public final class EmojiSymbolsKt {
+    private static ImageVector _emojiSymbols;
+
+    static {
+    }
+
+    public static final ImageVector getEmojiSymbols(Icons.Outlined r20) {
+        ImageVector r0 = _emojiSymbols;
+        if (r0 == null) goto L6;
+        Intrinsics.checkNotNull(r0);
+        return r0;
+    L6:
+        ImageVector.Builder r1 = new ImageVector.Builder("Outlined.EmojiSymbols", Dp.constructor-impl(24.0f), Dp.constructor-impl(24.0f), 24.0f, 24.0f, 0, 0, false, 96, null);
+        int r3 = VectorKt.getDefaultFillType();
+        Brush r5 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r10 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r11 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r2 = new PathBuilder();
+        r2.moveTo(3.0f, 2.0f);
+        r2.horizontalLineToRelative(8.0f);
+        r2.verticalLineToRelative(2.0f);
+        r2.horizontalLineToRelative(-8.0f);
+        r2.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r2.getNodes(), r3, "", r5, 1.0f, null, 1.0f, 1.0f, r10, r11, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r4 = VectorKt.getDefaultFillType();
+        Brush r6 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r12 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r13 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r7 = new PathBuilder();
+        r7.moveTo(6.0f, 11.0f);
+        r7.lineToRelative(2.0f, 0.0f);
+        r7.lineToRelative(0.0f, -4.0f);
+        r7.lineToRelative(3.0f, 0.0f);
+        r7.lineToRelative(0.0f, -2.0f);
+        r7.lineToRelative(-8.0f, 0.0f);
+        r7.lineToRelative(0.0f, 2.0f);
+        r7.lineToRelative(3.0f, 0.0f);
+        r7.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r7.getNodes(), r4, "", r6, 1.0f, null, 1.0f, 1.0f, r12, r13, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r8 = VectorKt.getDefaultFillType();
+        Brush r9 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r14 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r15 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r16 = new PathBuilder();
+        r16.moveTo(12.404f, 20.182f);
+        r16.lineToRelative(7.778f, -7.778f);
+        r16.lineToRelative(1.414f, 1.414f);
+        r16.lineToRelative(-7.778f, 7.778f);
+        r16.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r16.getNodes(), r8, "", r9, 1.0f, null, 1.0f, 1.0f, r14, r15, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r17 = VectorKt.getDefaultFillType();
+        Brush r18 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r19 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r110 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r111 = new PathBuilder();
+        r111.moveTo(14.5f, 14.5f);
+        r111.moveToRelative(-1.5f, 0.0f);
+        r111.arcToRelative(1.5f, 1.5f, 0.0f, true, true, 3.0f, 0.0f);
+        r111.arcToRelative(1.5f, 1.5f, 0.0f, true, true, -3.0f, 0.0f);
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r111.getNodes(), r17, "", r18, 1.0f, null, 1.0f, 1.0f, r19, r110, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r21 = VectorKt.getDefaultFillType();
+        Brush r22 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r112 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r113 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r114 = new PathBuilder();
+        r114.moveTo(19.5f, 19.5f);
+        r114.moveToRelative(-1.5f, 0.0f);
+        r114.arcToRelative(1.5f, 1.5f, 0.0f, true, true, 3.0f, 0.0f);
+        r114.arcToRelative(1.5f, 1.5f, 0.0f, true, true, -3.0f, 0.0f);
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r114.getNodes(), r21, "", r22, 1.0f, null, 1.0f, 1.0f, r112, r113, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r23 = VectorKt.getDefaultFillType();
+        Brush r24 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r115 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r116 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r117 = new PathBuilder();
+        r117.moveTo(15.5f, 11.0f);
+        r117.curveToRelative(1.38f, 0.0f, 2.5f, -1.12f, 2.5f, -2.5f);
+        r117.verticalLineTo(4.0f);
+        r117.horizontalLineToRelative(3.0f);
+        r117.verticalLineTo(2.0f);
+        r117.horizontalLineToRelative(-4.0f);
+        r117.verticalLineToRelative(4.51f);
+        r117.curveTo(16.58f, 6.19f, 16.07f, 6.0f, 15.5f, 6.0f);
+        r117.curveTo(14.12f, 6.0f, 13.0f, 7.12f, 13.0f, 8.5f);
+        r117.curveTo(13.0f, 9.88f, 14.12f, 11.0f, 15.5f, 11.0f);
+        r117.close();
+        ImageVector.Builder.addPath-oIyEayM$default(r1, r117.getNodes(), r23, "", r24, 1.0f, null, 1.0f, 1.0f, r115, r116, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null);
+        int r25 = VectorKt.getDefaultFillType();
+        Brush r26 = new SolidColor(Color.Companion.getBlack-0d7_KjU(), null);
+        int r118 = StrokeCap.Companion.getButt-KaPHkGw();
+        int r119 = StrokeJoin.Companion.getBevel-LxFBmk8();
+        PathBuilder r120 = new PathBuilder();
+        r120.moveTo(9.74f, 15.96f);
+        r120.lineToRelative(-1.41f, 1.41f);
+        r120.lineToRelative(-0.71f, -0.71f);
+        r120.lineToRelative(0.35f, -0.35f);
+        r120.curveToRelative(0.98f, -0.98f, 0.98f, -2.56f, 0.0f, -3.54f);
+        r120.curveToRelative(-0.49f, -0.49f, -1.13f, -0.73f, -1.77f, -0.73f);
+        r120.curveToRelative(-0.64f, 0.0f, -1.28f, 0.24f, -1.77f, 0.73f);
+        r120.curveToRelative(-0.98f, 0.98f, -0.98f, 2.56f, 0.0f, 3.54f);
+        r120.lineToRelative(0.35f, 0.35f);
+        r120.lineToRelative(-1.06f, 1.06f);
+        r120.curveToRelative(-0.98f, 0.98f, -0.98f, 2.56f, 0.0f, 3.54f);
+        r120.curveTo(4.22f, 21.76f, 4.86f, 22.0f, 5.5f, 22.0f);
+        r120.reflectiveCurveToRelative(1.28f, -0.24f, 1.77f, -0.73f);
+        r120.lineToRelative(1.06f, -1.06f);
+        r120.lineToRelative(1.41f, 1.41f);
+        r120.lineToRelative(1.41f, -1.41f);
+        r120.lineToRelative(-1.41f, -1.41f);
+        r120.lineToRelative(1.41f, -1.41f);
+        r120.lineTo(9.74f, 15.96f);
+        r120.close();
+        r120.moveTo(5.85f, 14.2f);
+        r120.curveToRelative(0.12f, -0.12f, 0.26f, -0.15f, 0.35f, -0.15f);
+        r120.reflectiveCurveToRelative(0.23f, 0.03f, 0.35f, 0.15f);
+        r120.curveToRelative(0.19f, 0.2f, 0.19f, 0.51f, 0.0f, 0.71f);
+        r120.lineToRelative(-0.35f, 0.35f);
+        r120.lineTo(5.85f, 14.9f);
+        r120.curveTo(5.66f, 14.71f, 5.66f, 14.39f, 5.85f, 14.2f);
+        r120.close();
+        r120.moveTo(5.85f, 19.85f);
+        r120.curveTo(5.73f, 19.97f, 5.59f, 20.0f, 5.5f, 20.0f);
+        r120.reflectiveCurveToRelative(-0.23f, -0.03f, -0.35f, -0.15f);
+        r120.curveToRelative(-0.19f, -0.19f, -0.19f, -0.51f, 0.0f, -0.71f);
+        r120.lineToRelative(1.06f, -1.06f);
+        r120.lineToRelative(0.71f, 0.71f);
+        r120.lineTo(5.85f, 19.85f);
+        r120.close();
+        ImageVector r27 = ImageVector.Builder.addPath-oIyEayM$default(r1, r120.getNodes(), r25, "", r26, 1.0f, null, 1.0f, 1.0f, r118, r119, 1.0f, 0.0f, 0.0f, 0.0f, 14336, null).build();
+        _emojiSymbols = r27;
+        Intrinsics.checkNotNull(r27);
+        return r27;
+    }
+}

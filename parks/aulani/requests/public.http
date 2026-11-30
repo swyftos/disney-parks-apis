@@ -1,0 +1,53 @@
+# Aulani 2.4.0 — GET publics observés le 2026-11-28 UTC.
+# Aucun compte ni jeton nécessaire lors du relevé. Une requête par bloc.
+@base = https://ore-m.wdprapps.disney.com
+
+### Configuration
+GET {{base}}/api/v1/appconfig
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Activités
+GET {{base}}/api/v1/resort/aulani/activities
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Installations
+GET {{base}}/api/v1/resort/aulani/facilities
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Catégories
+GET {{base}}/api/v1/resort/aulani/categories
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Tableau de bord
+GET {{base}}/api/v1/resort/aulani/dashboard
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Permissions de l'application
+GET {{base}}/api/v1/resort/aulani/feature-gate/app-permissions
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Préférences
+GET {{base}}/api/v1/resort/aulani/prefs-disclosures
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Accueil du spa
+GET {{base}}/api/v1/resort/aulani/bookables/spa/landing
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Configuration mobile order
+GET {{base}}/api/v1/mobileorder/config/aul
+Accept: application/json
+User-Agent: AulaniApp/2.4.0
+
+### Lieux mobile order
+GET {{base}}/api/v1/mobileorder/locations/aul
+Accept: application/json
+User-Agent: AulaniApp/2.4.0

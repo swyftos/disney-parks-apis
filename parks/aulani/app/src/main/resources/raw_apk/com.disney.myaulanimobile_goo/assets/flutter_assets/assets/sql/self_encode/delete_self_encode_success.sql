@@ -1,0 +1,1 @@
+DELETE FROM self_encode_success

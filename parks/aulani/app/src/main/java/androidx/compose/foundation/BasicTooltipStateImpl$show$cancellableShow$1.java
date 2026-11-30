@@ -1,0 +1,69 @@
+package androidx.compose.foundation;
+
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.DebugProbesKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+import kotlinx.coroutines.CancellableContinuation;
+import kotlinx.coroutines.CancellableContinuationImpl;
+
+/* JADX INFO: compiled from: BasicTooltip.kt */
+/* JADX INFO: loaded from: C:\Users\elia\Documents\disney-parks-apis\parks\aulani\app\src\main\dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
+@DebugMetadata(c = "androidx.compose.foundation.BasicTooltipStateImpl$show$cancellableShow$1", f = "BasicTooltip.kt", i = {}, l = {391}, m = "invokeSuspend", n = {}, s = {})
+final class BasicTooltipStateImpl$show$cancellableShow$1 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+    Object L$0;
+    int label;
+    final /* synthetic */ BasicTooltipStateImpl this$0;
+
+    BasicTooltipStateImpl$show$cancellableShow$1(BasicTooltipStateImpl r1, Continuation<? super BasicTooltipStateImpl$show$cancellableShow$1> r2) {
+        this.this$0 = r1;
+        super(1, r2);
+    }
+
+    public final Continuation<Unit> create(Continuation<?> r2) {
+        return new BasicTooltipStateImpl$show$cancellableShow$1(this.this$0, r2);
+    }
+
+    public /* bridge */ /* synthetic */ Object invoke(Object r1) {
+        return invoke((Continuation) r1);
+    }
+
+    public final Object invoke(Continuation<? super Unit> r1) {
+        return create(r1).invokeSuspend(Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object r5) {
+        Object r0 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int r1 = this.label;
+        if (r1 == 0) goto L8;
+        if (r1 != 1) goto L7;
+        BasicTooltipStateImpl r4 = (BasicTooltipStateImpl) this.L$0;
+        ResultKt.throwOnFailure(r5);
+    L14:
+        return Unit.INSTANCE;
+    L7:
+        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+    L8:
+        ResultKt.throwOnFailure(r5);
+        BasicTooltipStateImpl r6 = this.this$0;
+        this.L$0 = r6;
+        this.label = 1;
+        Continuation r7 = (Continuation) this;
+        CancellableContinuation r2 = new CancellableContinuationImpl(IntrinsicsKt.intercepted(r7), 1);
+        r2.initCancellability();
+        r6.setVisible(true);
+        BasicTooltipStateImpl.access$setJob$p(r6, r2);
+        Object r8 = r2.getResult();
+        if (r8 != IntrinsicsKt.getCOROUTINE_SUSPENDED()) goto L11;
+        DebugProbesKt.probeCoroutineSuspended(r7);
+    L11:
+        if (r8 != r0) goto L14;
+        return r0;
+    }
+}

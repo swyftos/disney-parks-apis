@@ -1,0 +1,158 @@
+package com.disney.id.android.core.guest;
+
+import com.adobe.marketing.mobile.aepcomposeui.AepUIConstants;
+import com.disney.wdpro.analytics.AdobeAnalyticsHelper;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: Guest.kt */
+/* JADX INFO: loaded from: aulani-dex\classes4.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u001a\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001BM\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\b\u0010\t\u001a\u0004\u0018\u00010\b\u0012\b\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0004\b\f\u0010\rJ\u000b\u0010\u001a\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u001b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u001c\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u001d\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u001e\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0014J\u0010\u0010\u001f\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0014J\u0010\u0010 \u001a\u0004\u0018\u00010\u000bHÆ\u0003¢\u0006\u0002\u0010\u0018Jb\u0010!\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bHÆ\u0001¢\u0006\u0002\u0010\"J\u0013\u0010#\u001a\u00020\u000b2\b\u0010$\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010%\u001a\u00020&HÖ\u0001J\t\u0010'\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000fR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b\u0013\u0010\u0014R\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b\u0016\u0010\u0014R\u0015\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018¨\u0006("}, d2 = {"Lcom/disney/id/android/core/guest/Geolocation;", "", "ip", "", "continentAlpha2", "countryAlpha2", "regionAlpha2", AdobeAnalyticsHelper.KEY_LATITUDE, "", AdobeAnalyticsHelper.KEY_LONGITUDE, "usedFallback", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Boolean;)V", "getIp", "()Ljava/lang/String;", "getContinentAlpha2", "getCountryAlpha2", "getRegionAlpha2", "getLatitude", "()Ljava/lang/Double;", "Ljava/lang/Double;", "getLongitude", "getUsedFallback", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Boolean;)Lcom/disney/id/android/core/guest/Geolocation;", "equals", "other", "hashCode", "", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = AepUIConstants.DefaultAepUIStyle.IMAGE_PROGRESS_SPINNER_SIZE)
+public final /* data */ class Geolocation {
+    public static final int $stable = 0;
+    private final String continentAlpha2;
+    private final String countryAlpha2;
+    private final String ip;
+    private final Double latitude;
+    private final Double longitude;
+    private final String regionAlpha2;
+    private final Boolean usedFallback;
+
+    public static /* synthetic */ Geolocation copy$default(Geolocation geolocation, String str, String str2, String str3, String str4, Double d, Double d2, Boolean bool, int i, Object obj) {
+        if ((i & 1) != 0) {
+            str = geolocation.ip;
+        }
+        if ((i & 2) != 0) {
+            str2 = geolocation.continentAlpha2;
+        }
+        if ((i & 4) != 0) {
+            str3 = geolocation.countryAlpha2;
+        }
+        if ((i & 8) != 0) {
+            str4 = geolocation.regionAlpha2;
+        }
+        if ((i & 16) != 0) {
+            d = geolocation.latitude;
+        }
+        if ((i & 32) != 0) {
+            d2 = geolocation.longitude;
+        }
+        if ((i & 64) != 0) {
+            bool = geolocation.usedFallback;
+        }
+        Double d3 = d2;
+        Boolean bool2 = bool;
+        Double d4 = d;
+        String str5 = str3;
+        return geolocation.copy(str, str2, str5, str4, d4, d3, bool2);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getIp() {
+        return this.ip;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getContinentAlpha2() {
+        return this.continentAlpha2;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final String getCountryAlpha2() {
+        return this.countryAlpha2;
+    }
+
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final String getRegionAlpha2() {
+        return this.regionAlpha2;
+    }
+
+    /* JADX INFO: renamed from: component5, reason: from getter */
+    public final Double getLatitude() {
+        return this.latitude;
+    }
+
+    /* JADX INFO: renamed from: component6, reason: from getter */
+    public final Double getLongitude() {
+        return this.longitude;
+    }
+
+    /* JADX INFO: renamed from: component7, reason: from getter */
+    public final Boolean getUsedFallback() {
+        return this.usedFallback;
+    }
+
+    public final Geolocation copy(String ip, String continentAlpha2, String countryAlpha2, String regionAlpha2, Double latitude, Double longitude, Boolean usedFallback) {
+        return new Geolocation(ip, continentAlpha2, countryAlpha2, regionAlpha2, latitude, longitude, usedFallback);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Geolocation)) {
+            return false;
+        }
+        Geolocation geolocation = (Geolocation) other;
+        return Intrinsics.areEqual(this.ip, geolocation.ip) && Intrinsics.areEqual(this.continentAlpha2, geolocation.continentAlpha2) && Intrinsics.areEqual(this.countryAlpha2, geolocation.countryAlpha2) && Intrinsics.areEqual(this.regionAlpha2, geolocation.regionAlpha2) && Intrinsics.areEqual(this.latitude, geolocation.latitude) && Intrinsics.areEqual(this.longitude, geolocation.longitude) && Intrinsics.areEqual(this.usedFallback, geolocation.usedFallback);
+    }
+
+    public int hashCode() {
+        String str = this.ip;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.continentAlpha2;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.countryAlpha2;
+        int iHashCode3 = (iHashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.regionAlpha2;
+        int iHashCode4 = (iHashCode3 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        Double d = this.latitude;
+        int iHashCode5 = (iHashCode4 + (d == null ? 0 : d.hashCode())) * 31;
+        Double d2 = this.longitude;
+        int iHashCode6 = (iHashCode5 + (d2 == null ? 0 : d2.hashCode())) * 31;
+        Boolean bool = this.usedFallback;
+        return iHashCode6 + (bool != null ? bool.hashCode() : 0);
+    }
+
+    public String toString() {
+        return "Geolocation(ip=" + this.ip + ", continentAlpha2=" + this.continentAlpha2 + ", countryAlpha2=" + this.countryAlpha2 + ", regionAlpha2=" + this.regionAlpha2 + ", latitude=" + this.latitude + ", longitude=" + this.longitude + ", usedFallback=" + this.usedFallback + ")";
+    }
+
+    public Geolocation(String str, String str2, String str3, String str4, Double d, Double d2, Boolean bool) {
+        this.ip = str;
+        this.continentAlpha2 = str2;
+        this.countryAlpha2 = str3;
+        this.regionAlpha2 = str4;
+        this.latitude = d;
+        this.longitude = d2;
+        this.usedFallback = bool;
+    }
+
+    public final String getIp() {
+        return this.ip;
+    }
+
+    public final String getContinentAlpha2() {
+        return this.continentAlpha2;
+    }
+
+    public final String getCountryAlpha2() {
+        return this.countryAlpha2;
+    }
+
+    public final String getRegionAlpha2() {
+        return this.regionAlpha2;
+    }
+
+    public final Double getLatitude() {
+        return this.latitude;
+    }
+
+    public final Double getLongitude() {
+        return this.longitude;
+    }
+
+    public final Boolean getUsedFallback() {
+        return this.usedFallback;
+    }
+}

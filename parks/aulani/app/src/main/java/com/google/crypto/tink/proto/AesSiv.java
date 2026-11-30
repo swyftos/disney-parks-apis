@@ -1,0 +1,12 @@
+package com.google.crypto.tink.proto;
+
+import com.google.crypto.tink.shaded.protobuf.ExtensionRegistryLite;
+
+/* JADX INFO: loaded from: aulani-dex\classes6.dex */
+public final class AesSiv {
+    public static void registerAllExtensions(ExtensionRegistryLite registry) {
+    }
+
+    private AesSiv() {
+    }
+}

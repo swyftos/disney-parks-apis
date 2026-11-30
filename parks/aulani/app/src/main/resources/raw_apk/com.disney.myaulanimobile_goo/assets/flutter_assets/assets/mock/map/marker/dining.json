@@ -1,0 +1,633 @@
+{
+  "map": {
+    "longitude": "-158.124656",
+    "latitude": "21.339430",
+    "longitudeMobile": "-158.123390",
+    "latitudeMobile": "21.338500",
+    "initialZoom": "18",
+    "initialZoomMobile": "18",
+    "markers": [
+      {
+        "id": "46330",
+        "latitude": "21.339463",
+        "longitude": "-158.123447",
+        "icon": "cutlery",
+        "title": "Makahiki",
+        "link": "http://www.disneyaulani.com/dining/table-service/makahiki-buffet/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-dinnertime-buffet-16x9.jpg",
+        "alt": "A buffet line featuring hot items and a carving station, with colorful painted murals above",
+        "category": "dining",
+        "filter": ",poolside,buffet,reservations,character,",
+        "analytics": "&lid=AULANI_Map_Marker_MakahikiBuffet",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "7x_29C6CK3AAAAQZK5-hTQ",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          "Breakfast: 7:00 AM - 11:00 AM",
+          "Dinner: 5:00 PM - 9:00 PM",
+          "Hours subject to change",
+          [
+            {
+              "id": "46875",
+              "title": "At dinnertime, feast on seasonal seafood, island-style entrées and Hawaiian salt-crusted prime rib.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-dinnertime-buffet-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-dinnertime-buffet-16x9.jpg",
+              "alt": "A buffet line featuring hot items and a carving station, with colorful painted murals above"
+            },
+            {
+              "id": "46885",
+              "title": "Distinctive peaked roofs pay tribute to traditional Hawaiian canoe houses while welcoming one and all.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-traditional-hawaiian-roofs-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-traditional-hawaiian-roofs-16x9.jpg",
+              "alt": "The exterior of Makahiki at night, with a lit-up covered patio and twin peaked roofs with native designs"
+            },
+            {
+              "id": "46884",
+              "title": "As the sun sets, the restaurant’s lighting changes from rose to indigo, keeping step with nature.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-evening-lighting-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-evening-lighting-16x9.jpg",
+              "alt": "An indoor seating area with many tables and hanging colored light fixtures"
+            },
+            {
+              "id": "46883",
+              "title": "Enjoy balmy evening breezes and ample seating on our open-air covered patio.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-open-air-patio-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-open-air-patio-16x9.jpg",
+              "alt": "Tables on a large covered patio, lit up at night"
+            },
+            {
+              "id": "46882",
+              "title": "The lanai, or veranda, offers diners a beautifully landscaped tropical setting overlooking a koi pond.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-tropical-lanai-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-tropical-lanai-16x9.jpg",
+              "alt": "Three outdoor patio tables overlook a lushly landscaped man-made stream with rock features"
+            },
+            {
+              "id": "46881",
+              "title": "Island-inspired flavors, no-sugar-added selections and Mickey entice at the house-made dessert buffet.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-dessert-buffet-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-dessert-buffet-16x9.jpg",
+              "alt": "Chocolate Mickey faces decorate rows of square chocolate shells filled with white cream"
+            },
+            {
+              "id": "46880",
+              "title": "Don’t miss out on the bounty of Makahiki—reservations are recommended for this popular destination.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-front-desk-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-front-desk-16x9.jpg",
+              "alt": "The Makahiki hostess stand and waiting area, a curving corridor with bench seating"
+            },
+            {
+              "id": "46879",
+              "title": "Murals tell the story of the Makahiki harvest season, with scenes of feasting, games and celebration.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-harvest-murals-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-harvest-murals-16x9.jpg",
+              "alt": "A dining room with banquettes, colorful painted murals, and hanging decorative fruits, vegetables and fish"
+            },
+            {
+              "id": "46878",
+              "title": "At breakfast, hot griddle items, Asian fare, an omelet station and kids' Keiki Corner satisfy all appetites.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-kids-breakfast-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-kids-breakfast-16x9.jpg",
+              "alt": "A father and son in an animated conversation at breakfast while a young daughter looks on"
+            },
+            {
+              "id": "46877",
+              "title": "Live Hawaiian music adds enchanting atmosphere to your experience at this casual family-friendly venue.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-live-music-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/makahiki-buffet/makahiki-buffet-live-music-16x9.jpg",
+              "alt": "A server sets a bread basket on an elderly couple’s table while a trio of Hawaiian musicians plays"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46331",
+        "latitude": "21.339355",
+        "longitude": "-158.123289",
+        "icon": "cutlery",
+        "title": "The ‘Ōlelo Room",
+        "link": "http://www.disneyaulani.com/dining/lounges-bars/olelo-room-lounge/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-bar-at-night-16x9.jpg",
+        "alt": "Savor specialty cocktails like the pineapple papaya cosmo while words light up before your eyes.",
+        "category": "dining",
+        "filter": ",lounges-bars,",
+        "analytics": "&lid=AULANI_Map_Marker_OleloRoom",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          "Beverage and Lounge Menu: 5:00 PM - 11:00 PM Daily",
+          "Sunset Hour 5:00 PM - 7:00 PM Daily",
+          "Live Entertainment 5:30 PM - 9:00 PM (Sunday - Wednesday) 6:30 PM - 10:00 PM (Thursday - Saturday)",
+          "Hours subject to change",
+          [
+            {
+              "id": "46465",
+              "title": "Savor specialty cocktails like the pineapple papaya cosmo while words light up before your eyes.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-bar-at-night-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-bar-at-night-16x9.jpg",
+              "alt": "Savor specialty cocktails like the pineapple papaya cosmo while words light up before your eyes."
+            },
+            {
+              "id": "46464",
+              "title": "‘Ōlelo is Hawaiian for “word,” or “to converse,” in homage to the strong oral tradition of the islands.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-learning-hawaiian-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-learning-hawaiian-16x9.jpg",
+              "alt": "A local woman behind a bar gestures while telling a story to a seated couple"
+            },
+            {
+              "id": "46462",
+              "title": "Learn common words from over 150 carved plaques at the bar—friendly bartenders are happy to coach you!",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-decor-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-decor-16x9.jpg",
+              "alt": "A long wood bar lined with chairs and wooden plaques featuring carved objects with Hawaiian words"
+            },
+            {
+              "id": "46463",
+              "title": "Enjoy an array of island-inspired appetizers from ahi poke to kālua pork nachos, starting at 5:00 PM.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-indoor-seating-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-indoor-seating-16x9.jpg",
+              "alt": "A long wood bar and several indoor tables looking out on a patio with more tables"
+            },
+            {
+              "id": "46461",
+              "title": "Say aloha to happy hour with ample outdoor seating just steps away from a picturesque koi pond.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-outdoor-seating-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/olelo/olelo-room-lounge-outdoor-seating-16x9.jpg",
+              "alt": "Outdoor tables and 2 couches on a flagstone-paved patio"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46332",
+        "latitude": "21.338451",
+        "longitude": "-158.124062",
+        "icon": "cutlery",
+        "title": "Off the Hook",
+        "link": "http://www.disneyaulani.com/dining/lounges-bars/off-the-hook-lounge/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-island-bites-16x9.jpg",
+        "alt": "Two girlfriends enjoy cocktails and appetizers at an open-air bar as the sun sets",
+        "category": "dining",
+        "filter": ",poolside,lounges-bars,",
+        "analytics": "&lid=AULANI_Map_Marker_OffTheHook",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "30NSYT528A8AAAQZK56sjg",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          "Beverage Service: 10:00 AM - 9:30 PM Daily",
+          "Food Service (Poolside Menu): 11:00 AM - 9:00 PM",
+          "Live Hawaiian Music 7:00 PM - 9:00 PM (Monday - Thursday)",
+          "Hours subject to change",
+          [
+            {
+              "id": "46458",
+              "title": "Starting at 5:00 PM, enjoy island bites like kalbi tacos and tempura sushi with a side of scenic splendor.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-island-bites-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-island-bites-16x9.jpg",
+              "alt": "Two girlfriends enjoy cocktails and appetizers at an open-air bar as the sun sets"
+            },
+            {
+              "id": "46453",
+              "title": "This pool-adjacent beachside bar is bound to become a favorite spot during your stay at Aulani.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-bartender-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-bartender-16x9.jpg",
+              "alt": "A smiling bartender gestures while talking to a couple seated at a bar with hanging light fixtures"
+            },
+            {
+              "id": "46457",
+              "title": "Off the Hook features a full bar, classic and signature cocktails, and a selection of local craft beers.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-bar-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-bar-16x9.jpg",
+              "alt": "Wicker chairs at a long wood bar, with bottles of liquor lining shelves mounted on stone walls"
+            },
+            {
+              "id": "46456",
+              "title": "Styled like a fisherman's seaside shack, its atmosphere is an inviting blend of rustic and refined.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-shack-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-shack-16x9.jpg",
+              "alt": "A barroom with several tables, hanging frosted-glass light fixtures, stone walls and a thatched roof"
+            },
+            {
+              "id": "46454",
+              "title": "It's also the perfect place to meet for a libation while waiting for your table at ‘AMA‘AMA.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-oceanview-table-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/off-the-hook/off-the-hook-lounge-oceanview-table-16x9.jpg",
+              "alt": "A friendly server tends to a father, mother and daughter at an outdoor table with sunset ocean views"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46340",
+        "latitude": "21.3388559",
+        "longitude": "-158.124100",
+        "icon": "cutlery",
+        "title": "Lava Shack",
+        "link": "http://www.disneyaulani.com/dining/lava-shack/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lava-shack/lava-shack-snack-shop-16x9.jpg",
+        "alt": "The exterior of Lava Shack snack shop, featuring weathered paint and vintage-style product signs",
+        "category": "dining",
+        "filter": ",poolside,quick,",
+        "analytics": "&lid=Aulani_Map_LavaShack",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "EPu1OW_veWUAAAQZK7DJ1Q",
+        "pano-heading": "227.76",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          "Store 10:00 AM - 5:00 PM",
+          "Mug Station 10:00 AM - 5:00 PM",
+          "Hours subject to change",
+          [
+            {
+              "id": "46873",
+              "title": "This poolside snack shop is styled like the family-owned general stores that have served O‘ahu for decades.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/lava-shack/lava-shack-snack-shop-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lava-shack/lava-shack-snack-shop-16x9.jpg",
+              "alt": "The exterior of Lava Shack snack shop, featuring weathered paint and vintage-style product signs"
+            },
+            {
+              "id": "46872",
+              "title": "Satisfy your snack cravings or pick up the beach items or sundries you need.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/lava-shack/lava-shack-snack-items-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lava-shack/lava-shack-snack-items-16x9.jpg",
+              "alt": "A wall display of candy, nuts, pretzels and chips at Lava Shack, with Hawaiian bric-a-brac lining the walls"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46345",
+        "latitude": "21.339200",
+        "longitude": "-158.124755",
+        "icon": "cutlery",
+        "title": "Wailana Pool Bar",
+        "link": "http://www.disneyaulani.com/dining/lounges-bars/wailana-pool-bar/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/aulani-dining-wailana-pool-bar-group-enjoying-drinks-g.jpg",
+        "alt": "Two servers tend to 3 couples enjoying pineapple drinks and tropical fruit plates at a table near a pool",
+        "category": "dining",
+        "filter": ",poolside,lounges-bars,",
+        "analytics": "&lid=AULANI_Map_Marker_WailanaPool",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          "Coffee Bar: 6:00 AM - 10:00 AM",
+          "Beverage Service: 11:00 AM - 5:00 PM",
+          "Food Service (Poolside Menu): 11:00 AM - 5:00 PM",
+          "Hours subject to change",
+          [
+            {
+              "id": "46870",
+              "title": "Enjoy attentive service in the company of friends at this serene sanctuary for Guests 18 and older.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/aulani-dining-wailana-pool-bar-group-enjoying-drinks-g.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/aulani-dining-wailana-pool-bar-group-enjoying-drinks-g.jpg",
+              "alt": "Two servers tend to 3 couples enjoying pineapple drinks and tropical fruit plates at a table near a pool"
+            },
+            {
+              "id": "46871",
+              "title": "Greet your day in paradise with a wake-up treat of gourmet coffee and scrumptious pastries.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/coffee-bar-outdoors-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/coffee-bar-outdoors-16x7.jpg",
+              "alt": "Under palm trees, a shack near the ocean with a man behind the counter serving coffee"
+            },
+            {
+              "id": "54600",
+              "title": "Even the scones at the Wailana Pool Bar wish you a magical morning.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/wailana-pastries-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/lounges-bars/wailana-pool-bar/wailana-pastries-16x7.jpg",
+              "alt": "A bowl of pastries including chocolate croissants and scones shaped like a Mickey Mouse head"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46341",
+        "latitude": "21.33900",
+        "longitude": "-158.124150",
+        "icon": "cutlery",
+        "title": "Papalua Shave Ice",
+        "link": "http://www.disneyaulani.com/dining/papalua-shave-ice/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/papalua-shave-ice/papalua-shave-ice-poolside-stand-16x9.jpg",
+        "alt": "The exterior of Papalua Shave Ice, showing the menu board, ordering instructions and walk-up window",
+        "category": "dining",
+        "filter": ",quick,poolside,",
+        "analytics": "&lid=AULANI_Map_Marker_PapaluaShaveIce",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours: 11:00 AM - 5:00 PM",
+          "Hours subject to change",
+          {
+            "div": {
+              "id": "46482",
+              "title": "Ordering is easy! Decide if you want to add ice cream or condensed milk, and then choose your 3 flavors.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/papalua-shave-ice/papalua-shave-ice-poolside-stand-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/papalua-shave-ice/papalua-shave-ice-poolside-stand-16x9.jpg",
+              "alt": "The exterior of Papalua Shave Ice, showing the menu board, ordering instructions and walk-up window"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46342",
+        "latitude": "21.33900",
+        "longitude": "-158.12424",
+        "icon": "cutlery",
+        "title": "Mama's Snack Stop",
+        "link": "http://www.disneyaulani.com/dining/mamas-snack-stop/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/mamas-snack-shop/mamas-snack-stop-front-16x9.jpg",
+        "alt": "The exterior of Mama's Snack Stop, a quick-service venue with weathered green paint and yellow-striped awnings",
+        "category": "dining",
+        "filter": ",",
+        "analytics": "&lid=AULANI_Map_Marker_MamasSnackShop",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours: 11:00 AM - 5:00 PM",
+          "Hours subject to change",
+          {
+            "div": {
+              "id": "46481",
+              "title": "Hot dogs with your choice of bread and sauce are the specialty at this pool-adjacent quick-service venue.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/mamas-snack-shop/mamas-snack-stop-front-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/mamas-snack-shop/mamas-snack-stop-front-16x9.jpg",
+              "alt": "The exterior of Mama's Snack Stop, a quick-service venue with weathered green paint and yellow-striped awnings"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46344",
+        "latitude": "21.339212",
+        "longitude": "-158.124484",
+        "icon": "cutlery",
+        "title": "Ulu Cafe",
+        "link": "http://www.disneyaulani.com/dining/quick-service/ulu-cafe/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/quick-service/ulu-cafe/ulu-cafe-covered-patio-16x9.jpg",
+        "alt": "Outdoor tables on the covered patio look upon palm trees and an ocean view",
+        "category": "dining",
+        "filter": ",poolside,quick,",
+        "analytics": "&lid=AULANI_Map_Marker_UluCafe",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "BoYnuOmYm4kAAAQZJO9JeQ",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours",
+          "Breakfast : 6:30 AM - 11:00 AM",
+          "All Day Menu : 11:00 AM - 8:30 PM",
+          "Hours subject to change",
+          [
+            {
+              "id": "46886",
+              "title": "Covered patio seating offers a scenic spot to enjoy your meal, with views of the ocean and Wailana Pool.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/quick-service/ulu-cafe/ulu-cafe-covered-patio-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/quick-service/ulu-cafe/ulu-cafe-covered-patio-16x9.jpg",
+              "alt": "Outdoor tables on the covered patio look upon palm trees and an ocean view"
+            },
+            {
+              "id": "46887",
+              "title": "Ulu Cafe’s quick-service menu includes breakfast pastries, hot entrées and anytime grab-and-go selections.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/quick-service/ulu-cafe/ulu-cafe-breakfast-pastries-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/quick-service/ulu-cafe/ulu-cafe-breakfast-pastries-16x9.jpg",
+              "alt": "A Cast Member slides a tray of cinnamon rolls into a pastry case filled with bagels at Ulu Café"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46343",
+        "latitude": "21.338587",
+        "longitude": "-158.124818",
+        "icon": "cutlery",
+        "title": "Little 'Opihi's",
+        "link": "http://www.disneyaulani.com/dining/little-opihis/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/little-opihis/little-opihis-beachside-kiosk-16x9.jpg",
+        "alt": "The exterior of Little 'Opihi's, a rectangular, stone-walled shack with a quick-service window",
+        "category": "dining",
+        "filter": ",quick,beachside,",
+        "analytics": "&lid=AULANI_Map_Marker_LittleOpihis",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "PnaceQLLhOsAAAQZK5-G1g",
+        "pano-heading": "16.55",
+        "pano-pitch": "83.23",
+        "div": [
+          "Hours: 11:00 AM - 5:00 PM",
+          "Hours subject to change",
+          {
+            "div": {
+              "id": "46874",
+              "title": "Grab a quick bite without leaving the beach at this quick-service venue next to Makiki Joe's Beach Rentals.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/little-opihis/little-opihis-beachside-kiosk-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/little-opihis/little-opihis-beachside-kiosk-16x9.jpg",
+              "alt": "The exterior of Little 'Opihi's, a rectangular, stone-walled shack with a quick-service window"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46365",
+        "latitude": "21.338328",
+        "longitude": "-158.124188",
+        "icon": "cutlery",
+        "title": "'Ama 'Ama",
+        "link": "http://www.disneyaulani.com/dining/table-service/ama-ama-restaurant/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-ocean-views-16x9.jpg",
+        "alt": "Two men and 2 women raise their cups in an enthusiastic toast at an outdoor table with an ocean view",
+        "category": "dining",
+        "filter": ",table,reservations,beachside,",
+        "analytics": "&lid=AULANI_Map_Marker_AmaAma",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours:",
+          {
+            "#text": [
+              "Breakfast 7:00 AM - 10:30 AM Daily",
+              "(Reservations Required)"
+            ],
+            "br": []
+          },
+          {
+            "#text": [
+              "Lunch 11:30 AM - 2:30 PM Daily",
+              "(Reservations Required)"
+            ],
+            "br": []
+          },
+          {
+            "#text": [
+              "Dinner 5:00 PM - 9:00 PM",
+              "(Reservations Required)"
+            ],
+            "br": []
+          },
+          {
+            "#text": [
+              "Live Hawaiian Music 7:00 PM - 9:00 PM",
+              "(Friday - Sunday)"
+            ],
+            "br": []
+          },
+          "Hours subject to change",
+          [
+            {
+              "id": "46394",
+              "title": "Toast to the good life and enjoy spectacular ocean views at this must-visit table-service venue.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-ocean-views-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-ocean-views-16x9.jpg",
+              "alt": "Two men and 2 women raise their cups in an enthusiastic toast at an outdoor table with an ocean view"
+            },
+            {
+              "id": "46393",
+              "title": "An intimate beachside setting and soothing island sounds set the stage for an evening to remember.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-beachside-dining-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-beachside-dining-16x9.jpg",
+              "alt": "A father, mother and daughter enjoy drinks at an outdoor table with sunset ocean views and live musicians"
+            },
+            {
+              "id": "46395",
+              "title": "‘AMA‘AMA features a full bar and signature cocktails like the KonaRed Lemon Drop and the Tropical Mai Tai.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-signature-cocktails-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-signature-cocktails-16x9.jpg",
+              "alt": "A friendly server delivers tropical cocktails to a couple at an outdoor table with an ocean view"
+            },
+            {
+              "id": "46895",
+              "title": "‘AMA‘AMA features an extensive wine list and suggested food-and-wine pairings on its menu.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-wine-bottles-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-wine-bottles-16x9.jpg",
+              "alt": "Eight bottles of red wine on a glass shelf with round slots"
+            },
+            {
+              "id": "46894",
+              "title": "In the evening, attire is upscale casual—we are in Hawai‘i, after all!",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-patio-at-night-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-patio-at-night-16x9.jpg",
+              "alt": "Tables on a covered patio at night, with umbrellaed outdoor tables illuminated with string lights beyond"
+            },
+            {
+              "id": "46893",
+              "title": "‘AMA‘AMA serves breakfast and lunch as well; during these hours, the dress code is casual.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-outdoor-patio-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-outdoor-patio-16x9.jpg",
+              "alt": "Umbrellaed outdoor tables strung with lights during the daytime, bordered by a retaining wall and shrubs"
+            },
+            {
+              "id": "46892",
+              "title": "Sustainable seafood and fresh local ingredients feature heavily on the menu of modern Asian-Pacific fare.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-tableside-service-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-tableside-service-16x9.jpg",
+              "alt": "A friendly server interacts with a couple seated on a covered patio with a tropical floral arrangement"
+            },
+            {
+              "id": "46891",
+              "title": "Roll-down mesh shades shield patio diners from the elements while preserving the panoramic view.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-mesh-shades-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-mesh-shades-16x9.jpg",
+              "alt": "Tables on a covered patio look upon palm trees and ocean views through roll-down mesh screens"
+            },
+            {
+              "id": "46890",
+              "title": "Wish you were here: Seaside sunset cocktails and swaying palm trees are a slice of heaven.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-sunset-cocktails-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-sunset-cocktails-16x9.jpg",
+              "alt": "Two couples and a party of 4 dine on an outdoor patio with palm trees and ocean views as the sun sets"
+            },
+            {
+              "id": "46889",
+              "title": "Savor balmy evening breezes and contemporary island cuisine on our spacious outdoor patio.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-evening-cocktails-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-evening-cocktails-16x9.jpg",
+              "alt": "Three young women enjoy an outdoor evening meal with tableside Champagne service"
+            },
+            {
+              "id": "46888",
+              "title": "Make the most of ‘AMA‘AMA's al fresco setting on its rustic covered patio or at a shaded outdoor table.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-rustic-patio-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/dining/ama-ama-beach-restaurant/ama-ama-restaurant-rustic-patio-16x9.jpg",
+              "alt": "Tables on a covered patio with rustic log pillars and umbrellaed outdoor tables visible beyond"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

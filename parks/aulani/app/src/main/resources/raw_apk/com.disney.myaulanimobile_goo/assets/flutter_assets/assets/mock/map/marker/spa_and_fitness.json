@@ -1,0 +1,290 @@
+{
+  "map": {
+    "longitude": "-158.124656",
+    "latitude": "21.339430",
+    "longitudeMobile": "",
+    "latitudeMobile": "",
+    "initialZoom": "18",
+    "initialZoomMobile": "18",
+    "markers": [
+      {
+        "id": "46346",
+        "latitude": "21.339942",
+        "longitude": "-158.124198",
+        "icon": "nature",
+        "title": "Laniwai Spa",
+        "link": "http://www.disneyaulani.com/spa-fitness/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/spa-therapies/family-spa-treatments-mother-and-child-16x9.jpg",
+        "alt": "A smiling mother and baby lie on a massage table while a spa practitioner with massage sticks looks on",
+        "category": "spa-and-fitness",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_LanwaiSpa",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "45tMNzUUk-0AAAQZKDeGPQ",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          {
+            "ul": {
+              "@style": "margin: 0px; padding-right: 0px; padding-left: 0px; border: 0px; font-size: 14px; font-family: Avenir, Helvetica, Arial, sans-serif; vertical-align: baseline; list-style: none; line-height: 20px; color: rgb(81, 49, 22);",
+              "li": {
+                "@style": "margin: 0px; padding: 0px 0px 15px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                "span": {
+                  "@style": "margin: 0px; padding: 0px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                  "#text": [
+                    "Hours:\n              8:00 AM to 8:00 PM",
+                    "Subject to change"
+                  ],
+                  "br": []
+                }
+              }
+            }
+          },
+          {
+            "div": {
+              "id": "46910",
+              "title": "During the Makana, a soothing therapy for parents and their infants, learn the hands-on art of baby massage.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/spa-therapies/family-spa-treatments-mother-and-child-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/",
+              "alt": "A smiling mother and baby lie on a massage table while a spa practitioner with massage sticks looks on"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46923",
+        "latitude": "21.339856",
+        "longitude": "-158.124640",
+        "icon": "nature",
+        "title": "Kula Wai: Hydrotherapy Garden",
+        "link": "http://www.disneyaulani.com/spa-fitness/kula-wai-hydrotherapy-garden/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/kula-wai/aulani-kula-wai-hydrotherapy-garden-woman-showering-under-rain-style-shower-hero-g.jpg",
+        "alt": "A swimsuited woman bathes under a spray of water at Kula Wai hydrotherapy garden inside Laniwai Spa",
+        "category": "spa-and-fitness",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_KulawaiHydroTherapyGarden",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "imAnz2VfNGUAAAQZK5-GxA",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          {
+            "ul": {
+              "@style": "margin: 0px; padding-right: 0px; padding-left: 0px; border: 0px; font-size: 14px; font-family: Avenir, Helvetica, Arial, sans-serif; vertical-align: baseline; list-style: none; line-height: 20px; color: rgb(81, 49, 22);",
+              "li": {
+                "@style": "margin: 0px; padding: 0px 0px 15px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                "span": {
+                  "@style": "margin: 0px; padding: 0px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                  "#text": [
+                    "Hours:\n              8:00 AM to 8:00 PM",
+                    "Subject to change"
+                  ],
+                  "br": []
+                }
+              }
+            }
+          },
+          {
+            "div": {
+              "id": "32124",
+              "title": "At our outdoor hydrotherapy garden, bask in serenity with rain-style showers, whirlpool spas and more.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/kula-wai/aulani-kula-wai-hydrotherapy-garden-woman-showering-under-rain-style-shower-hero-g.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/kula-wai/aulani-kula-wai-hydrotherapy-garden-woman-showering-under-rain-style-shower-sq.jpg",
+              "alt": "A swimsuited woman bathes under a spray of water at Kula Wai hydrotherapy garden inside Laniwai Spa"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46347",
+        "latitude": "21.339975",
+        "longitude": "-158.124005",
+        "icon": "gym",
+        "title": "Mikimiki Fitness Center",
+        "link": "http://www.disneyaulani.com/spa-fitness/fitness-and-wellness/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-equipment-16x9.jpg",
+        "alt": "Life Fitness elliptical machines along a mirrored wall inside Mikimiki Fitness Center",
+        "category": "spa-and-fitness",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_YogaAndFitness",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "vwrpblklNnkAAAQZJO9Jbg",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          "Hours: Open 24 hours a day",
+          "Subject to change",
+          [
+            {
+              "id": "46751",
+              "title": "Get some cardio in anytime you feel like it -- Mikimiki Fitness Center is open 24 hours a day.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-equipment-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-equipment-16x9.jpg",
+              "alt": "Life Fitness elliptical machines along a mirrored wall inside Mikimiki Fitness Center"
+            },
+            {
+              "id": "46909",
+              "title": "Flexible class schedules and a variety of programs offer something to suit every vacation lifestyle.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-family-yoga-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-family-yoga-16x9.jpg",
+              "alt": "Two young girls and 3 women of various ages stand in tree pose in a yoga class on the beach"
+            },
+            {
+              "id": "46908",
+              "title": "Stop by the Fitness Center to arrange for private yoga classes tailored to your level of ability.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-yoga-mats-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-yoga-mats-16x9.jpg",
+              "alt": "Several yoga mats spread out on a lawn bordered by palm trees"
+            },
+            {
+              "id": "46907",
+              "title": "Start your day on a natural high with complimentary sunrise yoga held on the beach.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-yoga-woman-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-yoga-woman-16x9.jpg",
+              "alt": "An energetic female yoga instructor in a sideways stretch on the beach"
+            },
+            {
+              "id": "46906",
+              "title": "Several showers with frosted-glass doors in a tiled changing room Guests ages 14 and under must be accompanied by an adult when making use of the facilities.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-showers-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-showers-16x9.jpg",
+              "alt": "Several showers with frosted-glass doors in a tiled changing room"
+            },
+            {
+              "id": "46905",
+              "title": "Certified personal trainers can customize fitness programs for individuals, couples and small groups.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-weights-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-weights-16x9.jpg",
+              "alt": "A row of racked free weights"
+            },
+            {
+              "id": "46904",
+              "title": "Upper-body resistance-training equipment includes free weights, a Smith machine and cable machine.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-fitness-equipment-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-fitness-equipment-16x9.jpg",
+              "alt": "Ab benches, a Smith machine, cable machine with pull-up bars and racked free weights"
+            },
+            {
+              "id": "46903",
+              "title": "Watch TV while you work all your major muscle groups on machines for your back, chest, arms and more.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-fitness-center-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-fitness-center-16x9.jpg",
+              "alt": "Various Life Fitness resistance machines in a corner area below a wall-mounted TV"
+            },
+            {
+              "id": "46902",
+              "title": "State-of-the-art Life Fitness strength-training machines let you condition your whole body.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-equipment-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/yoga-fitness-class/yoga-and-fitness-equipment-16x9.jpg",
+              "alt": "Life Fitness back extension, abdominal, shoulder press, lat pull-down and seated leg-curl machines"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "46348",
+        "latitude": "21.339852",
+        "longitude": "-158.124247",
+        "icon": "nature",
+        "title": "Painted Sky: HI Style Studio",
+        "link": "http://www.disneyaulani.com/spa-fitness/painted-sky-hi-style-studio/",
+        "target": "_self",
+        "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-friends-spa-treatment-16x9.jpg",
+        "alt": "Two teen girls get pedicures at Painted Sky: HI Style Studio",
+        "category": "spa-and-fitness",
+        "filter": ",teens,at-aulani,",
+        "analytics": "&lid=AULANI_Map_Marker_TeenSpa",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "ERKAMNhIS5oAAAQZK7DJrQ",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          {
+            "ul": {
+              "@style": "margin: 0px; padding-right: 0px; padding-left: 0px; border: 0px; font-size: 14px; font-family: Avenir, Helvetica, Arial, sans-serif; vertical-align: baseline; list-style: none; line-height: 20px; color: rgb(81, 49, 22);",
+              "li": {
+                "@style": "margin: 0px; padding: 0px 0px 15px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                "span": {
+                  "@style": "margin: 0px; padding: 0px; border: 0px; font-weight: inherit; font-style: inherit; font-family: inherit; vertical-align: baseline;",
+                  "#text": [
+                    "Hours:\n              8:00 AM to 8:00 PM",
+                    "Subject to change"
+                  ],
+                  "br": []
+                }
+              }
+            }
+          },
+          [
+            {
+              "id": "46901",
+              "title": "Pedicures: Teens relax over pampering treatments at Painted Sky: HI Style Studio.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-friends-spa-treatment-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-friends-spa-treatment-16x9.jpg",
+              "alt": "Two teen girls get pedicures at Painted Sky: HI Style Studio"
+            },
+            {
+              "id": "46900",
+              "title": "Create custom body scrubs and face masks using natural, native ingredients at our DIY mixology bar.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-mixology-bar-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-mixology-bar-16x9.jpg",
+              "alt": "Cobalt dropper bottles filled with essential oils on a granite counter with canisters of dry ingredients"
+            },
+            {
+              "id": "46899",
+              "title": "Get a mani-pedi with your BFF and chat with friends back home on our complimentary computer stations.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-mani-pedi-seats-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-mani-pedi-seats-16x9.jpg",
+              "alt": "Two recliner chairs at Painted Sky teen spa, with a bank of computers and tribal wall art behind them"
+            },
+            {
+              "id": "46898",
+              "title": "Hanging out with friends is hungry work! Indulge in an array of delicious snacks in the lounge area.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-delicious-snacks-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-delicious-snacks-16x9.jpg",
+              "alt": "Rows of carrot cupcakes capped with pistachio macaron halves and dollops of white buttercream"
+            },
+            {
+              "id": "46897",
+              "title": "While you wait, browse cool merchandise for teens and tweens, from bath bombs to Hawaiian-style jewelry.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-hawaiian-merchandise-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-hawaiian-merchandise-16x9.jpg",
+              "alt": "Five wicker chairs line a granite counter by the door, below glass shelves and windows with a garden view"
+            },
+            {
+              "id": "46896",
+              "title": "Guests under 13 can still enjoy pampering with the Keiki Wahine Experience, a hula-inspired makeover.",
+              "type": "image",
+              "source": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/2048/1152/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-hula-makeover-16x9.jpg",
+              "thumbnail": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/160/90/90/media/aulani-resort/images/en/spa-fitness/teen-spa/painted-sky-teen-spa-hula-makeover-16x9.jpg",
+              "alt": "A friendly spa aesthetician holds up a hand mirror for a little girl to admire her makeup"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

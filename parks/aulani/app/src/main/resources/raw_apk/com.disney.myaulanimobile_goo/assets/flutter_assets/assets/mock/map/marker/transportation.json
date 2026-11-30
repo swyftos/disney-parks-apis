@@ -1,0 +1,78 @@
+{
+  "map": {
+    "longitude": "-158.124656",
+    "latitude": "21.339430",
+    "longitudeMobile": "",
+    "latitudeMobile": "",
+    "initialZoom": "18",
+    "initialZoomMobile": "18",
+    "markers": [
+      {
+        "id": "46354",
+        "latitude": "21.339125",
+        "longitude": "-158.122969",
+        "icon": "car",
+        "title": "Car Rental Desk",
+        "link": "http://www.disneyaulani.com/about-aulani/parking-transportation/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "transportation",
+        "filter": ",",
+        "analytics": "&lid=AULANI_Map_Marker_CarRentalDesk",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "46355",
+        "latitude": "21.340443",
+        "longitude": "-158.124063",
+        "icon": "parking",
+        "title": "Guest Service Parking",
+        "link": "http://www.disneyaulani.com/about-aulani/parking-transportation/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "transportation",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_GuestServiceParking",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      },
+      {
+        "id": "47029",
+        "latitude": "21.339683",
+        "longitude": "-158.123142",
+        "icon": "car",
+        "title": "Guest Valet Service",
+        "link": "http://www.disneyaulani.com/about-aulani/parking-transportation/",
+        "target": "_self",
+        "thumbnail": "",
+        "alt": "",
+        "category": "transportation",
+        "filter": "",
+        "analytics": "&lid=AULANI_Map_Marker_GuestValetService",
+        "maxVisibleZoom": "18",
+        "minVisibleZoom": "21",
+        "pano-id": "",
+        "pano-heading": "",
+        "pano-pitch": "",
+        "div": [
+          []
+        ]
+      }
+    ]
+  }
+}
