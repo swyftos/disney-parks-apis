@@ -1,0 +1,28 @@
+package com.disney.wdpro.ma.orion.services.tipboard.adapters;
+
+import com.google.gson.TypeAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes12.dex */
+@Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0002H\u0016J\u0010\u0010\n\u001a\u00020\u00022\u0006\u0010\u000b\u001a\u00020\fH\u0016¨\u0006\r"}, d2 = {"Lcom/disney/wdpro/ma/orion/services/tipboard/adapters/LocalTimeTypeAdapter;", "Lcom/google/gson/TypeAdapter;", "Ljava/time/LocalTime;", "<init>", "()V", "write", "", "out", "Lcom/google/gson/stream/JsonWriter;", "value", "read", "input", "Lcom/google/gson/stream/JsonReader;", "orion-tipboard-services_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class LocalTimeTypeAdapter extends TypeAdapter<LocalTime> {
+    @NotNull
+    public LocalTime read(@NotNull JsonReader input) {
+        Intrinsics.checkNotNullParameter(input, "input");
+        LocalTime localTime = LocalTime.parse(input.nextString());
+        Intrinsics.checkNotNullExpressionValue(localTime, "parse(...)");
+        return localTime;
+    }
+
+    public void write(@NotNull JsonWriter out, @NotNull LocalTime value) {
+        Intrinsics.checkNotNullParameter(out, "out");
+        Intrinsics.checkNotNullParameter(value, "value");
+        out.value(DateTimeFormatter.ISO_LOCAL_TIME.format(value));
+    }
+}

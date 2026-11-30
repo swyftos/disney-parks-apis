@@ -1,0 +1,27 @@
+package com.disney.wdpro.ma.orion.ui.experiences.mods.flex.modify_experience.di;
+
+import androidx.lifecycle.u;
+import jm0.e;
+import jm0.i;
+
+/* JADX INFO: loaded from: classes14.dex */
+public final class OrionFlexModsModifyExperienceModule_ProvideBannerLifecycleOwner$orion_ui_releaseFactory implements e<u> {
+    private final OrionFlexModsModifyExperienceModule module;
+
+    private OrionFlexModsModifyExperienceModule_ProvideBannerLifecycleOwner$orion_ui_releaseFactory(OrionFlexModsModifyExperienceModule orionFlexModsModifyExperienceModule) {
+        this.module = orionFlexModsModifyExperienceModule;
+    }
+
+    public static OrionFlexModsModifyExperienceModule_ProvideBannerLifecycleOwner$orion_ui_releaseFactory create(OrionFlexModsModifyExperienceModule orionFlexModsModifyExperienceModule) {
+        return new OrionFlexModsModifyExperienceModule_ProvideBannerLifecycleOwner$orion_ui_releaseFactory(orionFlexModsModifyExperienceModule);
+    }
+
+    public static u provideBannerLifecycleOwner$orion_ui_release(OrionFlexModsModifyExperienceModule orionFlexModsModifyExperienceModule) {
+        return (u) i.e(orionFlexModsModifyExperienceModule.provideBannerLifecycleOwner$orion_ui_release());
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public u m322get() {
+        return provideBannerLifecycleOwner$orion_ui_release(this.module);
+    }
+}

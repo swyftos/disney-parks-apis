@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package io.heap.core.proto;
+
+import "google/protobuf/timestamp.proto";
+import "track.proto";
+import "common.proto";
+
+option java_package = "io.heap.core.common.proto";
+option java_outer_classname = "EnvironmentStateProtos";
+
+message EnvironmentState {
+  string env_id = 1;
+  optional string user_id = 2;
+  optional string identity = 3;
+  map<string, string> properties = 4;
+
+  optional SessionInfo active_session = 5;
+  optional int64 session_expiration_date = 6;
+
+  optional ApplicationInfo last_observed_version = 7;
+  optional PageviewInfo active_unattributed_pageview = 8;
+}

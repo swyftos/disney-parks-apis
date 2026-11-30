@@ -1,0 +1,79 @@
+{
+  "aboutCopiesModel": {
+    "description": "• Is a complimentary feature that uses Location Services to find and save your parking details\n• Also allows you to manually enter your vehicle information without Location Services enabled\n• Is available at select parking locations at the Disneyland Resort\n• Functions best when you enable Location Services, Bluetooth technology and Notifications on your mobile device\n\nCar locator is like parking pixie-dust that removes the worry of remembering where you parked.",
+    "icon": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/my-disney-experience-app/car-finder/car-locator-pep-icon/ios/carLocator-PEP-2x.png",
+    "secondaryButtonTitle": "Learn More",
+    "sponsorAccessibility": "Presented by StateFarm",
+    "sponsorImage": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/my-disney-experience-app/car-finder/state-farm-logo/stateFarmLogo-2x.png",
+    "sponsorText": "Presented by",
+    "title": "Car Locator"
+  },
+  "findParkingLocationCopiesModel": {
+    "noLocationDescription": "Ready for car locator to help save your parking details?",
+    "noLocationPrimaryButtonTitle": "Save Vehicle Location",
+    "noLocationTitle": "Already Parked? Let's Get You on Your Way!",
+    "savedLocationPrimaryButtonTitle": "Update My Details",
+    "secondaryButtonHighlightedTitle": "manually enter your vehicle location.",
+    "secondaryButtonTitle": "You can also manually enter your vehicle location."
+  },
+  "locationInfoCopiesModel": {
+    "clearButtonTitle": "Clear",
+    "levelTitle": "Aisle",
+    "rowTitle": "Section"
+  },
+  "parkListCopiesModel": {
+    "autoLocateEntryTitle": "Does this look right?",
+    "autoLocaterowListSubtitle": "Confirm from the range below",
+    "manualLocaterowListSubtitle" : "Select From The Ranges Below",
+    "confirmAndSaveButtonText": "Confirm and Save",
+    "exitButtonText": "Exit",
+    "levelListTitle": "Select Aisle",
+    "manualButtonText": "Manually Enter",
+    "manualEntryTitle": "Where Did You Park?",
+    "parkListTitle": "Select Location",
+    "parkTileTitle": "Location",
+    "parkTitleButtonText": "Change",
+    "pleaseSelectText": "Please Select",
+    "rowListAccessibility": "%s %s. Option %s of %s. Hint: Swipe up and down to change %s number.",
+    "rowListSubtitle": "Confirm from the range below",
+    "rowListTitle": "Select Section",
+    "sectionListTitle": "Select Level",
+    "sectionTileTitle": "Level or Lot",
+    "sectionTitleButtonText": "Change",
+    "tooFarDescription": "You’re a little off the grid. Please move closer to a parking area supported by car locator and try again.",
+    "tooFarTitle": "Too Far Away"
+  },
+  "parkListByPark": {
+    "toyStory": {
+      "sectionListTitle": "Select Lot",
+      "sectionTileTitle": "Lot"
+    }
+  },
+  "title": "Car Locator",
+  "toggles": {
+    "carFinderLearnMoreFacilityId": "411778424;entityType=guest-service",
+    "showBranding": true
+  },
+  "parkingList": [
+    {
+      "id": "mickeyFriends",
+      "image": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/disneyland/car-finder/icons/mickey-and-friends/mickey-and-friends-unselected-3x.png?2022-08-12T19:14:22+00:00",
+      "title": "Mickey & Friends \nParking Structure"
+    },
+    {
+      "id": "pixarPals",
+      "image": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/disneyland/car-finder/icons/pixar-pals/pixar-pals-unselected-3x.png?2022-08-12T19:15:26+00:00",
+      "title": "Pixar Pals \nParking Structure"
+    },
+    {
+      "id": "simba",
+      "image": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/disneyland/car-finder/icons/simba/simba-unselected-3x.png?2022-08-12T19:16:26+00:00",
+      "title": "Simba\nParking Lot"
+    },
+    {
+      "id": "toyStory",
+      "image": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-standard-assets/disneyland/car-finder/icons/toy-story/toy-story-unselected-3x.png?2022-08-12T19:17:32+00:00",
+      "title": "Toy Story \nParking Area"
+    }
+  ]
+}

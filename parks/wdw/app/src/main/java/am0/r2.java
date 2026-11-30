@@ -1,0 +1,18 @@
+package am0;
+
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Lambda;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class r2 extends Lambda implements Function0 {
+    public static final r2 l = new r2();
+
+    public r2() {
+        super(0);
+    }
+
+    @Override // kotlin.jvm.functions.Function0
+    public final /* bridge */ /* synthetic */ Object invoke() {
+        return "Use previous audio recorder";
+    }
+}

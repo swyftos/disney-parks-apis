@@ -1,0 +1,42 @@
+package com.disney.wdpro.my_plans_ui.util;
+
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes10.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u001b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/disney/wdpro/my_plans_ui/util/RecyclerViewConstants;", "", "<init>", "()V", "BASE_DATE_VIEW_TYPE", "", "ITINERARY_VIEW_TYPE", "RESORT_VIEW_TYPE", "TRUNCATED_RESORT_VIEW_TYPE", "DINING_VIEW_TYPE", "FAST_PASS_VIEW_TYPE", "NON_BOOKABLE_VIEW_TYPE", "NON_BOOKABLE_QSR_VIEW_TYPE", "NON_BOOKABLE_ATTRACTION_VIEW_TYPE", "PERSONAL_SCHEDULE_VIEW_TYPE", "EEC_VIEW_TYPE", "NON_STANDARD_FAST_PASS_VIEW_TYPE", "PARK_PASS_VIEW_TYPE", "FDS_VIEW_TYPE", "LINE_ENTITLEMENT_VIEW_TYPE", "FLEX_ENTITLEMENT_VIEW_TYPE", "RESORT_DLR_VIEW_TYPE", "TRUNCATED_RESORT_DLR_VIEW_TYPE", "HOTEL_BENEFIT_VIEW_TYPE", "MY_PLANS_EMPTY_VIEW_TYPE", "LOADING_PLANS_VIEW_TYPE", "AVOID_STICKY_HEADER_FIRST_POSITION", "MY_PLANS_NO_FILTERED_ITEMS", "MY_PLANS_LINK_PLAN_TYPE", "TODAY_PLANS", "FAST_PASS_STD_DLR_VIEW_TYPE", "FAST_PASS_NON_STD_DLR_VIEW_TYPE", "my-plans-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class RecyclerViewConstants {
+    public static final int AVOID_STICKY_HEADER_FIRST_POSITION = 5022;
+    public static final int BASE_DATE_VIEW_TYPE = 4000;
+    public static final int DINING_VIEW_TYPE = 5003;
+    public static final int EEC_VIEW_TYPE = 5009;
+    public static final int FAST_PASS_NON_STD_DLR_VIEW_TYPE = 6003;
+    public static final int FAST_PASS_STD_DLR_VIEW_TYPE = 6002;
+    public static final int FAST_PASS_VIEW_TYPE = 5004;
+    public static final int FDS_VIEW_TYPE = 5012;
+    public static final int FLEX_ENTITLEMENT_VIEW_TYPE = 5014;
+    public static final int HOTEL_BENEFIT_VIEW_TYPE = 5017;
+
+    @NotNull
+    public static final RecyclerViewConstants INSTANCE = new RecyclerViewConstants();
+    public static final int ITINERARY_VIEW_TYPE = 5000;
+    public static final int LINE_ENTITLEMENT_VIEW_TYPE = 5013;
+    public static final int LOADING_PLANS_VIEW_TYPE = 5021;
+    public static final int MY_PLANS_EMPTY_VIEW_TYPE = 5020;
+    public static final int MY_PLANS_LINK_PLAN_TYPE = 5024;
+    public static final int MY_PLANS_NO_FILTERED_ITEMS = 5023;
+    public static final int NON_BOOKABLE_ATTRACTION_VIEW_TYPE = 5007;
+    public static final int NON_BOOKABLE_QSR_VIEW_TYPE = 5006;
+    public static final int NON_BOOKABLE_VIEW_TYPE = 5005;
+    public static final int NON_STANDARD_FAST_PASS_VIEW_TYPE = 5010;
+    public static final int PARK_PASS_VIEW_TYPE = 5011;
+    public static final int PERSONAL_SCHEDULE_VIEW_TYPE = 5008;
+    public static final int RESORT_DLR_VIEW_TYPE = 5015;
+    public static final int RESORT_VIEW_TYPE = 5001;
+    public static final int TODAY_PLANS = 5025;
+    public static final int TRUNCATED_RESORT_DLR_VIEW_TYPE = 5016;
+    public static final int TRUNCATED_RESORT_VIEW_TYPE = 5002;
+
+    private RecyclerViewConstants() {
+    }
+}

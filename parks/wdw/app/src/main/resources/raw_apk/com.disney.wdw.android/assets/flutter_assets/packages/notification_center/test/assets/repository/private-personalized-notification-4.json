@@ -1,0 +1,20 @@
+{
+  "_id": "{A23ADB3F-8B44-4CCB-97DE-03EE8CF613F9}.wdw.exp.1_0.en_us.private-personalized-notification-4",
+  "_rev": "5-b20beb7f0ede03281cc1d1a164a5e83c",
+  "channels": [
+    "{A23ADB3F-8B44-4CCB-97DE-03EE8CF613F9}.wdw.exp.1_0.en_us"
+  ],
+  "publicReference": {
+    "entityId": "notification-4"
+  },
+  "title": {
+    "text": "Personalized title",
+    "accessibility": "Personalized title"
+  },
+  "subtitle": {
+    "text": "Personalized subtitle",
+    "accessibility": "Personalized subtitle"
+  },
+  "expiration": "2024-02-02T02:02:02.002",
+  "sentTime": "2025-01-01T01:50:00:000Z"
+}

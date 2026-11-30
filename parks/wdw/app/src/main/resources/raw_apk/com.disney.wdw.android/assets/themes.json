@@ -1,0 +1,159 @@
+[{
+  "id": "mickey",
+  "backgroundImage": "starry_background",
+  "coverLayer": {
+    "maskImg": "mickey_mask",
+    "maskShadow": "mask_shadow",
+    "states": {
+      "active": {
+        "innerColor": "#0079BC",
+        "outerColor": "#323277"
+      },
+      "opening": {
+        "innerColor": "#9ECC94",
+        "outerColor": "#1994D7"
+      },
+      "inactive": {
+        "innerColor": "#445763",
+        "outerColor": "#798E99"
+      },
+      "error": {
+        "innerColor": "#EE6034",
+        "outerColor": "#F25174"
+      },
+      "pulse": {
+        "innerColor": "#70D1FC",
+        "outerColor": "#1994D7"
+      }
+    }
+  },
+  "jsonLayer": {
+    "lottieOutline": "mickey_shimmering_outline.json",
+    "lottieLoading": "mickey_loading_outline.json"
+  },
+  "labels": {
+    "title": {
+      "fontFamily": "twdc_font_heavy",
+      "color": "#FFFFFF"
+    },
+    "unlockSuccess": {
+      "fontFamily": "twdc_font_heavy",
+      "color": "#FFFFFF"
+    }
+  },
+  "buttons": {
+    "primary": {
+      "fontFamily": "twdc_font_heavy",
+      "color": "#ffffff",
+      "highlightedColor": "#1994D7",
+      "textColor": "#1994D7",
+      "highlightedTextColor": "#FFFFFF",
+      "errorStateColor": "#FFFFFF",
+      "highlightedErrorStateColor": "#F77868",
+      "errorStateTextColor": "#F77868",
+      "highlightedErrorStateTextColor":"#FFFFFF"
+    },
+    "secondary": {
+      "fontFamily": "twdc_font_heavy",
+      "color": "#00000000",
+      "highlightedColor": "#ffffff",
+      "textColor": "#ffffff",
+      "highlightedTextColor": "#253B56"
+    },
+    "learnMore": {
+      "fontFamily": "twdc_font_heavy",
+      "color": "#00000000",
+      "highlightedColor": "#ffffff",
+      "textColor": "#ffffff",
+      "highlightedTextColor": "#253B56"
+    }
+  },
+  "sounds": {
+    "unlockSuccess": "mickey_unlock_sound.m4a",
+    "unlockError": "mickey_error_sound.m4a"
+  },
+  "animation": {
+    "resource": null,
+    "type": 0
+  }
+},
+  {
+    "id": "dvc",
+    "backgroundImage": null,
+    "coverLayer": {
+      "maskImg": "mickey_mask",
+      "maskShadow": "mask_shadow",
+      "states": {
+        "active": {
+          "innerColor": "#D1EBF1",
+          "outerColor": "#007FC5"
+        },
+        "opening": {
+          "innerColor": "#9ECC94",
+          "outerColor": "#1994D7"
+        },
+        "inactive": {
+          "innerColor": "#B5B7B9",
+          "outerColor": "#636466"
+        },
+        "error": {
+          "innerColor": "#EA8D24",
+          "outerColor": "#EE7EA0"
+        },
+        "pulse": {
+          "innerColor": "#70D1FC",
+          "outerColor": "#1994D7"
+        }
+      }
+    },
+    "jsonLayer": {
+      "lottieOutline": "dvc_shimmering_outline.json",
+      "lottieLoading": "dvc_loading_outline.json"
+    },
+    "labels": {
+      "title": {
+        "fontFamily": "twdc_font_heavy",
+        "color": "#FFFFFF"
+      },
+      "unlockSuccess": {
+        "fontFamily": "twdc_font_heavy",
+        "color": "#FFFFFF"
+      }
+    },
+    "buttons": {
+      "primary": {
+        "fontFamily": "twdc_font_heavy",
+        "color": "#ffffff",
+        "highlightedColor": "#1994D7",
+        "textColor": "#1994D7",
+        "highlightedTextColor": "#FFFFFF",
+        "errorStateColor": "#FFFFFF",
+        "highlightedErrorStateColor": "#F77868",
+        "errorStateTextColor": "#F77868",
+        "highlightedErrorStateTextColor": "#FFFFFF"
+      },
+      "secondary": {
+        "fontFamily": "twdc_font_heavy",
+        "color": "#00000000",
+        "highlightedColor": "#ffffff",
+        "textColor": "#ffffff",
+        "highlightedTextColor": "#253B56"
+      },
+      "learnMore": {
+        "fontFamily": "twdc_font_heavy",
+        "color": "#00000000",
+        "highlightedColor": "#ffffff",
+        "textColor": "#ffffff",
+        "highlightedTextColor": "#253B56"
+      }
+    },
+    "sounds": {
+      "unlockSuccess": "mickey_unlock_sound.m4a",
+      "unlockError": "mickey_error_sound.m4a"
+    },
+    "animation": {
+      "resource": "dvc_unlock",
+      "type": 1
+    }
+  }
+]

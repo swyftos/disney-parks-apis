@@ -1,0 +1,83 @@
+package com.disney.wdpro.ma.orion.services.ea.models;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: classes12.dex */
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/disney/wdpro/ma/orion/services/ea/models/PlanningModifyOrderFulfillmentRequest;", "", "orderId", "", "paymentDetails", "Lcom/disney/wdpro/ma/orion/services/ea/models/PaymentDetails;", "<init>", "(Ljava/lang/String;Lcom/disney/wdpro/ma/orion/services/ea/models/PaymentDetails;)V", "getOrderId", "()Ljava/lang/String;", "getPaymentDetails", "()Lcom/disney/wdpro/ma/orion/services/ea/models/PaymentDetails;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "orion-ea-services_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class PlanningModifyOrderFulfillmentRequest {
+
+    @NotNull
+    private final String orderId;
+
+    @Nullable
+    private final PaymentDetails paymentDetails;
+
+    public PlanningModifyOrderFulfillmentRequest(@NotNull String str, @Nullable PaymentDetails paymentDetails) {
+        Intrinsics.checkNotNullParameter(str, "orderId");
+        this.orderId = str;
+        this.paymentDetails = paymentDetails;
+    }
+
+    public static /* synthetic */ PlanningModifyOrderFulfillmentRequest copy$default(PlanningModifyOrderFulfillmentRequest planningModifyOrderFulfillmentRequest, String str, PaymentDetails paymentDetails, int i, Object obj) {
+        if ((i & 1) != 0) {
+            str = planningModifyOrderFulfillmentRequest.orderId;
+        }
+        if ((i & 2) != 0) {
+            paymentDetails = planningModifyOrderFulfillmentRequest.paymentDetails;
+        }
+        return planningModifyOrderFulfillmentRequest.copy(str, paymentDetails);
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getOrderId() {
+        return this.orderId;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final PaymentDetails getPaymentDetails() {
+        return this.paymentDetails;
+    }
+
+    @NotNull
+    public final PlanningModifyOrderFulfillmentRequest copy(@NotNull String orderId, @Nullable PaymentDetails paymentDetails) {
+        Intrinsics.checkNotNullParameter(orderId, "orderId");
+        return new PlanningModifyOrderFulfillmentRequest(orderId, paymentDetails);
+    }
+
+    public boolean equals(@Nullable Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof PlanningModifyOrderFulfillmentRequest)) {
+            return false;
+        }
+        PlanningModifyOrderFulfillmentRequest planningModifyOrderFulfillmentRequest = (PlanningModifyOrderFulfillmentRequest) other;
+        return Intrinsics.areEqual(this.orderId, planningModifyOrderFulfillmentRequest.orderId) && Intrinsics.areEqual(this.paymentDetails, planningModifyOrderFulfillmentRequest.paymentDetails);
+    }
+
+    @NotNull
+    public final String getOrderId() {
+        return this.orderId;
+    }
+
+    @Nullable
+    public final PaymentDetails getPaymentDetails() {
+        return this.paymentDetails;
+    }
+
+    public int hashCode() {
+        int iHashCode = this.orderId.hashCode() * 31;
+        PaymentDetails paymentDetails = this.paymentDetails;
+        return iHashCode + (paymentDetails == null ? 0 : paymentDetails.hashCode());
+    }
+
+    @NotNull
+    public String toString() {
+        return "PlanningModifyOrderFulfillmentRequest(orderId=" + this.orderId + ", paymentDetails=" + this.paymentDetails + ")";
+    }
+}

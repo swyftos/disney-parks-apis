@@ -1,0 +1,31 @@
+package com.disney.wdpro.ma.das.domain.repositories.detail.di;
+
+import com.disney.wdpro.ma.das.domain.repositories.detail.DasEntitlementDetailRepository;
+import com.disney.wdpro.ma.das.domain.repositories.detail.DasEntitlementDetailRepositoryImpl;
+import jm0.e;
+import jm0.i;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class DasDetailRepositoryModule_ProvideDasEntitlementDetailRepositoryFactory implements e<DasEntitlementDetailRepository> {
+    private final j<DasEntitlementDetailRepositoryImpl> dasEntitlementDetailRepositoryImplProvider;
+    private final DasDetailRepositoryModule module;
+
+    private DasDetailRepositoryModule_ProvideDasEntitlementDetailRepositoryFactory(DasDetailRepositoryModule dasDetailRepositoryModule, j<DasEntitlementDetailRepositoryImpl> jVar) {
+        this.module = dasDetailRepositoryModule;
+        this.dasEntitlementDetailRepositoryImplProvider = jVar;
+    }
+
+    public static DasDetailRepositoryModule_ProvideDasEntitlementDetailRepositoryFactory create(DasDetailRepositoryModule dasDetailRepositoryModule, j<DasEntitlementDetailRepositoryImpl> jVar) {
+        return new DasDetailRepositoryModule_ProvideDasEntitlementDetailRepositoryFactory(dasDetailRepositoryModule, jVar);
+    }
+
+    public static DasEntitlementDetailRepository provideDasEntitlementDetailRepository(DasDetailRepositoryModule dasDetailRepositoryModule, DasEntitlementDetailRepositoryImpl dasEntitlementDetailRepositoryImpl) {
+        return (DasEntitlementDetailRepository) i.e(dasDetailRepositoryModule.provideDasEntitlementDetailRepository(dasEntitlementDetailRepositoryImpl));
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public DasEntitlementDetailRepository m263get() {
+        return provideDasEntitlementDetailRepository(this.module, (DasEntitlementDetailRepositoryImpl) this.dasEntitlementDetailRepositoryImplProvider.get());
+    }
+}

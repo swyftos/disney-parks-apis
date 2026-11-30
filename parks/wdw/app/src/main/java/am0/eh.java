@@ -1,0 +1,15 @@
+package am0;
+
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class eh implements x1 {
+    public static final eh a = new eh();
+
+    @Override // am0.x1
+    public final boolean a(Object obj) {
+        ag it = (ag) obj;
+        Intrinsics.checkNotNullParameter(it, "it");
+        return it instanceof yd;
+    }
+}

@@ -1,0 +1,11 @@
+package k3;
+
+import android.text.GraphemeClusterSegmentFinder;
+import android.text.TextPaint;
+
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class a {
+    public static /* synthetic */ GraphemeClusterSegmentFinder a(CharSequence charSequence, TextPaint textPaint) {
+        return new GraphemeClusterSegmentFinder(charSequence, textPaint);
+    }
+}

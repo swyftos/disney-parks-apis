@@ -1,0 +1,19 @@
+package com.snap.camerakit.internal;
+
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class tk4 extends ec2 implements hc {
+    public final /* synthetic */ a5 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tk4(a5 a5Var) {
+        super(0);
+        this.b = a5Var;
+    }
+
+    @Override // com.snap.camerakit.internal.hc
+    public final Object a() {
+        return new wr0((ScheduledThreadPoolExecutor) this.b.b.i.getValue(), this.b.a);
+    }
+}

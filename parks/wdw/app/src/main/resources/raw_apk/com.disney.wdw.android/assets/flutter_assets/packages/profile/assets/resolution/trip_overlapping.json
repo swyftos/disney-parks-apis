@@ -1,0 +1,107 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "link123459",
+  "tripId": "trip-id-123",
+  "tripName": "Spring Break 2026",
+  "tripEligibilityStatus": "ineligible",
+  "status": "Pending",
+  "issuedDateTime": "2026-03-05T05:00:00Z",
+  "expirationDateTime": "2026-03-15T04:00:00Z",
+  "invitationContextType": "TRIP",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655408"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  },
+  "fromGuestPlans": [
+    {
+      "type": "admission-entitlement-id",
+      "value": "ticket-1",
+      "startDateTime": "2026-04-01T05:00:00Z",
+      "endDateTime": "2026-04-05T04:59:00Z",
+      "productCode": "MULTI"
+    },
+    {
+      "type": "park-pass-reservation-id",
+      "value": "park-1",
+      "startDateTime": "2026-04-01T07:00:00Z",
+      "endDateTime": "2026-04-05T06:59:00Z",
+      "facilityId": "80007823"
+    },
+    {
+      "type": "accommodation-id",
+      "value": "resort-1",
+      "startDateTime": "2026-04-05T04:00:00Z",
+      "endDateTime": "2026-04-10T04:00:00Z",
+      "facilityId": "80010384"
+    },
+    {
+      "type": "accommodation-id",
+      "value": "resort-2",
+      "startDateTime": "2026-04-15T04:00:00Z",
+      "endDateTime": "2026-04-15T23:59:00Z",
+      "facilityId": "80010385"
+    },
+    {
+      "type": "admission-entitlement-id",
+      "value": "ticket-2",
+      "startDateTime": "2026-04-15T10:00:00Z",
+      "endDateTime": "2026-04-15T23:59:00Z",
+      "productCode": "SINGLE"
+    },
+    {
+      "type": "activity-reservation-number",
+      "value": "activity",
+      "startDateTime": "2026-04-16T14:00:00Z",
+      "endDateTime": "2026-04-16T14:00:00Z",
+      "facilityId": "19267181"
+    },
+    {
+      "type": "dining-reservation-number",
+      "value": "dining",
+      "startDateTime": "2026-04-16T19:00:00Z",
+      "endDateTime": "2026-04-16T19:00:00Z",
+      "facilityId": "98405741"
+    },
+    {
+      "type": "xpass-id",
+      "value": "INVENTORY_AAAADHLXVSQC3BF5HKJISVQ4HI_33b98de1-e718-45a1-995b-f163b333aefc_2026-04-13",
+      "startDateTime": "2026-04-13T15:50:00Z",
+      "endDateTime": "2026-04-13T16:50:00Z",
+      "productCode": "EXT",
+      "experienceId": "411499845",
+      "experienceType": "Attraction"
+    }
+  ],
+  "links": {
+    "accept": {
+      "href": "/assembly/received-link-invitation/link123459",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "accept"
+        }
+      }
+    },
+    "decline": {
+      "href": "/assembly/received-link-invitation/link123459",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "decline"
+        }
+      }
+    },
+    "self": {
+      "href": "/assembly/received-link-invitation/link123459"
+    }
+  }
+}

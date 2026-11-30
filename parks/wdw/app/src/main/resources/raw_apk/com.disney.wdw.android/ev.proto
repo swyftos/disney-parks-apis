@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package io.heap.core.proto;
+
+option java_package = "io.heap.core.common.proto";
+option java_outer_classname = "EVProtos";
+
+message Point {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message Dimensions {
+  uint32 width = 1;
+  uint32 height = 2;
+}
+
+message BoundingBox {
+  Point position = 1;
+  Dimensions size = 2;
+}

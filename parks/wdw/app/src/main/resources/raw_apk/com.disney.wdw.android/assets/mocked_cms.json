@@ -1,0 +1,394 @@
+{
+  "_id": "dlr.mobile-magic-access.1_0.en_us.fds-android",
+  "_rev": "20-f6f03c380577254834a365ada20829a9",
+  "assets": {
+    "checkMark": {
+      "assetType": "peptasia",
+      "characterCode": "E241",
+      "hexColor": "#FFFFFF"
+    },
+    "greyWarning": {
+      "assetType": "peptasia",
+      "characterCode": "E240",
+      "hexColor": "#607682"
+    },
+    "informationFill": {
+      "assetType": "peptasia",
+      "characterCode": "E302",
+      "hexColor": "#00233C"
+    },
+    "informationOutline": {
+      "assetType": "peptasia",
+      "characterCode": "E274",
+      "hexColor": "#5E1977"
+    }
+  },
+  "cancelParty": {
+    "continueCTA": "Confirm Cancellation",
+    "continueCTAAccessibility": "",
+    "disabledSelectGuestAccessibility": "{displayName}, {controlType}, disabled, {itemPosition} of {itemCount}",
+    "disabledSelectedGuestDisclaimerAccessibility": "Cannot uncheck if Primary Guest is selected",
+    "errorBanners": {
+      "cancelFailureMessage": "We're unable to cancel your party. Please try again.",
+      "cancelFailureTitle": "Something went wrong"
+    },
+    "guestAddedAccessibilityAnnouncement": "{displayName} has been added to your party.",
+    "guestRemovedAccessibilityAnnouncement": "{displayName} has been removed from your party.",
+    "loaderText": "Cancelling...",
+    "loaderTextAccessibility": "",
+    "nonSelectedPartyTitle": "Select Guests to Remove",
+    "nonSelectedPartyTitleAccessibility": "Select Guests to Remove",
+    "pageTitle": "Cancel Selection",
+    "pageTitleAccessibility": "",
+    "selectAllMessage": "Select All",
+    "selectAllMessageAccessibility": "{selectedStateString}, {title}, checkbox",
+    "selectGuestAccessibility": "{displayName}, {controlType}, {itemPosition} of {itemCount}",
+    "selectedPartyDisclaimer": "Cancelling this selection for the Guest registered for DAS will cancel this selection for all party members.",
+    "selectedPartyDisclaimerAccessibility": "Cancelling this selection for the Guest registered for DAS will cancel this selection for all party members.",
+    "selectedPartyDisclaimerAsset": "informationFill",
+    "selectedPartyTitle": "Remove the Following Guests ({party})",
+    "selectedPartyTitleAccessibility": "Cancel for these Guests, ({party}) People Selected"
+  },
+  "channels": [
+    "dlr.mobile-magic-access.1_0.en_us"
+  ],
+  "common": {
+    "checkbox": "checkbox",
+    "checkboxChecked": "checked",
+    "checkboxUnchecked": "unchecked",
+    "dlrAdmissionTypes": {
+      "PASS": {
+        "assetId": "pass",
+        "message": ""
+      },
+      "SPECIAL_EVENT": {
+        "assetId": "specialEvent",
+        "message": "Special Event Ticket"
+      },
+      "TICKET": {
+        "assetId": "ticket",
+        "message": ""
+      }
+    },
+    "itemPositionInList": "{itemPosition} of {itemCount}",
+    "me": "Me",
+    "norgiCollapsedAccessibility": "collapsed",
+    "norgiExpandedAccessibility": "expanded",
+    "operationalDateToday": "Today",
+    "radioButton": "radio button",
+    "radioButtonSelected": "selected",
+    "radioButtonUnselected": "unselected",
+    "requiredGuestTitle": "(Registered)",
+    "idEnding": "ID Ending in"
+  },
+  "finder": {
+    "details": {
+      "icon": "E55A",
+      "isSubtitleBold": false,
+      "isTitleBold": true,
+      "subtitle": "Request DAS Return Time",
+      "subtitleAccessibility": "Request DAS Return Time",
+      "title": "{returnTime}",
+      "titleAccessibility": "{returnTime}"
+    },
+    "errors": {
+      "primaryMessage": "No Results Currently Available",
+      "secondaryMessage": "Please try again later"
+    }
+  },
+  "details": {
+    "allDay": "Park Open - Close",
+    "arrivalWindow": "Arrival Window:",
+    "arriveBetween": "Arrive between:",
+    "cancelButtonLabel": "Cancel",
+    "complimentaryParkresTitle": "Disney Park Pass Details",
+    "facets": {
+      "agesTitle": "Ages",
+      "guestsCanBeTitle": "Guests Can Be",
+      "guestsMustBeTitle": "Guests Must Be",
+      "operatingHoursTitle": "Operating Hours",
+      "thrillTypeTitle": "Thrill Type"
+    },
+    "guestCount": "For:",
+    "healthAdvisoryMessage": "For safety, you should be in good health and free from high blood pressure, heart, back or neck problems, motion sickness, or other conditions that could be aggravated by this adventure. Expectant mothers should not ride.",
+    "locationButtonLabel": "Get Directions",
+    "mapButtonLabel": "Find on Map",
+    "nonStandardDasTitle": "Booking Details",
+    "nonStandardTitle": "Experience Detail",
+    "otherInformationGroupAccessibilityTitle": "Accessibility",
+    "otherInformationTitle": "Accessibility & Other Information",
+    "partyTitleMultiple": "Experiences Remaining/Total",
+    "redeemCtaTitle": "Redeem",
+    "validOn": "Valid on:",
+    "validStarting": "Valid starting:",
+    "validThrough": "Valid through:"
+  },
+  "experienceTypes": {
+    "das": {
+      "experienceTypeTitle": "Disability Access Service"
+    },
+    "fds": {
+      "experienceTypeTitle": "DAS Advance Selection"
+    },
+    "flex": {
+      "experienceTypeTitle": "Lightning Lane Multi Pass Entry"
+    },
+    "individual": {
+      "experienceTypeTitle": "Lightning Lane Single Pass Entry"
+    },
+    "lrt": {
+      "experienceTypeTitle": "Location Return Time"
+    },
+    "other": {
+      "experienceSubtitle": "Multiple Theme Parks",
+      "experienceTitle": "Lightning Lane - Select Experiences",
+      "experienceTypeTitle": "Experience Redemption"
+    },
+    "rds": {
+      "experienceTypeTitle": "Rider Switch"
+    },
+    "rhb": {
+      "experienceSubtitle": "Multiple Theme Parks",
+      "experienceTitle": "Lightning Lane - Select Experiences",
+      "experienceTypeTitle": "Hotel Guest Redemption"
+    }
+  },
+  "id": "fds-android",
+  "jam": {
+    "conflictTypes": {
+      "INVALID_PARK_ADMISSION": {
+        "description": "We cannot find valid park admission for the following Guest(s). To continue, remove the following ineligible Guest(s) listed below, or visit Guest Relations for assistance.",
+        "descriptionAccessibility": "We cannot find valid park admission for the following Guest(s). To continue, remove the following ineligible Guest(s) listed below, or visit Guest Relations for assistance.",
+        "title": "Invalid Park Admission",
+        "titleAccessibility": "In-valid Park Admission"
+      },
+      "LIMIT_REACHED": {
+        "description": "One or more Guests in your party has reached the maximum number of return time selections allowed at one time. You must redeem or cancel the active selection before choosing another. You can only have one active DAS return time at one time.",
+        "descriptionAccessibility": "",
+        "title": "DAS Return Time Limit Reached",
+        "titleAccessibility": ""
+      },
+      "NOT_IN_PARK": {
+        "description": "The following Guests have not entered the correct park. To continue, remove them from your party or visit Guest Relations for assistance.",
+        "descriptionAccessibility": "",
+        "title": "Park Entry Required",
+        "titleAccessibility": ""
+      },
+      "PRIMARY_GUEST_NOT_ELIGIBLE": {
+        "description": "The Guest registered for DAS must be selected when making DAS selections and present at the attraction upon redemption. Please schedule a return time with the registered Guest in your party.",
+        "descriptionAccessibility": "",
+        "title": "Cannot Schedule without Registered Guest",
+        "titleAccessibility": ""
+      },
+      "RESORT_RESERVATION_NEEDED": {
+        "description": "We cannot find valid park admission for the following Guest(s). To continue, remove the following ineligible Guest(s) listed below, or visit Guest Relations for assistance.",
+        "descriptionAccessibility": "We cannot find valid park admission for the following Guest(s). To continue, remove the following ineligible Guest(s) listed below, or visit Guest Relations for assistance.",
+        "title": "Disney Resort Reservation Required",
+        "titleAccessibility": "Disney Resort Reservation Required"
+      },
+      "WAIT": {
+        "description": "Before booking another DAS return time, you must redeem your current one and wait 10 minutes.",
+        "descriptionAccessibility": "",
+        "title": "Too Soon to Select Another Experience",
+        "titleAccessibility": ""
+      }
+    },
+    "conflictsResolvedAssetId": "checkMark",
+    "conflictsResolvedPageTitle": "All Set",
+    "conflictsResolvedPageTitleAccessibility": "",
+    "conflictsResolvedSectionTitle": "All Set!",
+    "conflictsResolvedSectionTitleAccessibility": "",
+    "continueCTA": "Continue",
+    "continueCTAAccessibility": "",
+    "deadEndCTA": "Close",
+    "deadEndCTAAccessibility": "",
+    "pageTitle": "Just a Moment",
+    "pageTitleAccessibility": "",
+    "removeButtonCTA": "Remove Guest{plural} from Party",
+    "removeButtonCTAAccessibility": "Remove Ineligible Guest{plural} from Party"
+  },
+  "lastUpdate": "2026-03-03T19:45:31.824863422Z",
+  "legalDetails": {
+    "copy": [
+      {
+        "heading": "DAS Return Time",
+        "paragraph": "• DAS does not provide immediate attraction access."
+      },
+      {
+        "heading": "",
+        "paragraph": "• You may not have more than one active attraction DAS return time at a time."
+      },
+      {
+        "heading": "",
+        "paragraph": "• Once a return time is issued, Guests can explore other aspects of the park until their return time arrives."
+      },
+      {
+        "heading": "",
+        "paragraph": "• Park and attraction hours are subject to change without notice."
+      },
+      {
+        "heading": "",
+        "paragraph": "• Attractions may close without notice."
+      },
+      {
+        "heading": "",
+        "paragraph": "• Not valid for admission to any theme park, experience, service or facility."
+      },
+      {
+        "heading": "",
+        "paragraph": "• All Guests must meet boarding requirements."
+      },
+      {
+        "heading": "",
+        "paragraph": "• When utilizing DAS, it’s possible that wait times may exceed waits greater than the posted wait time."
+      },
+      {
+        "heading": "",
+        "paragraph": "• Another member of your DAS party can obtain a return time."
+      },
+      {
+        "heading": "",
+        "paragraph": "• The Guest registered for DAS must be selected when DAS selections are made and be present at the attraction upon redemption."
+      },
+      {
+        "heading": "",
+        "paragraph": "• You may cancel a selection at any time."
+      },
+      {
+        "heading": "",
+        "paragraph": "• After experiencing an attraction using a DAS return time and exiting the ride, Guests can reserve another return time for the same or different attraction."
+      },
+      {
+        "heading": "",
+        "paragraph": "• This service is revocable, non-transferable, not for commercial use, void if altered and subject to change without notice."
+      }
+    ],
+    "title": "Important Details"
+  },
+  "name": "fds-android",
+  "primaryGuest": {
+    "continueCTA": "Continue",
+    "continueCTAAccessibility": "",
+    "errorBanners": {
+      "unableToDisplayMessage": "We're unable to load your details. Please try again.",
+      "unableToDisplayTitle": "Something went wrong"
+    },
+    "headingBody": "Only one Guest who is registered for DAS can be selected at a time. If you have more than one registered Guest, along with additional party members, please go through the selection process again after confirming this one.",
+    "headingBodyAccessibility": "",
+    "headingTitle": "Limited to One Registered Guest",
+    "headingTitleAccessibility": "",
+    "loaderText": "",
+    "loaderTextAccessibility": "",
+    "pageTitle": "Select a Registered Guest",
+    "pageTitleAccessibility": "",
+    "selectGuestAccessibility": "TODO",
+    "unableToDisplayImg": {
+      "accessibility": "",
+      "assetId": "greyWarning"
+    },
+    "unableToDisplayMessage": "Unable to display friends and family FPO",
+    "unableToDisplayMessageAccessibility": ""
+  },
+  "review": {
+    "bookingNotAvailableError": {
+      "ctaAccessibility": "",
+      "ctaText": "Start Over",
+      "description": "",
+      "title": "Booking Not Available"
+    },
+    "confirmationDisclaimer": {
+      "message": "Return to the experience on the valid date and time and present your Park Ticket(s) or Magic Access membership card(s) at the entrance for access.",
+      "messageAccessibility": "",
+      "title": "Your selection is confirmed.",
+      "titleAccessibility": "Your selection is confirmed."
+    },
+    "errorBanners": {
+      "unableToLoadSomeInformationBannerMessage": "Unable to load information. Please try again",
+      "unableToLoadSomeInformationBannerTitle": "Something went wrong"
+    },
+    "failedToLoadAnythingError": {
+      "assetId": "placeholder",
+      "screenTitle": "Load Error",
+      "text": "Your selections aren’t loading at this time. Please refresh your screen or go back to the previous screen to try again.",
+      "textAccessibility": ""
+    },
+    "heightRequirementAccessibility": "Guest must be: {height}",
+    "importantDetails": {
+      "accessibilityText": "",
+      "link": "dlr://some-link",
+      "text": "See Important Details"
+    },
+    "loaderText": "Loading...",
+    "loaderTextAccessibility": "",
+    "offerTimeLabel": "Redeem After: {time}",
+    "offerTimeLabelAccessibility": "",
+    "offerTimeShowTimeLabel": "Redeem between: {startTime} - {endTime}",
+    "offerTimeState": {
+      "CHANGED": {
+        "assetId": "informationOutline",
+        "text": "Please note your time has changed",
+        "textAccessibility": ""
+      }
+    },
+    "partySectionTitle": "Your DAS Party ({partyCount})",
+    "partySectionTitleAccessibility": "Your DAS Party, {partyCount} in Party",
+    "productTypeSectionTitle": "DAS Return Time",
+    "productTypeSectionTitleAccessibility": "",
+    "showTimeLabel": "Showtime: {startTime}",
+    "state": {
+      "AVAILABLE": {
+        "footerCta": "Confirm",
+        "footerCtaAccessibility": "",
+        "screenTitle": "Review",
+        "screenTitleAccessibility": ""
+      },
+      "CONFIRMED": {
+        "footerCta": "View Details",
+        "footerCtaAccessibility": "",
+        "screenTitle": "Confirm",
+        "screenTitleAccessibility": ""
+      }
+    },
+    "validDateLabel": "Valid on: {date}"
+  },
+  "selectGuest": {
+    "changeRequiredGuestCTA": "Edit",
+    "changeRequiredGuestCTAAccessibility": "Edit Registered Guest",
+    "continueCTA": "Continue",
+    "continueCTAAccessibility": "Continue",
+    "disabledSelectGuestAccessibility": "{displayName}, {controlType}, disabled, {itemPosition} of {itemCount}",
+    "errorBanners": {
+      "eligibilityFailureMessage": "We were unable to confirm your selections. Please try again.",
+      "eligibilityFailureTitle": "Something went wrong",
+      "maxPartySelectedMessage": "Your party size is limited to {max} Guests. Please reduce the number of Guests in your party to continue.",
+      "unableToDisplayMessage": "We're unable to load your details. Please try again.",
+      "unableToDisplayTitle": "Something went wrong"
+    },
+    "guestAddedAccessibilityAnnouncement": "{displayName} has been added to your party.",
+    "guestRemovedAccessibilityAnnouncement": "{displayName} has been removed from your party.",
+    "infoFooterAssetId": "informationFill",
+    "infoFooterMessage": "To modify your party, connect with a Cast Member at our Accessibility Services Kiosk, located in the Esplanade nearest Disney California Adventure Park.",
+    "infoFooterMessageAccessibility": "To modify your party, connect with a Cast Member at our Accessibility Services Kiosk, located in the Esplanade nearest Disney California Adventure Park.",
+    "loaderText": "Confirming party",
+    "loaderTextAccessibility": "",
+    "nonSelectedPartyTitle": "Anyone Else Going?",
+    "nonSelectedPartyTitleAccessibility": "Anyone Else Going?",
+    "pageTitle": "Confirm Your Party",
+    "pageTitleAccessibility": "",
+    "requiredGuestHeader": "Registered Guest",
+    "requiredGuestHeaderAccessibility": "",
+    "selectAllAccessibility": "{selectedStateString}, {title}, checkbox",
+    "selectAllMessage": "Select All",
+    "selectAllMessageAccessibility": "{selectedStateString}, {title}, checkbox",
+    "selectGuestAccessibility": "{displayName}, {controlType}, {itemPosition} of {itemCount}",
+    "selectedPartyTitle": "Guests Joining ({party})",
+    "selectedPartyTitleAccessibility": "Guest Joining, ({party}) People Selected",
+    "unableToDisplayImg": {
+      "accessibility": "",
+      "assetId": "greyWarning"
+    },
+    "unableToDisplayMessage": "Unable to display friends and family FPO",
+    "unableToDisplayMessageAccessibility": ""
+  },
+  "version": "1.0"
+}

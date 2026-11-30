@@ -1,0 +1,7 @@
+package com.disney.dpep_profile;
+
+/* JADX INFO: loaded from: classes32.dex */
+public final class R {
+    private R() {
+    }
+}

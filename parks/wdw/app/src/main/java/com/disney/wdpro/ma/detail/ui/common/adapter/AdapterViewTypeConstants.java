@@ -1,0 +1,26 @@
+package com.disney.wdpro.ma.detail.ui.common.adapter;
+
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes8.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u000b\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/disney/wdpro/ma/detail/ui/common/adapter/AdapterViewTypeConstants;", "", "<init>", "()V", "PASS_DETAILS_PARTY_LIST_VIEW_TYPE", "", "PASS_DETAILS_ATTRACTION_INFO_VIEW_TYPE", "PASS_DETAILS_CTA_DESCRIPTION_VIEW_TYPE", "PASS_DETAILS_SUBTITLE_DESCRIPTION_VIEW_TYPE", "PASS_DETAILS_WHATS_THIS_VIEW_TYPE", "PASS_DETAILS_ACCESSIBILITY_OTHER_INFO_VIEW_TYPE", "PASS_DETAILS_FACILITY_DESCRIPTION_VIEW_TYPE", "PASS_DETAILS_TWO_CTAS_DESCRIPTION_VIEW_TYPE", "PASS_DETAILS_SHOWTIMES_VIEW_TYPE", "PASS_DETAILS_EXTENDED_SHOWTIMES_SCHEDULE_VIEW_TYPE", "PASS_REPLACEMENT_OPTION_EXPERIENCE_VIEW_TYPE", "ma-detail-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class AdapterViewTypeConstants {
+
+    @NotNull
+    public static final AdapterViewTypeConstants INSTANCE = new AdapterViewTypeConstants();
+    public static final int PASS_DETAILS_ACCESSIBILITY_OTHER_INFO_VIEW_TYPE = 705;
+    public static final int PASS_DETAILS_ATTRACTION_INFO_VIEW_TYPE = 701;
+    public static final int PASS_DETAILS_CTA_DESCRIPTION_VIEW_TYPE = 702;
+    public static final int PASS_DETAILS_EXTENDED_SHOWTIMES_SCHEDULE_VIEW_TYPE = 710;
+    public static final int PASS_DETAILS_FACILITY_DESCRIPTION_VIEW_TYPE = 706;
+    public static final int PASS_DETAILS_PARTY_LIST_VIEW_TYPE = 700;
+    public static final int PASS_DETAILS_SHOWTIMES_VIEW_TYPE = 709;
+    public static final int PASS_DETAILS_SUBTITLE_DESCRIPTION_VIEW_TYPE = 703;
+    public static final int PASS_DETAILS_TWO_CTAS_DESCRIPTION_VIEW_TYPE = 708;
+    public static final int PASS_DETAILS_WHATS_THIS_VIEW_TYPE = 704;
+    public static final int PASS_REPLACEMENT_OPTION_EXPERIENCE_VIEW_TYPE = 707;
+
+    private AdapterViewTypeConstants() {
+    }
+}

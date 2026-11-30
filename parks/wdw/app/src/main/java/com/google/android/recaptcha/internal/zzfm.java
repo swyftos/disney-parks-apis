@@ -1,0 +1,17 @@
+package com.google.android.recaptcha.internal;
+
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: loaded from: classes30.dex */
+public final class zzfm implements Function0 {
+    public static final zzfm zza = new zzfm();
+
+    public final Object invoke() throws zzcg {
+        int i = zzby.zza;
+        Object objZzb = zzbx.zza().zzb(zzq.class.getName().hashCode());
+        if (objZzb != null) {
+            return (zzq) objZzb;
+        }
+        throw new zzcg(zzce.zzb, zzcd.zzaA, null, null, 12, null);
+    }
+}

@@ -1,0 +1,86 @@
+package ms;
+
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: renamed from: ms.h0, reason: from toString */
+/* JADX INFO: loaded from: classes33.dex */
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u000e\b\u0086\b\u0018\u00002\u00020\u0001J\u0010\u0010\u0003\u001a\u00020\u0002HÖ\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0006\u001a\u00020\u0005HÖ\u0001¢\u0006\u0004\b\u0006\u0010\u0007J\u001a\u0010\n\u001a\u00020\t2\b\u0010\b\u001a\u0004\u0018\u00010\u0001HÖ\u0003¢\u0006\u0004\b\n\u0010\u000bR\u0019\u0010\f\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\f\u0010\r\u001a\u0004\b\u000e\u0010\u0004R\u0019\u0010\u000f\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\u000f\u0010\r\u001a\u0004\b\u0010\u0010\u0004R\u0019\u0010\u0011\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\u0011\u0010\r\u001a\u0004\b\u0012\u0010\u0004R\u0019\u0010\u0013\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\u0013\u0010\r\u001a\u0004\b\u0014\u0010\u0004R\u0019\u0010\u0015\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\u0015\u0010\r\u001a\u0004\b\u0016\u0010\u0004¨\u0006\u0017"}, d2 = {"Lms/h0;", "", "", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "other", "", "equals", "(Ljava/lang/Object;)Z", "text", "Ljava/lang/String;", "d", "textAccessibility", "e", "ctaText", "b", "ctaTextAccessibility", "c", "assetId", "a", "hawkeye-cms_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class TextWithCtaRawContent {
+
+    @Nullable
+    private final String assetId;
+
+    @Nullable
+    private final String ctaText;
+
+    @Nullable
+    private final String ctaTextAccessibility;
+
+    @Nullable
+    private final String text;
+
+    @Nullable
+    private final String textAccessibility;
+
+    @Nullable
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public final String getAssetId() {
+        return this.assetId;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: b, reason: from getter */
+    public final String getCtaText() {
+        return this.ctaText;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: c, reason: from getter */
+    public final String getCtaTextAccessibility() {
+        return this.ctaTextAccessibility;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: d, reason: from getter */
+    public final String getText() {
+        return this.text;
+    }
+
+    @Nullable
+    /* JADX INFO: renamed from: e, reason: from getter */
+    public final String getTextAccessibility() {
+        return this.textAccessibility;
+    }
+
+    public boolean equals(@Nullable Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof TextWithCtaRawContent)) {
+            return false;
+        }
+        TextWithCtaRawContent textWithCtaRawContent = (TextWithCtaRawContent) other;
+        return Intrinsics.areEqual(this.text, textWithCtaRawContent.text) && Intrinsics.areEqual(this.textAccessibility, textWithCtaRawContent.textAccessibility) && Intrinsics.areEqual(this.ctaText, textWithCtaRawContent.ctaText) && Intrinsics.areEqual(this.ctaTextAccessibility, textWithCtaRawContent.ctaTextAccessibility) && Intrinsics.areEqual(this.assetId, textWithCtaRawContent.assetId);
+    }
+
+    public int hashCode() {
+        String str = this.text;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.textAccessibility;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.ctaText;
+        int iHashCode3 = (iHashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.ctaTextAccessibility;
+        int iHashCode4 = (iHashCode3 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        String str5 = this.assetId;
+        return iHashCode4 + (str5 != null ? str5.hashCode() : 0);
+    }
+
+    @NotNull
+    public String toString() {
+        return "TextWithCtaRawContent(text=" + this.text + ", textAccessibility=" + this.textAccessibility + ", ctaText=" + this.ctaText + ", ctaTextAccessibility=" + this.ctaTextAccessibility + ", assetId=" + this.assetId + ")";
+    }
+}

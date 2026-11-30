@@ -1,0 +1,52 @@
+package com.disney.wdpro.opp.dine.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import com.disney.wdpro.opp.dine.R;
+import z9.a;
+import z9.b;
+
+/* JADX INFO: loaded from: classes14.dex */
+public final class OppDineMenuFooterAlcoholSectionBinding implements a {
+    public final TextView menuFooterTwoDesc;
+    public final TextView menuFooterTwoTitle;
+    private final LinearLayout rootView;
+
+    private OppDineMenuFooterAlcoholSectionBinding(LinearLayout linearLayout, TextView textView, TextView textView2) {
+        this.rootView = linearLayout;
+        this.menuFooterTwoDesc = textView;
+        this.menuFooterTwoTitle = textView2;
+    }
+
+    public static OppDineMenuFooterAlcoholSectionBinding bind(View view) {
+        int i = R.id.menu_footer_two_desc;
+        TextView textView = (TextView) b.a(view, i);
+        if (textView != null) {
+            i = R.id.menu_footer_two_title;
+            TextView textView2 = (TextView) b.a(view, i);
+            if (textView2 != null) {
+                return new OppDineMenuFooterAlcoholSectionBinding((LinearLayout) view, textView, textView2);
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static OppDineMenuFooterAlcoholSectionBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static OppDineMenuFooterAlcoholSectionBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.opp_dine_menu_footer_alcohol_section, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public LinearLayout getRoot() {
+        return this.rootView;
+    }
+}

@@ -1,0 +1,13 @@
+package com.snap.camerakit.internal;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class tr1 implements pq2 {
+    public static final tr1 a = new tr1();
+
+    @Override // com.snap.camerakit.internal.pq2
+    public final Object a(Object obj) {
+        wb0 wb0Var = (wb0) obj;
+        vc0.j(wb0Var, "request");
+        return wb0Var.a;
+    }
+}

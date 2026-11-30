@@ -1,0 +1,47 @@
+package com.google.android.play.core.integrity;
+
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.play.integrity.internal.q0;
+import com.google.android.play.integrity.internal.w0;
+
+/* JADX INFO: loaded from: classes30.dex */
+final class af extends w0 {
+    final /* synthetic */ byte[] a;
+    final /* synthetic */ Long b;
+    final /* synthetic */ Parcelable c;
+    final /* synthetic */ TaskCompletionSource d;
+    final /* synthetic */ IntegrityTokenRequest e;
+    final /* synthetic */ aj f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    af(aj ajVar, TaskCompletionSource taskCompletionSource, byte[] bArr, Long l, Parcelable parcelable, TaskCompletionSource taskCompletionSource2, IntegrityTokenRequest integrityTokenRequest) {
+        super(taskCompletionSource);
+        this.a = bArr;
+        this.b = l;
+        this.c = parcelable;
+        this.d = taskCompletionSource2;
+        this.e = integrityTokenRequest;
+        this.f = ajVar;
+    }
+
+    @Override // com.google.android.play.integrity.internal.w0
+    public final void a(Exception exc) {
+        if (exc instanceof com.google.android.play.integrity.internal.g) {
+            super.a(new IntegrityServiceException(-9, exc));
+        } else {
+            super.a(exc);
+        }
+    }
+
+    @Override // com.google.android.play.integrity.internal.w0
+    protected final void b() {
+        try {
+            ((q0) this.f.a.e()).o(aj.a(this.f, this.a, this.b, this.c), new ai(this.f, this.d));
+        } catch (RemoteException e) {
+            this.f.b.c(e, "requestIntegrityToken(%s)", this.e);
+            this.d.trySetException(new IntegrityServiceException(-100, e));
+        }
+    }
+}

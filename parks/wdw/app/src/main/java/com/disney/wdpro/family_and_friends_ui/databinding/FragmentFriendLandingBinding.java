@@ -1,0 +1,50 @@
+package com.disney.wdpro.family_and_friends_ui.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.wdpro.family_and_friends_ui.R;
+import com.disney.wdpro.support.radial_spinner.VistaRadialLoader;
+import z9.a;
+import z9.b;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class FragmentFriendLandingBinding implements a {
+    public final VistaRadialLoader loaderFnfLanding;
+    public final RecyclerView recyclerViewFriendLanding;
+    private final RelativeLayout rootView;
+
+    private FragmentFriendLandingBinding(RelativeLayout relativeLayout, VistaRadialLoader vistaRadialLoader, RecyclerView recyclerView) {
+        this.rootView = relativeLayout;
+        this.loaderFnfLanding = vistaRadialLoader;
+        this.recyclerViewFriendLanding = recyclerView;
+    }
+
+    public static FragmentFriendLandingBinding bind(View view) {
+        RecyclerView recyclerViewA;
+        int i = R.id.loader_fnf_landing;
+        VistaRadialLoader vistaRadialLoaderA = b.a(view, i);
+        if (vistaRadialLoaderA == null || (recyclerViewA = b.a(view, (i = R.id.recycler_view_friend_landing))) == null) {
+            throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+        }
+        return new FragmentFriendLandingBinding((RelativeLayout) view, vistaRadialLoaderA, recyclerViewA);
+    }
+
+    public static FragmentFriendLandingBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static FragmentFriendLandingBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.fragment_friend_landing, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public RelativeLayout getRoot() {
+        return this.rootView;
+    }
+}

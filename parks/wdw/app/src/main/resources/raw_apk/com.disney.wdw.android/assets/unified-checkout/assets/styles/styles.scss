@@ -1,0 +1,40 @@
+/* You can add global styles to this file, and also import other style files */
+@import './node_modules/@com/theme-pep/src/style/_color.scss';
+@import './node_modules/@com/theme-pep/src/style/_typography.scss';
+@import './node_modules/@com/theme-pep/src/style/_scaffolding.scss';
+@import './node_modules/@com/pep-syndicated/src/style/dep/_header_overrides.scss';
+
+.dsf-font .icon--pep * {
+  font-family: "pepmdx";
+}
+
+body {
+  @extend %type-base;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+}
+
+.pepSyndicatedComponent .globalNavigationBarWrapper {
+  box-shadow: none;
+}
+
+@media (min-width: 975px) {
+  /*
+   * Adjust for custom breakpoints on UC
+   */
+  .pepSyndicatedComponent .globalNavigationBar {
+    max-width: 980px;
+    width: 100%;
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+}
+
+:root {
+  --com-input-input-desktop-width: 100%;
+}

@@ -1,0 +1,21 @@
+package com.disney.wdpro.family_and_friends_ui.di;
+
+import com.disney.wdpro.family_and_friends_ui.ui.fragment.DuplicatedGuestFragment;
+
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class FriendsUIInjectorModule_ContributeDuplicatedGuestFragment {
+
+    public interface DuplicatedGuestFragmentSubcomponent extends dagger.android.b<DuplicatedGuestFragment> {
+
+        public interface Factory extends dagger.android.b.a<DuplicatedGuestFragment> {
+            /* synthetic */ dagger.android.b create(Object obj);
+        }
+
+        /* synthetic */ void inject(Object obj);
+    }
+
+    private FriendsUIInjectorModule_ContributeDuplicatedGuestFragment() {
+    }
+
+    abstract dagger.android.b.a<?> bindAndroidInjectorFactory(DuplicatedGuestFragmentSubcomponent.Factory factory);
+}

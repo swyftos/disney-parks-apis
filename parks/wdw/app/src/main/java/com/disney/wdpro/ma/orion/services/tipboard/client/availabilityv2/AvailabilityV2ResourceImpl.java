@@ -1,0 +1,28 @@
+package com.disney.wdpro.ma.orion.services.tipboard.client.availabilityv2;
+
+import com.disney.wdpro.httpclient.e0;
+import com.disney.wdpro.ma.orion.services.tipboard.models.response.ExperienceResponseV2;
+import com.disney.wdpro.ma.services.controllers.ControllerConfiguration;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes12.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u001f\u0010\n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\t0\b2\u0006\u0010\u0007\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\n\u0010\u000bR\u0014\u0010\r\u001a\u00020\f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/AvailabilityV2ResourceImpl;", "Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/AvailabilityV2Resource;", "Lcom/disney/wdpro/ma/services/controllers/ControllerConfiguration;", "config", "<init>", "(Lcom/disney/wdpro/ma/services/controllers/ControllerConfiguration;)V", "Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/GetExperiencesV2Payload;", "request", "Lcom/disney/wdpro/httpclient/e0;", "Lcom/disney/wdpro/ma/orion/services/tipboard/models/response/ExperienceResponseV2;", "getExperiencesV2", "(Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/GetExperiencesV2Payload;)Lcom/disney/wdpro/httpclient/e0;", "Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/GetExperiencesV2Controller;", "getExperiencesV2Controller", "Lcom/disney/wdpro/ma/orion/services/tipboard/client/availabilityv2/GetExperiencesV2Controller;", "orion-tipboard-services_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class AvailabilityV2ResourceImpl implements AvailabilityV2Resource {
+
+    @NotNull
+    private final GetExperiencesV2Controller getExperiencesV2Controller;
+
+    public AvailabilityV2ResourceImpl(@NotNull ControllerConfiguration controllerConfiguration) {
+        Intrinsics.checkNotNullParameter(controllerConfiguration, "config");
+        this.getExperiencesV2Controller = new GetExperiencesV2Controller(controllerConfiguration.withAkamaiHeaders());
+    }
+
+    @Override // com.disney.wdpro.ma.orion.services.tipboard.client.availabilityv2.AvailabilityV2Resource
+    @NotNull
+    public e0<ExperienceResponseV2> getExperiencesV2(@NotNull GetExperiencesV2Payload request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.getExperiencesV2Controller.execute(request);
+    }
+}

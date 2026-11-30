@@ -1,0 +1,88 @@
+package com.disney.wdpro.recommender.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.constraintlayout.widget.Group;
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.wdpro.recommender.R;
+import com.disney.wdpro.support.radial_spinner.VistaRadialLoader;
+import z9.a;
+import z9.b;
+
+/* JADX INFO: loaded from: classes25.dex */
+public final class FragmentCreatePartyBinding implements a {
+    public final ConstraintLayout bounds;
+    public final Button continueButton;
+    public final ConstraintLayout continueButtonContainer;
+    public final View continueButtonContainerElevationGradient;
+    public final TextView continueLoaderText;
+    public final CardView createPartyCardview;
+    public final VistaRadialLoader loader;
+    private final ConstraintLayout rootView;
+    public final RecyclerView rvContent;
+    public final Group selectionGroup;
+    public final LinearLayout spinnerAnimationView;
+
+    private FragmentCreatePartyBinding(ConstraintLayout constraintLayout, ConstraintLayout constraintLayout2, Button button, ConstraintLayout constraintLayout3, View view, TextView textView, CardView cardView, VistaRadialLoader vistaRadialLoader, RecyclerView recyclerView, Group group, LinearLayout linearLayout) {
+        this.rootView = constraintLayout;
+        this.bounds = constraintLayout2;
+        this.continueButton = button;
+        this.continueButtonContainer = constraintLayout3;
+        this.continueButtonContainerElevationGradient = view;
+        this.continueLoaderText = textView;
+        this.createPartyCardview = cardView;
+        this.loader = vistaRadialLoader;
+        this.rvContent = recyclerView;
+        this.selectionGroup = group;
+        this.spinnerAnimationView = linearLayout;
+    }
+
+    public static FragmentCreatePartyBinding bind(View view) {
+        ConstraintLayout constraintLayoutA;
+        View viewA;
+        CardView cardViewA;
+        VistaRadialLoader vistaRadialLoaderA;
+        RecyclerView recyclerViewA;
+        Group groupA;
+        int i = R.id.bounds;
+        ConstraintLayout constraintLayoutA2 = b.a(view, i);
+        if (constraintLayoutA2 != null) {
+            i = R.id.continue_button;
+            Button button = (Button) b.a(view, i);
+            if (button != null && (constraintLayoutA = b.a(view, (i = R.id.continue_button_container))) != null && (viewA = b.a(view, (i = R.id.continue_button_container_elevation_gradient))) != null) {
+                i = R.id.continue_loader_text;
+                TextView textView = (TextView) b.a(view, i);
+                if (textView != null && (cardViewA = b.a(view, (i = R.id.create_party_cardview))) != null && (vistaRadialLoaderA = b.a(view, (i = R.id.loader))) != null && (recyclerViewA = b.a(view, (i = R.id.rv_content))) != null && (groupA = b.a(view, (i = R.id.selection_group))) != null) {
+                    i = R.id.spinner_animation_view;
+                    LinearLayout linearLayout = (LinearLayout) b.a(view, i);
+                    if (linearLayout != null) {
+                        return new FragmentCreatePartyBinding((ConstraintLayout) view, constraintLayoutA2, button, constraintLayoutA, viewA, textView, cardViewA, vistaRadialLoaderA, recyclerViewA, groupA, linearLayout);
+                    }
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static FragmentCreatePartyBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static FragmentCreatePartyBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.fragment_create_party, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public ConstraintLayout getRoot() {
+        return this.rootView;
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "mx212r1cql",
+  "status": "Pending",
+  "issuedDateTime": "2026-04-29T18:42:50Z",
+  "expirationDateTime": "2026-05-06T00:00:00Z",
+  "invitationContextType": "CONNECTION",
+  "issuedBy": {
+    "firstName": "Lively",
+    "lastName": "Foot",
+    "avatarId": "411822047"
+  },
+  "issuedTo": {
+    "firstName": "Test",
+    "lastName": "Guest"
+  },
+  "links": {
+    "accept": {
+      "href": "/assembly/received-link-invitation/mx212r1cql",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "accept"
+        }
+      }
+    },
+    "decline": {
+      "href": "/assembly/received-link-invitation/mx212r1cql",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "decline"
+        }
+      }
+    },
+    "self": {
+      "href": "/assembly/received-link-invitation/mx212r1cql"
+    }
+  }
+}

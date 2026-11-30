@@ -1,0 +1,38 @@
+{
+  "_id": "wdw.notification-center.1_0.en_us.fantasmic-update",
+  "_rev": "5-b20beb7f0ede03281cc1d1a164a5e83c",
+  "channels": [
+    "wdw.notification-center.1_0.en_us"
+  ],
+  "detailScreenCta": {
+    "deepLink": "wdw://finder/detail?facilityId=19531124;entityType=Attraction",
+    "title": "Learn More"
+  },
+  "detailScreenCtas": [{
+    "deepLink": "wdw://firstCta",
+    "title": "First CTA"
+  },
+  {
+    "deepLink": "wdw://secondCta",
+    "title": "Second CTA"
+  }],
+  "expiration": "2024-09-15T12:00:00.000",
+  "icon": {
+    "hexCharacter": "e14e"
+  },
+  "media": {
+    "src": "https://img",
+    "type": "imageUrl"
+  },
+  "isPinned": false,
+  "moduleCta": {
+    "deepLink": "wdw://notification-center/details?id=fantasmic-update"
+  },
+  "sentTime": "2024-10-20T18:52:18:481Z",
+  "subtitle": {
+    "text": "Fantasmic! Update. Tonight’s first showing of Fantasmic! has been canceled due to unforeseen circumstances. We apologize for the inconvenience."
+  },
+  "title": {
+    "text": "Fantasmic Update!"
+  }
+}

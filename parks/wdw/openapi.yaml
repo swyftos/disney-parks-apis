@@ -1,0 +1,65 @@
+openapi: 3.1.0
+info:
+  title: Walt Disney World — observed public resources (unofficial)
+  version: "8.26.1"
+  description: |
+    The calendar API comes from the official WDW website bundle, not a proven
+    mobile app call. The avatar is a public CDN resource referenced in the APK.
+    Mobile service paths remain in WDW_API_SPEC.md because their production base
+    URLs, methods, and response schemas have not been verified.
+servers:
+  - url: https://cdn1.parksmedia.wdprapps.disney.com
+paths:
+  /finder/api/v1/explorer-service/calendar/wdw/80007798;entityType=destination/{date}/{viewType}/:
+    servers:
+      - url: https://disneyworld.disney.go.com
+    get:
+      operationId: getWdwWebCalendar
+      summary: WDW public web calendar
+      x-source: observed-web-bundle-and-live
+      x-last-verified: "2026-11-28"
+      parameters:
+        - name: date
+          in: path
+          required: true
+          schema: {type: string, format: date}
+        - name: viewType
+          in: path
+          required: true
+          schema: {type: string, enum: [day, five-day]}
+      responses:
+        "200":
+          description: Calendar JSON for WDW locations and park schedules
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [viewType, locations]
+                properties:
+                  viewType: {type: string, enum: [day, five-day]}
+                  locations:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, schedules]
+                      properties:
+                        id: {type: string}
+                        title: {type: string}
+                        schedules: {type: array, items: {type: object}}
+                      additionalProperties: true
+                additionalProperties: true
+  /dam/wdpro-assets/avatars/avatar-mobile-square/RetAvatar_125x125_Anna.png:
+    get:
+      operationId: getAnnaAvatar
+      summary: Public static avatar referenced by the mobile app
+      description: The APK URL includes the bare cache-busting query `?1623779601738`.
+      x-source: observed
+      x-last-verified: "2026-11-28"
+      responses:
+        "200":
+          description: Image bytes (JPEG despite the .png path suffix).
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary

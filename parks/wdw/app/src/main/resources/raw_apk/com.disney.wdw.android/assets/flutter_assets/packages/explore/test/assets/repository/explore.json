@@ -1,0 +1,16 @@
+{
+  "_id": "dlr.explore.8_19.en_us.explore",
+  "_rev": "1-0ff5106bdc0ed2cbb0acc2bf6d0b491c",
+  "channels": [
+    "dlr.explore.8_19.en_us"
+  ],
+  "header": {
+    "title": "Explore"
+  },
+  "id": "explore",
+  "lastUpdate": "2025-11-10T19:56:06.374270289Z",
+  "maxAppVersion": "8.19",
+  "minAppVersion": "8.19",
+  "name": "explore(version 8.19)",
+  "version": "8.19"
+}

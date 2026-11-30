@@ -1,0 +1,25 @@
+package com.disney.wdpro.ma.orion.ui.pam_party_model;
+
+import com.disney.wdpro.ma.support.core.vm.MAViewModelFactory;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes14.dex */
+public final class PamPurchasedPartyModalFragment_MembersInjector implements im0.b<PamPurchasedPartyModalFragment> {
+    private final j<MAViewModelFactory<PamPurchasedPartyModalViewModel>> viewModelFactoryProvider;
+
+    private PamPurchasedPartyModalFragment_MembersInjector(j<MAViewModelFactory<PamPurchasedPartyModalViewModel>> jVar) {
+        this.viewModelFactoryProvider = jVar;
+    }
+
+    public static im0.b<PamPurchasedPartyModalFragment> create(j<MAViewModelFactory<PamPurchasedPartyModalViewModel>> jVar) {
+        return new PamPurchasedPartyModalFragment_MembersInjector(jVar);
+    }
+
+    public static void injectViewModelFactory(PamPurchasedPartyModalFragment pamPurchasedPartyModalFragment, MAViewModelFactory<PamPurchasedPartyModalViewModel> mAViewModelFactory) {
+        pamPurchasedPartyModalFragment.viewModelFactory = mAViewModelFactory;
+    }
+
+    public void injectMembers(PamPurchasedPartyModalFragment pamPurchasedPartyModalFragment) {
+        injectViewModelFactory(pamPurchasedPartyModalFragment, (MAViewModelFactory) this.viewModelFactoryProvider.get());
+    }
+}

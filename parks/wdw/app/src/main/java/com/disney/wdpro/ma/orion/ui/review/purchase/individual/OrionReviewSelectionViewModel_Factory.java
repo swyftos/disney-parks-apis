@@ -1,0 +1,95 @@
+package com.disney.wdpro.ma.orion.ui.review.purchase.individual;
+
+import com.disney.wdpro.analytics.o;
+import com.disney.wdpro.commons.x;
+import com.disney.wdpro.httpclient.authentication.AuthenticationManager;
+import com.disney.wdpro.ma.orion.cms.dynamicdata.OrionScreenContentRepository;
+import com.disney.wdpro.ma.orion.cms.dynamicdata.review_order.OrionReviewOrderScreenContent;
+import com.disney.wdpro.ma.orion.domain.repositories.common.OrionDestination;
+import com.disney.wdpro.ma.orion.domain.repositories.offer.OrionOfferRepository;
+import com.disney.wdpro.ma.orion.domain.repositories.payment.OrionOrderInformationRepository;
+import com.disney.wdpro.ma.orion.domain.repositories.plans.OrionPlanRepository;
+import com.disney.wdpro.ma.orion.domain.usecases.OrionIsOneClickEnabledForConfigUseCase;
+import com.disney.wdpro.ma.orion.domain.usecases.OrionPaymentGetGuestAuthTokenUseCase;
+import com.disney.wdpro.ma.orion.payments.domain.OrionPaymentGetOneClickEligibilityUseCase;
+import com.disney.wdpro.ma.orion.ui.common.ScreenNavigationHelper;
+import com.disney.wdpro.ma.orion.ui.common.deeplinks.OrionInternalDeepLinks;
+import com.disney.wdpro.ma.orion.ui.common.transformers.OrionDomainGuestModelToUiGuestModelMapper;
+import com.disney.wdpro.ma.orion.ui.genie.OrionGenieOnboarding;
+import com.disney.wdpro.ma.orion.ui.legal.navigation.OrionLegalDetailsScreenNavigator;
+import com.disney.wdpro.ma.orion.ui.party.change.navigation.OrionChangePartyScreenNavigator;
+import com.disney.wdpro.ma.orion.ui.review.common.commerce.OrionBasketCommerceMapper;
+import com.disney.wdpro.ma.orion.ui.review.purchase.individual.adapter.OrionReviewSelectionViewTypeFactory;
+import com.disney.wdpro.ma.orion.ui.review.purchase.individual.analytics.OrionReviewAnalyticsHelper;
+import com.disney.wdpro.ma.orion.ui.review.purchase.individual.navigation.OrionTimerExpiredNavOutputs;
+import com.disney.wdpro.ma.support.analytics.MAAnalyticsSearchDataFactory;
+import com.disney.wdpro.ma.support.authentication.MALoginNavigator;
+import com.disney.wdpro.ma.support.facility.MAFacilityRepository;
+
+/* JADX INFO: loaded from: classes14.dex */
+public final class OrionReviewSelectionViewModel_Factory implements jm0.e<OrionReviewSelectionViewModel> {
+    private final jm0.j<OrionReviewAnalyticsHelper> analyticsHelperProvider;
+    private final jm0.j<AuthenticationManager> authenticationManagerProvider;
+    private final jm0.j<OrionChangePartyScreenNavigator> changePartyScreenNavigatorProvider;
+    private final jm0.j<OrionScreenContentRepository<OrionReviewOrderScreenContent>> contentRepositoryProvider;
+    private final jm0.j<o> crashHelperProvider;
+    private final jm0.j<OrionDestination> destinationProvider;
+    private final jm0.j<MAFacilityRepository> facilityRepositoryProvider;
+    private final jm0.j<OrionPaymentGetGuestAuthTokenUseCase> getGuestAuthTokenProvider;
+    private final jm0.j<OrionPaymentGetOneClickEligibilityUseCase> getOneClickEligibilityProvider;
+    private final jm0.j<OrionIsOneClickEnabledForConfigUseCase> isOneClickEnabledForConfigProvider;
+    private final jm0.j<OrionLegalDetailsScreenNavigator> legalDetailsScreenNavigatorProvider;
+    private final jm0.j<MALoginNavigator> loginNavigatorProvider;
+    private final jm0.j<OrionOfferRepository> offerRepositoryProvider;
+    private final jm0.j<OrionOrderInformationRepository> orderInformationRepositoryProvider;
+    private final jm0.j<OrionBasketCommerceMapper> orionBasketCommerceMapperProvider;
+    private final jm0.j<OrionGenieOnboarding> orionGenieOnboardingProvider;
+    private final jm0.j<OrionDomainGuestModelToUiGuestModelMapper> orionGuestModelMapperProvider;
+    private final jm0.j<OrionInternalDeepLinks> orionInternalDeepLinksProvider;
+    private final jm0.j<OrionTimerExpiredNavOutputs> orionTimerExpiredNavOutputsProvider;
+    private final jm0.j<OrionPlanRepository> planRepositoryProvider;
+    private final jm0.j<ScreenNavigationHelper> screenNavigationHelperProvider;
+    private final jm0.j<MAAnalyticsSearchDataFactory> searchDataFactoryProvider;
+    private final jm0.j<x> timeProvider;
+    private final jm0.j<OrionReviewSelectionViewTypeFactory> viewTypeFactoryProvider;
+
+    private OrionReviewSelectionViewModel_Factory(jm0.j<x> jVar, jm0.j<OrionDestination> jVar2, jm0.j<MAFacilityRepository> jVar3, jm0.j<o> jVar4, jm0.j<OrionOfferRepository> jVar5, jm0.j<OrionOrderInformationRepository> jVar6, jm0.j<OrionPlanRepository> jVar7, jm0.j<OrionScreenContentRepository<OrionReviewOrderScreenContent>> jVar8, jm0.j<OrionReviewSelectionViewTypeFactory> jVar9, jm0.j<OrionBasketCommerceMapper> jVar10, jm0.j<OrionInternalDeepLinks> jVar11, jm0.j<OrionReviewAnalyticsHelper> jVar12, jm0.j<OrionGenieOnboarding> jVar13, jm0.j<OrionLegalDetailsScreenNavigator> jVar14, jm0.j<OrionChangePartyScreenNavigator> jVar15, jm0.j<AuthenticationManager> jVar16, jm0.j<ScreenNavigationHelper> jVar17, jm0.j<MAAnalyticsSearchDataFactory> jVar18, jm0.j<OrionPaymentGetOneClickEligibilityUseCase> jVar19, jm0.j<OrionPaymentGetGuestAuthTokenUseCase> jVar20, jm0.j<OrionIsOneClickEnabledForConfigUseCase> jVar21, jm0.j<MALoginNavigator> jVar22, jm0.j<OrionDomainGuestModelToUiGuestModelMapper> jVar23, jm0.j<OrionTimerExpiredNavOutputs> jVar24) {
+        this.timeProvider = jVar;
+        this.destinationProvider = jVar2;
+        this.facilityRepositoryProvider = jVar3;
+        this.crashHelperProvider = jVar4;
+        this.offerRepositoryProvider = jVar5;
+        this.orderInformationRepositoryProvider = jVar6;
+        this.planRepositoryProvider = jVar7;
+        this.contentRepositoryProvider = jVar8;
+        this.viewTypeFactoryProvider = jVar9;
+        this.orionBasketCommerceMapperProvider = jVar10;
+        this.orionInternalDeepLinksProvider = jVar11;
+        this.analyticsHelperProvider = jVar12;
+        this.orionGenieOnboardingProvider = jVar13;
+        this.legalDetailsScreenNavigatorProvider = jVar14;
+        this.changePartyScreenNavigatorProvider = jVar15;
+        this.authenticationManagerProvider = jVar16;
+        this.screenNavigationHelperProvider = jVar17;
+        this.searchDataFactoryProvider = jVar18;
+        this.getOneClickEligibilityProvider = jVar19;
+        this.getGuestAuthTokenProvider = jVar20;
+        this.isOneClickEnabledForConfigProvider = jVar21;
+        this.loginNavigatorProvider = jVar22;
+        this.orionGuestModelMapperProvider = jVar23;
+        this.orionTimerExpiredNavOutputsProvider = jVar24;
+    }
+
+    public static OrionReviewSelectionViewModel_Factory create(jm0.j<x> jVar, jm0.j<OrionDestination> jVar2, jm0.j<MAFacilityRepository> jVar3, jm0.j<o> jVar4, jm0.j<OrionOfferRepository> jVar5, jm0.j<OrionOrderInformationRepository> jVar6, jm0.j<OrionPlanRepository> jVar7, jm0.j<OrionScreenContentRepository<OrionReviewOrderScreenContent>> jVar8, jm0.j<OrionReviewSelectionViewTypeFactory> jVar9, jm0.j<OrionBasketCommerceMapper> jVar10, jm0.j<OrionInternalDeepLinks> jVar11, jm0.j<OrionReviewAnalyticsHelper> jVar12, jm0.j<OrionGenieOnboarding> jVar13, jm0.j<OrionLegalDetailsScreenNavigator> jVar14, jm0.j<OrionChangePartyScreenNavigator> jVar15, jm0.j<AuthenticationManager> jVar16, jm0.j<ScreenNavigationHelper> jVar17, jm0.j<MAAnalyticsSearchDataFactory> jVar18, jm0.j<OrionPaymentGetOneClickEligibilityUseCase> jVar19, jm0.j<OrionPaymentGetGuestAuthTokenUseCase> jVar20, jm0.j<OrionIsOneClickEnabledForConfigUseCase> jVar21, jm0.j<MALoginNavigator> jVar22, jm0.j<OrionDomainGuestModelToUiGuestModelMapper> jVar23, jm0.j<OrionTimerExpiredNavOutputs> jVar24) {
+        return new OrionReviewSelectionViewModel_Factory(jVar, jVar2, jVar3, jVar4, jVar5, jVar6, jVar7, jVar8, jVar9, jVar10, jVar11, jVar12, jVar13, jVar14, jVar15, jVar16, jVar17, jVar18, jVar19, jVar20, jVar21, jVar22, jVar23, jVar24);
+    }
+
+    public static OrionReviewSelectionViewModel newInstance(x xVar, OrionDestination orionDestination, MAFacilityRepository mAFacilityRepository, o oVar, OrionOfferRepository orionOfferRepository, OrionOrderInformationRepository orionOrderInformationRepository, OrionPlanRepository orionPlanRepository, OrionScreenContentRepository<OrionReviewOrderScreenContent> orionScreenContentRepository, OrionReviewSelectionViewTypeFactory orionReviewSelectionViewTypeFactory, OrionBasketCommerceMapper orionBasketCommerceMapper, OrionInternalDeepLinks orionInternalDeepLinks, OrionReviewAnalyticsHelper orionReviewAnalyticsHelper, OrionGenieOnboarding orionGenieOnboarding, OrionLegalDetailsScreenNavigator orionLegalDetailsScreenNavigator, OrionChangePartyScreenNavigator orionChangePartyScreenNavigator, AuthenticationManager authenticationManager, ScreenNavigationHelper screenNavigationHelper, MAAnalyticsSearchDataFactory mAAnalyticsSearchDataFactory, OrionPaymentGetOneClickEligibilityUseCase orionPaymentGetOneClickEligibilityUseCase, OrionPaymentGetGuestAuthTokenUseCase orionPaymentGetGuestAuthTokenUseCase, OrionIsOneClickEnabledForConfigUseCase orionIsOneClickEnabledForConfigUseCase, MALoginNavigator mALoginNavigator, OrionDomainGuestModelToUiGuestModelMapper orionDomainGuestModelToUiGuestModelMapper, OrionTimerExpiredNavOutputs orionTimerExpiredNavOutputs) {
+        return new OrionReviewSelectionViewModel(xVar, orionDestination, mAFacilityRepository, oVar, orionOfferRepository, orionOrderInformationRepository, orionPlanRepository, orionScreenContentRepository, orionReviewSelectionViewTypeFactory, orionBasketCommerceMapper, orionInternalDeepLinks, orionReviewAnalyticsHelper, orionGenieOnboarding, orionLegalDetailsScreenNavigator, orionChangePartyScreenNavigator, authenticationManager, screenNavigationHelper, mAAnalyticsSearchDataFactory, orionPaymentGetOneClickEligibilityUseCase, orionPaymentGetGuestAuthTokenUseCase, orionIsOneClickEnabledForConfigUseCase, mALoginNavigator, orionDomainGuestModelToUiGuestModelMapper, orionTimerExpiredNavOutputs);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public OrionReviewSelectionViewModel m891get() {
+        return newInstance((x) this.timeProvider.get(), (OrionDestination) this.destinationProvider.get(), (MAFacilityRepository) this.facilityRepositoryProvider.get(), (o) this.crashHelperProvider.get(), (OrionOfferRepository) this.offerRepositoryProvider.get(), (OrionOrderInformationRepository) this.orderInformationRepositoryProvider.get(), (OrionPlanRepository) this.planRepositoryProvider.get(), (OrionScreenContentRepository) this.contentRepositoryProvider.get(), (OrionReviewSelectionViewTypeFactory) this.viewTypeFactoryProvider.get(), (OrionBasketCommerceMapper) this.orionBasketCommerceMapperProvider.get(), (OrionInternalDeepLinks) this.orionInternalDeepLinksProvider.get(), (OrionReviewAnalyticsHelper) this.analyticsHelperProvider.get(), (OrionGenieOnboarding) this.orionGenieOnboardingProvider.get(), (OrionLegalDetailsScreenNavigator) this.legalDetailsScreenNavigatorProvider.get(), (OrionChangePartyScreenNavigator) this.changePartyScreenNavigatorProvider.get(), (AuthenticationManager) this.authenticationManagerProvider.get(), (ScreenNavigationHelper) this.screenNavigationHelperProvider.get(), (MAAnalyticsSearchDataFactory) this.searchDataFactoryProvider.get(), (OrionPaymentGetOneClickEligibilityUseCase) this.getOneClickEligibilityProvider.get(), (OrionPaymentGetGuestAuthTokenUseCase) this.getGuestAuthTokenProvider.get(), (OrionIsOneClickEnabledForConfigUseCase) this.isOneClickEnabledForConfigProvider.get(), (MALoginNavigator) this.loginNavigatorProvider.get(), (OrionDomainGuestModelToUiGuestModelMapper) this.orionGuestModelMapperProvider.get(), (OrionTimerExpiredNavOutputs) this.orionTimerExpiredNavOutputsProvider.get());
+    }
+}

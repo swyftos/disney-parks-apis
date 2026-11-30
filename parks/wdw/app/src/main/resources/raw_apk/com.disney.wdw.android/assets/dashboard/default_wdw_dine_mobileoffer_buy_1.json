@@ -1,0 +1,42 @@
+{
+  "analyticsData": {
+    "lob": "Dining",
+    "template": "lob_large",
+    "lob.offerid": "default_wdw_dine_mobileoffer_buy_1"
+  },
+  "imageRef": "dashboard_mobileorder",
+  "imageType": "imageName",
+  "moduleCta": {
+    "accessibleText": "Order Food",
+    "action": {
+      "uri": "mdx://OPP/Restaurant_List"
+    },
+    "analytics": {
+      "action": "Order Food"
+    },
+    "text": ""
+  },
+  "moduleName": {
+    "accessibleText": "Order Food",
+    "text": "Order Food"
+  },
+  "primaryCta": {
+    "accessibleText": " Order Now",
+    "action": {
+      "uri": "mdx://OPP/Restaurant_List"
+    },
+    "analytics": {
+      "action": "Order Now"
+    },
+    "text": "Order Now"
+  },
+  "subtitle": {
+    "accessibleText": "Mobile order food from wherever you are, for less wait time at mealtime.",
+    "text": "Mobile order food from wherever you are, for less wait time at mealtime."
+  },
+  "templateType": "com.disney.dashboard.template.showcase_large",
+  "title": {
+    "accessibleText": "Skip the Line—Order from Your Phone!",
+    "text": "Skip the Line—Order from Your Phone!"
+  }
+}

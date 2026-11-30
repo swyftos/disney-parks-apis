@@ -1,0 +1,20 @@
+[
+  {
+    "imageTitle": "resortReservation",
+    "imageTitleType": "lottie",
+    "minAppVersion": "6.20",
+    "moduleCTAAnalytics": "ModuleClick",
+    "primaryCTAAnalytics": "ModuleClick",
+    "secondaryCTAAnalytics": "ModuleClick",
+    "type": "RESORT"
+  },
+  {
+    "imageTitle": "",
+    "imageTitleType": "",
+    "minAppVersion": "",
+    "moduleCTAAnalytics": "",
+    "primaryCTAAnalytics": "",
+    "secondaryCTAAnalytics": "",
+    "type": "UNKNOWN"
+  }
+]

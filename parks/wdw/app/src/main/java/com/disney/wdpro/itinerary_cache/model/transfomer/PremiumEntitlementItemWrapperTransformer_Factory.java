@@ -1,0 +1,25 @@
+package com.disney.wdpro.itinerary_cache.model.transfomer;
+
+import jm0.j;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class PremiumEntitlementItemWrapperTransformer_Factory implements jm0.e<PremiumEntitlementItemWrapperTransformer> {
+    private final j<GuestWrapperTransformer> guestWrapperTransformerProvider;
+
+    private PremiumEntitlementItemWrapperTransformer_Factory(j<GuestWrapperTransformer> jVar) {
+        this.guestWrapperTransformerProvider = jVar;
+    }
+
+    public static PremiumEntitlementItemWrapperTransformer_Factory create(j<GuestWrapperTransformer> jVar) {
+        return new PremiumEntitlementItemWrapperTransformer_Factory(jVar);
+    }
+
+    public static PremiumEntitlementItemWrapperTransformer newInstance(GuestWrapperTransformer guestWrapperTransformer) {
+        return new PremiumEntitlementItemWrapperTransformer(guestWrapperTransformer);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public PremiumEntitlementItemWrapperTransformer m78get() {
+        return newInstance((GuestWrapperTransformer) this.guestWrapperTransformerProvider.get());
+    }
+}

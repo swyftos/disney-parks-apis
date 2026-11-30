@@ -1,0 +1,17 @@
+<script language="JavaScript">
+    // This only works if `open` and `send` are called in a synchronous way
+    // That is, after calling `open`, there must be no other call to `open` or
+    // `send` from another place of the code until the matching `send` is called.
+    uri = null;
+    XMLHttpRequest.prototype.open = (function(open) {
+    return function(method,url,async) {
+            uri = url;
+            open.apply(this, arguments);
+        };
+    })(XMLHttpRequest.prototype.open);
+    XMLHttpRequest.prototype.reallySend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function(body) {
+        interception.customAjax(uri, body);
+        this.reallySend(body);
+    };
+</script>

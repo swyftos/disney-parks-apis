@@ -1,0 +1,26 @@
+package kw;
+
+import com.disney.wdpro.ma.view_commons.dimension.MADimensionSpec;
+import com.disney.wdpro.ma.view_commons.dimension.MADimensionSpecTransformer;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class i implements jm0.e<MADimensionSpecTransformer<MADimensionSpec.MADimensionInPx>> {
+    private final d module;
+
+    private i(d dVar) {
+        this.module = dVar;
+    }
+
+    public static i a(d dVar) {
+        return new i(dVar);
+    }
+
+    public static MADimensionSpecTransformer<MADimensionSpec.MADimensionInPx> c(d dVar) {
+        return (MADimensionSpecTransformer) jm0.i.e(dVar.e());
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public MADimensionSpecTransformer<MADimensionSpec.MADimensionInPx> get() {
+        return c(this.module);
+    }
+}

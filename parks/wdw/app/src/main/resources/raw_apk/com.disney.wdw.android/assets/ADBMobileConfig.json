@@ -1,0 +1,15 @@
+{
+  "experienceCloud.org": "EDA101AC512D2B230A490D4C@AdobeOrg",
+  "target.clientCode": "disney",
+  "target.timeout": 5,
+  "audience.server": "omniture.demdex.net",
+  "audience.timeout": 5,
+  "analytics.rsids": "wdgwdprowdwmdxapp",
+  "analytics.server": "wdpro.sc.omtrdc.net",
+  "analytics.aamForwardingEnabled": false,
+  "analytics.offlineEnabled": true,
+  "analytics.batchLimit": 27,
+  "analytics.backdatePreviousSessionInfo": false,
+  "global.privacy": "optedin",
+  "lifecycle.sessionTimeout": 300
+}

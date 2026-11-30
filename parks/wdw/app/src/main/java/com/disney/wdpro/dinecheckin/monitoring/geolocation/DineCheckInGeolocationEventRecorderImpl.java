@@ -1,0 +1,129 @@
+package com.disney.wdpro.dinecheckin.monitoring.geolocation;
+
+import com.disney.wdpro.dinecheckin.monitoring.DineCheckInEventRecorder;
+import com.disney.wdpro.dinecheckin.monitoring.DineCheckInEventRecorderResourceWrapper;
+import com.disney.wdpro.dinecheckin.monitoring.geolocation.DineCheckInGeolocationEventRecorderImpl;
+import com.disney.wdpro.fnb.commons.util.a;
+import com.disney.wdpro.httpclient.authentication.AuthenticationManager;
+import java.util.HashMap;
+import javax.inject.Inject;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.Pair;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import xq.b;
+
+/* JADX INFO: loaded from: classes36.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B!\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\n\u001a\u00020\u000b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\f\u0010\r¨\u0006\u0014"}, d2 = {"Lcom/disney/wdpro/dinecheckin/monitoring/geolocation/DineCheckInGeolocationEventRecorderImpl;", "Lcom/disney/wdpro/dinecheckin/monitoring/geolocation/DineCheckInGeolocationEventRecorder;", "recorder", "Lcom/disney/wdpro/dinecheckin/monitoring/DineCheckInEventRecorder;", "authenticationManager", "Lcom/disney/wdpro/httpclient/authentication/AuthenticationManager;", "resourceWrapper", "Lcom/disney/wdpro/dinecheckin/monitoring/DineCheckInEventRecorderResourceWrapper;", "<init>", "(Lcom/disney/wdpro/dinecheckin/monitoring/DineCheckInEventRecorder;Lcom/disney/wdpro/httpclient/authentication/AuthenticationManager;Lcom/disney/wdpro/dinecheckin/monitoring/DineCheckInEventRecorderResourceWrapper;)V", "swid", "", "getSwid", "()Ljava/lang/String;", "swid$delegate", "Lkotlin/Lazy;", "locationServices", "", "params", "Lcom/disney/wdpro/dinecheckin/monitoring/geolocation/DineCheckInGeolocationEventRecorder$LocationServices;", "dinecheckin_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class DineCheckInGeolocationEventRecorderImpl implements DineCheckInGeolocationEventRecorder {
+    public static final int $stable = 8;
+
+    @NotNull
+    private final AuthenticationManager authenticationManager;
+
+    @NotNull
+    private final DineCheckInEventRecorder recorder;
+
+    @NotNull
+    private final DineCheckInEventRecorderResourceWrapper resourceWrapper;
+
+    /* JADX INFO: renamed from: swid$delegate, reason: from kotlin metadata */
+    @NotNull
+    private final Lazy swid;
+
+    @Inject
+    public DineCheckInGeolocationEventRecorderImpl(@NotNull DineCheckInEventRecorder dineCheckInEventRecorder, @NotNull AuthenticationManager authenticationManager, @NotNull DineCheckInEventRecorderResourceWrapper dineCheckInEventRecorderResourceWrapper) {
+        Intrinsics.checkNotNullParameter(dineCheckInEventRecorder, "recorder");
+        Intrinsics.checkNotNullParameter(authenticationManager, "authenticationManager");
+        Intrinsics.checkNotNullParameter(dineCheckInEventRecorderResourceWrapper, "resourceWrapper");
+        this.recorder = dineCheckInEventRecorder;
+        this.authenticationManager = authenticationManager;
+        this.resourceWrapper = dineCheckInEventRecorderResourceWrapper;
+        this.swid = LazyKt.lazy(new Function0() { // from class: sn.a
+            public final Object invoke() {
+                return DineCheckInGeolocationEventRecorderImpl.swid_delegate$lambda$0(this.a);
+            }
+        });
+    }
+
+    private final String getSwid() {
+        return (String) this.swid.getValue();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final String swid_delegate$lambda$0(DineCheckInGeolocationEventRecorderImpl dineCheckInGeolocationEventRecorderImpl) {
+        return a.a(dineCheckInGeolocationEventRecorderImpl.authenticationManager);
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    @Override // com.disney.wdpro.dinecheckin.monitoring.geolocation.DineCheckInGeolocationEventRecorder
+    public void locationServices(@NotNull DineCheckInGeolocationEventRecorder.LocationServices params) throws NoWhenBranchMatchedException {
+        Pair pair;
+        Intrinsics.checkNotNullParameter(params, "params");
+        if (params instanceof DineCheckInGeolocationEventRecorder.LocationServices.LocationEnabled) {
+            String swid = getSwid();
+            String section = ar.a.Geolocation.getSection();
+            String eventName = params.getEventName();
+            DineCheckInGeolocationEventRecorder.LocationServices.LocationEnabled locationEnabled = (DineCheckInGeolocationEventRecorder.LocationServices.LocationEnabled) params;
+            b bVar = new b(swid, (String) null, section, eventName, locationEnabled.getState(), locationEnabled.getLogType(), this.resourceWrapper.getGeolocationLocationPermissionEnabled(), (String) null, (String) null, 386, (DefaultConstructorMarker) null);
+            HashMap map = new HashMap();
+            String key = yq.a.FacilityId.getKey();
+            String facilityId = locationEnabled.getFacilityId();
+            map.put(key, facilityId != null ? facilityId : "");
+            pair = new Pair(bVar, map);
+        } else if (params instanceof DineCheckInGeolocationEventRecorder.LocationServices.LocationDisabled) {
+            String swid2 = getSwid();
+            String section2 = ar.a.Geolocation.getSection();
+            String eventName2 = params.getEventName();
+            DineCheckInGeolocationEventRecorder.LocationServices.LocationDisabled locationDisabled = (DineCheckInGeolocationEventRecorder.LocationServices.LocationDisabled) params;
+            b bVar2 = new b(swid2, (String) null, section2, eventName2, locationDisabled.getState(), locationDisabled.getLogType(), this.resourceWrapper.getGeolocationLocationPermissionDisabled(), (String) null, (String) null, 386, (DefaultConstructorMarker) null);
+            HashMap map2 = new HashMap();
+            String key2 = yq.a.FacilityId.getKey();
+            String facilityId2 = locationDisabled.getFacilityId();
+            map2.put(key2, facilityId2 != null ? facilityId2 : "");
+            pair = new Pair(bVar2, map2);
+        } else if (params instanceof DineCheckInGeolocationEventRecorder.LocationServices.PermissionDenied) {
+            String swid3 = getSwid();
+            String section3 = ar.a.Geolocation.getSection();
+            String eventName3 = params.getEventName();
+            DineCheckInGeolocationEventRecorder.LocationServices.PermissionDenied permissionDenied = (DineCheckInGeolocationEventRecorder.LocationServices.PermissionDenied) params;
+            b bVar3 = new b(swid3, (String) null, section3, eventName3, permissionDenied.getState(), permissionDenied.getLogType(), this.resourceWrapper.getGeolocationLocationPermissionDenied(), (String) null, (String) null, 386, (DefaultConstructorMarker) null);
+            HashMap map3 = new HashMap();
+            String key3 = yq.a.FacilityId.getKey();
+            String facilityId3 = permissionDenied.getFacilityId();
+            map3.put(key3, facilityId3 != null ? facilityId3 : "");
+            pair = new Pair(bVar3, map3);
+        } else if (params instanceof DineCheckInGeolocationEventRecorder.LocationServices.InRange) {
+            String swid4 = getSwid();
+            String section4 = ar.a.Geolocation.getSection();
+            String eventName4 = params.getEventName();
+            DineCheckInGeolocationEventRecorder.LocationServices.InRange inRange = (DineCheckInGeolocationEventRecorder.LocationServices.InRange) params;
+            b bVar4 = new b(swid4, (String) null, section4, eventName4, inRange.getState(), inRange.getLogType(), this.resourceWrapper.getGeolocationInRange(), (String) null, (String) null, 386, (DefaultConstructorMarker) null);
+            HashMap map4 = new HashMap();
+            String key4 = yq.a.FacilityId.getKey();
+            String facilityId4 = inRange.getFacilityId();
+            map4.put(key4, facilityId4 != null ? facilityId4 : "");
+            pair = new Pair(bVar4, map4);
+        } else {
+            if (!(params instanceof DineCheckInGeolocationEventRecorder.LocationServices.TooFar)) {
+                throw new NoWhenBranchMatchedException();
+            }
+            String swid5 = getSwid();
+            String section5 = ar.a.Geolocation.getSection();
+            String eventName5 = params.getEventName();
+            DineCheckInGeolocationEventRecorder.LocationServices.TooFar tooFar = (DineCheckInGeolocationEventRecorder.LocationServices.TooFar) params;
+            b bVar5 = new b(swid5, (String) null, section5, eventName5, tooFar.getState(), tooFar.getLogType(), this.resourceWrapper.getGeolocationTooFar(), (String) null, (String) null, 386, (DefaultConstructorMarker) null);
+            HashMap map5 = new HashMap();
+            String key5 = yq.a.FacilityId.getKey();
+            String facilityId5 = tooFar.getFacilityId();
+            map5.put(key5, facilityId5 != null ? facilityId5 : "");
+            pair = new Pair(bVar5, map5);
+        }
+        this.recorder.recordEvent((b) pair.component1(), (HashMap) pair.component2());
+    }
+}

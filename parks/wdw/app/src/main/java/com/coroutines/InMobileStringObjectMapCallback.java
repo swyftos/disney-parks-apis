@@ -1,0 +1,37 @@
+package com.coroutines;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: classes3.dex */
+public interface InMobileStringObjectMapCallback extends InMobileCallback<Map<String, Object>> {
+
+    /* JADX INFO: renamed from: т0442044204420442тт, reason: contains not printable characters */
+    public static final int f670442044204420442 = 2;
+
+    /* JADX INFO: renamed from: т0442т04420442тт, reason: contains not printable characters */
+    public static final int f68044204420442 = 92;
+
+    /* JADX INFO: renamed from: тт044204420442тт, reason: contains not printable characters */
+    public static final int f69044204420442 = 1;
+
+    /* JADX INFO: renamed from: ттттт0442т, reason: contains not printable characters */
+    public static final int f700442 = 0;
+
+    @Override // com.coroutines.InMobileCallback
+    /* bridge */ /* synthetic */ default void onComplete(Map<String, Object> map, InMobileException inMobileException) {
+        int i = f68044204420442;
+        int i2 = (f69044204420442 + i) * i;
+        int i3 = f670442044204420442;
+        if (i2 % i3 != 0) {
+            f69044204420442 = 8;
+        }
+        Map<String, Object> map2 = map;
+        if (((f69044204420442 + i) * i) % i3 != f700442) {
+            f700442 = 40;
+        }
+        onComplete2(map2, inMobileException);
+    }
+
+    /* JADX INFO: renamed from: onComplete, reason: avoid collision after fix types in other method */
+    void onComplete2(Map<String, Object> map, InMobileException inMobileException);
+}

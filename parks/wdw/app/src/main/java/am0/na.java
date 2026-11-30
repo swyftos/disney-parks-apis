@@ -1,0 +1,12 @@
+package am0;
+
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class na extends lc {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public na(String message) {
+        super(message, 0);
+        Intrinsics.checkNotNullParameter(message, "message");
+    }
+}

@@ -1,0 +1,21 @@
+@font-face {
+    font-family: 'TWDCFont.Heavy';
+    src: url('file:///android_res/font/inspiretwdc_heavy.ttf');
+}
+
+@font-face {
+    font-family: 'TWDCFont.Light';
+    src: url('file:///android_res/font/inspiretwdc_light.ttf');
+}
+
+body {
+    font-size: 1em;
+    font-family:'TWDCFont.Light';
+    color: #253b56;
+}
+
+a {
+    font-family: 'TWDCFont.Heavy';
+    color: #1994d7;
+    text-decoration: none;
+}

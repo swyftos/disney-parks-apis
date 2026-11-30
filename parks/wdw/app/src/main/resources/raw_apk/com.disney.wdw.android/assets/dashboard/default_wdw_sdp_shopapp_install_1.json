@@ -1,0 +1,42 @@
+{
+  "analyticsData": {
+    "lob": "ShopDisneyParks",
+    "template": "lob_large",
+    "lob.offerid": "default_wdw_sdp_shopapp_install_1"
+  },
+  "imageRef": "dashboard_shopdisneyparks",
+  "imageType": "imageName",
+  "moduleCta": {
+    "accessibleText": "Shop Now",
+    "action": {
+      "uri": "mdx://sdp/home"
+    },
+    "analytics": {
+      "action": "Shop"
+    },
+    "text": "Shop"
+  },
+  "moduleName": {
+    "accessibleText": "Shop Disney",
+    "text": "Shop Disney"
+  },
+  "primaryCta": {
+    "accessibleText": "Shop Now",
+    "action": {
+      "uri": "mdx://sdp/home"
+    },
+    "analytics": {
+      "action": "ShopNow"
+    },
+    "text": "Shop Now"
+  },
+  "subtitle": {
+    "accessibleText": "Find tees, ear hats and even more for your park adventure.",
+    "text": "Find tees, ear hats and even more for your park adventure."
+  },
+  "templateType": "com.disney.dashboard.template.showcase_large",
+  "title": {
+    "accessibleText": "Explore Disney Parks Merchandise!",
+    "text": "Explore Disney Parks Merchandise!"
+  }
+}

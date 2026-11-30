@@ -1,0 +1,45 @@
+package com.google.android.gms.internal.mlkit_code_scanner;
+
+import java.io.IOException;
+import sc0.c;
+import sc0.d;
+
+/* JADX INFO: loaded from: classes30.dex */
+final class zzhd implements d {
+    static final zzhd zza = new zzhd();
+    private static final c zzb;
+    private static final c zzc;
+    private static final c zzd;
+    private static final c zze;
+    private static final c zzf;
+
+    static {
+        c.b bVarA = c.a("detectorMode");
+        zzad zzadVar = new zzad();
+        zzadVar.zza(1);
+        zzb = bVarA.b(zzadVar.zzb()).a();
+        c.b bVarA2 = c.a("personDetectionMode");
+        zzad zzadVar2 = new zzad();
+        zzadVar2.zza(2);
+        zzc = bVarA2.b(zzadVar2.zzb()).a();
+        c.b bVarA3 = c.a("landmarkDetectionMode");
+        zzad zzadVar3 = new zzad();
+        zzadVar3.zza(3);
+        zzd = bVarA3.b(zzadVar3.zzb()).a();
+        c.b bVarA4 = c.a("preferredHardwareConfigs");
+        zzad zzadVar4 = new zzad();
+        zzadVar4.zza(4);
+        zze = bVarA4.b(zzadVar4.zzb()).a();
+        c.b bVarA5 = c.a("runConfig");
+        zzad zzadVar5 = new zzad();
+        zzadVar5.zza(5);
+        zzf = bVarA5.b(zzadVar5.zzb()).a();
+    }
+
+    private zzhd() {
+    }
+
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+        throw null;
+    }
+}

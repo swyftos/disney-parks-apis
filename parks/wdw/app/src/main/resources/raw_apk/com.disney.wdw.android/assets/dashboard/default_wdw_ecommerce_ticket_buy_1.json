@@ -1,0 +1,40 @@
+{
+  "analyticsData": {
+    "lob": "Commerce",
+    "template": "lob_small",
+    "lob.offerid": "default_wdw_ecommerce_ticket_buy_1"
+  },
+  "backgroundImageRef": "dashboard_small_offer_background",
+  "backgroundImageType": "localImage",
+  "imageRef": "dashboard_tickets",
+  "imageType": "imageName",
+  "moduleCta": {
+    "accessibleText": "",
+    "action": {
+      "uri": "mdx://ticketsales/choosetickets"
+    },
+    "analytics": {
+      "action": "BuyTickets"
+    },
+    "text": ""
+  },
+  "moduleName": {
+    "accessibleText": "Buy Tickets",
+    "text": "Buy Tickets"
+  },
+  "primaryCta": {
+    "accessibleText": "Buy Tickets",
+    "action": {
+      "uri": "mdx://ticketsales/choosetickets"
+    },
+    "analytics": {
+      "action": "BuyTickets"
+    },
+    "text": "Buy Tickets"
+  },
+  "templateType": "com.disney.dashboard.template.titleAndIcon",
+  "title": {
+    "accessibleText": "Discover the Excitement of the Walt Disney World Resort",
+    "text": "Discover the Excitement of the Walt Disney World Resort"
+  }
+}

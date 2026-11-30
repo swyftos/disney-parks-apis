@@ -1,0 +1,23 @@
+package com.disney.wdpro.recommender.core.fragments;
+
+import android.view.View;
+import com.disney.wdpro.recommender.databinding.FragmentConflictBinding;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes25.dex */
+@Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+final /* synthetic */ class ConflictFragment$binding$2 extends FunctionReferenceImpl implements Function1<View, FragmentConflictBinding> {
+    public static final ConflictFragment$binding$2 INSTANCE = new ConflictFragment$binding$2();
+
+    ConflictFragment$binding$2() {
+        super(1, FragmentConflictBinding.class, "bind", "bind(Landroid/view/View;)Lcom/disney/wdpro/recommender/databinding/FragmentConflictBinding;", 0);
+    }
+
+    public final FragmentConflictBinding invoke(View view) {
+        Intrinsics.checkNotNullParameter(view, "p0");
+        return FragmentConflictBinding.bind(view);
+    }
+}

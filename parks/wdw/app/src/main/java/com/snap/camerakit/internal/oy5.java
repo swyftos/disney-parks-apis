@@ -1,0 +1,16 @@
+package com.snap.camerakit.internal;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class oy5 implements pq2 {
+    public final /* synthetic */ ai0 a;
+
+    public oy5(ai0 ai0Var) {
+        this.a = ai0Var;
+    }
+
+    @Override // com.snap.camerakit.internal.pq2
+    public final Object a(Object obj) {
+        ((Number) obj).longValue();
+        return this.a.a();
+    }
+}

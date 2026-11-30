@@ -1,0 +1,32 @@
+package com.google.android.gms.internal.mlkit_common;
+
+import java.io.IOException;
+import sc0.c;
+import sc0.d;
+
+/* JADX INFO: loaded from: classes30.dex */
+final class zzfa implements d {
+    static final zzfa zza = new zzfa();
+
+    static {
+        c.b bVarA = c.a("inferenceCommonLogEvent");
+        zzay zzayVar = new zzay();
+        zzayVar.zza(1);
+        bVarA.b(zzayVar.zzb()).a();
+        c.b bVarA2 = c.a("options");
+        zzay zzayVar2 = new zzay();
+        zzayVar2.zza(2);
+        bVarA2.b(zzayVar2.zzb()).a();
+        c.b bVarA3 = c.a("imageInfo");
+        zzay zzayVar3 = new zzay();
+        zzayVar3.zza(3);
+        bVarA3.b(zzayVar3.zzb()).a();
+    }
+
+    private zzfa() {
+    }
+
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+        throw null;
+    }
+}

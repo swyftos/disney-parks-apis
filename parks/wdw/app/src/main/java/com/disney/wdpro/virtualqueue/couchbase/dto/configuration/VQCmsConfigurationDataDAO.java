@@ -1,0 +1,31 @@
+package com.disney.wdpro.virtualqueue.couchbase.dto.configuration;
+
+import com.disney.wdpro.analytics.o;
+import com.disney.wdpro.ma.support.couchbase.MagicAccessDocumentDatabase;
+import com.disney.wdpro.ma.support.couchbase.dynamicdata.MagicAccessDynamicDataChangeNotifier;
+import com.disney.wdpro.ma.support.couchbase.dynamicdata.MagicAccessDynamicDataDAO;
+import com.google.gson.Gson;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes30.dex */
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B5\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\n\u001a\u00020\t\u0012\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00020\u000b¢\u0006\u0004\b\r\u0010\u000eJ\u0015\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00020\u000fH\u0016¢\u0006\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/disney/wdpro/virtualqueue/couchbase/dto/configuration/VQCmsConfigurationDataDAO;", "Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessDynamicDataDAO;", "Lcom/disney/wdpro/virtualqueue/couchbase/dto/configuration/VQRawCmsConfiguration;", "Lcom/disney/wdpro/ma/support/couchbase/MagicAccessDocumentDatabase;", "database", "Lcom/disney/wdpro/analytics/o;", "crashHelper", "Lcom/google/gson/Gson;", "gson", "", "documentId", "Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessDynamicDataChangeNotifier;", "documentChangeNotifier", "<init>", "(Lcom/disney/wdpro/ma/support/couchbase/MagicAccessDocumentDatabase;Lcom/disney/wdpro/analytics/o;Lcom/google/gson/Gson;Ljava/lang/String;Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessDynamicDataChangeNotifier;)V", "Ljava/lang/Class;", "getClazz", "()Ljava/lang/Class;", "virtual-queue-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class VQCmsConfigurationDataDAO extends MagicAccessDynamicDataDAO<VQRawCmsConfiguration> {
+    public static final int $stable = 8;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public VQCmsConfigurationDataDAO(@NotNull MagicAccessDocumentDatabase magicAccessDocumentDatabase, @NotNull o oVar, @NotNull Gson gson, @NotNull String str, @NotNull MagicAccessDynamicDataChangeNotifier<VQRawCmsConfiguration> magicAccessDynamicDataChangeNotifier) {
+        super(magicAccessDocumentDatabase, oVar, gson, str, magicAccessDynamicDataChangeNotifier);
+        Intrinsics.checkNotNullParameter(magicAccessDocumentDatabase, "database");
+        Intrinsics.checkNotNullParameter(oVar, "crashHelper");
+        Intrinsics.checkNotNullParameter(gson, "gson");
+        Intrinsics.checkNotNullParameter(str, "documentId");
+        Intrinsics.checkNotNullParameter(magicAccessDynamicDataChangeNotifier, "documentChangeNotifier");
+    }
+
+    @NotNull
+    public Class<VQRawCmsConfiguration> getClazz() {
+        return VQRawCmsConfiguration.class;
+    }
+}

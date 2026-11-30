@@ -1,0 +1,48 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "link123460",
+  "tripId": "trip-id-456",
+  "tripName": "Summer Vacation 2026",
+  "tripEligibilityStatus": "ineligible",
+  "status": "Pending",
+  "issuedDateTime": "2026-03-05T05:00:00Z",
+  "expirationDateTime": "2026-03-15T04:00:00Z",
+  "invitationContextType": "TRIP",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655408"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  },
+  "fromGuestPlans": [],
+  "links": {
+    "accept": {
+      "href": "/assembly/received-link-invitation/link123460",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "accept"
+        }
+      }
+    },
+    "decline": {
+      "href": "/assembly/received-link-invitation/link123460",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "decline"
+        }
+      }
+    },
+    "self": {
+      "href": "/assembly/received-link-invitation/link123460"
+    }
+  }
+}

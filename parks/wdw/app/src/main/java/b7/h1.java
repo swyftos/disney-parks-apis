@@ -1,0 +1,91 @@
+package b7;
+
+import android.util.SparseArray;
+
+/* JADX INFO: loaded from: classes13.dex */
+final class h1<V> {
+    private final h6.k<V> c;
+    private final SparseArray<V> b = new SparseArray<>();
+    private int a = -1;
+
+    public h1(h6.k<V> kVar) {
+        this.c = kVar;
+    }
+
+    public void a(int i, V v) {
+        if (this.a == -1) {
+            com.google.common.base.s.y(this.b.size() == 0);
+            this.a = 0;
+        }
+        if (this.b.size() > 0) {
+            SparseArray<V> sparseArray = this.b;
+            int iKeyAt = sparseArray.keyAt(sparseArray.size() - 1);
+            com.google.common.base.s.d(i >= iKeyAt);
+            if (iKeyAt == i) {
+                h6.k<V> kVar = this.c;
+                SparseArray<V> sparseArray2 = this.b;
+                kVar.accept(sparseArray2.valueAt(sparseArray2.size() - 1));
+            }
+        }
+        this.b.append(i, v);
+    }
+
+    public void b() {
+        for (int i = 0; i < this.b.size(); i++) {
+            this.c.accept(this.b.valueAt(i));
+        }
+        this.a = -1;
+        this.b.clear();
+    }
+
+    public void c(int i) {
+        for (int size = this.b.size() - 1; size >= 0 && i < this.b.keyAt(size); size--) {
+            this.c.accept(this.b.valueAt(size));
+            this.b.removeAt(size);
+        }
+        this.a = this.b.size() > 0 ? Math.min(this.a, this.b.size() - 1) : -1;
+    }
+
+    public void d(int i) {
+        int i2 = 0;
+        while (i2 < this.b.size() - 1) {
+            int i3 = i2 + 1;
+            if (i < this.b.keyAt(i3)) {
+                return;
+            }
+            this.c.accept(this.b.valueAt(i2));
+            this.b.removeAt(i2);
+            int i4 = this.a;
+            if (i4 > 0) {
+                this.a = i4 - 1;
+            }
+            i2 = i3;
+        }
+    }
+
+    public V e(int i) {
+        if (this.a == -1) {
+            this.a = 0;
+        }
+        while (true) {
+            int i2 = this.a;
+            if (i2 <= 0 || i >= this.b.keyAt(i2)) {
+                break;
+            }
+            this.a--;
+        }
+        while (this.a < this.b.size() - 1 && i >= this.b.keyAt(this.a + 1)) {
+            this.a++;
+        }
+        return this.b.valueAt(this.a);
+    }
+
+    public V f() {
+        SparseArray<V> sparseArray = this.b;
+        return sparseArray.valueAt(sparseArray.size() - 1);
+    }
+
+    public boolean g() {
+        return this.b.size() == 0;
+    }
+}

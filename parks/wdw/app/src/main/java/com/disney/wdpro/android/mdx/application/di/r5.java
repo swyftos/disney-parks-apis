@@ -1,0 +1,27 @@
+package com.disney.wdpro.android.mdx.application.di;
+
+import com.disney.wdpro.eservices_ui.dine_plans.business.DinePlansEnvironment;
+
+/* JADX INFO: loaded from: classes32.dex */
+public final class r5 implements jm0.e<DinePlansEnvironment> {
+    private final f5 module;
+    private final jm0.j<com.disney.wdpro.android.mdx.application.settings.e> wdwEnvironmentProvider;
+
+    private r5(f5 f5Var, jm0.j<com.disney.wdpro.android.mdx.application.settings.e> jVar) {
+        this.module = f5Var;
+        this.wdwEnvironmentProvider = jVar;
+    }
+
+    public static r5 a(f5 f5Var, jm0.j<com.disney.wdpro.android.mdx.application.settings.e> jVar) {
+        return new r5(f5Var, jVar);
+    }
+
+    public static DinePlansEnvironment c(f5 f5Var, com.disney.wdpro.android.mdx.application.settings.e eVar) {
+        return (DinePlansEnvironment) jm0.i.e(f5Var.m(eVar));
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public DinePlansEnvironment get() {
+        return c(this.module, (com.disney.wdpro.android.mdx.application.settings.e) this.wdwEnvironmentProvider.get());
+    }
+}

@@ -1,0 +1,43 @@
+package com.google.android.recaptcha.internal;
+
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.q0;
+
+/* JADX INFO: loaded from: classes30.dex */
+final class zzbf extends SuspendLambda implements Function2 {
+    int zza;
+    final /* synthetic */ zzbo zzb;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    zzbf(zzbo zzboVar, Continuation continuation) {
+        super(2, continuation);
+        this.zzb = zzboVar;
+    }
+
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new zzbf(this.zzb, continuation);
+    }
+
+    public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+        return create((zzgr) obj, (Continuation) obj2).invokeSuspend(Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object obj) {
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i = this.zza;
+        ResultKt.throwOnFailure(obj);
+        if (i == 0) {
+            zzbe zzbeVar = new zzbe(this.zzb, null);
+            this.zza = 1;
+            if (q0.g(zzbeVar, this) == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        }
+        return Unit.INSTANCE;
+    }
+}

@@ -1,0 +1,57 @@
+package wg0;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class g {
+    public static int blinkcardHelpButton = 2131428235;
+    public static int btnBack = 2131428324;
+    public static int btnDone = 2131428327;
+    public static int btnNext = 2131428331;
+    public static int btnSkip = 2131428334;
+    public static int camera_ask_main = 2131428555;
+    public static int camera_ask_permission_button = 2131428556;
+    public static int cardAnimationView = 2131428609;
+    public static int cardTypeImg = 2131428636;
+    public static int card_number_layout = 2131428654;
+    public static int containerValue = 2131429162;
+    public static int contentInstructions = 2131429214;
+    public static int cvv_layout = 2131429436;
+    public static int defaultBackButton = 2131429500;
+    public static int defaultHelpButton = 2131429502;
+    public static int defaultStatusTextSwitcher = 2131429504;
+    public static int defaultTorchButton = 2131429505;
+    public static int default_photopay_viewfinder = 2131429508;
+    public static int divider = 2131429786;
+    public static int done_btn = 2131429812;
+    public static int etValue = 2131430073;
+    public static int expiry_layout = 2131430209;
+    public static int help_button_background = 2131430797;
+    public static int help_button_questionmark = 2131430798;
+    public static int iban_layout = 2131430894;
+    public static int innerReticleView = 2131431059;
+    public static int instructionsBottomBar = 2131431064;
+    public static int instructionsImage = 2131431065;
+    public static int instructionsMessage = 2131431066;
+    public static int instructionsTitle = 2131431067;
+    public static int instructionsView = 2131431068;
+    public static int manual_entry = 2131431816;
+    public static int messageTextView = 2131431985;
+    public static int onboarding = 2131432230;
+    public static int onboardingFrame = 2131432231;
+    public static int onboardingLinearLayout = 2131432234;
+    public static int onboardingTooltip = 2131432239;
+    public static int owner_layout = 2131432693;
+    public static int pageIndicator = 2131432702;
+    public static int poweredByMicroblinkView = 2131433058;
+    public static int progressView = 2131433169;
+    public static int recognizer_runner_view_container = 2131433340;
+    public static int reticleView = 2131433486;
+    public static int scanOcr = 2131433692;
+    public static int snackbarViewSwitcher = 2131434029;
+    public static int toolbar = 2131434856;
+    public static int topBarFull = 2131434866;
+    public static int touchInterceptView = 2131434926;
+    public static int tvError = 2131434983;
+    public static int tvLabel = 2131434989;
+    public static int tvSnackbarMessage = 2131434996;
+    public static int viewPager = 2131435616;
+}

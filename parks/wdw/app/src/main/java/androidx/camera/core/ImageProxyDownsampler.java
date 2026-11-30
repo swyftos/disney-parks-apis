@@ -1,0 +1,189 @@
+package androidx.camera.core;
+
+import android.util.Size;
+import java.nio.ByteBuffer;
+
+/* JADX INFO: loaded from: classes.dex */
+final class ImageProxyDownsampler {
+
+    enum DownsamplingMethod {
+        NEAREST_NEIGHBOR,
+        AVERAGING
+    }
+
+    private static final class ForwardingImageProxyImpl extends ForwardingImageProxy {
+        private final int mDownsampledHeight;
+        private final ImageProxy.PlaneProxy[] mDownsampledPlanes;
+        private final int mDownsampledWidth;
+
+        ForwardingImageProxyImpl(ImageProxy imageProxy, ImageProxy.PlaneProxy[] planeProxyArr, int i6, int i7) {
+            super(imageProxy);
+            this.mDownsampledPlanes = planeProxyArr;
+            this.mDownsampledWidth = i6;
+            this.mDownsampledHeight = i7;
+        }
+
+        @Override // androidx.camera.core.ForwardingImageProxy, androidx.camera.core.ImageProxy
+        public int getHeight() {
+            return this.mDownsampledHeight;
+        }
+
+        @Override // androidx.camera.core.ForwardingImageProxy, androidx.camera.core.ImageProxy
+        public ImageProxy.PlaneProxy[] getPlanes() {
+            return this.mDownsampledPlanes;
+        }
+
+        @Override // androidx.camera.core.ForwardingImageProxy, androidx.camera.core.ImageProxy
+        public int getWidth() {
+            return this.mDownsampledWidth;
+        }
+    }
+
+    private ImageProxyDownsampler() {
+    }
+
+    private static ImageProxy.PlaneProxy createPlaneProxy(int i6, int i7, byte[] bArr) {
+        return new ImageProxy.PlaneProxy(bArr, i6, i7) { // from class: androidx.camera.core.ImageProxyDownsampler.1
+            final ByteBuffer mBuffer;
+            final /* synthetic */ byte[] val$data;
+            final /* synthetic */ int val$pixelStride;
+            final /* synthetic */ int val$rowStride;
+
+            {
+                this.val$data = bArr;
+                this.val$rowStride = i6;
+                this.val$pixelStride = i7;
+                this.mBuffer = ByteBuffer.wrap(bArr);
+            }
+
+            @Override // androidx.camera.core.ImageProxy.PlaneProxy
+            public ByteBuffer getBuffer() {
+                return this.mBuffer;
+            }
+
+            @Override // androidx.camera.core.ImageProxy.PlaneProxy
+            public int getPixelStride() {
+                return this.val$pixelStride;
+            }
+
+            @Override // androidx.camera.core.ImageProxy.PlaneProxy
+            public int getRowStride() {
+                return this.val$rowStride;
+            }
+        };
+    }
+
+    static ForwardingImageProxy downsample(ImageProxy imageProxy, int i6, int i7, DownsamplingMethod downsamplingMethod) {
+        byte[] bArr;
+        int i8;
+        byte[] bArr2;
+        if (imageProxy.getFormat() != 35) {
+            throw new UnsupportedOperationException("Only YUV_420_888 format is currently supported.");
+        }
+        if (imageProxy.getWidth() < i6 || imageProxy.getHeight() < i7) {
+            throw new IllegalArgumentException("Downsampled dimension " + new Size(i6, i7) + " is not <= original dimension " + new Size(imageProxy.getWidth(), imageProxy.getHeight()) + ".");
+        }
+        if (imageProxy.getWidth() == i6 && imageProxy.getHeight() == i7) {
+            return new ForwardingImageProxyImpl(imageProxy, imageProxy.getPlanes(), i6, i7);
+        }
+        int[] iArr = {imageProxy.getWidth(), imageProxy.getWidth() / 2, imageProxy.getWidth() / 2};
+        int[] iArr2 = {imageProxy.getHeight(), imageProxy.getHeight() / 2, imageProxy.getHeight() / 2};
+        int i9 = i6 / 2;
+        int[] iArr3 = {i6, i9, i9};
+        int i10 = i7 / 2;
+        int[] iArr4 = {i7, i10, i10};
+        ImageProxy.PlaneProxy[] planeProxyArr = new ImageProxy.PlaneProxy[3];
+        for (int i11 = 0; i11 < 3; i11++) {
+            ImageProxy.PlaneProxy planeProxy = imageProxy.getPlanes()[i11];
+            ByteBuffer buffer = planeProxy.getBuffer();
+            byte[] bArr3 = new byte[iArr3[i11] * iArr4[i11]];
+            int iOrdinal = downsamplingMethod.ordinal();
+            if (iOrdinal != 0) {
+                if (iOrdinal != 1) {
+                    bArr2 = bArr3;
+                    i8 = 1;
+                } else {
+                    bArr = bArr3;
+                    int i12 = iArr[i11];
+                    int pixelStride = planeProxy.getPixelStride();
+                    int rowStride = planeProxy.getRowStride();
+                    i8 = 1;
+                    resizeAveraging(buffer, i12, pixelStride, rowStride, iArr2[i11], bArr, iArr3[i11], iArr4[i11]);
+                }
+                planeProxyArr[i11] = createPlaneProxy(iArr3[i11], i8, bArr2);
+            } else {
+                bArr = bArr3;
+                int i13 = iArr[i11];
+                int pixelStride2 = planeProxy.getPixelStride();
+                int rowStride2 = planeProxy.getRowStride();
+                i8 = 1;
+                resizeNearestNeighbor(buffer, i13, pixelStride2, rowStride2, iArr2[i11], bArr, iArr3[i11], iArr4[i11]);
+            }
+            bArr2 = bArr;
+            planeProxyArr[i11] = createPlaneProxy(iArr3[i11], i8, bArr2);
+        }
+        return new ForwardingImageProxyImpl(imageProxy, planeProxyArr, i6, i7);
+    }
+
+    private static void resizeAveraging(ByteBuffer byteBuffer, int i6, int i7, int i8, int i9, byte[] bArr, int i10, int i11) {
+        float f6 = i6 / i10;
+        float f7 = i9 / i11;
+        byte[] bArr2 = new byte[i8];
+        byte[] bArr3 = new byte[i8];
+        int[] iArr = new int[i10];
+        int i12 = 0;
+        for (int i13 = 0; i13 < i10; i13++) {
+            iArr[i13] = ((int) (i13 * f6)) * i7;
+        }
+        synchronized (byteBuffer) {
+            try {
+                byteBuffer.rewind();
+                int i14 = 0;
+                while (i14 < i11) {
+                    int i15 = (int) (i14 * f7);
+                    int i16 = i9 - 1;
+                    int iMin = Math.min(i15, i16) * i8;
+                    int iMin2 = Math.min(i15 + 1, i16) * i8;
+                    int i17 = i14 * i10;
+                    byteBuffer.position(iMin);
+                    byteBuffer.get(bArr2, i12, Math.min(i8, byteBuffer.remaining()));
+                    byteBuffer.position(iMin2);
+                    byteBuffer.get(bArr3, i12, Math.min(i8, byteBuffer.remaining()));
+                    for (int i18 = i12; i18 < i10; i18++) {
+                        int i19 = iArr[i18];
+                        bArr[i17 + i18] = (byte) ((((((bArr2[i19] & 255) + (bArr2[i19 + i7] & 255)) + (bArr3[i19] & 255)) + (bArr3[i19 + i7] & 255)) / 4) & 255);
+                    }
+                    i14++;
+                    i12 = 0;
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    private static void resizeNearestNeighbor(ByteBuffer byteBuffer, int i6, int i7, int i8, int i9, byte[] bArr, int i10, int i11) {
+        float f6 = i6 / i10;
+        float f7 = i9 / i11;
+        byte[] bArr2 = new byte[i8];
+        int[] iArr = new int[i10];
+        for (int i12 = 0; i12 < i10; i12++) {
+            iArr[i12] = ((int) (i12 * f6)) * i7;
+        }
+        synchronized (byteBuffer) {
+            try {
+                byteBuffer.rewind();
+                for (int i13 = 0; i13 < i11; i13++) {
+                    int i14 = i13 * i10;
+                    byteBuffer.position(Math.min((int) (i13 * f7), i9 - 1) * i8);
+                    byteBuffer.get(bArr2, 0, Math.min(i8, byteBuffer.remaining()));
+                    for (int i15 = 0; i15 < i10; i15++) {
+                        bArr[i14 + i15] = bArr2[iArr[i15]];
+                    }
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+}

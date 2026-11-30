@@ -1,0 +1,22 @@
+package com.disney.wdpro.park.analytics;
+
+import com.disney.wdpro.support.permissions.a0;
+
+/* JADX INFO: loaded from: classes22.dex */
+public final class h implements im0.b<f> {
+    private final jm0.j<com.disney.wdpro.analytics.k> analyticsHelperProvider;
+    private final jm0.j<com.disney.wdpro.park.monitor.a> analyticsUserSettingsCacheProvider;
+    private final jm0.j<a0> permissionsUtilProvider;
+
+    public static void a(f fVar, com.disney.wdpro.analytics.k kVar) {
+        fVar.analyticsHelper = kVar;
+    }
+
+    public static void b(f fVar, com.disney.wdpro.park.monitor.a aVar) {
+        fVar.analyticsUserSettingsCache = aVar;
+    }
+
+    public static void c(f fVar, a0 a0Var) {
+        fVar.permissionsUtil = a0Var;
+    }
+}

@@ -1,0 +1,29 @@
+package com.disney.wdpro.ma.das.ui.di;
+
+import android.content.Context;
+import jm0.e;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes7.dex */
+public final class DasBookingActivityModule_ProvideDefaultPeptasiaIconColorFactory implements e<Integer> {
+    private final j<Context> contextProvider;
+    private final DasBookingActivityModule module;
+
+    private DasBookingActivityModule_ProvideDefaultPeptasiaIconColorFactory(DasBookingActivityModule dasBookingActivityModule, j<Context> jVar) {
+        this.module = dasBookingActivityModule;
+        this.contextProvider = jVar;
+    }
+
+    public static DasBookingActivityModule_ProvideDefaultPeptasiaIconColorFactory create(DasBookingActivityModule dasBookingActivityModule, j<Context> jVar) {
+        return new DasBookingActivityModule_ProvideDefaultPeptasiaIconColorFactory(dasBookingActivityModule, jVar);
+    }
+
+    public static int provideDefaultPeptasiaIconColor(DasBookingActivityModule dasBookingActivityModule, Context context) {
+        return dasBookingActivityModule.provideDefaultPeptasiaIconColor(context);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Integer m162get() {
+        return Integer.valueOf(provideDefaultPeptasiaIconColor(this.module, (Context) this.contextProvider.get()));
+    }
+}
