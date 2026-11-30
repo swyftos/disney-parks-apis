@@ -1,0 +1,270 @@
+openapi: 3.0.3
+info:
+  title: Shanghai Disney Resort — Mobile API (observed, static)
+  version: "14.1"
+  description: >
+    Contrats **observés statiquement** depuis l'app Android
+    `com.disney.shanghaidisneyland_goo` v14.1 (plateforme Disney WDPR, déballée
+    de SecNeo — voir SHDR_API_SPEC.md §8). **Aucun endpoint appelé en live** :
+    schémas issus des classes modèles décompilées. Ce fichier est un sous-ensemble
+    représentatif ; l'inventaire complet (~58 chemins) est dans SHDR_API_SPEC.md §5/§9.
+  x-provenance: "code décompilé (classes.dex) + environments.json"
+
+servers:
+  - url: https://app.apigw.shanghaidisneyresort.com
+    description: API Gateway (prod)
+  - url: https://latest-app.apigw.shanghaidisneyresort.com
+    description: tier latest
+  - url: https://sl-app.apigw.shanghaidisneyresort.com
+    description: tier soft-launch
+  - url: https://stage-app.apigw.shanghaidisneyresort.com
+    description: tier stage
+
+tags:
+  - name: facility
+    description: Finder / temps d'attente / menus (public)
+  - name: fastpass
+    description: Premier Access / DPA (guest)
+  - name: myplan
+    description: Itinéraire (guest)
+  - name: facialpass
+    description: Reconnaissance faciale (guest)
+  - name: auth
+    description: Jetons CuroAuth / ctoken
+
+components:
+  parameters:
+    Timestamp:
+      name: timestamp
+      in: header
+      required: true
+      schema: { type: string }
+      description: System.currentTimeMillis() au moment de la requête.
+    ShdrR:
+      name: SHDR_R
+      in: header
+      required: true
+      schema: { type: string, minLength: 43, maxLength: 128, pattern: "^[A-Za-z0-9._~-]+$" }
+      description: code verifier aléatoire (43–128 chars).
+    ShdrV:
+      name: SHDR_V
+      in: header
+      required: true
+      schema: { type: string }
+      description: >
+        sha256hex("path=" + <url.path> + "&codeVerifier=" + SHDR_R + "&timestamp=" + timestamp).
+    Ctoken:
+      name: x-disney-ctoken
+      in: header
+      required: false
+      schema: { type: string }
+      description: >
+        base64(guestAccessToken + "&SHDR_APP_Android&API_GW"). Posé uniquement pour les
+        requêtes invité (withGuestAuthentication), absent pour les endpoints publics.
+  schemas:
+    Names:
+      type: object
+      additionalProperties: { type: string }
+    Media:
+      type: object
+      additionalProperties: true
+    Prices:
+      type: object
+      additionalProperties: true
+    MenuItem:
+      type: object
+      properties:
+        id: { type: string }
+        names: { $ref: '#/components/schemas/Names' }
+        defaultSelection: { type: boolean }
+        mickeyCheck: { type: boolean }
+        descriptions: { type: object, additionalProperties: true }
+        media: { $ref: '#/components/schemas/Media' }
+        prices: { $ref: '#/components/schemas/Prices' }
+        allergens: { type: array, items: { type: string } }
+        alternateAllergens: { type: array, items: { type: string } }
+        beverages: { type: array, items: { type: object, additionalProperties: true } }
+    Menu:
+      type: object
+      properties:
+        id: { type: string }
+        names: { $ref: '#/components/schemas/Names' }
+        menuGroups:
+          type: array
+          items: { type: object, additionalProperties: true }
+    Menus:
+      type: object
+      properties:
+        facilityId: { type: string }
+        facilityName: { type: string }
+        ancestorLocationLandArea: { type: string }
+        ancestorLocationParkResort: { type: string }
+        media: { $ref: '#/components/schemas/Media' }
+        menus: { type: array, items: { $ref: '#/components/schemas/Menu' } }
+    DLRFastPassOfferResponse:
+      type: object
+      properties:
+        id: { type: string }
+        isLocked: { type: boolean }
+        score: { type: number, format: double }
+        startDateTime: { type: string, format: date-time }
+        endDateTime: { type: string, format: date-time }
+        conflicts: { type: array, items: { type: object, additionalProperties: true } }
+        guestConflicts: { type: array, items: { type: object, additionalProperties: true } }
+        impactedScheduleItems: { type: array, items: { type: object, additionalProperties: true } }
+    DLRBookStatusResponse:
+      type: object
+      properties:
+        parties: { type: array, items: { type: object, additionalProperties: true } }
+        remainingSelections: { type: array, items: { type: object, additionalProperties: true } }
+        eligibleSelectionTime: { type: object, additionalProperties: true }
+    WaitTime:
+      type: object
+      properties:
+        facilityId: { type: string }
+        waitMinutes: { type: integer }
+        status: { type: string }
+    Error:
+      type: object
+      properties:
+        statusCode: { type: string }
+        message: { type: string }
+
+paths:
+  /resource-assembler-platform/public/wait-times/{dest}:
+    get:
+      tags: [facility]
+      summary: Temps d'attente par parc (public)
+      parameters:
+        - { name: dest, in: path, required: true, schema: { type: string } }
+        - { name: region, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/WaitTime' } }
+        '429': { description: rate-limited (bannière ACP), content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { description: service indisponible (message ACP) }
+
+  /mobile-service/public/finder/calendar/{parkId}:
+    get:
+      tags: [facility]
+      summary: Calendrier du parc (public)
+      parameters:
+        - { name: parkId, in: path, required: true, schema: { type: string } }
+        - { name: date, in: query, schema: { type: string } }
+        - { name: region, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+      responses:
+        '200': { description: OK }
+
+  /product-service/orchestration/menus/{facilityId}:
+    get:
+      tags: [facility]
+      summary: Menu d'un restaurant (public)
+      parameters:
+        - { name: facilityId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Menus' }
+
+  /explorer-service/public/destinations/{dest}/search:
+    get:
+      tags: [facility]
+      summary: Recherche d'installations (public)
+      parameters:
+        - { name: dest, in: path, required: true, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+      responses:
+        '200': { description: OK }
+
+  /shdr-gxp-service/services/orchestration/park/{parkId}/{date}/offers:
+    post:
+      tags: [fastpass]
+      summary: Offres Premier Access / DPA (guest)
+      description: >
+        Params matriciels sur le chemin dans l'app réelle
+        (ex. `.../offers;guest-xids={csv}`). Requête invité.
+      parameters:
+        - { name: parkId, in: path, required: true, schema: { type: string } }
+        - { name: date, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+        - { $ref: '#/components/parameters/Ctoken' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/DLRFastPassOfferResponse' } }
+        '401': { description: token expiré → refresh + retry }
+        '403': { description: interdit → logout }
+
+  /shdr-gxp-service/services/orchestration/offer/{offerId}:
+    post:
+      tags: [fastpass]
+      summary: Réserver une offre DPA (guest)
+      parameters:
+        - { name: offerId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+        - { $ref: '#/components/parameters/Ctoken' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DLRBookStatusResponse' }
+
+  /myplan-vas/ticket-list:
+    get:
+      tags: [myplan]
+      summary: Liste des billets du portefeuille (guest, signé RSA anti-abus)
+      description: >
+        Cet endpoint ajoute en plus les headers `x-encrypted-key` + `x-signature`
+        (RSA, SHDRDataAbusePreventionInterceptor).
+      parameters:
+        - { $ref: '#/components/parameters/Timestamp' }
+        - { $ref: '#/components/parameters/ShdrR' }
+        - { $ref: '#/components/parameters/ShdrV' }
+        - { $ref: '#/components/parameters/Ctoken' }
+        - { name: x-encrypted-key, in: header, schema: { type: string } }
+        - { name: x-signature, in: header, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+
+  /ctoken-service/api/v1/ext/token/refresh:
+    post:
+      tags: [auth]
+      summary: Rafraîchir le ctoken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken: { type: string }
+                channelCode: { type: string, example: SHDR_APP_Android }
+                businessCode: { type: string, example: API_GW }
+                signature: { type: string }
+                timestamp: { type: string }
+                nonce: { type: string }
+      responses:
+        '200': { description: OK }

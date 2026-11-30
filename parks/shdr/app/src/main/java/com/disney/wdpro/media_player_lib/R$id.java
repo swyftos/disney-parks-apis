@@ -1,0 +1,52 @@
+package com.disney.wdpro.media_player_lib;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\3adfac62-039e-4f2d-a613-938c525cee9f\scratchpad\shdr_rebuilt\classes3.dex */
+public abstract class R$id {
+    public static int album_recycler_view = 2131361938;
+    public static int back = 2131362011;
+    public static int back_imageview = 2131362022;
+    public static int banner_content = 2131362040;
+    public static int banner_indicator = 2131362044;
+    public static int bottom_container = 2131362093;
+    public static int bottom_progress = 2131362100;
+    public static int btn_close = 2131362117;
+    public static int btn_skip = 2131362132;
+    public static int center_container = 2131362244;
+    public static int complete_image = 2131362323;
+    public static int controllers_bar = 2131362363;
+    public static int cover = 2131362371;
+    public static int cover_img = 2131362372;
+    public static int curr_time = 2131362384;
+    public static int dialog_banner = 2131362445;
+    public static int error_image = 2131362580;
+    public static int full_screen_banner_indicator = 2131362829;
+    public static int fullscreen = 2131362830;
+    public static int gravity_bottom_cover = 2131362860;
+    public static int gravity_controller = 2131362861;
+    public static int gravity_out_cover = 2131362862;
+    public static int iv_battery = 2131363036;
+    public static int iv_icon = 2131363038;
+    public static int iv_play = 2131363039;
+    public static int iv_refresh = 2131363040;
+    public static int iv_replay = 2131363041;
+    public static int line = 2131363105;
+    public static int loading = 2131363151;
+    public static int lock = 2131363176;
+    public static int message = 2131363234;
+    public static int mute_btn = 2131363293;
+    public static int net_warning_layout = 2131363333;
+    public static int pro_percent = 2131363567;
+    public static int progress_bar = 2131363570;
+    public static int seekBar = 2131363807;
+    public static int start_play = 2131363974;
+    public static int start_play_btn = 2131363975;
+    public static int status_btn = 2131363986;
+    public static int stop_fullscreen = 2131363993;
+    public static int subTitle = 2131364001;
+    public static int sys_time = 2131364024;
+    public static int thumb = 2131364157;
+    public static int title = 2131364191;
+    public static int title_container = 2131364208;
+    public static int total_time = 2131364261;
+    public static int tv_percent = 2131364298;
+}

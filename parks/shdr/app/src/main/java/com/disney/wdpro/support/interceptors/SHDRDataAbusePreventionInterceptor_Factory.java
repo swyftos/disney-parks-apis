@@ -1,0 +1,33 @@
+package com.disney.wdpro.support.interceptors;
+
+import android.content.Context;
+import dagger.internal.Factory;
+import javax.inject.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\3adfac62-039e-4f2d-a613-938c525cee9f\scratchpad\shdr_rebuilt\classes4.dex */
+public final class SHDRDataAbusePreventionInterceptor_Factory implements Factory {
+    private final Provider<Context> contextProvider;
+    private final Provider<String> serviceBaseUrlProvider;
+
+    public SHDRDataAbusePreventionInterceptor_Factory(Provider<Context> provider, Provider<String> provider2) {
+        this.contextProvider = provider;
+        this.serviceBaseUrlProvider = provider2;
+    }
+
+    public static SHDRDataAbusePreventionInterceptor_Factory create(Provider<Context> provider, Provider<String> provider2) {
+        return new SHDRDataAbusePreventionInterceptor_Factory(provider, provider2);
+    }
+
+    public static SHDRDataAbusePreventionInterceptor newSHDRDataAbusePreventionInterceptor(Context context, String str) {
+        return new SHDRDataAbusePreventionInterceptor(context, str);
+    }
+
+    public static SHDRDataAbusePreventionInterceptor provideInstance(Provider<Context> provider, Provider<String> provider2) {
+        return new SHDRDataAbusePreventionInterceptor(provider.get(), provider2.get());
+    }
+
+    @Override // javax.inject.Provider
+    public SHDRDataAbusePreventionInterceptor get() {
+        return provideInstance(this.contextProvider, this.serviceBaseUrlProvider);
+    }
+}
