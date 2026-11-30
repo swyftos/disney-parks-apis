@@ -1,0 +1,21 @@
+package com.baidu.bdhttpdns;
+
+/* JADX INFO: loaded from: hkdl-dex\classes12.dex */
+class c implements Runnable {
+    final /* synthetic */ BDHttpDns.CompletionHandler a;
+    final /* synthetic */ BDHttpDnsResult.ResolveType b;
+    final /* synthetic */ h.a c;
+    final /* synthetic */ BDHttpDns d;
+
+    c(BDHttpDns bDHttpDns, BDHttpDns.CompletionHandler completionHandler, BDHttpDnsResult.ResolveType resolveType, h.a aVar) {
+        this.d = bDHttpDns;
+        this.a = completionHandler;
+        this.b = resolveType;
+        this.c = aVar;
+    }
+
+    @Override // java.lang.Runnable
+    public void run() {
+        this.a.completionHandler(new BDHttpDnsResult(this.b, BDHttpDnsResult.ResolveStatus.BDHttpDnsResolveOK, this.c.b(), null));
+    }
+}

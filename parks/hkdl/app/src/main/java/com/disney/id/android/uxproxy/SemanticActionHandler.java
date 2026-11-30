@@ -1,0 +1,1952 @@
+package com.disney.id.android.uxproxy;
+
+import com.disney.id.android.core.biometrics.IdentityBiometricSupport;
+import com.disney.id.android.core.configuration.IdentityOptions;
+import com.disney.id.android.core.logging.Stumper;
+import com.disney.id.android.core.oidc.FinishAuthRequestResult;
+import com.disney.id.android.core.oidc.OIDCHandler;
+import com.disney.id.android.core.oidc.OIDCPartialResult;
+import com.disney.id.android.core.oidc.OIDCResult;
+import com.disney.id.android.core.oidc.PendingOIDCCompletion;
+import com.disney.id.android.core.recaptcha.RecaptchaProvider;
+import com.disney.id.android.core.recaptcha.RecaptchaResult;
+import com.disney.id.android.core.scalp.SiteConfigController;
+import com.disney.id.android.core.session.SessionProviderHolder;
+import com.disney.id.android.core.utilities.SensitiveDataObfuscator;
+import com.disney.id.android.error.InternalSDKError;
+import com.disney.id.android.error.TelemetryErrorCategory;
+import com.disney.id.android.error.TelemetryErrorCode;
+import com.disney.id.android.lightbox.LightboxActivity;
+import com.disney.id.android.model.RegisterMarketingInput;
+import com.disney.id.android.network.NetworkErrorResponse;
+import com.disney.id.android.session.Session;
+import com.disney.id.android.telemetry.EventAction;
+import com.disney.id.android.telemetry.Telemetry;
+import com.disney.id.android.telemetry.TelemetryEventKey;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
+import com.google.android.gms.vision.barcode.Barcode;
+import com.google.android.recaptcha.RecaptchaAction;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CancellationException;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.Pair;
+import kotlin.ResultKt;
+import kotlin.TuplesKt;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.MapsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.Boxing;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SpillingKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.text.StringsKt;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u0000ê\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u0000 ^2\u00020\u0001:\u0003^_`BY\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\u0006\u0010\u0012\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0014\u001a\u00020\u0015¢\u0006\u0004\b\u0016\u0010\u0017J\u0018\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0080@¢\u0006\u0004\b#\u0010$J\u0016\u0010%\u001a\u00020 2\u0006\u0010&\u001a\u00020'H\u0082@¢\u0006\u0002\u0010(J\u0016\u0010)\u001a\u00020 2\u0006\u0010&\u001a\u00020*H\u0082@¢\u0006\u0002\u0010+J\u0016\u0010,\u001a\u00020 2\u0006\u0010&\u001a\u00020-H\u0082@¢\u0006\u0002\u0010.J\u0018\u0010/\u001a\u00020 2\b\u00100\u001a\u0004\u0018\u000101H\u0082@¢\u0006\u0002\u00102J\u001e\u00103\u001a\u0010\u0012\u0004\u0012\u00020\u001b\u0012\u0006\u0012\u0004\u0018\u00010\u001b042\u0006\u00105\u001a\u000206H\u0002J9\u00107\u001a\u00020\u001b2\u0006\u00108\u001a\u00020\u001b2\n\b\u0002\u00105\u001a\u0004\u0018\u00010\u001b2\n\b\u0002\u00109\u001a\u0004\u0018\u00010:2\n\b\u0002\u0010;\u001a\u0004\u0018\u00010<H\u0002¢\u0006\u0002\u0010=J\u000e\u0010>\u001a\u00020 H\u0082@¢\u0006\u0002\u0010?J\u0016\u0010@\u001a\u00020 2\u0006\u0010&\u001a\u00020AH\u0082@¢\u0006\u0002\u0010BJ\u0016\u0010C\u001a\u00020 2\u0006\u0010&\u001a\u00020DH\u0082@¢\u0006\u0002\u0010EJ\u0016\u0010F\u001a\u00020 2\u0006\u0010&\u001a\u00020GH\u0082@¢\u0006\u0002\u0010HJ\u0016\u0010I\u001a\u00020 2\u0006\u0010&\u001a\u00020JH\u0082@¢\u0006\u0002\u0010KJ\b\u0010L\u001a\u00020 H\u0002J\u0016\u0010M\u001a\u00020N2\u0006\u0010!\u001a\u00020OH\u0082@¢\u0006\u0002\u0010PJ\u0016\u0010Q\u001a\u00020R2\u0006\u0010!\u001a\u00020OH\u0082@¢\u0006\u0002\u0010PJ\u0016\u0010S\u001a\u00020 2\u0006\u0010&\u001a\u00020TH\u0082@¢\u0006\u0002\u0010UJ\u0018\u0010V\u001a\u00020W2\u0006\u0010X\u001a\u00020\u001b2\u0006\u0010Y\u001a\u00020\u001bH\u0002J\u0010\u0010Z\u001a\u00020W2\u0006\u0010[\u001a\u00020\u001bH\u0002J\u0010\u0010\\\u001a\u0004\u0018\u00010\u001b*\u0004\u0018\u00010]H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u001c\u001a\u0004\u0018\u00010\u001b2\b\u0010\u001a\u001a\u0004\u0018\u00010\u001b@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001e¨\u0006a"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler;", "", "stumper", "Lcom/disney/id/android/core/logging/Stumper;", "telemetry", "Lcom/disney/id/android/telemetry/Telemetry;", "telemetryEventKey", "Lcom/disney/id/android/telemetry/TelemetryEventKey;", "oidcHandler", "Lcom/disney/id/android/core/oidc/OIDCHandler;", "session", "Lcom/disney/id/android/session/Session;", "identityOptions", "Lcom/disney/id/android/core/configuration/IdentityOptions;", "siteConfigController", "Lcom/disney/id/android/core/scalp/SiteConfigController;", "recaptchaProvider", "Lcom/disney/id/android/core/recaptcha/RecaptchaProvider;", "sessionProviderHolder", "Lcom/disney/id/android/core/session/SessionProviderHolder;", "invisibleChallengeSolver", "Lcom/disney/id/android/uxproxy/InvisibleChallengeSolver;", "<init>", "(Lcom/disney/id/android/core/logging/Stumper;Lcom/disney/id/android/telemetry/Telemetry;Lcom/disney/id/android/telemetry/TelemetryEventKey;Lcom/disney/id/android/core/oidc/OIDCHandler;Lcom/disney/id/android/session/Session;Lcom/disney/id/android/core/configuration/IdentityOptions;Lcom/disney/id/android/core/scalp/SiteConfigController;Lcom/disney/id/android/core/recaptcha/RecaptchaProvider;Lcom/disney/id/android/core/session/SessionProviderHolder;Lcom/disney/id/android/uxproxy/InvisibleChallengeSolver;)V", "pendingOIDCCompletion", "Lcom/disney/id/android/core/oidc/PendingOIDCCompletion;", "value", "", "ssoIdToken", "getSsoIdToken$IdentitySDK_release", "()Ljava/lang/String;", "execute", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult;", "action", "Lcom/disney/id/android/uxproxy/SemanticAction;", "execute$IdentitySDK_release", "(Lcom/disney/id/android/uxproxy/SemanticAction;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleExchangeCredentialsForToken", "payload", "Lcom/disney/id/android/uxproxy/ExchangeCredentialsPayload;", "(Lcom/disney/id/android/uxproxy/ExchangeCredentialsPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleRegister", "Lcom/disney/id/android/uxproxy/RegisterPayload;", "(Lcom/disney/id/android/uxproxy/RegisterPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleExecuteInvisibleChallenge", "Lcom/disney/id/android/uxproxy/InvisibleChallengePayload;", "(Lcom/disney/id/android/uxproxy/InvisibleChallengePayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handlePowChallenge", "envelope", "Lcom/disney/id/android/uxproxy/PowChallengeEnvelope;", "(Lcom/disney/id/android/uxproxy/PowChallengeEnvelope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "powFailureTelemetry", "Lkotlin/Pair;", "reason", "Lcom/disney/id/android/uxproxy/InvisibleChallengeResult$Reason;", "powTelemetryInfo", "outcome", "entries", "", "attempts", "", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;)Ljava/lang/String;", "handleFinishAuthorize", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleRedeemAuthenticatedOtp", "Lcom/disney/id/android/uxproxy/RedeemAuthenticatedOtpPayload;", "(Lcom/disney/id/android/uxproxy/RedeemAuthenticatedOtpPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleRedeemUnauthenticatedOtp", "Lcom/disney/id/android/uxproxy/RedeemUnauthenticatedOtpPayload;", "(Lcom/disney/id/android/uxproxy/RedeemUnauthenticatedOtpPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleRedeemSmsOtpForVerifyMobile", "Lcom/disney/id/android/uxproxy/RedeemSmsOtpForVerifyMobilePayload;", "(Lcom/disney/id/android/uxproxy/RedeemSmsOtpForVerifyMobilePayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handlePerformRecaptchaChallenge", "Lcom/disney/id/android/uxproxy/PerformRecaptchaChallengePayload;", "(Lcom/disney/id/android/uxproxy/PerformRecaptchaChallengePayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "recaptchaTokenFailureResult", "resolveRecaptcha", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution;", "Lcom/google/android/recaptcha/RecaptchaAction;", "(Lcom/google/android/recaptcha/RecaptchaAction;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getRecaptchaToken", "Lcom/disney/id/android/core/recaptcha/RecaptchaResult;", "handleUpdatePassword", "Lcom/disney/id/android/uxproxy/UpdatePasswordPayload;", "(Lcom/disney/id/android/uxproxy/UpdatePasswordPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handleLoginPersistenceFailure", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;", LightboxActivity.ACTION_NAME_EXTRA, "infoCode", "missingRequiredStateFailure", OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "responseBodyError", "Lcom/disney/id/android/error/InternalSDKError;", "Companion", "RecaptchaResolution", "SemanticActionResult", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nSemanticActionHandler.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SemanticActionHandler.kt\ncom/disney/id/android/uxproxy/SemanticActionHandler\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,1116:1\n1#2:1117\n*E\n"})
+public final class SemanticActionHandler {
+    private static final String INFO_FAILED_TO_PERSIST_AUTHENTICATED_OTP_DATA = "error(failedToPersistAuthenticatedOTPData)";
+    private static final String INFO_FAILED_TO_PERSIST_SESSION_DATA = "error(failedToPersistSessionData)";
+    private static final String INFO_RECAPTCHA_DISABLED = "recaptcha(disabled)";
+    private static final String INFO_RECAPTCHA_DISABLED_NO_SESSION_PROVIDER = "recaptcha(disabledNoSessionProvider)";
+    private static final String INFO_RECAPTCHA_MISSING_ACTION_NAME = "error(missingRecaptchaActionName)";
+    private static final String INFO_RECAPTCHA_UNAVAILABLE_FOR_CHALLENGE = "error(recaptchaUnavailableForChallenge)";
+    private static final String POW_OUTCOME_CANCELLED = "cancelled";
+    private static final String POW_OUTCOME_FAILED = "failed";
+    private static final String POW_OUTCOME_SUCCESS = "success";
+    private static final String POW_OUTCOME_TIMED_OUT = "timedOut";
+    private static final String POW_REASON_INVALID_CHALLENGE = "invalidChallenge";
+    private static final String POW_REASON_NOT_SUPPORTED = "algorithmNotSupported";
+    private static final String TAG = "SemanticActionHandler";
+    private final IdentityOptions identityOptions;
+    private final InvisibleChallengeSolver invisibleChallengeSolver;
+    private final OIDCHandler oidcHandler;
+    private PendingOIDCCompletion pendingOIDCCompletion;
+    private final RecaptchaProvider recaptchaProvider;
+    private final Session session;
+    private final SessionProviderHolder sessionProviderHolder;
+    private final SiteConfigController siteConfigController;
+    private String ssoIdToken;
+    private final Stumper stumper;
+    private final Telemetry telemetry;
+    private final TelemetryEventKey telemetryEventKey;
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    public static final int $stable = 8;
+
+    @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J7\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0012\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00010\u00172\n\b\u0002\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0000¢\u0006\u0002\b\u001aJ(\u0010\u001b\u001a\u0004\u0018\u00010\u001c2\u0012\u0010\u001d\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00010\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0002J\u0012\u0010\u001e\u001a\u0004\u0018\u00010\u001f2\u0006\u0010 \u001a\u00020!H\u0002J\u0016\u0010\"\u001a\u0004\u0018\u00010\u0005*\u00020\u00192\u0006\u0010#\u001a\u00020\u0005H\u0002J\u001b\u0010$\u001a\u0004\u0018\u00010%*\u00020\u00192\u0006\u0010#\u001a\u00020\u0005H\u0002¢\u0006\u0002\u0010&J<\u0010'\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00010\u00172\u0012\u0010\u001d\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00010\u00172\u0012\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00010\u0017H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006("}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$Companion;", "", "<init>", "()V", "TAG", "", "INFO_RECAPTCHA_DISABLED", "INFO_RECAPTCHA_DISABLED_NO_SESSION_PROVIDER", "INFO_RECAPTCHA_MISSING_ACTION_NAME", "INFO_RECAPTCHA_UNAVAILABLE_FOR_CHALLENGE", "INFO_FAILED_TO_PERSIST_SESSION_DATA", "INFO_FAILED_TO_PERSIST_AUTHENTICATED_OTP_DATA", "POW_OUTCOME_SUCCESS", "POW_OUTCOME_FAILED", "POW_OUTCOME_CANCELLED", "POW_OUTCOME_TIMED_OUT", "POW_REASON_NOT_SUPPORTED", "POW_REASON_INVALID_CHALLENGE", "parse", "Lcom/disney/id/android/uxproxy/SemanticAction;", "dslAction", "Lcom/disney/id/android/uxproxy/DSLSemanticAction;", "userData", "", "rawParams", "Lcom/google/gson/JsonObject;", "parse$IdentitySDK_release", "parseInvisibleChallengePayload", "Lcom/disney/id/android/uxproxy/InvisibleChallengePayload;", UXProxyConstants.FlowControl.PARAMS_KEY, "parsePowChallengeEnvelope", "Lcom/disney/id/android/uxproxy/PowChallengeEnvelope;", "challengeElement", "Lcom/google/gson/JsonElement;", "stringOrNull", "key", "intOrNull", "", "(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/Integer;", "mergeUserData", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    @SourceDebugExtension({"SMAP\nSemanticActionHandler.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SemanticActionHandler.kt\ncom/disney/id/android/uxproxy/SemanticActionHandler$Companion\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n*L\n1#1,1116:1\n808#2,11:1117\n808#2,11:1128\n1617#2,9:1139\n1869#2:1148\n1870#2:1150\n1626#2:1151\n1252#2,4:1161\n1563#2:1166\n1634#2,3:1167\n1252#2,4:1172\n1#3:1149\n1#3:1165\n488#4,7:1152\n463#4:1159\n413#4:1160\n463#4:1170\n413#4:1171\n*S KotlinDebug\n*F\n+ 1 SemanticActionHandler.kt\ncom/disney/id/android/uxproxy/SemanticActionHandler$Companion\n*L\n147#1:1117,11\n149#1:1128,11\n149#1:1139,9\n149#1:1148\n149#1:1150\n149#1:1151\n295#1:1161,4\n330#1:1166\n330#1:1167,3\n350#1:1172,4\n149#1:1149\n294#1:1152,7\n295#1:1159\n295#1:1160\n350#1:1170\n350#1:1171\n*E\n"})
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private final Integer intOrNull(JsonObject jsonObject, String str) {
+            JsonElement jsonElement = jsonObject.get(str);
+            if (jsonElement != null) {
+                if (!jsonElement.isJsonPrimitive() || !jsonElement.getAsJsonPrimitive().isNumber()) {
+                    jsonElement = null;
+                }
+                if (jsonElement != null) {
+                    return Integer.valueOf(jsonElement.getAsInt());
+                }
+            }
+            return null;
+        }
+
+        private final Map<String, Object> mergeUserData(Map<String, ? extends Object> params, Map<String, ? extends Object> userData) {
+            Object obj;
+            LinkedHashMap linkedHashMap = new LinkedHashMap(MapsKt.mapCapacity(params.size()));
+            Iterator<T> it = params.entrySet().iterator();
+            while (it.hasNext()) {
+                Map.Entry entry = (Map.Entry) it.next();
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                if (value instanceof String) {
+                    String str = (String) value;
+                    if (StringsKt.startsWith$default(str, UXProxyConstants.SemanticAction.PLACEHOLDER_PREFIX, false, 2, (Object) null) && StringsKt.endsWith$default(str, UXProxyConstants.SemanticAction.PLACEHOLDER_SUFFIX, false, 2, (Object) null) && (obj = userData.get(StringsKt.dropLast(StringsKt.drop(str, 2), 2))) != null) {
+                        value = obj;
+                    }
+                }
+                linkedHashMap.put(key, value);
+            }
+            return linkedHashMap;
+        }
+
+        public static /* synthetic */ SemanticAction parse$IdentitySDK_release$default(Companion companion, DSLSemanticAction dSLSemanticAction, Map map, JsonObject jsonObject, int i, Object obj) {
+            if ((i & 4) != 0) {
+                jsonObject = null;
+            }
+            return companion.parse$IdentitySDK_release(dSLSemanticAction, map, jsonObject);
+        }
+
+        private final InvisibleChallengePayload parseInvisibleChallengePayload(Map<String, ? extends Object> params, JsonObject rawParams) {
+            PowChallengeEnvelope powChallengeEnvelope;
+            JsonElement jsonElement = rawParams != null ? rawParams.get(UXProxyConstants.InvisibleChallenge.CHALLENGE_KEY) : null;
+            if (jsonElement == null || jsonElement.isJsonNull()) {
+                powChallengeEnvelope = null;
+            } else {
+                PowChallengeEnvelope powChallengeEnvelope2 = parsePowChallengeEnvelope(jsonElement);
+                if (powChallengeEnvelope2 == null) {
+                    return null;
+                }
+                powChallengeEnvelope = powChallengeEnvelope2;
+            }
+            List listListOf = CollectionsKt.listOf(new String[]{UXProxyConstants.InvisibleChallenge.CHALLENGE_TOKEN_KEY, UXProxyConstants.InvisibleChallenge.CHALLENGE_TYPE_KEY, UXProxyConstants.InvisibleChallenge.SITE_KEY_KEY, UXProxyConstants.InvisibleChallenge.CHALLENGE_KEY});
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            for (Map.Entry<String, ? extends Object> entry : params.entrySet()) {
+                if (!listListOf.contains(entry.getKey())) {
+                    linkedHashMap.put(entry.getKey(), entry.getValue());
+                }
+            }
+            LinkedHashMap linkedHashMap2 = new LinkedHashMap(MapsKt.mapCapacity(linkedHashMap.size()));
+            for (Map.Entry entry2 : linkedHashMap.entrySet()) {
+                linkedHashMap2.put(entry2.getKey(), entry2.getValue().toString());
+            }
+            Object obj = params.get(UXProxyConstants.InvisibleChallenge.CHALLENGE_TOKEN_KEY);
+            String str = obj instanceof String ? (String) obj : null;
+            Object obj2 = params.get(UXProxyConstants.InvisibleChallenge.CHALLENGE_TYPE_KEY);
+            String str2 = obj2 instanceof String ? (String) obj2 : null;
+            Object obj3 = params.get(UXProxyConstants.InvisibleChallenge.SITE_KEY_KEY);
+            return new InvisibleChallengePayload(str, str2, obj3 instanceof String ? (String) obj3 : null, powChallengeEnvelope, linkedHashMap2.isEmpty() ? null : linkedHashMap2);
+        }
+
+        /* JADX WARN: Code duplicated, block: B:42:0x0078  */
+        private final PowChallengeEnvelope parsePowChallengeEnvelope(JsonElement challengeElement) {
+            JsonObject asJsonObject;
+            JsonElement jsonElement;
+            JsonObject asJsonObject2;
+            String strStringOrNull;
+            JsonElement jsonElement2;
+            JsonArray<JsonElement> asJsonArray;
+            JsonObject asJsonObject3;
+            if (!challengeElement.isJsonObject()) {
+                challengeElement = null;
+            }
+            if (challengeElement != null && (asJsonObject = challengeElement.getAsJsonObject()) != null && (jsonElement = asJsonObject.get(UXProxyConstants.InvisibleChallenge.DETAILS_KEY)) != null) {
+                if (!jsonElement.isJsonObject()) {
+                    jsonElement = null;
+                }
+                if (jsonElement != null && (asJsonObject2 = jsonElement.getAsJsonObject()) != null && (strStringOrNull = stringOrNull(asJsonObject, "signature")) != null && (jsonElement2 = asJsonObject2.get(UXProxyConstants.InvisibleChallenge.PROOF_OF_WORK_KEY)) != null) {
+                    if (!jsonElement2.isJsonArray()) {
+                        jsonElement2 = null;
+                    }
+                    if (jsonElement2 != null && (asJsonArray = jsonElement2.getAsJsonArray()) != null) {
+                        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(asJsonArray, 10));
+                        for (JsonElement jsonElement3 : asJsonArray) {
+                            if (jsonElement3 == null) {
+                                asJsonObject3 = null;
+                            } else {
+                                if (!jsonElement3.isJsonObject()) {
+                                    jsonElement3 = null;
+                                }
+                                if (jsonElement3 != null) {
+                                    asJsonObject3 = jsonElement3.getAsJsonObject();
+                                } else {
+                                    asJsonObject3 = null;
+                                }
+                            }
+                            arrayList.add(new ProofOfWorkChallenge(asJsonObject3 != null ? SemanticActionHandler.INSTANCE.stringOrNull(asJsonObject3, UXProxyConstants.InvisibleChallenge.ALGORITHM_KEY) : null, asJsonObject3 != null ? SemanticActionHandler.INSTANCE.intOrNull(asJsonObject3, UXProxyConstants.InvisibleChallenge.DIFFICULTY_KEY) : null, asJsonObject3 != null ? SemanticActionHandler.INSTANCE.stringOrNull(asJsonObject3, UXProxyConstants.InvisibleChallenge.CHALLENGE_KEY) : null));
+                        }
+                        return new PowChallengeEnvelope(asJsonObject2, strStringOrNull, arrayList);
+                    }
+                }
+            }
+            return null;
+        }
+
+        private final String stringOrNull(JsonObject jsonObject, String str) {
+            JsonElement jsonElement = jsonObject.get(str);
+            if (jsonElement != null) {
+                if (!jsonElement.isJsonPrimitive() || !jsonElement.getAsJsonPrimitive().isString()) {
+                    jsonElement = null;
+                }
+                if (jsonElement != null) {
+                    return jsonElement.getAsString();
+                }
+            }
+            return null;
+        }
+
+        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+        public final SemanticAction parse$IdentitySDK_release(DSLSemanticAction dslAction, Map<String, ? extends Object> userData, JsonObject rawParams) {
+            ArrayList arrayList;
+            RegisterMarketingInput registerMarketingInput;
+            PhoneInput phoneInput;
+            Intrinsics.checkNotNullParameter(dslAction, "dslAction");
+            Intrinsics.checkNotNullParameter(userData, "userData");
+            SemanticActionValidator semanticActionValidator = SemanticActionValidator.INSTANCE;
+            Map<String, Boolean> map = null;
+            ArrayList arrayList2 = null;
+            if (semanticActionValidator.validateVersion$IdentitySDK_release(dslAction) != null) {
+                return null;
+            }
+            Map<String, Object> params = dslAction.getParams();
+            if (params == null) {
+                params = MapsKt.emptyMap();
+            }
+            Map<String, Object> mapMergeUserData = mergeUserData(params, userData);
+            String type = dslAction.getType();
+            switch (type.hashCode()) {
+                case -2114476488:
+                    if (type.equals(UXProxyConstants.SemanticAction.REDEEM_AUTHENTICATED_OTP)) {
+                        Object obj = mapMergeUserData.get("otpCode");
+                        String str = obj instanceof String ? (String) obj : null;
+                        Object obj2 = mapMergeUserData.get("deliveryMethod");
+                        String str2 = obj2 instanceof String ? (String) obj2 : null;
+                        Object obj3 = mapMergeUserData.get("reason");
+                        String str3 = obj3 instanceof String ? (String) obj3 : null;
+                        if (str == null || str2 == null || str3 == null) {
+                            return null;
+                        }
+                        return new SemanticAction.RedeemAuthenticatedOtp(new RedeemAuthenticatedOtpPayload(str, str2, str3));
+                    }
+                    break;
+                case -1801820503:
+                    if (type.equals(UXProxyConstants.SemanticAction.EXCHANGE_CREDENTIALS_FOR_TOKEN)) {
+                        Object obj4 = mapMergeUserData.get(IdentityBiometricSupport.LOGIN_VALUE);
+                        String str4 = obj4 instanceof String ? (String) obj4 : null;
+                        Object obj5 = mapMergeUserData.get("password");
+                        String str5 = obj5 instanceof String ? (String) obj5 : null;
+                        if (!semanticActionValidator.validateEmailAndPassword$IdentitySDK_release(str4, str5, dslAction.getType())) {
+                            return null;
+                        }
+                        Object obj6 = mapMergeUserData.get("rememberMe");
+                        Boolean bool = obj6 instanceof Boolean ? (Boolean) obj6 : null;
+                        if (mapMergeUserData.containsKey("metadata")) {
+                            Object obj7 = mapMergeUserData.get("metadata");
+                            Map<String, Boolean> mapValidateMetadataMap$IdentitySDK_release = semanticActionValidator.validateMetadataMap$IdentitySDK_release(obj7);
+                            if (obj7 != null && mapValidateMetadataMap$IdentitySDK_release == null) {
+                                return null;
+                            }
+                            map = mapValidateMetadataMap$IdentitySDK_release;
+                        }
+                        if (str4 == null) {
+                            str4 = "";
+                        }
+                        return new SemanticAction.ExchangeCredentialsForToken(new ExchangeCredentialsPayload(str4, str5 != null ? str5 : "", bool, map));
+                    }
+                    break;
+                case -690213213:
+                    if (type.equals("register")) {
+                        Object obj8 = mapMergeUserData.get(SensitiveDataObfuscator.SharedKeys.EMAIL);
+                        String str6 = obj8 instanceof String ? (String) obj8 : null;
+                        Object obj9 = mapMergeUserData.get("password");
+                        String str7 = obj9 instanceof String ? (String) obj9 : null;
+                        if (!semanticActionValidator.validateRegisterParams$IdentitySDK_release(str6, str7, dslAction.getType())) {
+                            return null;
+                        }
+                        Object obj10 = mapMergeUserData.get("legalAssertions");
+                        List list = obj10 instanceof List ? (List) obj10 : null;
+                        if (list != null) {
+                            arrayList = new ArrayList();
+                            for (Object obj11 : list) {
+                                if (obj11 instanceof String) {
+                                    arrayList.add(obj11);
+                                }
+                            }
+                        } else {
+                            arrayList = null;
+                        }
+                        Object obj12 = mapMergeUserData.get("marketing");
+                        List list2 = obj12 instanceof List ? (List) obj12 : null;
+                        if (list2 != null) {
+                            ArrayList<Map> arrayList3 = new ArrayList();
+                            for (Object obj13 : list2) {
+                                if (obj13 instanceof Map) {
+                                    arrayList3.add(obj13);
+                                }
+                            }
+                            ArrayList arrayList4 = new ArrayList();
+                            for (Map map2 : arrayList3) {
+                                Object obj14 = map2.get(SensitiveDataObfuscator.SharedKeys.CODE);
+                                String str8 = obj14 instanceof String ? (String) obj14 : null;
+                                Object obj15 = map2.get("textID");
+                                String str9 = obj15 instanceof String ? (String) obj15 : null;
+                                Object obj16 = map2.get("subscribed");
+                                Boolean bool2 = obj16 instanceof Boolean ? (Boolean) obj16 : null;
+                                SemanticActionValidator semanticActionValidator2 = SemanticActionValidator.INSTANCE;
+                                if (semanticActionValidator2.validateMarketingCode$IdentitySDK_release(str8) && semanticActionValidator2.validateMarketingTextID$IdentitySDK_release(str9) && semanticActionValidator2.validateMarketingSubscribed$IdentitySDK_release(bool2)) {
+                                    if (str8 == null) {
+                                        str8 = "";
+                                    }
+                                    if (str9 == null) {
+                                        str9 = "";
+                                    }
+                                    registerMarketingInput = new RegisterMarketingInput(str8, str9, bool2 != null ? bool2.booleanValue() : false);
+                                } else {
+                                    registerMarketingInput = null;
+                                }
+                                if (registerMarketingInput != null) {
+                                    arrayList4.add(registerMarketingInput);
+                                }
+                            }
+                            arrayList2 = arrayList4;
+                        }
+                        if (str6 == null) {
+                            str6 = "";
+                        }
+                        return new SemanticAction.Register(new RegisterPayload(str6, str7 != null ? str7 : "", arrayList, arrayList2));
+                    }
+                    break;
+                case -633636739:
+                    if (type.equals(UXProxyConstants.SemanticAction.PERFORM_RECAPTCHA_CHALLENGE)) {
+                        Object obj17 = mapMergeUserData.get(LightboxActivity.ACTION_NAME_EXTRA);
+                        return new SemanticAction.PerformRecaptchaChallenge(new PerformRecaptchaChallengePayload(obj17 instanceof String ? (String) obj17 : null));
+                    }
+                    break;
+                case 92672150:
+                    if (type.equals(UXProxyConstants.SemanticAction.FINISH_AUTHORIZE)) {
+                        return SemanticAction.FinishAuthorize.INSTANCE;
+                    }
+                    break;
+                case 842780555:
+                    if (type.equals(UXProxyConstants.SemanticAction.EXECUTE_INVISIBLE_CHALLENGE)) {
+                        InvisibleChallengePayload invisibleChallengePayload = parseInvisibleChallengePayload(mapMergeUserData, rawParams);
+                        if (invisibleChallengePayload != null) {
+                            return new SemanticAction.ExecuteInvisibleChallenge(invisibleChallengePayload);
+                        }
+                        Stumper.Companion.e$default(Stumper.INSTANCE, SemanticActionHandler.TAG, UXProxyConstants.SemanticAction.MISSING_PARAMETERS_PREFIX + dslAction.getType(), null, null, 12, null);
+                        return null;
+                    }
+                    break;
+                case 866575313:
+                    if (type.equals(UXProxyConstants.SemanticAction.REDEEM_UNAUTHENTICATED_OTP)) {
+                        Object obj18 = mapMergeUserData.get(SensitiveDataObfuscator.SharedKeys.EMAIL);
+                        String str10 = obj18 instanceof String ? (String) obj18 : null;
+                        Object obj19 = mapMergeUserData.get("mobileE164");
+                        String str11 = obj19 instanceof String ? (String) obj19 : null;
+                        Object obj20 = mapMergeUserData.get("phone");
+                        Map map3 = obj20 instanceof Map ? (Map) obj20 : null;
+                        if (map3 != null) {
+                            Object obj21 = map3.get("internationalPrefix");
+                            Number number = obj21 instanceof Number ? (Number) obj21 : null;
+                            Integer numValueOf = number != null ? Integer.valueOf(number.intValue()) : null;
+                            Object obj22 = map3.get("number");
+                            String str12 = obj22 instanceof String ? (String) obj22 : null;
+                            Object obj23 = map3.get("countryCode");
+                            String str13 = obj23 instanceof String ? (String) obj23 : null;
+                            if (numValueOf == null || str12 == null || str13 == null) {
+                                return null;
+                            }
+                            phoneInput = new PhoneInput(numValueOf.intValue(), str12, str13);
+                        } else {
+                            phoneInput = null;
+                        }
+                        if (str10 == null && phoneInput == null && str11 == null) {
+                            return null;
+                        }
+                        Object obj24 = mapMergeUserData.get("otpCode");
+                        String str14 = obj24 instanceof String ? (String) obj24 : null;
+                        Object obj25 = mapMergeUserData.get("deliveryMethod");
+                        String str15 = obj25 instanceof String ? (String) obj25 : null;
+                        Object obj26 = mapMergeUserData.get("reason");
+                        String str16 = obj26 instanceof String ? (String) obj26 : null;
+                        if (str14 == null || str15 == null || str16 == null) {
+                            return null;
+                        }
+                        return new SemanticAction.RedeemUnauthenticatedOtp(new RedeemUnauthenticatedOtpPayload(str10, phoneInput, str11, str14, str15, str16));
+                    }
+                    break;
+                case 1846973494:
+                    if (type.equals(UXProxyConstants.SemanticAction.REDEEM_SMS_OTP_FOR_VERIFY_MOBILE)) {
+                        Object obj27 = mapMergeUserData.get("mobileNumber");
+                        String str17 = obj27 instanceof String ? (String) obj27 : null;
+                        Object obj28 = mapMergeUserData.get("countryCode");
+                        String str18 = obj28 instanceof String ? (String) obj28 : null;
+                        Object obj29 = mapMergeUserData.get("otpCode");
+                        String str19 = obj29 instanceof String ? (String) obj29 : null;
+                        if (str17 == null || str18 == null || str19 == null) {
+                            return null;
+                        }
+                        Object obj30 = mapMergeUserData.get("internationalPrefix");
+                        Integer numValueOf2 = obj30 instanceof Number ? Integer.valueOf(((Number) obj30).intValue()) : obj30 instanceof String ? StringsKt.toIntOrNull((String) obj30) : null;
+                        if (numValueOf2 == null) {
+                            return null;
+                        }
+                        return new SemanticAction.RedeemSmsOtpForVerifyMobile(new RedeemSmsOtpForVerifyMobilePayload(str17, str18, numValueOf2.intValue(), str19));
+                    }
+                    break;
+                case 2087157380:
+                    if (type.equals(UXProxyConstants.SemanticAction.UPDATE_PASSWORD)) {
+                        Object obj31 = mapMergeUserData.get("newPassword");
+                        String str20 = obj31 instanceof String ? (String) obj31 : null;
+                        if (str20 == null) {
+                            return null;
+                        }
+                        return new SemanticAction.UpdatePassword(new UpdatePasswordPayload(str20));
+                    }
+                    break;
+            }
+            semanticActionValidator.validateActionType$IdentitySDK_release(dslAction.getType());
+            return null;
+        }
+
+        private Companion() {
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b2\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution;", "", "<init>", "()V", "Proceed", "Fail", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution$Fail;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution$Proceed;", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    private static abstract class RecaptchaResolution {
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution$Fail;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution;", "failure", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;", "<init>", "(Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;)V", "getFailure", "()Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+        public static final /* data */ class Fail extends RecaptchaResolution {
+            public static final int $stable = 0;
+            private final SemanticActionResult.Failure failure;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public Fail(SemanticActionResult.Failure failure) {
+                super(null);
+                Intrinsics.checkNotNullParameter(failure, "failure");
+                this.failure = failure;
+            }
+
+            public static /* synthetic */ Fail copy$default(Fail fail, SemanticActionResult.Failure failure, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    failure = fail.failure;
+                }
+                return fail.copy(failure);
+            }
+
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final SemanticActionResult.Failure getFailure() {
+                return this.failure;
+            }
+
+            public final Fail copy(SemanticActionResult.Failure failure) {
+                Intrinsics.checkNotNullParameter(failure, "failure");
+                return new Fail(failure);
+            }
+
+            public boolean equals(Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof Fail) && Intrinsics.areEqual(this.failure, ((Fail) other).failure);
+            }
+
+            public final SemanticActionResult.Failure getFailure() {
+                return this.failure;
+            }
+
+            public int hashCode() {
+                return this.failure.hashCode();
+            }
+
+            public String toString() {
+                return "Fail(failure=" + this.failure + ")";
+            }
+        }
+
+        @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000b\u0010\b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\t\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution$Proceed;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$RecaptchaResolution;", "recaptchaToken", "", "<init>", "(Ljava/lang/String;)V", "getRecaptchaToken", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+        public static final /* data */ class Proceed extends RecaptchaResolution {
+            public static final int $stable = 0;
+            private final String recaptchaToken;
+
+            /* JADX WARN: Illegal instructions before constructor call */
+            public Proceed() {
+                String str = null;
+                this(str, 1, str);
+            }
+
+            public static /* synthetic */ Proceed copy$default(Proceed proceed, String str, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = proceed.recaptchaToken;
+                }
+                return proceed.copy(str);
+            }
+
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getRecaptchaToken() {
+                return this.recaptchaToken;
+            }
+
+            public final Proceed copy(String recaptchaToken) {
+                return new Proceed(recaptchaToken);
+            }
+
+            public boolean equals(Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof Proceed) && Intrinsics.areEqual(this.recaptchaToken, ((Proceed) other).recaptchaToken);
+            }
+
+            public final String getRecaptchaToken() {
+                return this.recaptchaToken;
+            }
+
+            public int hashCode() {
+                String str = this.recaptchaToken;
+                if (str == null) {
+                    return 0;
+                }
+                return str.hashCode();
+            }
+
+            public String toString() {
+                return "Proceed(recaptchaToken=" + this.recaptchaToken + ")";
+            }
+
+            public Proceed(String str) {
+                super(null);
+                this.recaptchaToken = str;
+            }
+
+            public /* synthetic */ Proceed(String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this((i & 1) != 0 ? null : str);
+            }
+        }
+
+        public /* synthetic */ RecaptchaResolution(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private RecaptchaResolution() {
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult;", "", "<init>", "()V", "Success", "Failure", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Success;", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static abstract class SemanticActionResult {
+        public static final int $stable = 0;
+
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0005HÆ\u0003J+\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\f¨\u0006\u0019"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Failure;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult;", "error", "Lcom/disney/id/android/error/InternalSDKError;", "responseErrorCode", "", "developerMessage", "<init>", "(Lcom/disney/id/android/error/InternalSDKError;Ljava/lang/String;Ljava/lang/String;)V", "getError", "()Lcom/disney/id/android/error/InternalSDKError;", "getResponseErrorCode", "()Ljava/lang/String;", "getDeveloperMessage", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+        public static final /* data */ class Failure extends SemanticActionResult {
+            public static final int $stable = 0;
+            private final String developerMessage;
+            private final InternalSDKError error;
+            private final String responseErrorCode;
+
+            public /* synthetic */ Failure(InternalSDKError internalSDKError, String str, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this(internalSDKError, (i & 2) != 0 ? null : str, (i & 4) != 0 ? null : str2);
+            }
+
+            public static /* synthetic */ Failure copy$default(Failure failure, InternalSDKError internalSDKError, String str, String str2, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    internalSDKError = failure.error;
+                }
+                if ((i & 2) != 0) {
+                    str = failure.responseErrorCode;
+                }
+                if ((i & 4) != 0) {
+                    str2 = failure.developerMessage;
+                }
+                return failure.copy(internalSDKError, str, str2);
+            }
+
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final InternalSDKError getError() {
+                return this.error;
+            }
+
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final String getResponseErrorCode() {
+                return this.responseErrorCode;
+            }
+
+            /* JADX INFO: renamed from: component3, reason: from getter */
+            public final String getDeveloperMessage() {
+                return this.developerMessage;
+            }
+
+            public final Failure copy(InternalSDKError error, String responseErrorCode, String developerMessage) {
+                Intrinsics.checkNotNullParameter(error, "error");
+                return new Failure(error, responseErrorCode, developerMessage);
+            }
+
+            public boolean equals(Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof Failure)) {
+                    return false;
+                }
+                Failure failure = (Failure) other;
+                return Intrinsics.areEqual(this.error, failure.error) && Intrinsics.areEqual(this.responseErrorCode, failure.responseErrorCode) && Intrinsics.areEqual(this.developerMessage, failure.developerMessage);
+            }
+
+            public final String getDeveloperMessage() {
+                return this.developerMessage;
+            }
+
+            public final InternalSDKError getError() {
+                return this.error;
+            }
+
+            public final String getResponseErrorCode() {
+                return this.responseErrorCode;
+            }
+
+            public int hashCode() {
+                int iHashCode = this.error.hashCode() * 31;
+                String str = this.responseErrorCode;
+                int iHashCode2 = (iHashCode + (str == null ? 0 : str.hashCode())) * 31;
+                String str2 = this.developerMessage;
+                return iHashCode2 + (str2 != null ? str2.hashCode() : 0);
+            }
+
+            public String toString() {
+                return "Failure(error=" + this.error + ", responseErrorCode=" + this.responseErrorCode + ", developerMessage=" + this.developerMessage + ")";
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public Failure(InternalSDKError internalSDKError, String str, String str2) {
+                super(null);
+                Intrinsics.checkNotNullParameter(internalSDKError, "error");
+                this.error = internalSDKError;
+                this.responseErrorCode = str;
+                this.developerMessage = str2;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0015\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\u001f\u0010\n\u001a\u00020\u00002\u0014\b\u0002\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0001J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eHÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0004HÖ\u0001R\u001d\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\u0012"}, d2 = {"Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult$Success;", "Lcom/disney/id/android/uxproxy/SemanticActionHandler$SemanticActionResult;", "data", "", "", "<init>", "(Ljava/util/Map;)V", "getData", "()Ljava/util/Map;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+        public static final /* data */ class Success extends SemanticActionResult {
+            public static final int $stable = 8;
+            private final Map<String, String> data;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public Success(Map<String, String> map) {
+                super(null);
+                Intrinsics.checkNotNullParameter(map, "data");
+                this.data = map;
+            }
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public static /* synthetic */ Success copy$default(Success success, Map map, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    map = success.data;
+                }
+                return success.copy(map);
+            }
+
+            public final Map<String, String> component1() {
+                return this.data;
+            }
+
+            public final Success copy(Map<String, String> data) {
+                Intrinsics.checkNotNullParameter(data, "data");
+                return new Success(data);
+            }
+
+            public boolean equals(Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof Success) && Intrinsics.areEqual(this.data, ((Success) other).data);
+            }
+
+            public final Map<String, String> getData() {
+                return this.data;
+            }
+
+            public int hashCode() {
+                return this.data.hashCode();
+            }
+
+            public String toString() {
+                return "Success(data=" + this.data + ")";
+            }
+        }
+
+        public /* synthetic */ SemanticActionResult(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private SemanticActionResult() {
+        }
+    }
+
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    public static final /* synthetic */ class WhenMappings {
+        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+        static {
+            int[] iArr = new int[InvisibleChallengeResult.Reason.values().length];
+            try {
+                iArr[InvisibleChallengeResult.Reason.TIMED_OUT.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                iArr[InvisibleChallengeResult.Reason.ALGORITHM_NOT_SUPPORTED.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                iArr[InvisibleChallengeResult.Reason.INVALID_CHALLENGE.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            $EnumSwitchMapping$0 = iArr;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleExchangeCredentialsForToken$1, reason: invalid class name */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 0, 1, 1, 1}, l = {386, 391}, m = "handleExchangeCredentialsForToken", n = {"payload", "metadata", "payload", "metadata", "recaptcha"}, s = {"L$0", "L$1", "L$0", "L$1", "L$2"})
+    static final class AnonymousClass1 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        int label;
+        /* synthetic */ Object result;
+
+        AnonymousClass1(Continuation<? super AnonymousClass1> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleExchangeCredentialsForToken(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleFinishAuthorize$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 1, 1, 1, 2, 2, 2, 2}, l = {638, 662, 694}, m = "handleFinishAuthorize", n = {"pending", "pending", "finishResult", "authCode", "pending", "finishResult", "authCode", "tokenResult"}, s = {"L$0", "L$0", "L$1", "L$2", "L$0", "L$1", "L$2", "L$3"})
+    static final class C02841 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        int label;
+        /* synthetic */ Object result;
+
+        C02841(Continuation<? super C02841> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleFinishAuthorize(this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handlePerformRecaptchaChallenge$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 0}, l = {890}, m = "handlePerformRecaptchaChallenge", n = {"payload", LightboxActivity.ACTION_NAME_EXTRA}, s = {"L$0", "L$1"})
+    static final class C02851 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        int label;
+        /* synthetic */ Object result;
+
+        C02851(Continuation<? super C02851> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handlePerformRecaptchaChallenge(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handlePowChallenge$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 0, 0}, l = {548}, m = "handlePowChallenge", n = {"envelope", "powEventKey", "entries"}, s = {"L$0", "L$1", "I$0"})
+    static final class C02861 extends ContinuationImpl {
+        int I$0;
+        Object L$0;
+        Object L$1;
+        int label;
+        /* synthetic */ Object result;
+
+        C02861(Continuation<? super C02861> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handlePowChallenge(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleRedeemAuthenticatedOtp$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 1, 1}, l = {705, 733}, m = "handleRedeemAuthenticatedOtp", n = {"payload", "payload", "oidcResult"}, s = {"L$0", "L$0", "L$1"})
+    static final class C02871 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        int label;
+        /* synthetic */ Object result;
+
+        C02871(Continuation<? super C02871> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleRedeemAuthenticatedOtp(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleRedeemSmsOtpForVerifyMobile$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0}, l = {818}, m = "handleRedeemSmsOtpForVerifyMobile", n = {"payload"}, s = {"L$0"})
+    static final class C02881 extends ContinuationImpl {
+        Object L$0;
+        int label;
+        /* synthetic */ Object result;
+
+        C02881(Continuation<? super C02881> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleRedeemSmsOtpForVerifyMobile(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleRedeemUnauthenticatedOtp$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0}, l = {751}, m = "handleRedeemUnauthenticatedOtp", n = {"payload"}, s = {"L$0"})
+    static final class C02891 extends ContinuationImpl {
+        Object L$0;
+        int label;
+        /* synthetic */ Object result;
+
+        C02891(Continuation<? super C02891> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleRedeemUnauthenticatedOtp(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleRegister$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0, 1, 1}, l = {453, 458}, m = "handleRegister", n = {"payload", "payload", "recaptcha"}, s = {"L$0", "L$0", "L$1"})
+    static final class C02901 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        int label;
+        /* synthetic */ Object result;
+
+        C02901(Continuation<? super C02901> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleRegister(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$handleUpdatePassword$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0}, l = {1010}, m = "handleUpdatePassword", n = {"payload"}, s = {"L$0"})
+    static final class C02911 extends ContinuationImpl {
+        Object L$0;
+        int label;
+        /* synthetic */ Object result;
+
+        C02911(Continuation<? super C02911> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.handleUpdatePassword(null, this);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.id.android.uxproxy.SemanticActionHandler$resolveRecaptcha$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.id.android.uxproxy.SemanticActionHandler", f = "SemanticActionHandler.kt", i = {0}, l = {947}, m = "resolveRecaptcha", n = {"action"}, s = {"L$0"})
+    static final class C02921 extends ContinuationImpl {
+        Object L$0;
+        int label;
+        /* synthetic */ Object result;
+
+        C02921(Continuation<? super C02921> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return SemanticActionHandler.this.resolveRecaptcha(null, this);
+        }
+    }
+
+    public SemanticActionHandler(Stumper stumper, Telemetry telemetry, TelemetryEventKey telemetryEventKey, OIDCHandler oIDCHandler, Session session, IdentityOptions identityOptions, SiteConfigController siteConfigController, RecaptchaProvider recaptchaProvider, SessionProviderHolder sessionProviderHolder, InvisibleChallengeSolver invisibleChallengeSolver) {
+        Intrinsics.checkNotNullParameter(stumper, "stumper");
+        Intrinsics.checkNotNullParameter(telemetry, "telemetry");
+        Intrinsics.checkNotNullParameter(telemetryEventKey, "telemetryEventKey");
+        Intrinsics.checkNotNullParameter(oIDCHandler, "oidcHandler");
+        Intrinsics.checkNotNullParameter(session, "session");
+        Intrinsics.checkNotNullParameter(identityOptions, "identityOptions");
+        Intrinsics.checkNotNullParameter(siteConfigController, "siteConfigController");
+        Intrinsics.checkNotNullParameter(recaptchaProvider, "recaptchaProvider");
+        Intrinsics.checkNotNullParameter(sessionProviderHolder, "sessionProviderHolder");
+        Intrinsics.checkNotNullParameter(invisibleChallengeSolver, "invisibleChallengeSolver");
+        this.stumper = stumper;
+        this.telemetry = telemetry;
+        this.telemetryEventKey = telemetryEventKey;
+        this.oidcHandler = oIDCHandler;
+        this.session = session;
+        this.identityOptions = identityOptions;
+        this.siteConfigController = siteConfigController;
+        this.recaptchaProvider = recaptchaProvider;
+        this.sessionProviderHolder = sessionProviderHolder;
+        this.invisibleChallengeSolver = invisibleChallengeSolver;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final Object getRecaptchaToken(RecaptchaAction recaptchaAction, Continuation<? super RecaptchaResult> continuation) {
+        String strRecaptchaSiteKey = this.siteConfigController.recaptchaSiteKey();
+        if (!this.siteConfigController.isRecaptchaEnabled()) {
+            Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, null, null, INFO_RECAPTCHA_DISABLED, null, null, 54, null);
+            return RecaptchaResult.NotRequired.INSTANCE;
+        }
+        if (this.sessionProviderHolder.get() != null) {
+            return (strRecaptchaSiteKey == null || strRecaptchaSiteKey.length() == 0) ? new RecaptchaResult.Failure(new InternalSDKError.Invalid("Recaptcha Enabled without site key")) : RecaptchaProvider.execute$default(this.recaptchaProvider, strRecaptchaSiteKey, recaptchaAction, 0L, this.telemetryEventKey, continuation, 4, null);
+        }
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, null, null, INFO_RECAPTCHA_DISABLED_NO_SESSION_PROVIDER, null, null, 54, null);
+        return RecaptchaResult.NotRequired.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:38:0x00ea  */
+    /* JADX WARN: Code duplicated, block: B:40:0x016b  */
+    /* JADX WARN: Code duplicated, block: B:42:0x0171  */
+    /* JADX WARN: Code duplicated, block: B:44:0x0178  */
+    /* JADX WARN: Code duplicated, block: B:46:0x0199  */
+    /* JADX WARN: Code duplicated, block: B:47:0x01a8  */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    /* JADX WARN: Instruction removed from duplicated block: B:38:0x00ea, please report this as an issue */
+    public final Object handleExchangeCredentialsForToken(ExchangeCredentialsPayload exchangeCredentialsPayload, Continuation<? super SemanticActionResult> continuation) throws NoWhenBranchMatchedException {
+        AnonymousClass1 anonymousClass1;
+        Map<String, Boolean> map;
+        Object obj;
+        ExchangeCredentialsPayload exchangeCredentialsPayload2;
+        ExchangeCredentialsPayload exchangeCredentialsPayload3;
+        OIDCPartialResult oIDCPartialResult;
+        PendingOIDCCompletion pendingCompletion;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                anonymousClass1.label = i - Integer.MIN_VALUE;
+            } else {
+                anonymousClass1 = new AnonymousClass1(continuation);
+            }
+        } else {
+            anonymousClass1 = new AnonymousClass1(continuation);
+        }
+        AnonymousClass1 anonymousClass2 = anonymousClass1;
+        Object obj2 = anonymousClass2.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = anonymousClass2.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(obj2);
+            Stumper.d$default(this.stumper, TAG, "Executing exchangeCredentialsForToken (steps 1-3: authorize → login → migrateToken)", null, null, 12, null);
+            Map mapCreateMapBuilder = MapsKt.createMapBuilder();
+            Map<String, Boolean> metadata = exchangeCredentialsPayload.getMetadata();
+            if (metadata == null) {
+                metadata = MapsKt.emptyMap();
+            }
+            mapCreateMapBuilder.putAll(metadata);
+            Boolean rememberMe = exchangeCredentialsPayload.getRememberMe();
+            if (rememberMe != null) {
+                mapCreateMapBuilder.put("rememberMe", Boxing.boxBoolean(rememberMe.booleanValue()));
+            }
+            Map<String, Boolean> mapBuild = MapsKt.build(mapCreateMapBuilder);
+            if (mapBuild.isEmpty()) {
+                mapBuild = null;
+            }
+            Map<String, Boolean> map2 = mapBuild;
+            RecaptchaAction recaptchaAction = RecaptchaAction.LOGIN;
+            anonymousClass2.L$0 = exchangeCredentialsPayload;
+            anonymousClass2.L$1 = map2;
+            anonymousClass2.label = 1;
+            Object objResolveRecaptcha = resolveRecaptcha(recaptchaAction, anonymousClass2);
+            if (objResolveRecaptcha != coroutine_suspended) {
+                map = map2;
+                obj = objResolveRecaptcha;
+                exchangeCredentialsPayload2 = exchangeCredentialsPayload;
+            }
+            return coroutine_suspended;
+        }
+        if (i2 == 1) {
+            Map<String, Boolean> map3 = (Map) anonymousClass2.L$1;
+            ExchangeCredentialsPayload exchangeCredentialsPayload4 = (ExchangeCredentialsPayload) anonymousClass2.L$0;
+            ResultKt.throwOnFailure(obj2);
+            map = map3;
+            obj = obj2;
+            exchangeCredentialsPayload2 = exchangeCredentialsPayload4;
+        } else {
+            if (i2 != 2) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            exchangeCredentialsPayload3 = (ExchangeCredentialsPayload) anonymousClass2.L$0;
+            ResultKt.throwOnFailure(obj2);
+        }
+        oIDCPartialResult = (OIDCPartialResult) obj2;
+        if (oIDCPartialResult.getError() != null) {
+            pendingCompletion = oIDCPartialResult.getPendingCompletion();
+            if (pendingCompletion == null) {
+                return missingRequiredStateFailure("exchangeCredentialsForToken:pendingCompletion");
+            }
+            this.ssoIdToken = pendingCompletion.getSsoIdToken();
+            this.session.setSSOIdToken(pendingCompletion.getSsoIdToken());
+            if (this.session.persistSSOTokenForBiometrics(exchangeCredentialsPayload3.getLoginValue(), pendingCompletion.getSsoIdToken(), this.telemetryEventKey)) {
+                Stumper.d$default(this.stumper, TAG, "exchangeCredentialsForToken - persisted SSO token to secure storage for biometric re-auth", null, null, 12, null);
+            } else {
+                Stumper.e$default(this.stumper, TAG, "exchangeCredentialsForToken - FAILED to persist SSO token to secure storage", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(failedToPersistSSOTokenToSecureStorage)", null, null, 48, null);
+            }
+            this.pendingOIDCCompletion = pendingCompletion;
+            Stumper.d$default(this.stumper, TAG, "Successfully completed OIDC steps 1-3, awaiting finishAuthorize from Mr. F", null, null, 12, null);
+            return new SemanticActionResult.Success(MapsKt.emptyMap());
+        }
+        Stumper.e$default(this.stumper, TAG, "Failed to exchange credentials (steps 1-3): " + oIDCPartialResult.getError().getCode(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to exchange credentials: " + oIDCPartialResult.getError().getCode() + ")", null, null, 48, null);
+        return new SemanticActionResult.Failure(oIDCPartialResult.getError(), responseBodyError(oIDCPartialResult.getError()), "exchangeCredentialsForToken failed: " + oIDCPartialResult.getError().getCode());
+        RecaptchaResolution recaptchaResolution = (RecaptchaResolution) obj;
+        if (!(recaptchaResolution instanceof RecaptchaResolution.Proceed)) {
+            if (recaptchaResolution instanceof RecaptchaResolution.Fail) {
+                return ((RecaptchaResolution.Fail) recaptchaResolution).getFailure();
+            }
+            throw new NoWhenBranchMatchedException();
+        }
+        RecaptchaResolution.Proceed proceed = (RecaptchaResolution.Proceed) recaptchaResolution;
+        OIDCHandler oIDCHandler = this.oidcHandler;
+        String loginValue = exchangeCredentialsPayload2.getLoginValue();
+        String password = exchangeCredentialsPayload2.getPassword();
+        TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+        String recaptchaToken = proceed.getRecaptchaToken();
+        anonymousClass2.L$0 = exchangeCredentialsPayload2;
+        anonymousClass2.L$1 = SpillingKt.nullOutSpilledVariable(map);
+        anonymousClass2.L$2 = SpillingKt.nullOutSpilledVariable(proceed);
+        anonymousClass2.label = 2;
+        Object objLoginPartial = oIDCHandler.loginPartial(loginValue, password, telemetryEventKey, recaptchaToken, map, anonymousClass2);
+        if (objLoginPartial != coroutine_suspended) {
+            exchangeCredentialsPayload3 = exchangeCredentialsPayload2;
+            obj2 = objLoginPartial;
+            oIDCPartialResult = (OIDCPartialResult) obj2;
+            if (oIDCPartialResult.getError() != null) {
+                pendingCompletion = oIDCPartialResult.getPendingCompletion();
+                if (pendingCompletion == null) {
+                    return missingRequiredStateFailure("exchangeCredentialsForToken:pendingCompletion");
+                }
+                this.ssoIdToken = pendingCompletion.getSsoIdToken();
+                this.session.setSSOIdToken(pendingCompletion.getSsoIdToken());
+                if (this.session.persistSSOTokenForBiometrics(exchangeCredentialsPayload3.getLoginValue(), pendingCompletion.getSsoIdToken(), this.telemetryEventKey)) {
+                    Stumper.d$default(this.stumper, TAG, "exchangeCredentialsForToken - persisted SSO token to secure storage for biometric re-auth", null, null, 12, null);
+                } else {
+                    Stumper.e$default(this.stumper, TAG, "exchangeCredentialsForToken - FAILED to persist SSO token to secure storage", null, null, 12, null);
+                    Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(failedToPersistSSOTokenToSecureStorage)", null, null, 48, null);
+                }
+                this.pendingOIDCCompletion = pendingCompletion;
+                Stumper.d$default(this.stumper, TAG, "Successfully completed OIDC steps 1-3, awaiting finishAuthorize from Mr. F", null, null, 12, null);
+                return new SemanticActionResult.Success(MapsKt.emptyMap());
+            }
+            Stumper.e$default(this.stumper, TAG, "Failed to exchange credentials (steps 1-3): " + oIDCPartialResult.getError().getCode(), null, null, 12, null);
+            Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to exchange credentials: " + oIDCPartialResult.getError().getCode() + ")", null, null, 48, null);
+            return new SemanticActionResult.Failure(oIDCPartialResult.getError(), responseBodyError(oIDCPartialResult.getError()), "exchangeCredentialsForToken failed: " + oIDCPartialResult.getError().getCode());
+        }
+        return coroutine_suspended;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final Object handleExecuteInvisibleChallenge(InvisibleChallengePayload invisibleChallengePayload, Continuation<? super SemanticActionResult> continuation) {
+        Stumper.d$default(this.stumper, TAG, "Executing executeInvisibleChallenge", null, null, 12, null);
+        return handlePowChallenge(invisibleChallengePayload.getChallenge(), continuation);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:54:0x0209  */
+    /* JADX WARN: Code duplicated, block: B:7:0x0017  */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x01d7, code lost:
+    
+        if (r1 == r3) goto L45;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object handleFinishAuthorize(Continuation<? super SemanticActionResult> continuation) {
+        C02841 c02841;
+        PendingOIDCCompletion pendingOIDCCompletion;
+        String authCode;
+        FinishAuthRequestResult finishAuthRequestResult;
+        OIDCResult oIDCResult;
+        InternalSDKError error;
+        if (continuation instanceof C02841) {
+            c02841 = (C02841) continuation;
+            int i = c02841.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02841.label = i - Integer.MIN_VALUE;
+            } else {
+                c02841 = new C02841(continuation);
+            }
+        } else {
+            c02841 = new C02841(continuation);
+        }
+        Object objStoreSimplifiedLogin = c02841.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02841.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objStoreSimplifiedLogin);
+            Stumper.d$default(this.stumper, TAG, "Executing finishAuthorize (steps 4-5: finishAuthRequest → tokenExchange)", null, null, 12, null);
+            PendingOIDCCompletion pendingOIDCCompletion2 = this.pendingOIDCCompletion;
+            if (pendingOIDCCompletion2 == null) {
+                Stumper.e$default(this.stumper, TAG, "finishAuthorize called without prior PendingOIDCCompletion — no auth action preceded this", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(noPendingOIDCCompletion)", null, null, 48, null);
+                return new SemanticActionResult.Failure(new InternalSDKError.SdkError("finishAuthorize called without prior authentication (no pending OIDC state)"), null, "finishAuthorize called without prior authentication (no pending OIDC state)", 2, null);
+            }
+            OIDCHandler oIDCHandler = this.oidcHandler;
+            TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+            c02841.L$0 = pendingOIDCCompletion2;
+            c02841.label = 1;
+            Object objPerformFinishAuthRequest = oIDCHandler.performFinishAuthRequest(pendingOIDCCompletion2, telemetryEventKey, c02841);
+            if (objPerformFinishAuthRequest != coroutine_suspended) {
+                pendingOIDCCompletion = pendingOIDCCompletion2;
+                objStoreSimplifiedLogin = objPerformFinishAuthRequest;
+            }
+            return coroutine_suspended;
+        }
+        if (i2 == 1) {
+            PendingOIDCCompletion pendingOIDCCompletion3 = (PendingOIDCCompletion) c02841.L$0;
+            ResultKt.throwOnFailure(objStoreSimplifiedLogin);
+            pendingOIDCCompletion = pendingOIDCCompletion3;
+        } else if (i2 == 2) {
+            authCode = (String) c02841.L$2;
+            finishAuthRequestResult = (FinishAuthRequestResult) c02841.L$1;
+            pendingOIDCCompletion = (PendingOIDCCompletion) c02841.L$0;
+            ResultKt.throwOnFailure(objStoreSimplifiedLogin);
+            oIDCResult = (OIDCResult) objStoreSimplifiedLogin;
+            if (oIDCResult.getError() == null || oIDCResult.getToken() == null) {
+                error = oIDCResult.getError();
+                if (error == null) {
+                    error = new InternalSDKError.SdkError("tokenExchange returned no token");
+                }
+                Stumper.e$default(this.stumper, TAG, "finishAuthorize - /token failed: " + error.getCode(), null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(tokenExchangeFailed:" + error.getCode() + ")", null, null, 48, null);
+                this.pendingOIDCCompletion = null;
+                return new SemanticActionResult.Failure(error, responseBodyError(error), "tokenExchange failed: " + error.getCode());
+            }
+            Stumper.d$default(this.stumper, TAG, "finishAuthorize - Step 5 complete: obtained token", null, null, 12, null);
+            this.pendingOIDCCompletion = null;
+            Session session = this.session;
+            TelemetryEventKey telemetryEventKey2 = this.telemetryEventKey;
+            c02841.L$0 = SpillingKt.nullOutSpilledVariable(pendingOIDCCompletion);
+            c02841.L$1 = SpillingKt.nullOutSpilledVariable(finishAuthRequestResult);
+            c02841.L$2 = SpillingKt.nullOutSpilledVariable(authCode);
+            c02841.L$3 = SpillingKt.nullOutSpilledVariable(oIDCResult);
+            c02841.label = 3;
+            objStoreSimplifiedLogin = session.storeSimplifiedLogin(oIDCResult, telemetryEventKey2, c02841);
+        } else {
+            if (i2 != 3) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(objStoreSimplifiedLogin);
+        }
+        if (!((Boolean) objStoreSimplifiedLogin).booleanValue()) {
+            return handleLoginPersistenceFailure(UXProxyConstants.SemanticAction.FINISH_AUTHORIZE, INFO_FAILED_TO_PERSIST_SESSION_DATA);
+        }
+        Stumper.d$default(this.stumper, TAG, "finishAuthorize completed successfully — auth flow is done", null, null, 12, null);
+        return new SemanticActionResult.Success(MapsKt.emptyMap());
+        FinishAuthRequestResult finishAuthRequestResult2 = (FinishAuthRequestResult) objStoreSimplifiedLogin;
+        if (finishAuthRequestResult2.getError() != null) {
+            Stumper.e$default(this.stumper, TAG, "finishAuthorize - finishAuthRequest failed: " + finishAuthRequestResult2.getError().getCode(), null, null, 12, null);
+            Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(finishAuthRequestFailed:" + finishAuthRequestResult2.getError().getCode() + ")", null, null, 48, null);
+            this.pendingOIDCCompletion = null;
+            return new SemanticActionResult.Failure(finishAuthRequestResult2.getError(), responseBodyError(finishAuthRequestResult2.getError()), "finishAuthRequest failed: " + finishAuthRequestResult2.getError().getCode());
+        }
+        authCode = finishAuthRequestResult2.getAuthCode();
+        if (authCode == null) {
+            this.pendingOIDCCompletion = null;
+            return missingRequiredStateFailure("finishAuthorize:authCode");
+        }
+        Stumper.d$default(this.stumper, TAG, "finishAuthorize - Step 4 complete: obtained authCode", null, null, 12, null);
+        OIDCHandler oIDCHandler2 = this.oidcHandler;
+        TelemetryEventKey telemetryEventKey3 = this.telemetryEventKey;
+        c02841.L$0 = SpillingKt.nullOutSpilledVariable(pendingOIDCCompletion);
+        c02841.L$1 = SpillingKt.nullOutSpilledVariable(finishAuthRequestResult2);
+        c02841.L$2 = SpillingKt.nullOutSpilledVariable(authCode);
+        c02841.label = 2;
+        Object objPerformTokenExchange = oIDCHandler2.performTokenExchange(authCode, pendingOIDCCompletion, telemetryEventKey3, c02841);
+        if (objPerformTokenExchange != coroutine_suspended) {
+            finishAuthRequestResult = finishAuthRequestResult2;
+            objStoreSimplifiedLogin = objPerformTokenExchange;
+            oIDCResult = (OIDCResult) objStoreSimplifiedLogin;
+            if (oIDCResult.getError() == null) {
+            }
+            error = oIDCResult.getError();
+            if (error == null) {
+                error = new InternalSDKError.SdkError("tokenExchange returned no token");
+            }
+            Stumper.e$default(this.stumper, TAG, "finishAuthorize - /token failed: " + error.getCode(), null, null, 12, null);
+            Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(tokenExchangeFailed:" + error.getCode() + ")", null, null, 48, null);
+            this.pendingOIDCCompletion = null;
+            return new SemanticActionResult.Failure(error, responseBodyError(error), "tokenExchange failed: " + error.getCode());
+        }
+        return coroutine_suspended;
+    }
+
+    private final SemanticActionResult.Failure handleLoginPersistenceFailure(String actionName, String infoCode) {
+        Stumper.e$default(this.stumper, TAG, actionName + " — authentication succeeded but login persistence failed (guest fetch, storage write, or session change)", null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_GUEST_HANDLER_ERROR, infoCode, null, null, 48, null);
+        return new SemanticActionResult.Failure(new InternalSDKError.SdkError(actionName + ": login persistence failed after successful authentication"), null, actionName + ": storeSimplifiedLogin failed", 2, null);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:7:0x0017  */
+    public final Object handlePerformRecaptchaChallenge(PerformRecaptchaChallengePayload performRecaptchaChallengePayload, Continuation<? super SemanticActionResult> continuation) throws NoWhenBranchMatchedException {
+        C02851 c02851;
+        if (continuation instanceof C02851) {
+            c02851 = (C02851) continuation;
+            int i = c02851.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02851.label = i - Integer.MIN_VALUE;
+            } else {
+                c02851 = new C02851(continuation);
+            }
+        } else {
+            c02851 = new C02851(continuation);
+        }
+        Object recaptchaToken = c02851.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02851.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(recaptchaToken);
+            Stumper.d$default(this.stumper, TAG, "Executing performRecaptchaChallenge", null, null, 12, null);
+            String actionName = performRecaptchaChallengePayload.getActionName();
+            if (actionName == null || StringsKt.isBlank(actionName)) {
+                Stumper.e$default(this.stumper, TAG, "performRecaptchaChallenge missing actionName", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, INFO_RECAPTCHA_MISSING_ACTION_NAME, null, null, 48, null);
+                return new SemanticActionResult.Failure(new InternalSDKError.Invalid("Missing actionName for performRecaptchaChallenge"), UXProxyConstants.SemanticAction.GENERIC_ERROR_CODE, null, 4, null);
+            }
+            RecaptchaAction recaptchaActionCustom = RecaptchaAction.Companion.custom(actionName);
+            c02851.L$0 = SpillingKt.nullOutSpilledVariable(performRecaptchaChallengePayload);
+            c02851.L$1 = SpillingKt.nullOutSpilledVariable(actionName);
+            c02851.label = 1;
+            recaptchaToken = getRecaptchaToken(recaptchaActionCustom, c02851);
+            if (recaptchaToken == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(recaptchaToken);
+        }
+        RecaptchaResult recaptchaResult = (RecaptchaResult) recaptchaToken;
+        if (recaptchaResult instanceof RecaptchaResult.Success) {
+            Stumper.d$default(this.stumper, TAG, "performRecaptchaChallenge obtained token", null, null, 12, null);
+            return new SemanticActionResult.Success(MapsKt.mapOf(TuplesKt.to(UXProxyConstants.RecaptchaChallenge.RECAPTCHA_TOKEN_RESPONSE_KEY, ((RecaptchaResult.Success) recaptchaResult).getRecaptchaToken())));
+        }
+        if (recaptchaResult instanceof RecaptchaResult.NotRequired) {
+            Stumper.e$default(this.stumper, TAG, "performRecaptchaChallenge dispatched but reCAPTCHA is unavailable", null, null, 12, null);
+            Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_SERVICE_INTERACTION_ERROR, TelemetryErrorCode.ERROR_CODE_RECAPTCHA_ERROR, INFO_RECAPTCHA_UNAVAILABLE_FOR_CHALLENGE, null, null, 48, null);
+            return recaptchaTokenFailureResult();
+        }
+        if (!(recaptchaResult instanceof RecaptchaResult.Failure)) {
+            throw new NoWhenBranchMatchedException();
+        }
+        RecaptchaResult.Failure failure = (RecaptchaResult.Failure) recaptchaResult;
+        Stumper.w$default(this.stumper, TAG, "performRecaptchaChallenge failed to generate a token: " + failure.getError(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_SERVICE_INTERACTION_ERROR, TelemetryErrorCode.ERROR_CODE_RECAPTCHA_ERROR, "error(" + failure.getError() + ")", null, null, 48, null);
+        return recaptchaTokenFailureResult();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:31:0x00f0  */
+    /* JADX WARN: Code duplicated, block: B:33:0x0129  */
+    /* JADX WARN: Code duplicated, block: B:35:0x012e  */
+    /* JADX WARN: Code duplicated, block: B:37:0x019e  */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    /* JADX WARN: Instruction removed from duplicated block: B:35:0x012e, please report this as an issue */
+    public final Object handlePowChallenge(PowChallengeEnvelope powChallengeEnvelope, Continuation<? super SemanticActionResult> continuation) throws NoWhenBranchMatchedException {
+        C02861 c02861;
+        TelemetryEventKey telemetryEventKeyStartEvent$default;
+        int i;
+        InvisibleChallengeResult invisibleChallengeResult;
+        TelemetryEventKey telemetryEventKey;
+        if (continuation instanceof C02861) {
+            c02861 = (C02861) continuation;
+            int i2 = c02861.label;
+            if ((i2 & Integer.MIN_VALUE) != 0) {
+                c02861.label = i2 - Integer.MIN_VALUE;
+            } else {
+                c02861 = new C02861(continuation);
+            }
+        } else {
+            c02861 = new C02861(continuation);
+        }
+        C02861 c02862 = c02861;
+        Object objSolve$default = c02862.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i3 = c02862.label;
+        if (i3 == 0) {
+            ResultKt.throwOnFailure(objSolve$default);
+            if (powChallengeEnvelope == null) {
+                Stumper.e$default(this.stumper, TAG, "Missing challenge payload for proof-of-work", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UXPROXY, "error(missingPowChallenge)", null, null, 48, null);
+                return new SemanticActionResult.Failure(new InternalSDKError.Invalid("Missing challenge payload for proof-of-work challenge"), null, "Missing challenge payload for proof-of-work challenge", 2, null);
+            }
+            Stumper.d$default(this.stumper, TAG, "Executing proof-of-work challenge (entries: " + powChallengeEnvelope.getProofOfWork().size() + ")", null, null, 12, null);
+            telemetryEventKeyStartEvent$default = Telemetry.startEvent$default(this.telemetry, this.telemetryEventKey.getConversationId(), EventAction.EVENT_POW_EXECUTE, null, null, null, false, null, null, 252, null);
+            int size = powChallengeEnvelope.getProofOfWork().size();
+            try {
+                InvisibleChallengeSolver invisibleChallengeSolver = this.invisibleChallengeSolver;
+                c02862.L$0 = SpillingKt.nullOutSpilledVariable(powChallengeEnvelope);
+                c02862.L$1 = telemetryEventKeyStartEvent$default;
+                c02862.I$0 = size;
+                c02862.label = 1;
+                objSolve$default = InvisibleChallengeSolver.solve$default(invisibleChallengeSolver, powChallengeEnvelope, 0L, c02862, 2, null);
+                if (objSolve$default == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+                i = size;
+                invisibleChallengeResult = (InvisibleChallengeResult) objSolve$default;
+                if (invisibleChallengeResult instanceof InvisibleChallengeResult.Solved) {
+                    InvisibleChallengeResult.Solved solved = (InvisibleChallengeResult.Solved) invisibleChallengeResult;
+                    Telemetry.finishEvent$default(this.telemetry, telemetryEventKeyStartEvent$default, null, null, powTelemetryInfo$default(this, "success", null, Boxing.boxInt(i), Boxing.boxLong(solved.getAttempts()), 2, null), false, null, 54, null);
+                    return new SemanticActionResult.Success(MapsKt.mapOf(TuplesKt.to(UXProxyConstants.InvisibleChallenge.SOLVED_CHALLENGE_RESPONSE_KEY, solved.getEncodedResponse())));
+                }
+                telemetryEventKey = telemetryEventKeyStartEvent$default;
+                if (invisibleChallengeResult instanceof InvisibleChallengeResult.Failed) {
+                    throw new NoWhenBranchMatchedException();
+                }
+                InvisibleChallengeResult.Failed failed = (InvisibleChallengeResult.Failed) invisibleChallengeResult;
+                Pair<String, String> pairPowFailureTelemetry = powFailureTelemetry(failed.getReason());
+                Telemetry.finishEvent$default(this.telemetry, telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UXPROXY, powTelemetryInfo((String) pairPowFailureTelemetry.component1(), (String) pairPowFailureTelemetry.component2(), Boxing.boxInt(i), Boxing.boxLong(failed.getAttempts())), false, null, 48, null);
+                return new SemanticActionResult.Failure(new InternalSDKError.SdkError("Proof-of-work challenge could not be solved: " + failed.getReason()), null, "Proof-of-work challenge could not be solved: " + failed.getReason(), 2, null);
+            } catch (CancellationException e) {
+                e = e;
+                i = size;
+            }
+        } else {
+            if (i3 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            i = c02862.I$0;
+            TelemetryEventKey telemetryEventKey2 = (TelemetryEventKey) c02862.L$1;
+            try {
+                ResultKt.throwOnFailure(objSolve$default);
+                telemetryEventKeyStartEvent$default = telemetryEventKey2;
+                try {
+                    invisibleChallengeResult = (InvisibleChallengeResult) objSolve$default;
+                    if (invisibleChallengeResult instanceof InvisibleChallengeResult.Solved) {
+                        InvisibleChallengeResult.Solved solved2 = (InvisibleChallengeResult.Solved) invisibleChallengeResult;
+                        Telemetry.finishEvent$default(this.telemetry, telemetryEventKeyStartEvent$default, null, null, powTelemetryInfo$default(this, "success", null, Boxing.boxInt(i), Boxing.boxLong(solved2.getAttempts()), 2, null), false, null, 54, null);
+                        return new SemanticActionResult.Success(MapsKt.mapOf(TuplesKt.to(UXProxyConstants.InvisibleChallenge.SOLVED_CHALLENGE_RESPONSE_KEY, solved2.getEncodedResponse())));
+                    }
+                    telemetryEventKey = telemetryEventKeyStartEvent$default;
+                    if (invisibleChallengeResult instanceof InvisibleChallengeResult.Failed) {
+                        throw new NoWhenBranchMatchedException();
+                    }
+                    InvisibleChallengeResult.Failed failed2 = (InvisibleChallengeResult.Failed) invisibleChallengeResult;
+                    Pair<String, String> pairPowFailureTelemetry2 = powFailureTelemetry(failed2.getReason());
+                    Telemetry.finishEvent$default(this.telemetry, telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UXPROXY, powTelemetryInfo((String) pairPowFailureTelemetry2.component1(), (String) pairPowFailureTelemetry2.component2(), Boxing.boxInt(i), Boxing.boxLong(failed2.getAttempts())), false, null, 48, null);
+                    return new SemanticActionResult.Failure(new InternalSDKError.SdkError("Proof-of-work challenge could not be solved: " + failed2.getReason()), null, "Proof-of-work challenge could not be solved: " + failed2.getReason(), 2, null);
+                } catch (CancellationException e2) {
+                    e = e2;
+                }
+            } catch (CancellationException e3) {
+                e = e3;
+                telemetryEventKeyStartEvent$default = telemetryEventKey2;
+            }
+        }
+        Telemetry.finishEvent$default(this.telemetry, telemetryEventKeyStartEvent$default, null, null, powTelemetryInfo$default(this, POW_OUTCOME_CANCELLED, null, Boxing.boxInt(i), null, 10, null), false, null, 54, null);
+        throw e;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x011f, code lost:
+    
+        if (r1 == r2) goto L27;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object handleRedeemAuthenticatedOtp(RedeemAuthenticatedOtpPayload redeemAuthenticatedOtpPayload, Continuation<? super SemanticActionResult> continuation) {
+        C02871 c02871;
+        RedeemAuthenticatedOtpPayload redeemAuthenticatedOtpPayload2;
+        if (continuation instanceof C02871) {
+            c02871 = (C02871) continuation;
+            int i = c02871.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02871.label = i - Integer.MIN_VALUE;
+            } else {
+                c02871 = new C02871(continuation);
+            }
+        } else {
+            c02871 = new C02871(continuation);
+        }
+        C02871 c02872 = c02871;
+        Object objRedeemAuthenticatedOtp = c02872.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02872.label;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                redeemAuthenticatedOtpPayload2 = (RedeemAuthenticatedOtpPayload) c02872.L$0;
+                ResultKt.throwOnFailure(objRedeemAuthenticatedOtp);
+            } else {
+                if (i2 != 2) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(objRedeemAuthenticatedOtp);
+            }
+            if (!((Boolean) objRedeemAuthenticatedOtp).booleanValue()) {
+                return handleLoginPersistenceFailure(UXProxyConstants.SemanticAction.REDEEM_AUTHENTICATED_OTP, INFO_FAILED_TO_PERSIST_AUTHENTICATED_OTP_DATA);
+            }
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            linkedHashMap.put(UXProxyConstants.DataBag.AUTH_HAS_AAL2, "true");
+            Stumper.d$default(this.stumper, TAG, "Successfully redeemed authenticated OTP with AAL2", null, null, 12, null);
+            return new SemanticActionResult.Success(linkedHashMap);
+        }
+        ResultKt.throwOnFailure(objRedeemAuthenticatedOtp);
+        Stumper.d$default(this.stumper, TAG, "Executing redeemAuthenticatedOtp", null, null, 12, null);
+        OIDCHandler oIDCHandler = this.oidcHandler;
+        String otpCode = redeemAuthenticatedOtpPayload.getOtpCode();
+        String deliveryMethod = redeemAuthenticatedOtpPayload.getDeliveryMethod();
+        String reason = redeemAuthenticatedOtpPayload.getReason();
+        IdentityOptions identityOptions = this.identityOptions;
+        TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+        c02872.L$0 = SpillingKt.nullOutSpilledVariable(redeemAuthenticatedOtpPayload);
+        c02872.label = 1;
+        objRedeemAuthenticatedOtp = oIDCHandler.redeemAuthenticatedOtp(otpCode, deliveryMethod, reason, identityOptions, telemetryEventKey, c02872);
+        if (objRedeemAuthenticatedOtp != coroutine_suspended) {
+            redeemAuthenticatedOtpPayload2 = redeemAuthenticatedOtpPayload;
+        }
+        return coroutine_suspended;
+        OIDCResult oIDCResult = (OIDCResult) objRedeemAuthenticatedOtp;
+        if (oIDCResult.getError() != null) {
+            Stumper.e$default(this.stumper, TAG, "Failed to redeem authenticated OTP: " + oIDCResult.getError().getCode(), null, null, 12, null);
+            TelemetryEventKey telemetryEventKey2 = this.telemetryEventKey;
+            Telemetry.appendCodes$default(this.telemetry, telemetryEventKey2, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to redeem authenticated OTP: " + oIDCResult.getError().getCode() + ")", null, null, 48, null);
+            return new SemanticActionResult.Failure(oIDCResult.getError(), responseBodyError(oIDCResult.getError()), "redeemAuthenticatedOtp failed: " + oIDCResult.getError().getCode());
+        }
+        Session session = this.session;
+        TelemetryEventKey telemetryEventKey3 = this.telemetryEventKey;
+        c02872.L$0 = SpillingKt.nullOutSpilledVariable(redeemAuthenticatedOtpPayload2);
+        c02872.L$1 = SpillingKt.nullOutSpilledVariable(oIDCResult);
+        c02872.label = 2;
+        objRedeemAuthenticatedOtp = session.storeSimplifiedLogin(oIDCResult, telemetryEventKey3, c02872);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    public final Object handleRedeemSmsOtpForVerifyMobile(RedeemSmsOtpForVerifyMobilePayload redeemSmsOtpForVerifyMobilePayload, Continuation<? super SemanticActionResult> continuation) {
+        C02881 c02881;
+        if (continuation instanceof C02881) {
+            c02881 = (C02881) continuation;
+            int i = c02881.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02881.label = i - Integer.MIN_VALUE;
+            } else {
+                c02881 = new C02881(continuation);
+            }
+        } else {
+            c02881 = new C02881(continuation);
+        }
+        C02881 c02882 = c02881;
+        Object objRedeemSmsOtpForVerifyMobile = c02882.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02882.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objRedeemSmsOtpForVerifyMobile);
+            Stumper.d$default(this.stumper, TAG, "Executing redeemSmsOtpForVerifyMobile", null, null, 12, null);
+            OIDCHandler oIDCHandler = this.oidcHandler;
+            String mobileNumber = redeemSmsOtpForVerifyMobilePayload.getMobileNumber();
+            String countryCode = redeemSmsOtpForVerifyMobilePayload.getCountryCode();
+            int internationalPrefix = redeemSmsOtpForVerifyMobilePayload.getInternationalPrefix();
+            String otpCode = redeemSmsOtpForVerifyMobilePayload.getOtpCode();
+            IdentityOptions identityOptions = this.identityOptions;
+            TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+            c02882.L$0 = SpillingKt.nullOutSpilledVariable(redeemSmsOtpForVerifyMobilePayload);
+            c02882.label = 1;
+            objRedeemSmsOtpForVerifyMobile = oIDCHandler.redeemSmsOtpForVerifyMobile(mobileNumber, countryCode, internationalPrefix, otpCode, identityOptions, telemetryEventKey, c02882);
+            if (objRedeemSmsOtpForVerifyMobile == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(objRedeemSmsOtpForVerifyMobile);
+        }
+        OIDCResult oIDCResult = (OIDCResult) objRedeemSmsOtpForVerifyMobile;
+        if (oIDCResult.getError() == null) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            linkedHashMap.put(UXProxyConstants.DataBag.AUTH_HAS_AAL2, "true");
+            Stumper.d$default(this.stumper, TAG, "Successfully redeemed SMS OTP for verify mobile with AAL2", null, null, 12, null);
+            return new SemanticActionResult.Success(linkedHashMap);
+        }
+        Stumper.e$default(this.stumper, TAG, "Failed to redeem SMS OTP for verify mobile: " + oIDCResult.getError().getCode(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to redeem SMS OTP for verify mobile: " + oIDCResult.getError().getCode() + ")", null, null, 48, null);
+        return new SemanticActionResult.Failure(oIDCResult.getError(), responseBodyError(oIDCResult.getError()), "redeemSmsOtpForVerifyMobile failed: " + oIDCResult.getError().getCode());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    public final Object handleRedeemUnauthenticatedOtp(RedeemUnauthenticatedOtpPayload redeemUnauthenticatedOtpPayload, Continuation<? super SemanticActionResult> continuation) {
+        C02891 c02891;
+        RedeemUnauthenticatedOtpPayload redeemUnauthenticatedOtpPayload2;
+        if (continuation instanceof C02891) {
+            c02891 = (C02891) continuation;
+            int i = c02891.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02891.label = i - Integer.MIN_VALUE;
+            } else {
+                c02891 = new C02891(continuation);
+            }
+        } else {
+            c02891 = new C02891(continuation);
+        }
+        C02891 c02892 = c02891;
+        Object objRedeemUnauthenticatedOtpPartial = c02892.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02892.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objRedeemUnauthenticatedOtpPartial);
+            Stumper.d$default(this.stumper, TAG, "Executing redeemUnauthenticatedOtp (redeemOTP → authorize → migrateToken)", null, null, 12, null);
+            OIDCHandler oIDCHandler = this.oidcHandler;
+            String email = redeemUnauthenticatedOtpPayload.getEmail();
+            PhoneInput phone = redeemUnauthenticatedOtpPayload.getPhone();
+            String mobileE164 = redeemUnauthenticatedOtpPayload.getMobileE164();
+            String otpCode = redeemUnauthenticatedOtpPayload.getOtpCode();
+            String deliveryMethod = redeemUnauthenticatedOtpPayload.getDeliveryMethod();
+            String reason = redeemUnauthenticatedOtpPayload.getReason();
+            IdentityOptions identityOptions = this.identityOptions;
+            TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+            redeemUnauthenticatedOtpPayload2 = redeemUnauthenticatedOtpPayload;
+            c02892.L$0 = redeemUnauthenticatedOtpPayload2;
+            c02892.label = 1;
+            objRedeemUnauthenticatedOtpPartial = oIDCHandler.redeemUnauthenticatedOtpPartial(email, phone, mobileE164, otpCode, deliveryMethod, reason, identityOptions, telemetryEventKey, c02892);
+            if (objRedeemUnauthenticatedOtpPartial == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            RedeemUnauthenticatedOtpPayload redeemUnauthenticatedOtpPayload3 = (RedeemUnauthenticatedOtpPayload) c02892.L$0;
+            ResultKt.throwOnFailure(objRedeemUnauthenticatedOtpPartial);
+            redeemUnauthenticatedOtpPayload2 = redeemUnauthenticatedOtpPayload3;
+        }
+        OIDCPartialResult oIDCPartialResult = (OIDCPartialResult) objRedeemUnauthenticatedOtpPartial;
+        if (oIDCPartialResult.getError() == null) {
+            PendingOIDCCompletion pendingCompletion = oIDCPartialResult.getPendingCompletion();
+            if (pendingCompletion == null) {
+                return missingRequiredStateFailure("redeemUnauthenticatedOtp:pendingCompletion");
+            }
+            this.ssoIdToken = pendingCompletion.getSsoIdToken();
+            this.session.setSSOIdToken(pendingCompletion.getSsoIdToken());
+            String loginValue = redeemUnauthenticatedOtpPayload2.getLoginValue();
+            if (loginValue == null || loginValue.length() == 0) {
+                Stumper.w$default(this.stumper, TAG, "redeemUnauthenticatedOtp - no loginValue available, skipping biometric SSO token persistence", null, null, 12, null);
+            } else if (this.session.persistSSOTokenForBiometrics(loginValue, pendingCompletion.getSsoIdToken(), this.telemetryEventKey)) {
+                Stumper.d$default(this.stumper, TAG, "redeemUnauthenticatedOtp - persisted SSO token to secure storage for biometric re-auth", null, null, 12, null);
+            } else {
+                Stumper.e$default(this.stumper, TAG, "redeemUnauthenticatedOtp - FAILED to persist SSO token to secure storage", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(failedToPersistSSOTokenToSecureStorage)", null, null, 48, null);
+            }
+            this.pendingOIDCCompletion = pendingCompletion;
+            Stumper.d$default(this.stumper, TAG, "Successfully completed unauthenticated OTP partial flow, awaiting finishAuthorize from Mr. F", null, null, 12, null);
+            return new SemanticActionResult.Success(MapsKt.emptyMap());
+        }
+        Stumper.e$default(this.stumper, TAG, "Failed to redeem unauthenticated OTP: " + oIDCPartialResult.getError().getCode(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to redeem unauthenticated OTP: " + oIDCPartialResult.getError().getCode() + ")", null, null, 48, null);
+        return new SemanticActionResult.Failure(oIDCPartialResult.getError(), responseBodyError(oIDCPartialResult.getError()), "redeemUnauthenticatedOtp failed: " + oIDCPartialResult.getError().getCode());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:29:0x00b3  */
+    /* JADX WARN: Code duplicated, block: B:31:0x0103  */
+    /* JADX WARN: Code duplicated, block: B:33:0x0109  */
+    /* JADX WARN: Code duplicated, block: B:35:0x0110  */
+    /* JADX WARN: Code duplicated, block: B:37:0x0131  */
+    /* JADX WARN: Code duplicated, block: B:38:0x0140  */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    /* JADX WARN: Instruction removed from duplicated block: B:29:0x00b3, please report this as an issue */
+    public final Object handleRegister(RegisterPayload registerPayload, Continuation<? super SemanticActionResult> continuation) throws NoWhenBranchMatchedException {
+        C02901 c02901;
+        RegisterPayload registerPayload2;
+        RegisterPayload registerPayload3;
+        OIDCPartialResult oIDCPartialResult;
+        PendingOIDCCompletion pendingCompletion;
+        if (continuation instanceof C02901) {
+            c02901 = (C02901) continuation;
+            int i = c02901.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02901.label = i - Integer.MIN_VALUE;
+            } else {
+                c02901 = new C02901(continuation);
+            }
+        } else {
+            c02901 = new C02901(continuation);
+        }
+        C02901 c02902 = c02901;
+        Object objResolveRecaptcha = c02902.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02902.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objResolveRecaptcha);
+            Stumper.d$default(this.stumper, TAG, "Executing register (steps 1-3: authorize → register → migrateToken)", null, null, 12, null);
+            RecaptchaAction recaptchaAction = RecaptchaAction.SIGNUP;
+            registerPayload2 = registerPayload;
+            c02902.L$0 = registerPayload2;
+            c02902.label = 1;
+            objResolveRecaptcha = resolveRecaptcha(recaptchaAction, c02902);
+            if (objResolveRecaptcha != coroutine_suspended) {
+            }
+            return coroutine_suspended;
+        }
+        if (i2 == 1) {
+            registerPayload2 = (RegisterPayload) c02902.L$0;
+            ResultKt.throwOnFailure(objResolveRecaptcha);
+        } else {
+            if (i2 != 2) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            registerPayload3 = (RegisterPayload) c02902.L$0;
+            ResultKt.throwOnFailure(objResolveRecaptcha);
+        }
+        oIDCPartialResult = (OIDCPartialResult) objResolveRecaptcha;
+        if (oIDCPartialResult.getError() != null) {
+            pendingCompletion = oIDCPartialResult.getPendingCompletion();
+            if (pendingCompletion == null) {
+                return missingRequiredStateFailure("register:pendingCompletion");
+            }
+            this.ssoIdToken = pendingCompletion.getSsoIdToken();
+            this.session.setSSOIdToken(pendingCompletion.getSsoIdToken());
+            if (this.session.persistSSOTokenForBiometrics(registerPayload3.getEmail(), pendingCompletion.getSsoIdToken(), this.telemetryEventKey)) {
+                Stumper.d$default(this.stumper, TAG, "register - persisted SSO token to secure storage for biometric re-auth", null, null, 12, null);
+            } else {
+                Stumper.e$default(this.stumper, TAG, "register - FAILED to persist SSO token to secure storage", null, null, 12, null);
+                Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(failedToPersistSSOTokenToSecureStorage)", null, null, 48, null);
+            }
+            this.pendingOIDCCompletion = pendingCompletion;
+            Stumper.d$default(this.stumper, TAG, "Successfully completed register steps 1-3, awaiting finishAuthorize from Mr. F", null, null, 12, null);
+            return new SemanticActionResult.Success(MapsKt.emptyMap());
+        }
+        Stumper.e$default(this.stumper, TAG, "Failed to register (steps 1-3): " + oIDCPartialResult.getError().getCode(), null, null, 12, null);
+        return new SemanticActionResult.Failure(oIDCPartialResult.getError(), responseBodyError(oIDCPartialResult.getError()), "register failed: " + oIDCPartialResult.getError().getCode());
+        RegisterPayload registerPayload4 = registerPayload2;
+        RecaptchaResolution recaptchaResolution = (RecaptchaResolution) objResolveRecaptcha;
+        if (!(recaptchaResolution instanceof RecaptchaResolution.Proceed)) {
+            if (recaptchaResolution instanceof RecaptchaResolution.Fail) {
+                return ((RecaptchaResolution.Fail) recaptchaResolution).getFailure();
+            }
+            throw new NoWhenBranchMatchedException();
+        }
+        RecaptchaResolution.Proceed proceed = (RecaptchaResolution.Proceed) recaptchaResolution;
+        OIDCHandler oIDCHandler = this.oidcHandler;
+        String email = registerPayload4.getEmail();
+        String password = registerPayload4.getPassword();
+        TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+        List<String> legalAssertions = registerPayload4.getLegalAssertions();
+        List<RegisterMarketingInput> marketing = registerPayload4.getMarketing();
+        String recaptchaToken = proceed.getRecaptchaToken();
+        c02902.L$0 = registerPayload4;
+        c02902.L$1 = SpillingKt.nullOutSpilledVariable(proceed);
+        c02902.label = 2;
+        Object objRegisterPartial = oIDCHandler.registerPartial(email, password, telemetryEventKey, legalAssertions, marketing, recaptchaToken, c02902);
+        if (objRegisterPartial != coroutine_suspended) {
+            registerPayload3 = registerPayload4;
+            objResolveRecaptcha = objRegisterPartial;
+            oIDCPartialResult = (OIDCPartialResult) objResolveRecaptcha;
+            if (oIDCPartialResult.getError() != null) {
+                pendingCompletion = oIDCPartialResult.getPendingCompletion();
+                if (pendingCompletion == null) {
+                    return missingRequiredStateFailure("register:pendingCompletion");
+                }
+                this.ssoIdToken = pendingCompletion.getSsoIdToken();
+                this.session.setSSOIdToken(pendingCompletion.getSsoIdToken());
+                if (this.session.persistSSOTokenForBiometrics(registerPayload3.getEmail(), pendingCompletion.getSsoIdToken(), this.telemetryEventKey)) {
+                    Stumper.d$default(this.stumper, TAG, "register - persisted SSO token to secure storage for biometric re-auth", null, null, 12, null);
+                } else {
+                    Stumper.e$default(this.stumper, TAG, "register - FAILED to persist SSO token to secure storage", null, null, 12, null);
+                    Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(failedToPersistSSOTokenToSecureStorage)", null, null, 48, null);
+                }
+                this.pendingOIDCCompletion = pendingCompletion;
+                Stumper.d$default(this.stumper, TAG, "Successfully completed register steps 1-3, awaiting finishAuthorize from Mr. F", null, null, 12, null);
+                return new SemanticActionResult.Success(MapsKt.emptyMap());
+            }
+            Stumper.e$default(this.stumper, TAG, "Failed to register (steps 1-3): " + oIDCPartialResult.getError().getCode(), null, null, 12, null);
+            return new SemanticActionResult.Failure(oIDCPartialResult.getError(), responseBodyError(oIDCPartialResult.getError()), "register failed: " + oIDCPartialResult.getError().getCode());
+        }
+        return coroutine_suspended;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:8:0x0018  */
+    public final Object handleUpdatePassword(UpdatePasswordPayload updatePasswordPayload, Continuation<? super SemanticActionResult> continuation) {
+        C02911 c02911;
+        if (continuation instanceof C02911) {
+            c02911 = (C02911) continuation;
+            int i = c02911.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02911.label = i - Integer.MIN_VALUE;
+            } else {
+                c02911 = new C02911(continuation);
+            }
+        } else {
+            c02911 = new C02911(continuation);
+        }
+        C02911 c02912 = c02911;
+        Object objUpdatePassword = c02912.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02912.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objUpdatePassword);
+            Stumper.d$default(this.stumper, TAG, "Executing updatePassword", null, null, 12, null);
+            OIDCHandler oIDCHandler = this.oidcHandler;
+            String newPassword = updatePasswordPayload.getNewPassword();
+            String str = this.ssoIdToken;
+            IdentityOptions identityOptions = this.identityOptions;
+            TelemetryEventKey telemetryEventKey = this.telemetryEventKey;
+            c02912.L$0 = SpillingKt.nullOutSpilledVariable(updatePasswordPayload);
+            c02912.label = 1;
+            objUpdatePassword = oIDCHandler.updatePassword(newPassword, str, identityOptions, telemetryEventKey, c02912);
+            if (objUpdatePassword == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(objUpdatePassword);
+        }
+        OIDCResult oIDCResult = (OIDCResult) objUpdatePassword;
+        if (oIDCResult.getError() == null) {
+            Stumper.d$default(this.stumper, TAG, "Successfully updated password", null, null, 12, null);
+            return new SemanticActionResult.Success(MapsKt.mapOf(TuplesKt.to(UXProxyConstants.DataBag.PASSWORD_UPDATED, "true")));
+        }
+        Stumper.e$default(this.stumper, TAG, "Failed to update password: " + oIDCResult.getError().getCode(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(Failed to update password: " + oIDCResult.getError().getCode() + ")", null, null, 48, null);
+        return new SemanticActionResult.Failure(oIDCResult.getError(), responseBodyError(oIDCResult.getError()), "updatePassword failed: " + oIDCResult.getError().getCode());
+    }
+
+    private final SemanticActionResult.Failure missingRequiredStateFailure(String context) {
+        Stumper.e$default(this.stumper, TAG, context + " — missing required state", null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_CLIENT_FAILURE, TelemetryErrorCode.ERROR_CODE_UNEXPECTED_RESPONSE, "error(" + context + ":missingRequiredState)", null, null, 48, null);
+        return new SemanticActionResult.Failure(new InternalSDKError.SdkError(context), null, context + " — missing required state", 2, null);
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final Pair<String, String> powFailureTelemetry(InvisibleChallengeResult.Reason reason) throws NoWhenBranchMatchedException {
+        int i = WhenMappings.$EnumSwitchMapping$0[reason.ordinal()];
+        if (i == 1) {
+            return TuplesKt.to(POW_OUTCOME_TIMED_OUT, (Object) null);
+        }
+        if (i == 2) {
+            return TuplesKt.to(POW_OUTCOME_FAILED, POW_REASON_NOT_SUPPORTED);
+        }
+        if (i == 3) {
+            return TuplesKt.to(POW_OUTCOME_FAILED, POW_REASON_INVALID_CHALLENGE);
+        }
+        throw new NoWhenBranchMatchedException();
+    }
+
+    private final String powTelemetryInfo(String outcome, String reason, Integer entries, Long attempts) {
+        List listCreateListBuilder = CollectionsKt.createListBuilder();
+        listCreateListBuilder.add("outcome(" + outcome + ")");
+        if (reason != null) {
+            listCreateListBuilder.add("reason(" + reason + ")");
+        }
+        if (entries != null) {
+            listCreateListBuilder.add("entries(" + entries.intValue() + ")");
+        }
+        if (attempts != null) {
+            listCreateListBuilder.add("attempts(" + attempts.longValue() + ")");
+        }
+        return CollectionsKt.joinToString$default(CollectionsKt.build(listCreateListBuilder), ",", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
+    }
+
+    static /* synthetic */ String powTelemetryInfo$default(SemanticActionHandler semanticActionHandler, String str, String str2, Integer num, Long l, int i, Object obj) {
+        if ((i & 2) != 0) {
+            str2 = null;
+        }
+        if ((i & 4) != 0) {
+            num = null;
+        }
+        if ((i & 8) != 0) {
+            l = null;
+        }
+        return semanticActionHandler.powTelemetryInfo(str, str2, num, l);
+    }
+
+    private final SemanticActionResult recaptchaTokenFailureResult() {
+        return new SemanticActionResult.Success(MapsKt.mapOf(TuplesKt.to(UXProxyConstants.RecaptchaChallenge.RECAPTCHA_TOKEN_FAILURE_RESPONSE_KEY, "true")));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:7:0x0017  */
+    public final Object resolveRecaptcha(RecaptchaAction recaptchaAction, Continuation<? super RecaptchaResolution> continuation) throws NoWhenBranchMatchedException {
+        C02921 c02921;
+        if (continuation instanceof C02921) {
+            c02921 = (C02921) continuation;
+            int i = c02921.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c02921.label = i - Integer.MIN_VALUE;
+            } else {
+                c02921 = new C02921(continuation);
+            }
+        } else {
+            c02921 = new C02921(continuation);
+        }
+        Object recaptchaToken = c02921.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c02921.label;
+        int i3 = 1;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(recaptchaToken);
+            c02921.L$0 = SpillingKt.nullOutSpilledVariable(recaptchaAction);
+            c02921.label = 1;
+            recaptchaToken = getRecaptchaToken(recaptchaAction, c02921);
+            if (recaptchaToken == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(recaptchaToken);
+        }
+        RecaptchaResult recaptchaResult = (RecaptchaResult) recaptchaToken;
+        if (recaptchaResult instanceof RecaptchaResult.Success) {
+            return new RecaptchaResolution.Proceed(((RecaptchaResult.Success) recaptchaResult).getRecaptchaToken());
+        }
+        if (recaptchaResult instanceof RecaptchaResult.NotRequired) {
+            Stumper.d$default(this.stumper, TAG, "ReCAPTCHA disabled", null, null, 12, null);
+            String str = null;
+            return new RecaptchaResolution.Proceed(str, i3, str);
+        }
+        if (!(recaptchaResult instanceof RecaptchaResult.Failure)) {
+            throw new NoWhenBranchMatchedException();
+        }
+        RecaptchaResult.Failure failure = (RecaptchaResult.Failure) recaptchaResult;
+        Stumper.w$default(this.stumper, TAG, "ReCAPTCHA Failure: " + failure.getError(), null, null, 12, null);
+        Telemetry.appendCodes$default(this.telemetry, this.telemetryEventKey, TelemetryErrorCategory.ERROR_CATEGORY_SERVICE_INTERACTION_ERROR, TelemetryErrorCode.ERROR_CODE_RECAPTCHA_ERROR, "error(" + failure.getError() + ")", null, null, 48, null);
+        return new RecaptchaResolution.Fail(new SemanticActionResult.Failure(failure.getError(), UXProxyConstants.SemanticAction.RECAPTCHA_ERROR, null, 4, null));
+    }
+
+    private final String responseBodyError(InternalSDKError internalSDKError) {
+        if (internalSDKError instanceof InternalSDKError.ResponseError) {
+            return ((InternalSDKError.ResponseError) internalSDKError).getCode();
+        }
+        if (internalSDKError instanceof InternalSDKError.Request) {
+            Object data = ((InternalSDKError.Request) internalSDKError).getData();
+            NetworkErrorResponse networkErrorResponse = data instanceof NetworkErrorResponse ? (NetworkErrorResponse) data : null;
+            if (networkErrorResponse != null) {
+                return networkErrorResponse.getError();
+            }
+        }
+        return null;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public final Object execute$IdentitySDK_release(SemanticAction semanticAction, Continuation<? super SemanticActionResult> continuation) throws NoWhenBranchMatchedException {
+        if (semanticAction instanceof SemanticAction.ExchangeCredentialsForToken) {
+            return handleExchangeCredentialsForToken(((SemanticAction.ExchangeCredentialsForToken) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.ExecuteInvisibleChallenge) {
+            return handleExecuteInvisibleChallenge(((SemanticAction.ExecuteInvisibleChallenge) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.FinishAuthorize) {
+            return handleFinishAuthorize(continuation);
+        }
+        if (semanticAction instanceof SemanticAction.PerformRecaptchaChallenge) {
+            return handlePerformRecaptchaChallenge(((SemanticAction.PerformRecaptchaChallenge) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.Register) {
+            return handleRegister(((SemanticAction.Register) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.RedeemAuthenticatedOtp) {
+            return handleRedeemAuthenticatedOtp(((SemanticAction.RedeemAuthenticatedOtp) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.RedeemUnauthenticatedOtp) {
+            return handleRedeemUnauthenticatedOtp(((SemanticAction.RedeemUnauthenticatedOtp) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.RedeemSmsOtpForVerifyMobile) {
+            return handleRedeemSmsOtpForVerifyMobile(((SemanticAction.RedeemSmsOtpForVerifyMobile) semanticAction).getPayload(), continuation);
+        }
+        if (semanticAction instanceof SemanticAction.UpdatePassword) {
+            return handleUpdatePassword(((SemanticAction.UpdatePassword) semanticAction).getPayload(), continuation);
+        }
+        throw new NoWhenBranchMatchedException();
+    }
+
+    /* JADX INFO: renamed from: getSsoIdToken$IdentitySDK_release, reason: from getter */
+    public final String getSsoIdToken() {
+        return this.ssoIdToken;
+    }
+
+    public /* synthetic */ SemanticActionHandler(Stumper stumper, Telemetry telemetry, TelemetryEventKey telemetryEventKey, OIDCHandler oIDCHandler, Session session, IdentityOptions identityOptions, SiteConfigController siteConfigController, RecaptchaProvider recaptchaProvider, SessionProviderHolder sessionProviderHolder, InvisibleChallengeSolver invisibleChallengeSolver, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(stumper, telemetry, telemetryEventKey, oIDCHandler, session, identityOptions, siteConfigController, recaptchaProvider, sessionProviderHolder, (i & Barcode.UPC_A) != 0 ? new InvisibleChallengeSolver() : invisibleChallengeSolver);
+    }
+}

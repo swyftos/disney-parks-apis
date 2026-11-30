@@ -1,0 +1,65 @@
+package h90;
+
+import android.R;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+public final class d {
+    public static int A = 9;
+    public static int r = 0;
+    public static int s = 1;
+    public static int t = 2;
+    public static int u = 3;
+    public static int v = 4;
+    public static int w = 5;
+    public static int x = 6;
+    public static int y = 7;
+    public static int z = 8;
+    public static int[] a = {2130968907, 2130968914, 2130968915, 2130969247, 2130969248, 2130969249, 2130969250, 2130969251, 2130969252, 2130969315, 2130969367, 2130969371, 2130969414, 2130969588, 2130969596, 2130969606, 2130969607, 2130969614, 2130969653, 2130969694, 2130969871, 2130970133, 2130970242, 2130970271, 2130970272, 2130970496, 2130970501, 2130970698, 2130970714};
+    public static int[] b = {R.attr.layout_gravity};
+    public static int[] c = {R.attr.minWidth};
+    public static int[] d = new int[0];
+    public static int[] e = {2130968907, 2130968914, 2130969126, 2130969588, 2130970501, 2130970714};
+    public static int[] f = {2130969452, 2130969661};
+    public static int[] g = {R.attr.layout, 2130968997, 2130969000, 2130969853, 2130969854, 2130970128, 2130970400, 2130970420};
+    public static int[] h = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static int[] i = {R.attr.id, R.attr.drawable};
+    public static int[] j = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
+    public static int[] k = new int[0];
+    public static int[] l = {R.attr.src, 2130970457, 2130970695, 2130970696};
+    public static int[] m = {R.attr.thumb, 2130970686, 2130970687, 2130970688};
+    public static int[] n = {R.attr.textAppearance, R.attr.drawableTop, R.attr.drawableBottom, R.attr.drawableLeft, R.attr.drawableRight, R.attr.drawableStart, R.attr.drawableEnd};
+    public static int[] o = {R.attr.textAppearance, 2130968898, 2130968899, 2130968900, 2130968901, 2130968902, 2130969389, 2130969390, 2130969392, 2130969393, 2130969395, 2130969396, 2130969397, 2130969398, 2130969418, 2130969511, 2130969554, 2130969564, 2130969743, 2130969846, 2130970565, 2130970652};
+    public static int[] p = {R.attr.windowIsFloating, R.attr.windowAnimationStyle, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968589, 2130968590, 2130968591, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968609, 2130968610, 2130968611, 2130968619, 2130968626, 2130968627, 2130968628, 2130968629, 2130968895, 2130968968, 2130968989, 2130968990, 2130968991, 2130968992, 2130968993, 2130969004, 2130969005, 2130969058, 2130969070, 2130969145, 2130969146, 2130969147, 2130969152, 2130969153, 2130969154, 2130969155, 2130969183, 2130969185, 2130969208, 2130969270, 2130969358, 2130969363, 2130969364, 2130969376, 2130969382, 2130969403, 2130969404, 2130969408, 2130969409, 2130969413, 2130969606, 2130969632, 2130969849, 2130969850, 2130969851, 2130969852, 2130969855, 2130969856, 2130969857, 2130969858, 2130969859, 2130969860, 2130969861, 2130969862, 2130969863, 2130970177, 2130970178, 2130970179, 2130970241, 2130970243, 2130970291, 2130970293, 2130970294, 2130970295, 2130970342, 2130970347, 2130970349, 2130970350, 2130970442, 2130970443, 2130970517, 2130970600, 2130970602, 2130970603, 2130970604, 2130970606, 2130970607, 2130970608, 2130970609, 2130970626, 2130970627, 2130970718, 2130970719, 2130970721, 2130970722, 2130970810, 2130970843, 2130970844, 2130970845, 2130970846, 2130970847, 2130970848, 2130970849, 2130970850, 2130970851, 2130970852};
+    public static int[] q = {R.attr.colorBackground, R.attr.textColorPrimary, R.attr.fontFamily, 2130969145, 2130969155, 2130969183, 2130969185, 2130969554, 2130969674, 2130970843};
+    public static int[] B = {2130968636};
+    public static int[] C = {2130970289, 2130970383};
+    public static int[] D = {R.attr.checkMark, 2130969055, 2130969056, 2130969057};
+    public static int[] E = {R.attr.color, R.attr.alpha, R.attr.lStar, 2130968637, 2130969721};
+    public static int[] F = {R.attr.button, 2130968994, 2130969007, 2130969008};
+    public static int[] G = {2130968889, 2130968890, 2130968944, 2130969144, 2130969394, 2130969574, 2130970441, 2130970667};
+    public static int[] H = {2130969555, 2130969556, 2130969557, 2130969558, 2130969559, 2130969560, 2130969561, 2130969562};
+    public static int[] I = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, 2130969553, 2130969563, 2130969564, 2130969565, 2130970764};
+    public static int[] J = {R.attr.name, R.attr.id, R.attr.tag};
+    public static int[] K = {R.attr.name, R.attr.tag};
+    public static int[] L = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
+    public static int[] M = {R.attr.color, R.attr.offset};
+    public static int[] N = {R.attr.gravity, R.attr.orientation, R.attr.baselineAligned, R.attr.baselineAlignedChildIndex, R.attr.weightSum, 2130969371, 2130969379, 2130970054, 2130970392};
+    public static int[] O = {R.attr.layout_gravity, R.attr.layout_width, R.attr.layout_height, R.attr.layout_weight};
+    public static int[] P = {R.attr.dropDownHorizontalOffset, R.attr.dropDownVerticalOffset};
+    public static int[] Q = {R.attr.enabled, R.attr.id, R.attr.visible, R.attr.menuCategory, R.attr.orderInCategory, R.attr.checkableBehavior};
+    public static int[] R = {R.attr.icon, R.attr.enabled, R.attr.id, R.attr.checked, R.attr.visible, R.attr.menuCategory, R.attr.orderInCategory, R.attr.title, R.attr.titleCondensed, R.attr.alphabeticShortcut, R.attr.numericShortcut, R.attr.checkable, R.attr.onClick, 2130968592, 2130968612, 2130968614, 2130968638, 2130969243, 2130969622, 2130969623, 2130970143, 2130970387, 2130970724};
+    public static int[] S = {R.attr.windowAnimationStyle, R.attr.itemTextAppearance, R.attr.horizontalDivider, R.attr.verticalDivider, R.attr.headerBackground, R.attr.itemBackground, R.attr.itemIconDisabledAlpha, 2130970259, 2130970489};
+    public static int[] T = {R.attr.popupBackground, R.attr.popupAnimationStyle, 2130970160};
+    public static int[] U = {2130970471};
+    public static int[] V = {2130970163, 2130970171};
+    public static int[] W = {R.attr.textAppearance, R.attr.focusable, R.attr.maxWidth, R.attr.text, R.attr.hint, R.attr.inputType, R.attr.imeOptions, 2130968643, 2130968644, 2130968897, 2130968905, 2130968916, 2130969119, 2130969215, 2130969347, 2130969577, 2130969583, 2130969595, 2130969627, 2130969750, 2130970287, 2130970288, 2130970339, 2130970340, 2130970341, 2130970495, 2130970507, 2130970793, 2130970819};
+    public static int[] X = {R.attr.entries, R.attr.popupBackground, R.attr.prompt, R.attr.dropDownWidth, 2130970242};
+    public static int[] Y = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static int[] Z = {R.attr.drawable};
+    public static int[] a0 = {R.attr.textOn, R.attr.textOff, R.attr.thumb, 2130970399, 2130970451, 2130970513, 2130970514, 2130970518, 2130970678, 2130970679, 2130970680, 2130970731, 2130970753, 2130970754};
+    public static int[] b0 = {R.attr.textSize, R.attr.typeface, R.attr.textStyle, R.attr.textColor, R.attr.textColorHint, R.attr.textColorLink, R.attr.shadowColor, R.attr.shadowDx, R.attr.shadowDy, R.attr.shadowRadius, R.attr.fontFamily, R.attr.textFontWeight, 2130969554, 2130969564, 2130970565, 2130970652};
+    public static int[] c0 = {R.attr.gravity, R.attr.minHeight, 2130968995, 2130969127, 2130969129, 2130969247, 2130969248, 2130969249, 2130969250, 2130969251, 2130969252, 2130969871, 2130969873, 2130969971, 2130970055, 2130970130, 2130970131, 2130970242, 2130970496, 2130970499, 2130970500, 2130970698, 2130970703, 2130970704, 2130970705, 2130970706, 2130970707, 2130970708, 2130970711, 2130970712};
+    public static int[] d0 = {R.attr.theme, R.attr.focusable, 2130970165, 2130970168, 2130970666};
+    public static int[] e0 = {R.attr.background, 2130968916, 2130968917};
+    public static int[] f0 = {R.attr.id, R.attr.layout, R.attr.inflatedId};
+}

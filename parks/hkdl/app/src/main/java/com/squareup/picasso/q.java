@@ -1,0 +1,110 @@
+package com.squareup.picasso;
+
+import android.content.ContentResolver;
+import android.content.ContentUris;
+import android.content.Context;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.provider.MediaStore;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: hkdl-dex\classes7.dex */
+class q extends g {
+    private static final String[] b = {"orientation"};
+
+    enum a {
+        MICRO(3, 96, 96),
+        MINI(1, 512, 384),
+        FULL(2, -1, -1);
+
+        final int androidKind;
+        final int height;
+        final int width;
+
+        a(int i, int i2, int i3) {
+            this.androidKind = i;
+            this.width = i2;
+            this.height = i3;
+        }
+    }
+
+    q(Context context) {
+        super(context);
+    }
+
+    static int k(ContentResolver contentResolver, Uri uri) {
+        Cursor cursorQuery = null;
+        try {
+            cursorQuery = contentResolver.query(uri, b, null, null, null);
+            if (cursorQuery != null && cursorQuery.moveToFirst()) {
+                int i = cursorQuery.getInt(0);
+                cursorQuery.close();
+                return i;
+            }
+            if (cursorQuery != null) {
+                cursorQuery.close();
+            }
+            return 0;
+        } catch (RuntimeException unused) {
+            if (cursorQuery != null) {
+                cursorQuery.close();
+            }
+            return 0;
+        } catch (Throwable th) {
+            if (cursorQuery == null) {
+                throw th;
+            }
+            cursorQuery.close();
+            throw th;
+        }
+    }
+
+    static a l(int i, int i2) {
+        a aVar = a.MICRO;
+        if (i <= aVar.width && i2 <= aVar.height) {
+            return aVar;
+        }
+        a aVar2 = a.MINI;
+        return (i > aVar2.width || i2 > aVar2.height) ? a.FULL : aVar2;
+    }
+
+    @Override // com.squareup.picasso.g, com.squareup.picasso.d0
+    public boolean c(b0 b0Var) {
+        Uri uri = b0Var.d;
+        return "content".equals(uri.getScheme()) && "media".equals(uri.getAuthority());
+    }
+
+    @Override // com.squareup.picasso.g, com.squareup.picasso.d0
+    public d0.a f(b0 b0Var, int i) throws IOException {
+        b0 b0Var2;
+        Bitmap thumbnail;
+        ContentResolver contentResolver = this.a.getContentResolver();
+        int iK = k(contentResolver, b0Var.d);
+        String type = contentResolver.getType(b0Var.d);
+        boolean z = type != null && type.startsWith("video/");
+        if (b0Var.c()) {
+            a aVarL = l(b0Var.h, b0Var.i);
+            if (!z && aVarL == a.FULL) {
+                return new d0.a(null, okio.a0.j(j(b0Var)), v.e.DISK, iK);
+            }
+            long id = ContentUris.parseId(b0Var.d);
+            BitmapFactory.Options optionsD = d0.d(b0Var);
+            optionsD.inJustDecodeBounds = true;
+            b0Var2 = b0Var;
+            d0.a(b0Var.h, b0Var.i, aVarL.width, aVarL.height, optionsD, b0Var2);
+            if (z) {
+                thumbnail = MediaStore.Video.Thumbnails.getThumbnail(contentResolver, id, aVarL != a.FULL ? aVarL.androidKind : 1, optionsD);
+            } else {
+                thumbnail = MediaStore.Images.Thumbnails.getThumbnail(contentResolver, id, aVarL.androidKind, optionsD);
+            }
+            if (thumbnail != null) {
+                return new d0.a(thumbnail, null, v.e.DISK, iK);
+            }
+        } else {
+            b0Var2 = b0Var;
+        }
+        return new d0.a(null, okio.a0.j(j(b0Var2)), v.e.DISK, iK);
+    }
+}

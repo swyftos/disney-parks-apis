@@ -1,0 +1,7 @@
+package com.couchbase.lite;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+@FunctionalInterface
+public interface PredictiveModel {
+    Dictionary predict(Dictionary dictionary);
+}

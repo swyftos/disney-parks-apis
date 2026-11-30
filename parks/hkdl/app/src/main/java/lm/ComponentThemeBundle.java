@@ -1,0 +1,76 @@
+package lm;
+
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: renamed from: lm.a, reason: from toString */
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\b\u0087\b\u0018\u0000 \u00072\u00020\u0001:\u0001\u0013B\u0013\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\u0007\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u001a\u0010\u000b\u001a\u00020\n2\b\u0010\t\u001a\u0004\u0018\u00010\u0001H\u0096\u0002¢\u0006\u0004\b\u000b\u0010\fJ\u000f\u0010\u000e\u001a\u00020\rH\u0016¢\u0006\u0004\b\u000e\u0010\u000fJ\u0010\u0010\u0011\u001a\u00020\u0010HÖ\u0001¢\u0006\u0004\b\u0011\u0010\u0012R\u0019\u0010\u0003\u001a\u0004\u0018\u00010\u00028\u0006¢\u0006\f\n\u0004\b\u0013\u0010\u0014\u001a\u0004\b\u0013\u0010\u0015¨\u0006\u0016"}, d2 = {"Llm/a;", "", "Llm/d;", "navigationBar", "<init>", "(Llm/d;)V", "", "b", "()Ljava/util/List;", "other", "", "equals", "(Ljava/lang/Object;)Z", "", "hashCode", "()I", "", "toString", "()Ljava/lang/String;", "a", "Llm/d;", "()Llm/d;", "vista-theme-engine_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class ComponentThemeBundle {
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata and from toString */
+    private final NavigationBarTokensData navigationBar;
+
+    /* JADX INFO: renamed from: lm.a$a, reason: collision with other inner class name and from kotlin metadata */
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001d\u0010\u0007\u001a\u00020\u00062\u000e\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0004¢\u0006\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Llm/a$a;", "", "<init>", "()V", "", "pigeonVar_list", "Llm/a;", "a", "(Ljava/util/List;)Llm/a;", "vista-theme-engine_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        public final ComponentThemeBundle a(List<? extends Object> pigeonVar_list) {
+            Intrinsics.checkNotNullParameter(pigeonVar_list, "pigeonVar_list");
+            return new ComponentThemeBundle((NavigationBarTokensData) pigeonVar_list.get(0));
+        }
+
+        private Companion() {
+        }
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    public ComponentThemeBundle() {
+        NavigationBarTokensData navigationBarTokensData = null;
+        this(navigationBarTokensData, 1, navigationBarTokensData);
+    }
+
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public final NavigationBarTokensData getNavigationBar() {
+        return this.navigationBar;
+    }
+
+    public final List<Object> b() {
+        return CollectionsKt.listOf(this.navigationBar);
+    }
+
+    public boolean equals(Object other) {
+        if (!(other instanceof ComponentThemeBundle)) {
+            return false;
+        }
+        if (this == other) {
+            return true;
+        }
+        return g.a.a(b(), ((ComponentThemeBundle) other).b());
+    }
+
+    public int hashCode() {
+        return b().hashCode();
+    }
+
+    public String toString() {
+        return "ComponentThemeBundle(navigationBar=" + this.navigationBar + ")";
+    }
+
+    public ComponentThemeBundle(NavigationBarTokensData navigationBarTokensData) {
+        this.navigationBar = navigationBarTokensData;
+    }
+
+    public /* synthetic */ ComponentThemeBundle(NavigationBarTokensData navigationBarTokensData, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : navigationBarTokensData);
+    }
+}

@@ -1,0 +1,30 @@
+package com.baidu.mapauto.auth.org.spongycastle.asn1;
+
+import java.io.IOException;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+public final class i0 implements d, p1 {
+    public final boolean a;
+    public final int b;
+    public final v c;
+
+    public i0(boolean z, int i, v vVar) {
+        this.a = z;
+        this.b = i;
+        this.c = vVar;
+    }
+
+    @Override // com.baidu.mapauto.auth.org.spongycastle.asn1.p1
+    public final r a() throws IOException {
+        return this.c.a(this.a, this.b);
+    }
+
+    @Override // com.baidu.mapauto.auth.org.spongycastle.asn1.d
+    public final r c() {
+        try {
+            return a();
+        } catch (IOException e) {
+            throw new q(e.getMessage());
+        }
+    }
+}

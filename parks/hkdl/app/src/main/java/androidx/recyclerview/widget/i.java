@@ -1,0 +1,112 @@
+package androidx.recyclerview.widget;
+
+import android.R;
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+public class i extends RecyclerView.p {
+    private static final int[] ATTRS = {R.attr.listDivider};
+    private final Rect mBounds = new Rect();
+    private Drawable mDivider;
+    private int mOrientation;
+
+    @SuppressLint({"UnknownNullness"})
+    public i(Context context, int i) {
+        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(ATTRS);
+        this.mDivider = typedArrayObtainStyledAttributes.getDrawable(0);
+        typedArrayObtainStyledAttributes.recycle();
+        g(i);
+    }
+
+    private void d(Canvas canvas, RecyclerView recyclerView) {
+        int height;
+        int paddingTop;
+        canvas.save();
+        if (recyclerView.getClipToPadding()) {
+            paddingTop = recyclerView.getPaddingTop();
+            height = recyclerView.getHeight() - recyclerView.getPaddingBottom();
+            canvas.clipRect(recyclerView.getPaddingLeft(), paddingTop, recyclerView.getWidth() - recyclerView.getPaddingRight(), height);
+        } else {
+            height = recyclerView.getHeight();
+            paddingTop = 0;
+        }
+        int childCount = recyclerView.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = recyclerView.getChildAt(i);
+            recyclerView.getLayoutManager().getDecoratedBoundsWithMargins(childAt, this.mBounds);
+            int iRound = this.mBounds.right + Math.round(childAt.getTranslationX());
+            this.mDivider.setBounds(iRound - this.mDivider.getIntrinsicWidth(), paddingTop, iRound, height);
+            this.mDivider.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    private void e(Canvas canvas, RecyclerView recyclerView) {
+        int width;
+        int paddingLeft;
+        canvas.save();
+        if (recyclerView.getClipToPadding()) {
+            paddingLeft = recyclerView.getPaddingLeft();
+            width = recyclerView.getWidth() - recyclerView.getPaddingRight();
+            canvas.clipRect(paddingLeft, recyclerView.getPaddingTop(), width, recyclerView.getHeight() - recyclerView.getPaddingBottom());
+        } else {
+            width = recyclerView.getWidth();
+            paddingLeft = 0;
+        }
+        int childCount = recyclerView.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = recyclerView.getChildAt(i);
+            recyclerView.B0(childAt, this.mBounds);
+            int iRound = this.mBounds.bottom + Math.round(childAt.getTranslationY());
+            this.mDivider.setBounds(paddingLeft, iRound - this.mDivider.getIntrinsicHeight(), width, iRound);
+            this.mDivider.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public void f(Drawable drawable) {
+        if (drawable == null) {
+            throw new IllegalArgumentException("Drawable cannot be null.");
+        }
+        this.mDivider = drawable;
+    }
+
+    public void g(int i) {
+        if (i != 0 && i != 1) {
+            throw new IllegalArgumentException("Invalid orientation. It should be either HORIZONTAL or VERTICAL");
+        }
+        this.mOrientation = i;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView.p
+    @SuppressLint({"UnknownNullness"})
+    public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.b0 b0Var) {
+        Drawable drawable = this.mDivider;
+        if (drawable == null) {
+            rect.set(0, 0, 0, 0);
+        } else if (this.mOrientation == 1) {
+            rect.set(0, 0, 0, drawable.getIntrinsicHeight());
+        } else {
+            rect.set(0, 0, drawable.getIntrinsicWidth(), 0);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView.p
+    @SuppressLint({"UnknownNullness"})
+    public void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.b0 b0Var) {
+        if (recyclerView.getLayoutManager() == null || this.mDivider == null) {
+            return;
+        }
+        if (this.mOrientation == 1) {
+            e(canvas, recyclerView);
+        } else {
+            d(canvas, recyclerView);
+        }
+    }
+}

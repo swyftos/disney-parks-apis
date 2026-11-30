@@ -1,0 +1,37 @@
+{
+  "loc_0": {
+    "name": "Off Property - Disney Seattle",
+    "latitude": 47.605741,
+    "longitude": -122.333053
+  },
+  "loc_1": {
+    "name": "Hollywood Hotel",
+    "latitude": 22.31208919,
+    "longitude": 114.0486807
+  },
+  "loc_4": {
+    "name": "Mainstreet U.S.A",
+    "latitude": 22.31585141,
+    "longitude": 114.0545023
+  },
+  "loc_5": {
+    "name": "Mystic Point",
+    "latitude": 22.31320487,
+    "longitude": 114.0523579
+  },
+  "loc_6": {
+    "name": "Tomorrowland",
+    "latitude": 22.3166737,
+    "longitude": 114.0534428
+  },
+  "loc_7": {
+    "name": "Duffy and Friends Play House",
+    "latitude": 22.3122,
+    "longitude": 114.0423
+  },
+  "loc_8": {
+    "name": "World of Frozen",
+    "latitude": 22.3124,
+    "longitude": 114.0385
+  }
+}

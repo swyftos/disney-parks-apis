@@ -1,0 +1,75 @@
+package com.disney.wdpro.mmdp.data.repositories.content.partyselection.mappers;
+
+import com.disney.wdpro.mmdp.common.analytics.product.MmdpAnalyticsProductStringFunctionsKt;
+import com.disney.wdpro.mmdp.data.dynamic_data.cms.MmdpCMSDynamicDataKt;
+import com.disney.wdpro.mmdp.data.dynamic_data.cms.MmdpDocumentCommon;
+import com.disney.wdpro.mmdp.data.dynamic_data.cms.MmdpDocumentEnrollPartySelection;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes8.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/disney/wdpro/mmdp/data/repositories/content/partyselection/mappers/PartySelectionDynamicContent;", "", "enrollPartySelection", "Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentEnrollPartySelection;", "common", "Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentCommon;", "<init>", "(Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentEnrollPartySelection;Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentCommon;)V", "getEnrollPartySelection", "()Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentEnrollPartySelection;", "getCommon", "()Lcom/disney/wdpro/mmdp/data/dynamic_data/cms/MmdpDocumentCommon;", "component1", "component2", MmdpCMSDynamicDataKt.COPY_FIELD_NAME, "equals", "", "other", "hashCode", "", "toString", "", "mmdp-data_release"}, k = MmdpAnalyticsProductStringFunctionsKt.PASS_PROVISION_PER_GUEST_SIZE, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class PartySelectionDynamicContent {
+    private final MmdpDocumentCommon common;
+    private final MmdpDocumentEnrollPartySelection enrollPartySelection;
+
+    public PartySelectionDynamicContent(MmdpDocumentEnrollPartySelection mmdpDocumentEnrollPartySelection, MmdpDocumentCommon mmdpDocumentCommon) {
+        Intrinsics.checkNotNullParameter(mmdpDocumentEnrollPartySelection, "enrollPartySelection");
+        Intrinsics.checkNotNullParameter(mmdpDocumentCommon, "common");
+        this.enrollPartySelection = mmdpDocumentEnrollPartySelection;
+        this.common = mmdpDocumentCommon;
+    }
+
+    public static /* synthetic */ PartySelectionDynamicContent copy$default(PartySelectionDynamicContent partySelectionDynamicContent, MmdpDocumentEnrollPartySelection mmdpDocumentEnrollPartySelection, MmdpDocumentCommon mmdpDocumentCommon, int i, Object obj) {
+        if ((i & 1) != 0) {
+            mmdpDocumentEnrollPartySelection = partySelectionDynamicContent.enrollPartySelection;
+        }
+        if ((i & 2) != 0) {
+            mmdpDocumentCommon = partySelectionDynamicContent.common;
+        }
+        return partySelectionDynamicContent.copy(mmdpDocumentEnrollPartySelection, mmdpDocumentCommon);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final MmdpDocumentEnrollPartySelection getEnrollPartySelection() {
+        return this.enrollPartySelection;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final MmdpDocumentCommon getCommon() {
+        return this.common;
+    }
+
+    public final PartySelectionDynamicContent copy(MmdpDocumentEnrollPartySelection enrollPartySelection, MmdpDocumentCommon common) {
+        Intrinsics.checkNotNullParameter(enrollPartySelection, "enrollPartySelection");
+        Intrinsics.checkNotNullParameter(common, "common");
+        return new PartySelectionDynamicContent(enrollPartySelection, common);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof PartySelectionDynamicContent)) {
+            return false;
+        }
+        PartySelectionDynamicContent partySelectionDynamicContent = (PartySelectionDynamicContent) other;
+        return Intrinsics.areEqual(this.enrollPartySelection, partySelectionDynamicContent.enrollPartySelection) && Intrinsics.areEqual(this.common, partySelectionDynamicContent.common);
+    }
+
+    public final MmdpDocumentCommon getCommon() {
+        return this.common;
+    }
+
+    public final MmdpDocumentEnrollPartySelection getEnrollPartySelection() {
+        return this.enrollPartySelection;
+    }
+
+    public int hashCode() {
+        return (this.enrollPartySelection.hashCode() * 31) + this.common.hashCode();
+    }
+
+    public String toString() {
+        return "PartySelectionDynamicContent(enrollPartySelection=" + this.enrollPartySelection + ", common=" + this.common + ")";
+    }
+}

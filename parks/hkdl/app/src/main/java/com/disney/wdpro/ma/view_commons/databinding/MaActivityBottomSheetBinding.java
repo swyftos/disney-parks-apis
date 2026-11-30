@@ -1,0 +1,69 @@
+package com.disney.wdpro.ma.view_commons.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import com.disney.wdpro.ma.view_commons.R;
+import s9.a;
+import s9.b;
+
+/* JADX INFO: loaded from: hkdl-dex\classes16.dex */
+public final class MaActivityBottomSheetBinding implements a {
+    public final FrameLayout backgroundContainer;
+    public final ConstraintLayout bottomSheetView;
+    public final CoordinatorLayout coordinatorLayout;
+    public final FrameLayout fragmentContainer;
+    public final CardView modalDesign;
+    public final FrameLayout modalDivider;
+    private final FrameLayout rootView;
+
+    private MaActivityBottomSheetBinding(FrameLayout frameLayout, FrameLayout frameLayout2, ConstraintLayout constraintLayout, CoordinatorLayout coordinatorLayout, FrameLayout frameLayout3, CardView cardView, FrameLayout frameLayout4) {
+        this.rootView = frameLayout;
+        this.backgroundContainer = frameLayout2;
+        this.bottomSheetView = constraintLayout;
+        this.coordinatorLayout = coordinatorLayout;
+        this.fragmentContainer = frameLayout3;
+        this.modalDesign = cardView;
+        this.modalDivider = frameLayout4;
+    }
+
+    public static MaActivityBottomSheetBinding bind(View view) {
+        CoordinatorLayout coordinatorLayoutA;
+        CardView cardViewA;
+        FrameLayout frameLayout = (FrameLayout) view;
+        int i = R.id.bottomSheetView;
+        ConstraintLayout constraintLayoutA = b.a(view, i);
+        if (constraintLayoutA != null && (coordinatorLayoutA = b.a(view, (i = R.id.coordinatorLayout))) != null) {
+            i = R.id.fragmentContainer;
+            FrameLayout frameLayout2 = (FrameLayout) b.a(view, i);
+            if (frameLayout2 != null && (cardViewA = b.a(view, (i = R.id.modalDesign))) != null) {
+                i = R.id.modalDivider;
+                FrameLayout frameLayout3 = (FrameLayout) b.a(view, i);
+                if (frameLayout3 != null) {
+                    return new MaActivityBottomSheetBinding(frameLayout, frameLayout, constraintLayoutA, coordinatorLayoutA, frameLayout2, cardViewA, frameLayout3);
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static MaActivityBottomSheetBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static MaActivityBottomSheetBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.ma_activity_bottom_sheet, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public FrameLayout getRoot() {
+        return this.rootView;
+    }
+}

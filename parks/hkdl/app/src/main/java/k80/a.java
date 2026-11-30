@@ -1,0 +1,86 @@
+package k80;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.wdpro.service.business.APIConstants;
+import g80.d0;
+import j70.e;
+import j70.g;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import v80.p;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0005\b\u0007\u0018\u00002\f\u0012\b\u0012\u00060\u0002R\u00020\u00000\u0001:\u0001\u0017B\u001d\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\b\u0010\tJ#\u0010\r\u001a\u00060\u0002R\u00020\u00002\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\f\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\r\u0010\u000eJ\u000f\u0010\u000f\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\u000f\u0010\u0010J#\u0010\u0014\u001a\u00020\u00132\n\u0010\u0011\u001a\u00060\u0002R\u00020\u00002\u0006\u0010\u0012\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u00038\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010\u0016R\u0014\u0010\u0007\u001a\u00020\u00068\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0007\u0010\u0014¨\u0006\u0018"}, d2 = {"Lk80/a;", "Landroidx/recyclerview/widget/RecyclerView$h;", "Lk80/a$a;", "", "Lk80/c;", "list", "", "itemLayoutId", "<init>", "(Ljava/util/List;I)V", "Landroid/view/ViewGroup;", "parent", "viewType", "J", "(Landroid/view/ViewGroup;I)Lk80/a$a;", "getItemCount", "()I", "holder", "position", "", "I", "(Lk80/a$a;I)V", "Ljava/util/List;", "a", "disney-support-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class a extends RecyclerView.h<C0033a> {
+    private final int itemLayoutId;
+    private final List<StepByStepItemModel> list;
+
+    /* JADX INFO: renamed from: k80.a$a, reason: collision with other inner class name */
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005R\"\u0010\u0007\u001a\u00020\u00068\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b\u0007\u0010\b\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR\"\u0010\u000e\u001a\u00020\r8\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013¨\u0006\u0014"}, d2 = {"Lk80/a$a;", "Landroidx/recyclerview/widget/RecyclerView$f0;", "Landroid/view/View;", "itemView", "<init>", "(Lk80/a;Landroid/view/View;)V", "Landroid/widget/ImageView;", "image", "Landroid/widget/ImageView;", "f", "()Landroid/widget/ImageView;", "setImage", "(Landroid/widget/ImageView;)V", "Landroid/widget/TextView;", APIConstants.JsonKeys.DESCRIPTION, "Landroid/widget/TextView;", "getDescription", "()Landroid/widget/TextView;", "setDescription", "(Landroid/widget/TextView;)V", "disney-support-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public final class C0033a extends RecyclerView.f0 {
+        private TextView description;
+        private ImageView image;
+        final /* synthetic */ a this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public C0033a(a aVar, View view) {
+            super(view);
+            Intrinsics.checkNotNullParameter(view, "itemView");
+            this.this$0 = aVar;
+            View viewFindViewById = view.findViewById(g.image);
+            Intrinsics.checkNotNullExpressionValue(viewFindViewById, "findViewById(...)");
+            this.image = (ImageView) viewFindViewById;
+            View viewFindViewById2 = view.findViewById(g.description);
+            Intrinsics.checkNotNullExpressionValue(viewFindViewById2, "findViewById(...)");
+            this.description = (TextView) viewFindViewById2;
+        }
+
+        /* JADX INFO: renamed from: f, reason: from getter */
+        public final ImageView getImage() {
+            return this.image;
+        }
+
+        public final TextView getDescription() {
+            return this.description;
+        }
+    }
+
+    public a(List<StepByStepItemModel> list, int i) {
+        Intrinsics.checkNotNullParameter(list, "list");
+        this.list = list;
+        this.itemLayoutId = i;
+    }
+
+    /* JADX INFO: renamed from: I, reason: merged with bridge method [inline-methods] */
+    public void onBindViewHolder(C0033a holder, int position) {
+        Intrinsics.checkNotNullParameter(holder, "holder");
+        StepByStepItemModel stepByStepItemModel = this.list.get(position);
+        String imageRef = stepByStepItemModel.getImageDefinition().getImageRef();
+        if (imageRef != null) {
+            Context context = holder.getImage().getContext();
+            Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
+            p.j(context, imageRef, holder.getImage(), Integer.valueOf(e.card_placeholder), null, false, null, 112, null);
+        }
+        this.list.get(position);
+        d0.f(holder.getDescription(), stepByStepItemModel.getTitle());
+    }
+
+    /* JADX INFO: renamed from: J, reason: merged with bridge method [inline-methods] */
+    public C0033a onCreateViewHolder(ViewGroup parent, int viewType) {
+        Intrinsics.checkNotNullParameter(parent, "parent");
+        View viewInflate = LayoutInflater.from(parent.getContext()).inflate(this.itemLayoutId, parent, false);
+        Intrinsics.checkNotNullExpressionValue(viewInflate, "inflate(...)");
+        return new C0033a(this, viewInflate);
+    }
+
+    public int getItemCount() {
+        return this.list.size();
+    }
+}

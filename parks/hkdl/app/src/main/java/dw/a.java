@@ -1,0 +1,197 @@
+package dw;
+
+import com.disney.dpep_core.location.DpepCoreLocationRepository;
+import com.disney.wdpro.locationservices.location_regions.DisneyLocationRegionsMonitor;
+import com.disney.wdpro.locationservices.location_regions.commons.models.Region;
+import com.disney.wdpro.locationservices.location_regions.domain.common.Result;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import javax.inject.Inject;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.SetsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlinx.coroutines.m3;
+import kotlinx.coroutines.p0;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0005\u0018\u00002\u00020\u0001B\u0011\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0007\u001a\u00020\u0006H\u0096@¢\u0006\u0004\b\u0007\u0010\bJ\u0016\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00060\tH\u0096@¢\u0006\u0004\b\n\u0010\bR\u0017\u0010\u0003\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0003\u0010\u000b\u001a\u0004\b\f\u0010\r¨\u0006\u000e"}, d2 = {"Ldw/a;", "Lcom/disney/dpep_core/location/DpepCoreLocationRepository;", "Lcom/disney/wdpro/locationservices/location_regions/DisneyLocationRegionsMonitor;", "locationRegionsMonitor", "<init>", "(Lcom/disney/wdpro/locationservices/location_regions/DisneyLocationRegionsMonitor;)V", "", "countryCodeForCurrentLocation", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "enteredRegions", "Lcom/disney/wdpro/locationservices/location_regions/DisneyLocationRegionsMonitor;", "a", "()Lcom/disney/wdpro/locationservices/location_regions/DisneyLocationRegionsMonitor;", "hkdl-bundle-8.26-unsigned_20261016.1_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nDpepCoreLocationRepositoryImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DpepCoreLocationRepositoryImpl.kt\ncom/disney/wdpro/hkdl/location/DpepCoreLocationRepositoryImpl\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,28:1\n1586#2:29\n1661#2,3:30\n*S KotlinDebug\n*F\n+ 1 DpepCoreLocationRepositoryImpl.kt\ncom/disney/wdpro/hkdl/location/DpepCoreLocationRepositoryImpl\n*L\n25#1:29\n25#1:30,3\n*E\n"})
+public final class a implements DpepCoreLocationRepository {
+    private final DisneyLocationRegionsMonitor locationRegionsMonitor;
+
+    /* JADX INFO: renamed from: dw.a$a, reason: collision with other inner class name */
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.wdpro.hkdl.location.DpepCoreLocationRepositoryImpl", f = "DpepCoreLocationRepositoryImpl.kt", i = {}, l = {17}, m = "countryCodeForCurrentLocation", n = {}, s = {}, v = 1)
+    static final class C0060a extends ContinuationImpl {
+        int label;
+        /* synthetic */ Object result;
+
+        C0060a(Continuation<? super C0060a> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return a.this.countryCodeForCurrentLocation(this);
+        }
+    }
+
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.wdpro.hkdl.location.DpepCoreLocationRepositoryImpl", f = "DpepCoreLocationRepositoryImpl.kt", i = {}, l = {22}, m = "enteredRegions", n = {}, s = {}, v = 1)
+    static final class b extends ContinuationImpl {
+        int label;
+        /* synthetic */ Object result;
+
+        b(Continuation<? super b> continuation) {
+            super(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return a.this.enteredRegions(this);
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0003\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\u0001*\u00020\u0000H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"Lkotlinx/coroutines/p0;", "", "Lcom/disney/wdpro/locationservices/location_regions/commons/models/Region;", "<anonymous>", "(Lkotlinx/coroutines/p0;)Ljava/util/Set;"}, k = 3, mv = {2, 2, 0})
+    @DebugMetadata(c = "com.disney.wdpro.hkdl.location.DpepCoreLocationRepositoryImpl$enteredRegions$regions$1", f = "DpepCoreLocationRepositoryImpl.kt", i = {}, l = {23}, m = "invokeSuspend", n = {}, s = {}, v = 1)
+    static final class c extends SuspendLambda implements Function2<p0, Continuation<? super Set<? extends Region>>, Object> {
+        int label;
+
+        c(Continuation<? super c> continuation) {
+            super(2, continuation);
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return a.this.new c(continuation);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                DisneyLocationRegionsMonitor locationRegionsMonitor = a.this.getLocationRegionsMonitor();
+                long millis = TimeUnit.HOURS.toMillis(1L);
+                this.label = 1;
+                obj = locationRegionsMonitor.getEnteredRegions(millis, this);
+                if (obj == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return com.disney.wdpro.locationservices.location_regions.domain.common.ResultKt.getData((Result) obj);
+        }
+
+        public final Object invoke(p0 p0Var, Continuation<? super Set<Region>> continuation) {
+            return create(p0Var, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+    }
+
+    @Inject
+    public a(DisneyLocationRegionsMonitor disneyLocationRegionsMonitor) {
+        Intrinsics.checkNotNullParameter(disneyLocationRegionsMonitor, "locationRegionsMonitor");
+        this.locationRegionsMonitor = disneyLocationRegionsMonitor;
+    }
+
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public final DisneyLocationRegionsMonitor getLocationRegionsMonitor() {
+        return this.locationRegionsMonitor;
+    }
+
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    public Object countryCodeForCurrentLocation(Continuation<? super String> continuation) {
+        C0060a c0060a;
+        if (continuation instanceof C0060a) {
+            c0060a = (C0060a) continuation;
+            int i = c0060a.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                c0060a.label = i - Integer.MIN_VALUE;
+            } else {
+                c0060a = new C0060a(continuation);
+            }
+        } else {
+            c0060a = new C0060a(continuation);
+        }
+        Object countryCode = c0060a.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c0060a.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(countryCode);
+            DisneyLocationRegionsMonitor disneyLocationRegionsMonitor = this.locationRegionsMonitor;
+            c0060a.label = 1;
+            countryCode = disneyLocationRegionsMonitor.getCountryCode(c0060a);
+            if (countryCode == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(countryCode);
+        }
+        String str = (String) com.disney.wdpro.locationservices.location_regions.domain.common.ResultKt.getData((Result) countryCode);
+        return str == null ? "" : str;
+    }
+
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    public Object enteredRegions(Continuation<? super Set<String>> continuation) {
+        b bVar;
+        if (continuation instanceof b) {
+            bVar = (b) continuation;
+            int i = bVar.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                bVar.label = i - Integer.MIN_VALUE;
+            } else {
+                bVar = new b(continuation);
+            }
+        } else {
+            bVar = new b(continuation);
+        }
+        Object objE = bVar.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = bVar.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objE);
+            c cVar = new c(null);
+            bVar.label = 1;
+            objE = m3.e(500L, cVar, bVar);
+            if (objE == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(objE);
+        }
+        Set setEmptySet = (Set) objE;
+        if (setEmptySet == null) {
+            setEmptySet = SetsKt.emptySet();
+        }
+        Set set = setEmptySet;
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(set, 10));
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            arrayList.add(((Region) it.next()).getId());
+        }
+        return CollectionsKt.toSet(arrayList);
+    }
+}

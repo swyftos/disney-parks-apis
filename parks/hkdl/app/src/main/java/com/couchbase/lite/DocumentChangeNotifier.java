@@ -1,0 +1,58 @@
+package com.couchbase.lite;
+
+import com.couchbase.lite.internal.core.C4DocumentObserver;
+import com.couchbase.lite.internal.listener.ChangeNotifier;
+import com.couchbase.lite.internal.utils.Fn;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+final class DocumentChangeNotifier extends ChangeNotifier<DocumentChange> implements AutoCloseable {
+    private C4DocumentObserver c4Observer;
+    private final Collection collection;
+    private final String docID;
+
+    DocumentChangeNotifier(Collection collection, String str) {
+        this.collection = collection;
+        this.docID = str;
+    }
+
+    public static /* synthetic */ void a(final DocumentChangeNotifier documentChangeNotifier, Fn.Consumer consumer) {
+        documentChangeNotifier.getClass();
+        consumer.accept(new Runnable() { // from class: com.couchbase.lite.z0
+            @Override // java.lang.Runnable
+            public final void run() {
+                this.a.documentChanged();
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void documentChanged() {
+        postChange(new DocumentChange(this.collection, this.docID));
+    }
+
+    @Override // java.lang.AutoCloseable
+    public void close() {
+        synchronized (this.collection.getDbLock()) {
+            try {
+                C4DocumentObserver c4DocumentObserver = this.c4Observer;
+                if (c4DocumentObserver != null) {
+                    c4DocumentObserver.close();
+                }
+                this.c4Observer = null;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    void start(final Fn.Consumer<Runnable> consumer) throws CouchbaseLiteException {
+        synchronized (this.collection.getDbLock()) {
+            this.c4Observer = this.collection.createDocumentObserver(this.docID, new Runnable() { // from class: com.couchbase.lite.y0
+                @Override // java.lang.Runnable
+                public final void run() {
+                    DocumentChangeNotifier.a(this.a, consumer);
+                }
+            });
+        }
+    }
+}

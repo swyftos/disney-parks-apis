@@ -1,0 +1,34 @@
+package com.squareup.moshi;
+
+import java.io.IOException;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Type;
+import java.util.Set;
+
+/* JADX INFO: loaded from: hkdl-dex\classes7.dex */
+final class RecordJsonAdapter<T> extends JsonAdapter<T> {
+    static final JsonAdapter.e FACTORY = new a();
+
+    class a implements JsonAdapter.e {
+        a() {
+        }
+
+        @Override // com.squareup.moshi.JsonAdapter.e
+        public JsonAdapter<?> create(Type type, Set<? extends Annotation> set, q qVar) {
+            return null;
+        }
+    }
+
+    RecordJsonAdapter() {
+    }
+
+    @Override // com.squareup.moshi.JsonAdapter
+    public T fromJson(i iVar) throws IOException {
+        throw new AssertionError();
+    }
+
+    @Override // com.squareup.moshi.JsonAdapter
+    public void toJson(o oVar, T t) throws IOException {
+        throw new AssertionError();
+    }
+}

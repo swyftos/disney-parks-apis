@@ -1,0 +1,55 @@
+package com.newrelic.agent.android.instrumentation;
+
+import android.os.Bundle;
+import androidx.lifecycle.b0;
+import androidx.lifecycle.e0;
+import androidx.lifecycle.u;
+import androidx.navigation.k1;
+import androidx.navigation.n0;
+import com.newrelic.agent.android.analytics.AnalyticsControllerImpl;
+import com.newrelic.agent.android.sessionReplay.SessionReplay;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.TuplesKt;
+import kotlin.collections.MapsKt;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes5.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u001f\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0016¢\u0006\u0004\b\u000b\u0010\fJ\r\u0010\r\u001a\u00020\n¢\u0006\u0004\b\r\u0010\u000eR\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0003\u0010\u000fR\u0014\u0010\u0011\u001a\u00020\u00108\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0011\u0010\u0012¨\u0006\u0013"}, d2 = {"Lcom/newrelic/agent/android/instrumentation/MeasureNavigationObserver;", "Landroidx/lifecycle/b0;", "Landroidx/navigation/n0;", "navController", "<init>", "(Landroidx/navigation/n0;)V", "Landroidx/lifecycle/e0;", "source", "Landroidx/lifecycle/u$a;", "event", "", "onStateChanged", "(Landroidx/lifecycle/e0;Landroidx/lifecycle/u$a;)V", "dispose", "()V", "Landroidx/navigation/n0;", "Landroidx/navigation/n0$c;", "destinationChangedListener", "Landroidx/navigation/n0$c;", "android-agent_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+final class MeasureNavigationObserver implements b0 {
+    private final n0.c destinationChangedListener;
+    private final n0 navController;
+
+    public MeasureNavigationObserver(n0 n0Var) {
+        Intrinsics.checkNotNullParameter(n0Var, "navController");
+        this.navController = n0Var;
+        this.destinationChangedListener = new n0.c() { // from class: com.newrelic.agent.android.instrumentation.MeasureNavigationObserver$destinationChangedListener$1
+            public final void onDestinationChanged(n0 n0Var2, k1 k1Var, Bundle bundle) {
+                String strT;
+                Intrinsics.checkNotNullParameter(n0Var2, "controller");
+                Intrinsics.checkNotNullParameter(k1Var, "<anonymous parameter 1>");
+                k1 k1VarU = n0Var2.u();
+                if (k1VarU == null || (strT = k1VarU.t()) == null) {
+                    return;
+                }
+                SessionReplay.setTakeFullSnapshot(true);
+                Map<String, Object> mapMapOf = MapsKt.mapOf(TuplesKt.to("event_type", "navigation"));
+                AnalyticsControllerImpl.getInstance().recordBreadcrumb("screen_name: " + strT, mapMapOf);
+            }
+        };
+    }
+
+    public final void dispose() {
+        this.navController.Z(this.destinationChangedListener);
+    }
+
+    public void onStateChanged(e0 source, u.a event) {
+        Intrinsics.checkNotNullParameter(source, "source");
+        Intrinsics.checkNotNullParameter(event, "event");
+        if (event == u.a.ON_RESUME) {
+            this.navController.i(this.destinationChangedListener);
+        } else if (event == u.a.ON_PAUSE) {
+            this.navController.Z(this.destinationChangedListener);
+        }
+    }
+}

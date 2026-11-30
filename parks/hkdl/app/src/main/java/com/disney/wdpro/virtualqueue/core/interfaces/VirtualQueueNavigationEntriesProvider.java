@@ -1,0 +1,17 @@
+package com.disney.wdpro.virtualqueue.core.interfaces;
+
+import android.content.Context;
+import com.disney.wdpro.aligator.IntentNavigationEntry;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\n\u0010\u0004\u001a\u0004\u0018\u00010\u0005H&J\"\u0010\u0006\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH&J\"\u0010\r\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH&¨\u0006\u000eÀ\u0006\u0003"}, d2 = {"Lcom/disney/wdpro/virtualqueue/core/interfaces/VirtualQueueNavigationEntriesProvider;", "", "getLinkingRequestCode", "", "getLinkTicketsAndPassesNavigationEntry", "Lcom/disney/wdpro/aligator/IntentNavigationEntry;", "getWayFindingNavigationEntry", "context", "Landroid/content/Context;", "facilityKey", "", "asFoundation", "", "getFinderDetailEntry", "virtual-queue-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public interface VirtualQueueNavigationEntriesProvider {
+    IntentNavigationEntry getFinderDetailEntry(Context context, String facilityKey, boolean asFoundation);
+
+    IntentNavigationEntry getLinkTicketsAndPassesNavigationEntry();
+
+    int getLinkingRequestCode();
+
+    IntentNavigationEntry getWayFindingNavigationEntry(Context context, String facilityKey, boolean asFoundation);
+}

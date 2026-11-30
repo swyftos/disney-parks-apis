@@ -1,0 +1,54 @@
+package com.google.android.gms.maps.model;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.internal.Objects;
+import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+@SafeParcelable.Class(creator = "StreetViewSourceCreator")
+@SafeParcelable.Reserved({1})
+public final class StreetViewSource extends AbstractSafeParcelable {
+    public static final Parcelable.Creator<StreetViewSource> CREATOR = new zzab();
+    public static final StreetViewSource DEFAULT = new StreetViewSource(0);
+    public static final StreetViewSource OUTDOOR = new StreetViewSource(1);
+
+    @SafeParcelable.Field(getter = "getType", id = 2)
+    private final int zza;
+
+    @SafeParcelable.Constructor
+    public StreetViewSource(@SafeParcelable.Param(id = 2) int i) {
+        this.zza = i;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof StreetViewSource) && this.zza == ((StreetViewSource) obj).zza;
+    }
+
+    public int hashCode() {
+        return Objects.hashCode(new Object[]{Integer.valueOf(this.zza)});
+    }
+
+    public String toString() {
+        String str;
+        int i = this.zza;
+        if (i != 0) {
+            str = i != 1 ? String.format("UNKNOWN(%s)", Integer.valueOf(i)) : "OUTDOOR";
+        } else {
+            str = "DEFAULT";
+        }
+        return String.format("StreetViewSource:%s", str);
+    }
+
+    public void writeToParcel(Parcel parcel, int i) {
+        int i2 = this.zza;
+        int iBeginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
+        SafeParcelWriter.writeInt(parcel, 2, i2);
+        SafeParcelWriter.finishObjectHeader(parcel, iBeginObjectHeader);
+    }
+}

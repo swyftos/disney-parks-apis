@@ -1,0 +1,161 @@
+package fi;
+
+import android.util.SparseIntArray;
+import androidx.compose.foundation.lazy.LazyListState;
+import ej.f;
+import h0.s;
+import java.util.ArrayList;
+import kotlin.Metadata;
+import kotlin.Triple;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.SourceDebugExtension;
+import u1.c0;
+import u1.d0;
+import u1.z;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\f\b\u0000\u0018\u0000 \u00102\u00020\u0001:\u0001\u001eB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u000f\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u000b\u0010\fR\u0017\u0010\u0012\u001a\u00020\r8G¢\u0006\f\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\u0010\u0010\u0011R(\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\b0\u00138\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u0014\u0010\u0015R\u001a\u0010\u001a\u001a\u00020\b8\u0016X\u0096D¢\u0006\f\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0019\u0010\nR$\u0010\u001d\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\b8V@RX\u0096\u000e¢\u0006\f\n\u0004\b\t\u0010\u0018\u001a\u0004\b\u001c\u0010\n¨\u0006\u001f"}, d2 = {"Lfi/b;", "Lqi/a;", "Landroidx/compose/foundation/lazy/LazyListState;", "state", "Lej/f;", "debouncer", "<init>", "(Landroidx/compose/foundation/lazy/LazyListState;Lej/f;)V", "", "m", "()I", "i", "Landroidx/compose/foundation/lazy/LazyListState;", "Landroid/util/SparseIntArray;", "j", "Landroid/util/SparseIntArray;", "n", "()Landroid/util/SparseIntArray;", "itemSizeMap", "Lkotlin/Triple;", "k", "Lkotlin/Triple;", "lastScrollState", "l", "I", "e", "viewScrollX", "<set-?>", "f", "viewScrollY", "a", "compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nLazyColumnScrollWatcher.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,92:1\n1855#2,2:93\n*S KotlinDebug\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher\n*L\n78#1:93,2\n*E\n"})
+public final class b extends qi.a {
+
+    /* JADX INFO: renamed from: n, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private static final aj.c o = new aj.c("LazyColumnScrollWatcher");
+
+    /* JADX INFO: renamed from: i, reason: from kotlin metadata */
+    private final LazyListState state;
+
+    /* JADX INFO: renamed from: j, reason: from kotlin metadata */
+    private final SparseIntArray itemSizeMap;
+
+    /* JADX INFO: renamed from: k, reason: from kotlin metadata */
+    private Triple<Integer, Integer, Integer> lastScrollState;
+
+    /* JADX INFO: renamed from: l, reason: from kotlin metadata */
+    private final int viewScrollX;
+
+    /* JADX INFO: renamed from: m, reason: from kotlin metadata */
+    private int viewScrollY;
+
+    /* JADX INFO: renamed from: fi.b$a, reason: from kotlin metadata */
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J9\u0010\r\u001a\u001e\u0012\u0004\u0012\u00020\t\u0012\u0014\u0012\u0012\u0012\u0004\u0012\u00020\u000b0\nj\b\u0012\u0004\u0012\u00020\u000b`\f0\b2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\r\u0010\u000eR\u0014\u0010\u0010\u001a\u00020\u000f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Lfi/b$a;", "", "<init>", "()V", "Landroidx/compose/foundation/lazy/LazyListState;", "state", "Lej/f;", "debouncer", "Lu1/z;", "Lfi/b;", "Ljava/util/ArrayList;", "", "Lkotlin/collections/ArrayList;", "a", "(Landroidx/compose/foundation/lazy/LazyListState;Lej/f;)Lu1/z;", "Laj/c;", "logger", "Laj/c;", "compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    public static final class Companion {
+
+        /* JADX INFO: renamed from: fi.b$a$a, reason: collision with other inner class name */
+        @SourceDebugExtension({"SMAP\nLazyColumnScrollWatcher.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher$Companion$Saver$1\n+ 2 SparseIntArray.kt\nandroidx/core/util/SparseIntArrayKt\n*L\n1#1,92:1\n24#2:93\n*S KotlinDebug\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher$Companion$Saver$1\n*L\n30#1:93\n*E\n"})
+        public static final class C0172a extends Lambda implements Function2<d0, b, ArrayList<Integer>> {
+            public static final C0172a a = new C0172a();
+
+            public C0172a() {
+                super(2);
+            }
+
+            public final Object invoke(Object obj, Object obj2) {
+                d0 d0Var = (d0) obj;
+                b bVar = (b) obj2;
+                Intrinsics.checkNotNullParameter(d0Var, "$this$Saver");
+                Intrinsics.checkNotNullParameter(bVar, "watcher");
+                int size = bVar.getItemSizeMap().size();
+                b.o.f("Saving " + size + " items from " + bVar);
+                ArrayList arrayList = new ArrayList(size);
+                for (int i = 0; i < size; i++) {
+                    arrayList.add(Integer.valueOf(bVar.getItemSizeMap().valueAt(i)));
+                }
+                return d0Var.a(arrayList) ? arrayList : new ArrayList();
+            }
+        }
+
+        /* JADX INFO: renamed from: fi.b$a$b, reason: collision with other inner class name */
+        @SourceDebugExtension({"SMAP\nLazyColumnScrollWatcher.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher$Companion$Saver$2\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 SparseIntArray.kt\nandroidx/core/util/SparseIntArrayKt\n*L\n1#1,92:1\n1864#2,3:93\n24#3:96\n*S KotlinDebug\n*F\n+ 1 LazyColumnScrollWatcher.kt\ncom/contentsquare/android/compose/analytics/exposuremetrics/scroll/LazyColumnScrollWatcher$Companion$Saver$2\n*L\n46#1:93,3\n49#1:96\n*E\n"})
+        public static final class C0173b extends Lambda implements Function1<ArrayList<Integer>, b> {
+            public final /* synthetic */ LazyListState a;
+            public final /* synthetic */ f b;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public C0173b(LazyListState lazyListState, f fVar) {
+                super(1);
+                this.a = lazyListState;
+                this.b = fVar;
+            }
+
+            public final Object invoke(Object obj) {
+                ArrayList arrayList = (ArrayList) obj;
+                Intrinsics.checkNotNullParameter(arrayList, "intArray");
+                b bVar = new b(this.a, this.b);
+                bVar.getItemSizeMap().clear();
+                int i = 0;
+                for (Object obj2 : arrayList) {
+                    int i2 = i + 1;
+                    if (i < 0) {
+                        CollectionsKt.throwIndexOverflow();
+                    }
+                    bVar.getItemSizeMap().put(i, ((Number) obj2).intValue());
+                    i = i2;
+                }
+                b.o.f("Restored " + bVar.getItemSizeMap().size() + " items into " + bVar);
+                return bVar;
+            }
+        }
+
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        public final z<b, ArrayList<Integer>> a(LazyListState state, f debouncer) {
+            Intrinsics.checkNotNullParameter(state, "state");
+            Intrinsics.checkNotNullParameter(debouncer, "debouncer");
+            return c0.e(C0172a.a, new C0173b(state, debouncer));
+        }
+
+        private Companion() {
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b(LazyListState lazyListState, f fVar) {
+        super(fVar);
+        Intrinsics.checkNotNullParameter(lazyListState, "state");
+        Intrinsics.checkNotNullParameter(fVar, "debouncer");
+        this.state = lazyListState;
+        this.itemSizeMap = new SparseIntArray();
+        this.lastScrollState = new Triple<>(-1, -1, -1);
+    }
+
+    private final int m() {
+        for (s sVar : this.state.getLayoutInfo().h()) {
+            this.itemSizeMap.put(sVar.getIndex(), sVar.getSize());
+        }
+        int firstVisibleItemIndex = this.state.getFirstVisibleItemIndex();
+        int firstVisibleItemScrollOffset = this.state.getFirstVisibleItemScrollOffset();
+        for (int i = 0; i < firstVisibleItemIndex; i++) {
+            firstVisibleItemScrollOffset += this.itemSizeMap.get(i);
+        }
+        return firstVisibleItemScrollOffset;
+    }
+
+    @Override // qi.a
+    /* JADX INFO: renamed from: e, reason: from getter */
+    public int getViewScrollX() {
+        return this.viewScrollX;
+    }
+
+    @Override // qi.a
+    public int f() {
+        Triple<Integer, Integer, Integer> triple = new Triple<>(Integer.valueOf(this.state.getFirstVisibleItemIndex()), Integer.valueOf(this.state.getFirstVisibleItemScrollOffset()), Integer.valueOf(this.state.getLayoutInfo().h().size()));
+        if (!Intrinsics.areEqual(triple, this.lastScrollState)) {
+            this.viewScrollY = m();
+            this.lastScrollState = triple;
+        }
+        return this.viewScrollY;
+    }
+
+    /* JADX INFO: renamed from: n, reason: from getter */
+    public final SparseIntArray getItemSizeMap() {
+        return this.itemSizeMap;
+    }
+}

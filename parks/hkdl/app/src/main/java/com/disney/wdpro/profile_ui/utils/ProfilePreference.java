@@ -1,0 +1,15 @@
+package com.disney.wdpro.profile_ui.utils;
+
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lcom/disney/wdpro/profile_ui/utils/ProfilePreference;", "", "<init>", "()V", "UPDATE_PROFILE_REQUEST_CODE", "", "MAGIC_BAND_LINKED_REQUEST_CODE", "SHOW_QR_REQUEST_CODE", "profile-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class ProfilePreference {
+    public static final ProfilePreference INSTANCE = new ProfilePreference();
+    public static final int MAGIC_BAND_LINKED_REQUEST_CODE = 124;
+    public static final int SHOW_QR_REQUEST_CODE = 125;
+    public static final int UPDATE_PROFILE_REQUEST_CODE = 123;
+
+    private ProfilePreference() {
+    }
+}

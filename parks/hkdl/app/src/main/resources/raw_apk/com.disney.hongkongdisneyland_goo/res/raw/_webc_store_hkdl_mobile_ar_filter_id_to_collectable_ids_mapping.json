@@ -1,0 +1,76 @@
+{
+  "mappings": [
+    {
+      "arFilterId": "08ed207e-6899-40d5-aec9-a450ca7301b0",
+      "collectableIds": ["2bcc7306-8b2f-4fc3-aeee-b040c5df4ec5"]
+    },
+    {
+      "arFilterId": "0578b52d-a8ce-4275-abcf-66e6c9bb89ed",
+      "collectableIds": ["651d8e1a-63d6-4cf9-aa24-d5c011eada68"]
+    },
+    {
+      "arFilterId": "ed8249c8-01ca-4489-830a-cbd14d6f1a73",
+      "collectableIds": ["475293a1-e7c4-4d8e-b7ae-f4a62ff3a80b"]
+    },
+    {
+      "arFilterId": "d2c6c10d-6f29-486b-a80c-9fe3efd9205e",
+      "collectableIds": ["3cf3f89b-48eb-4406-89f8-43657f08ac45"]
+    },
+    {
+      "arFilterId": "9a66554a-9c45-4c75-8710-6c0c9872c547",
+      "collectableIds": ["b995aeb0-3f2e-4205-b978-eb8d74b9692f"]
+    },
+    {
+      "arFilterId": "643c41fc-37c9-4355-bd82-d11bfe97a281",
+      "collectableIds": ["8a9b9459-d215-4ad4-970f-a4645a029967"]
+    },
+    {
+      "arFilterId": "ba66e7bb-b646-4df0-86cb-b801552821d1",
+      "collectableIds": ["4ce2a8bf-ab4d-4377-b5d6-aeaba6385c62"]
+    },
+    {
+      "arFilterId": "7c9d8a0a-b899-4290-816a-119444134146",
+      "collectableIds": ["5689844e-7e33-4347-9907-29c81e872ecd"]
+    },
+    {
+      "arFilterId": "304925d7-c596-4d4b-8b3b-ef04f7848398",
+      "collectableIds": ["dbd84072-3488-4ee4-a84e-c1a189bb61b4"]
+    },
+    {
+      "arFilterId": "10eb4553-11cd-4346-8d3a-78986cc648d7",
+      "collectableIds": ["17efda51-cd58-4a3c-8226-12577d861038"]
+    },
+    {
+      "arFilterId": "157c0231-1ef9-4acd-ac8d-fe7857450e8d",
+      "collectableIds": ["daae685e-c80b-4349-8287-4e7f35336caa"]
+    },
+    {
+      "arFilterId": "c94acb5c-8589-4ae2-ad47-1715acf7ef47",
+      "collectableIds": ["ac6fee8f-6d4a-4287-868a-409883f3e364"]
+    },
+    {
+      "arFilterId": "5ced47e6-befe-4145-85d2-067dd5022815",
+      "collectableIds": ["7f89f21c-2cf0-49ec-b170-571445af9243"]
+    },
+    {
+      "arFilterId": "3b876329-6618-44a0-b0d5-23dc0933daf1",
+      "collectableIds": ["b0f7332e-6e4e-4542-bccd-84ff8f5196a9"]
+    },
+    {
+      "arFilterId": "29536100-6d29-44cd-8d33-e1b988677775",
+      "collectableIds": ["d900488a-99d7-4f9f-8d7f-ba75bc2aa2c3"]
+    },
+    {
+      "arFilterId": "ab4f5da3-733b-4053-bea8-b8520bbbf572",
+      "collectableIds": ["ffb656c6-9cf1-40d5-845d-2430b5a999ae"]
+    },
+    {
+      "arFilterId": "c7e1061f-ac57-4eae-8ada-de03dab55a48",
+      "collectableIds": ["50dfd2d9-4258-4d90-be6f-9d95fa2ac12a"]
+    },
+    {
+      "arFilterId": "efb3d279-bc56-4f4c-9b08-3d058c243ed6",
+      "collectableIds": ["8126a57d-3d31-4dc1-9779-f8da0f2deced"]
+    }
+  ]
+}

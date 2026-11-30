@@ -1,0 +1,307 @@
+{
+  "title": "My Party",
+  "ctaComponent": {
+    "name": "EDIT_PARTY",
+    "type": "button",
+    "variant": "primary",
+    "text": "Edit Party",
+    "enabled": true,
+    "ariaLabel": ""
+  },
+  "featureParties": [
+    {
+      "guestSelectionEntries": [
+        {
+          "inputComponents": [
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Mickey Mouse (Me)",
+                "displayDescription": "Age 18+",
+                "avatarId": "90004060;entityType=Avatar",
+                "externalReference": {
+                  "type": "swid",
+                  "value": "{AA11B22C-33DD-4EE5-FF66-7A8B9C0D1E2F}"
+                },
+                "quickActions": [],
+                "displayAlerts": []
+              }
+            },
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Daisy Duck",
+                "displayDescription": "Age 18+",
+                "avatarId": "90004059;entityType=Avatar",
+                "externalReference": {
+                  "type": "swid",
+                  "value": "1"
+                },
+                "quickActions": [
+                  {
+                    "reference": "REMOVE_FROM_PARTY",
+                    "enabled": true,
+                    "tokens": [
+                      {
+                        "name": "guestIdType",
+                        "value": "swid"
+                      },
+                      {
+                        "name": "guestIdValue",
+                        "value": "1"
+                      }
+                    ]
+                  }
+                ],
+                "displayAlerts": []
+              }
+            },
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Donald Duck",
+                "displayDescription": "Age 7",
+                "avatarId": "15655408;entityType=Avatar",
+                "externalReference": {
+                  "type": "guid",
+                  "value": "2"
+                },
+                "quickActions": [
+                  {
+                    "reference": "RESEND_INVITE",
+                    "enabled": true,
+                    "tokens": [
+                      {
+                        "name": "invitationId",
+                        "value": "D0B44AA490CE1EF95D01F647503F8E7A"
+                      },
+                      {
+                        "name": "expirationDate",
+                        "value": "9/4/206"
+                      },
+                      {
+                        "name": "lastSent",
+                        "value": "12/9/2025"
+                      }
+                    ]
+                  },
+                  {
+                    "reference": "CANCEL_INVITE",
+                    "enabled": true,
+                    "tokens": [
+                      {
+                        "name": "invitationId",
+                        "value": "D0B44AA490CE1EF95D01F647503F8E7A"
+                      }
+                    ]
+                  }
+                ],
+                "displayAlerts": [
+                  {
+                    "messageText": "Invite Pending. Link expires on 9/4/2026",
+                    "iconId": "e900",
+                    "link": {
+                      "text": "Manage Invite",
+                      "mobileUrl": "profile://manage-invite",
+                      "webUrl": "https://example.com/manage-invite"
+                    },
+                    "isClosable": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Goofy Goof",
+                "displayDescription": "Age 18+ | Managed by You",
+                "avatarId": "90004059;entityType=Avatar",
+                "externalReference": {
+                  "type": "swid",
+                  "value": "3"
+                },
+                "quickActions": [
+                  {
+                    "reference": "REMOVE_FROM_PARTY",
+                    "enabled": false,
+                    "tokens": [
+                      {
+                        "name": "guestIdType",
+                        "value": "swid"
+                      },
+                      {
+                        "name": "guestIdValue",
+                        "value": "3"
+                      }
+                    ]
+                  }
+                ],
+                "displayAlerts": []
+              }
+            },
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Minnie Mouse",
+                "displayDescription": "Age 18+ | Managed by Me",
+                "avatarId": "15655408;entityType=Avatar",
+                "externalReference": {
+                  "type": "guid",
+                  "value": "4"
+                },
+                "quickActions": [],
+                "displayAlerts": []
+              }
+            },
+            {
+              "type": "GUEST_CARD",
+              "inputField": {
+                "fieldName": "",
+                "fieldType": "GUEST_CARD_VIEW",
+                "displayName": "Pluto Dog",
+                "displayDescription": "Age 18+ | Managed by Me",
+                "avatarId": "90004059;entityType=Avatar",
+                "externalReference": {
+                  "type": "swid",
+                  "value": "5"
+                },
+                "quickActions": [],
+                "displayAlerts": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quickActionDefinitions": [
+    {
+      "id": "RESEND_INVITE",
+      "name": "RESEND_INVITE",
+      "text": "Resend Invite",
+      "description": "Invitation link will expire on {{expirationDate}}. Last sent on {{lastSent}}.",
+      "iconId": "refresh-reload",
+      "partyMessageSuccess": "INVITATION_RESENT",
+      "parameters": ["invitationId"]
+    },
+    {
+      "id": "CANCEL_INVITE",
+      "name": "CANCEL_INVITE",
+      "text": "Cancel Invite",
+      "description": "By canceling this invite, you will manage this profile.",
+      "iconId": "",
+      "partyMessageSuccess": "INVITATION_CANCELED",
+      "parameters": ["invitationId"],
+      "ctaPrompt": {
+        "text": "Cancel Invitation?",
+        "description": "Are you sure you want to cancel this invitation? This action cannot be undone.",
+        "cancelOption": {
+          "text": "No, Go Back",
+          "ariaLabel": "No, go back and keep the invitation"
+        },
+        "confirmOption": {
+          "text": "Yes, Continue",
+          "ariaLabel": "Yes, continue and cancel the invitation"
+        }
+      }
+    },
+    {
+      "id": "REMOVE_FROM_PARTY",
+      "name": "REMOVE_GUEST",
+      "text": "Remove from Party",
+      "description": "FPO Copy about removing from Party.",
+      "iconId": "minus",
+      "partyMessageSuccess": "GUEST_REMOVED",
+      "parameters": ["tripIdType", "tripIdValue", "guestIdType", "guestIdValue"],
+      "ctaPrompt": {
+        "text": "Remove Guest?",
+        "description": "Are you sure you want to remove this guest from your party?",
+        "cancelOption": {
+          "text": "No, Go Back",
+          "ariaLabel": "No, go back and keep the guest"
+        },
+        "confirmOption": {
+          "text": "Yes, Continue",
+          "ariaLabel": "Yes, continue and remove the guest"
+        }
+      }
+    }
+  ],
+  "avatarDetails": {
+    "defaultAvatarId": "15655408;entityType=Avatar",
+    "avatars": [
+      {
+        "avatarId": "90004060;entityType=Avatar",
+        "name": "Mickey Mouse",
+        "media": {
+          "characterSmall": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Mickey-Mouse.png"
+        }
+      },
+      {
+        "avatarId": "90004059;entityType=Avatar",
+        "name": "Wall-E",
+        "media": {
+          "characterSmall": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/90/90/75/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_Wall-E.png?1623779603134"
+        }
+      },
+      {
+        "avatarId": "15655408;entityType=Avatar",
+        "name": "Default Avatar",
+        "media": {
+          "characterSmall": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/90/90/75/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_Default_SignedIn.png?1752685782095"
+        }
+      }
+    ]
+  },
+  "partyMessages": [
+    {
+      "id": "INVITATION_CANCELED",
+      "title": "Invite Canceled!",
+      "description": "Description supports 1-2 lines of text",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "INVITATION_RESENT",
+      "title": "Invite Resent!",
+      "description": "Description supports 1-2 lines of text",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "GUEST_REMOVED",
+      "title": "Guest Removed!",
+      "description": "Description supports 1-2 lines of text",
+      "style": "success",
+      "action": "close"
+    }
+  ],
+  "educationSection": {
+    "title": "Invite Your Pals!",
+    "description": "Want to plan together? Just add everyone joining the trip to your party.",
+    "image": {
+      "type": "image",
+      "href": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-services/services-standard-assets/test/mickey-2342122.jpeg",
+      "altText": "test alt",
+      "title": "test title"
+    },
+    "dismissCtaComponent": {
+      "name": "DISMISS",
+      "type": "text-link",
+      "variant": "primary",
+      "text": "Dismiss",
+      "enabled": true,
+      "ariaLabel": ""
+    }
+  }
+}

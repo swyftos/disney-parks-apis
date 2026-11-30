@@ -1,0 +1,25 @@
+package w2;
+
+import androidx.compose.ui.Modifier;
+import kotlin.Metadata;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: hkdl-dex\classes.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u0011\u0010\u0002\u001a\u00020\u0001*\u00020\u0000¢\u0006\u0004\b\u0002\u0010\u0003\u001a\u001b\u0010\b\u001a\u00020\u0007*\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0005H\u0000¢\u0006\u0004\b\b\u0010\t\"\u0018\u0010\u0006\u001a\u00020\u0005*\u00020\n8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\f¨\u0006\r"}, d2 = {"Lw2/c2;", "", "b", "(Lw2/c2;)V", "Landroidx/compose/ui/Modifier$c;", "", "useMinimumTouchTarget", "Le2/g;", "c", "(Landroidx/compose/ui/Modifier$c;Z)Le2/g;", "Ld3/o;", "a", "(Ld3/o;)Z", "ui_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nSemanticsModifierNode.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SemanticsModifierNode.kt\nandroidx/compose/ui/node/SemanticsModifierNodeKt\n+ 2 NodeKind.kt\nandroidx/compose/ui/node/Nodes\n*L\n1#1,131:1\n90#2:132\n90#2:133\n*S KotlinDebug\n*F\n+ 1 SemanticsModifierNode.kt\nandroidx/compose/ui/node/SemanticsModifierNodeKt\n*L\n126#1:132\n129#1:133\n*E\n"})
+public final class d2 {
+    public static final boolean a(p004d3.o oVar) {
+        return p004d3.p.a(oVar, p004d3.n.f11821a.l()) != null;
+    }
+
+    public static final void b(c2 c2Var) {
+        k.p(c2Var).U0();
+    }
+
+    public static final e2.g c(Modifier.c cVar, boolean z6) {
+        if (cVar.getNode().getIsAttached()) {
+            return !z6 ? u2.s.b(k.k(cVar, h1.a(8))) : k.k(cVar, h1.a(8)).K3();
+        }
+        return e2.g.INSTANCE.a();
+    }
+}

@@ -1,0 +1,50 @@
+package com.disney.wdpro.locationservices.location_regions.data.storage.remote_config.default_remote_config.default_config_holders;
+
+import com.couchbase.lite.CBLError;
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.wdpro.locationservices.location_regions.commons.DeviceInfo;
+import com.disney.wdpro.locationservices.location_regions.data.storage.remote_config.default_remote_config.DefaultRemoteConfigHolder;
+import com.disney.wdpro.locationservices.location_regions.services.enums.Source;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientConfig;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientConfigAccuracy;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientConfigDevice;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientConfigQueue;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientConfigThreshold;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientMonitoringPolicy;
+import com.disney.wdpro.locationservices.location_regions.services.models.remote_config.ClientMonitoringPolicyPrecision;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lcom/disney/wdpro/locationservices/location_regions/data/storage/remote_config/default_remote_config/default_config_holders/DLRParkAppDefaultRemoteConfigHolder;", "Lcom/disney/wdpro/locationservices/location_regions/data/storage/remote_config/default_remote_config/DefaultRemoteConfigHolder;", "deviceInfo", "Lcom/disney/wdpro/locationservices/location_regions/commons/DeviceInfo;", "<init>", "(Lcom/disney/wdpro/locationservices/location_regions/commons/DeviceInfo;)V", "getDefaultRemoteConfig", "Lcom/disney/wdpro/locationservices/location_regions/services/models/remote_config/ClientConfig;", "location-regions_release"}, k = 1, mv = {2, 2, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public final class DLRParkAppDefaultRemoteConfigHolder implements DefaultRemoteConfigHolder {
+    private final DeviceInfo deviceInfo;
+
+    public DLRParkAppDefaultRemoteConfigHolder(DeviceInfo deviceInfo) {
+        Intrinsics.checkNotNullParameter(deviceInfo, "deviceInfo");
+        this.deviceInfo = deviceInfo;
+    }
+
+    @Override // com.disney.wdpro.locationservices.location_regions.data.storage.remote_config.default_remote_config.DefaultRemoteConfigHolder
+    public ClientConfig getDefaultRemoteConfig() {
+        String deviceId = this.deviceInfo.getDeviceId();
+        Source source = Source.DLR_PARK_APP;
+        String manufacturer = this.deviceInfo.getManufacturer();
+        Intrinsics.checkNotNullExpressionValue(manufacturer, "<get-manufacturer>(...)");
+        String model = this.deviceInfo.getModel();
+        Intrinsics.checkNotNullExpressionValue(model, "<get-model>(...)");
+        ClientConfigDevice clientConfigDevice = new ClientConfigDevice(manufacturer, model, this.deviceInfo.getOS(), this.deviceInfo.getPlatform(), this.deviceInfo.getVersion());
+        ClientConfigQueue clientConfigQueue = new ClientConfigQueue(120, 10, 86400, 1000);
+        ClientConfigAccuracy clientConfigAccuracy = ClientConfigAccuracy.HIGH_ACCURACY;
+        ClientMonitoringPolicyPrecision clientMonitoringPolicyPrecision = ClientMonitoringPolicyPrecision.HIGH;
+        ClientMonitoringPolicy clientMonitoringPolicy = new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 200, 40, 30);
+        ClientMonitoringPolicyPrecision clientMonitoringPolicyPrecision2 = ClientMonitoringPolicyPrecision.LOW;
+        ClientMonitoringPolicy clientMonitoringPolicy2 = new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, null, 1000, 300);
+        Integer numValueOf = Integer.valueOf(CBLError.Code.HTTP_BASE);
+        ClientMonitoringPolicy clientMonitoringPolicy3 = new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, numValueOf, CBLError.Code.HTTP_BASE, 21600);
+        ClientMonitoringPolicyPrecision clientMonitoringPolicyPrecision3 = ClientMonitoringPolicyPrecision.MEDIUM;
+        Integer numValueOf2 = Integer.valueOf(C4Constants.HttpError.INTERNAL_SERVER_ERROR);
+        return new ClientConfig(CollectionsKt.listOf(new ClientConfigThreshold[]{new ClientConfigThreshold(0.5d, "normal", clientConfigAccuracy, clientMonitoringPolicy, 300, clientMonitoringPolicy2, clientMonitoringPolicyPrecision2, CollectionsKt.listOf(new ClientMonitoringPolicy[]{clientMonitoringPolicy3, new ClientMonitoringPolicy(clientMonitoringPolicyPrecision3, numValueOf2, 1000, 300), new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 150, 20, 30)})), new ClientConfigThreshold(0.3d, "reduced-power", ClientConfigAccuracy.NORMAL_ACCURACY, new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 1000, 160, 120), 300, new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, null, 1000, 900), clientMonitoringPolicyPrecision2, CollectionsKt.listOf(new ClientMonitoringPolicy[]{new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, numValueOf, CBLError.Code.HTTP_BASE, 21600), new ClientMonitoringPolicy(clientMonitoringPolicyPrecision3, numValueOf2, 1000, 300), new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 150, 20, 30)})), new ClientConfigThreshold(0.0d, "low-power", ClientConfigAccuracy.LOW_ACCURACY, new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 1000, 160, -1), 900, new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, null, 1000, -1), clientMonitoringPolicyPrecision2, CollectionsKt.listOf(new ClientMonitoringPolicy[]{new ClientMonitoringPolicy(clientMonitoringPolicyPrecision2, numValueOf, CBLError.Code.HTTP_BASE, 21600), new ClientMonitoringPolicy(clientMonitoringPolicyPrecision3, numValueOf2, 1000, 300), new ClientMonitoringPolicy(clientMonitoringPolicyPrecision, 150, 20, 30)}))}), clientConfigDevice, true, deviceId, clientConfigQueue, source, null);
+    }
+}

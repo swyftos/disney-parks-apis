@@ -1,0 +1,13 @@
+{
+  "name": "fds-config-android",
+  "minEnabledAppVersion": "99.0",
+  "eligibilityCacheTimeInSeconds": "300",
+  "id": "fds-config-android",
+  "channels": [
+    "wdw.mobile-magic-access.1_0.en_us"
+  ],
+  "version": "1.0",
+  "lastUpdate": "2021-05-06T19:30:25.274Z",
+  "_rev": "1-1c87eedd181cc75686efcfc39c36663f",
+  "_id": "wdw.mobile-magic-access.1_0.en_us.fds-config-android"
+}

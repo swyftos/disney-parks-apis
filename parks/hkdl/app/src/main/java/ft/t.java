@@ -1,0 +1,44 @@
+package ft;
+
+import com.disney.wdpro.facility.model.FacilityFacet;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\b&\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0017\u0010\u0007\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0007\u0010\bJ;\u0010\u000e\u001a(\u0012\f\u0012\n \f*\u0004\u0018\u00010\u000b0\u000b\u0018\u0001 \f*\u0012\u0012\f\u0012\n \f*\u0004\u0018\u00010\u000b0\u000b\u0018\u00010\r0\n2\u0006\u0010\t\u001a\u00020\u0004¢\u0006\u0004\b\u000e\u0010\u000fJ;\u0010\u0010\u001a(\u0012\f\u0012\n \f*\u0004\u0018\u00010\u000b0\u000b\u0018\u0001 \f*\u0012\u0012\f\u0012\n \f*\u0004\u0018\u00010\u000b0\u000b\u0018\u00010\r0\n2\u0006\u0010\t\u001a\u00020\u0004¢\u0006\u0004\b\u0010\u0010\u000fR$\u0010\u0012\u001a\u0004\u0018\u00010\u00118\u0016@\u0016X\u0096\u000e¢\u0006\u0012\n\u0004\b\u0012\u0010\u0013\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017¨\u0006\u0018"}, d2 = {"Lft/t;", "Lcom/disney/wdpro/commons/adapter/g;", "<init>", "()V", "Lau/j$a;", "facetCategoryTypes", "", "b", "(Lau/j$a;)Ljava/lang/String;", "facetCategory", "", "Lcom/disney/wdpro/facility/model/FacilityFacet;", "kotlin.jvm.PlatformType", "", "a", "(Lau/j$a;)Ljava/util/List;", "c", "Lzs/n;", "finderDetailViewModel", "Lzs/n;", "d", "()Lzs/n;", "setFinderDetailViewModel", "(Lzs/n;)V", "facility-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public abstract class t implements com.disney.wdpro.commons.adapter.g {
+    private zs.n finderDetailViewModel;
+
+    public final List<FacilityFacet> a(au.j.a facetCategory) {
+        Intrinsics.checkNotNullParameter(facetCategory, "facetCategory");
+        zs.n finderDetailViewModel = getFinderDetailViewModel();
+        if (finderDetailViewModel != null) {
+            return finderDetailViewModel.g(facetCategory);
+        }
+        return null;
+    }
+
+    public final String b(au.j.a facetCategoryTypes) {
+        Intrinsics.checkNotNullParameter(facetCategoryTypes, "facetCategoryTypes");
+        zs.n finderDetailViewModel = getFinderDetailViewModel();
+        if (finderDetailViewModel != null) {
+            return finderDetailViewModel.h(facetCategoryTypes);
+        }
+        return null;
+    }
+
+    public final List<FacilityFacet> c(au.j.a facetCategory) {
+        Intrinsics.checkNotNullParameter(facetCategory, "facetCategory");
+        zs.n finderDetailViewModel = getFinderDetailViewModel();
+        if (finderDetailViewModel != null) {
+            return finderDetailViewModel.j(facetCategory);
+        }
+        return null;
+    }
+
+    /* JADX INFO: renamed from: d, reason: from getter */
+    public zs.n getFinderDetailViewModel() {
+        return this.finderDetailViewModel;
+    }
+}

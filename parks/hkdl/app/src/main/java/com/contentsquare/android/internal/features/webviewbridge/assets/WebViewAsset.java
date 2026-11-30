@@ -1,0 +1,191 @@
+package com.contentsquare.android.internal.features.webviewbridge.assets;
+
+import ej.g;
+import java.security.MessageDigest;
+import java.util.List;
+import java.util.Locale;
+import kotlin.Deprecated;
+import kotlin.DeprecationLevel;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.ReplaceWith;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.JvmField;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.text.MatchResult;
+import kotlin.text.Regex;
+import kotlin.text.StringsKt;
+import kotlinx.serialization.KSerializer;
+import kotlinx.serialization.SerialName;
+import kotlinx.serialization.Serializable;
+import kotlinx.serialization.internal.EnumsKt;
+import kotlinx.serialization.internal.PluginExceptionsKt;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@Serializable
+public final class WebViewAsset {
+    public static final c Companion = new c();
+    public static final List<String> h = CollectionsKt.listOf(new String[]{"http", "https"});
+    public static final Lazy<MessageDigest> i = LazyKt.lazy(b.a);
+    public static final aj.c j = new aj.c("WebViewAsset");
+
+    @JvmField
+    public static final KSerializer<Object>[] k = {null, null, null, null, null, EnumsKt.createSimpleEnumSerializer("com.contentsquare.android.internal.features.webviewbridge.assets.WebViewAsset.AssetType", a.values()), null};
+    public final String a;
+    public final String b;
+    public final String c;
+    public WebViewAssetContent d;
+    public final String e;
+    public final a f;
+    public String g;
+
+    public enum a {
+        DATA_CSS,
+        DATA,
+        REMOTE,
+        UNSUPPORTED
+    }
+
+    public static final class b extends Lambda implements Function0<MessageDigest> {
+        public static final b a = new b();
+
+        public b() {
+            super(0);
+        }
+
+        public final Object invoke() {
+            return MessageDigest.getInstance("SHA-256");
+        }
+    }
+
+    public static final class c {
+        public final KSerializer<WebViewAsset> serializer() {
+            return WebViewAsset$$serializer.INSTANCE;
+        }
+    }
+
+    @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly", replaceWith = @ReplaceWith(expression = "", imports = {}))
+    public WebViewAsset(int i2, @SerialName("assetId") String str, @SerialName("assetRawPath") String str2, @SerialName("assetBasePath") String str3, @SerialName("retrievedAssetContent") WebViewAssetContent webViewAssetContent, String str4, a aVar, String str5) {
+        String strP;
+        byte[] bArr;
+        if (7 != (i2 & 7)) {
+            WebViewAsset$$serializer.INSTANCE.getClass();
+            PluginExceptionsKt.throwMissingFieldException(i2, 7, WebViewAsset$$serializer.a);
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        if ((i2 & 8) == 0) {
+            this.d = null;
+        } else {
+            this.d = webViewAssetContent;
+        }
+        if ((i2 & 16) == 0) {
+            WebViewAssetContent webViewAssetContent2 = this.d;
+            if (webViewAssetContent2 == null || (bArr = webViewAssetContent2.c) == null) {
+                strP = null;
+            } else {
+                Companion.getClass();
+                Object value = i.getValue();
+                Intrinsics.checkNotNullExpressionValue(value, "<get-hashMessageDigest>(...)");
+                byte[] bArrDigest = ((MessageDigest) value).digest(bArr);
+                Intrinsics.checkNotNullExpressionValue(bArrDigest, "hashMessageDigest.digest(it)");
+                strP = g.p(bArrDigest);
+            }
+            this.e = strP;
+        } else {
+            this.e = str4;
+        }
+        if ((i2 & 32) == 0) {
+            this.f = b() ? a.DATA_CSS : a() ? a.DATA : c() ? a.REMOTE : a.UNSUPPORTED;
+        } else {
+            this.f = aVar;
+        }
+        if ((i2 & 64) == 0) {
+            this.g = null;
+        } else {
+            this.g = str5;
+        }
+    }
+
+    public final boolean a() {
+        return (this.d == null && this.e == null) ? false : true;
+    }
+
+    public final boolean b() {
+        if (a()) {
+            WebViewAssetContent webViewAssetContent = this.d;
+            if (Intrinsics.areEqual(webViewAssetContent != null ? webViewAssetContent.a : null, "text/css") || StringsKt.endsWith$default(this.a, ".css", false, 2, (Object) null)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code duplicated, block: B:15:0x0059  */
+    public final boolean c() {
+        boolean zContains;
+        List groupValues;
+        if (!a()) {
+            String str = this.a;
+            if (str != null) {
+                String str2 = null;
+                MatchResult matchResultFind$default = Regex.find$default(new Regex("^(.*?)://([^:/]+)(?:\\d+)?"), str, 0, 2, (Object) null);
+                if (matchResultFind$default != null && (groupValues = matchResultFind$default.getGroupValues()) != null) {
+                    str2 = (String) CollectionsKt.getOrNull(groupValues, 1);
+                }
+                if (str2 != null) {
+                    List<String> list = h;
+                    String lowerCase = str2.toLowerCase(Locale.ROOT);
+                    Intrinsics.checkNotNullExpressionValue(lowerCase, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+                    zContains = list.contains(lowerCase);
+                    if (!zContains) {
+                        j.l("Unsupported scheme found: " + str2 + " in " + str);
+                    }
+                } else {
+                    zContains = false;
+                }
+            } else {
+                zContains = false;
+            }
+            if (zContains) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public WebViewAsset(String str, String str2, String str3, WebViewAssetContent webViewAssetContent) {
+        String strP;
+        a aVar;
+        Intrinsics.checkNotNullParameter(str, "id");
+        Intrinsics.checkNotNullParameter(str2, "rawPath");
+        Intrinsics.checkNotNullParameter(str3, "basePath");
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = webViewAssetContent;
+        byte[] bArr = webViewAssetContent.c;
+        if (bArr != null) {
+            Companion.getClass();
+            Object value = i.getValue();
+            Intrinsics.checkNotNullExpressionValue(value, "<get-hashMessageDigest>(...)");
+            byte[] bArrDigest = ((MessageDigest) value).digest(bArr);
+            Intrinsics.checkNotNullExpressionValue(bArrDigest, "hashMessageDigest.digest(it)");
+            strP = g.p(bArrDigest);
+        } else {
+            strP = null;
+        }
+        this.e = strP;
+        if (b()) {
+            aVar = a.DATA_CSS;
+        } else if (a()) {
+            aVar = a.DATA;
+        } else {
+            aVar = c() ? a.REMOTE : a.UNSUPPORTED;
+        }
+        this.f = aVar;
+    }
+}

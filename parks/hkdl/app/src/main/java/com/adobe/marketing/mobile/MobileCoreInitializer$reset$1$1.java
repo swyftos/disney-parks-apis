@@ -1,0 +1,46 @@
+package com.adobe.marketing.mobile;
+
+import androidx.lifecycle.DefaultLifecycleObserver;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.p0;
+
+/* JADX INFO: loaded from: hkdl-dex\classes12.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\u008a@¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lkotlinx/coroutines/p0;", "", "<anonymous>", "(Lkotlinx/coroutines/p0;)V"}, k = 3, mv = {1, 5, 1})
+@DebugMetadata(c = "com.adobe.marketing.mobile.MobileCoreInitializer$reset$1$1", f = "MobileCoreInitializer.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
+final class MobileCoreInitializer$reset$1$1 extends SuspendLambda implements Function2<p0, Continuation<? super Unit>, Object> {
+    int j;
+    final /* synthetic */ MobileCoreInitializer k;
+    final /* synthetic */ DefaultLifecycleObserver l;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    MobileCoreInitializer$reset$1$1(MobileCoreInitializer mobileCoreInitializer, DefaultLifecycleObserver defaultLifecycleObserver, Continuation<? super MobileCoreInitializer$reset$1$1> continuation) {
+        super(2, continuation);
+        this.k = mobileCoreInitializer;
+        this.l = defaultLifecycleObserver;
+    }
+
+    public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+        return new MobileCoreInitializer$reset$1$1(this.k, this.l, continuation);
+    }
+
+    public final Object invokeSuspend(Object obj) {
+        IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        if (this.j != 0) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(obj);
+        this.k.lifecycleOwner.getLifecycle().d(this.l);
+        return Unit.INSTANCE;
+    }
+
+    public final Object invoke(p0 p0Var, Continuation<? super Unit> continuation) {
+        return create(p0Var, continuation).invokeSuspend(Unit.INSTANCE);
+    }
+}

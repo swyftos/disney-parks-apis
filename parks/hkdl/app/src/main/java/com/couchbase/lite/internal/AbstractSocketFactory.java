@@ -1,0 +1,100 @@
+package com.couchbase.lite.internal;
+
+import com.couchbase.lite.Endpoint;
+import com.couchbase.lite.ReplicatorConfiguration;
+import com.couchbase.lite.URLEndpoint;
+import com.couchbase.lite.internal.core.C4Constants;
+import com.couchbase.lite.internal.core.C4Replicator;
+import com.couchbase.lite.internal.replicator.CBLCookieStore;
+import com.couchbase.lite.internal.replicator.CBLWebSocket;
+import com.couchbase.lite.internal.sockets.CBLSocketException;
+import com.couchbase.lite.internal.sockets.OkHttpSocket;
+import com.couchbase.lite.internal.sockets.SocketFromCore;
+import com.couchbase.lite.internal.sockets.SocketToCore;
+import com.couchbase.lite.internal.utils.Fn;
+import com.couchbase.lite.internal.utils.Preconditions;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.security.cert.Certificate;
+import java.util.List;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+public abstract class AbstractSocketFactory implements BaseSocketFactory {
+    private final CBLCookieStore cookieStore;
+    protected final Endpoint endpoint;
+    private final Fn.Consumer<List<Certificate>> serverCertsListener;
+    private Fn.Consumer<SocketFromCore> testListener;
+
+    public AbstractSocketFactory(ReplicatorConfiguration replicatorConfiguration, CBLCookieStore cBLCookieStore, Fn.Consumer<List<Certificate>> consumer) {
+        this.endpoint = replicatorConfiguration.getTarget();
+        this.cookieStore = cBLCookieStore;
+        this.serverCertsListener = consumer;
+    }
+
+    private SocketFromCore createCBLWebSocket(SocketToCore socketToCore, String str, String str2, int i, String str3, byte[] bArr) {
+        String str4;
+        int i2;
+        String str5;
+        try {
+            str4 = str2;
+            i2 = i;
+            str5 = str3;
+            try {
+                URI uri = new URI(translateScheme(str), null, str4, i2, str5, null, null);
+                OkHttpSocket okHttpSocket = new OkHttpSocket();
+                CBLWebSocket cBLWebSocket = new CBLWebSocket(okHttpSocket, socketToCore, uri, bArr, this.cookieStore, this.serverCertsListener);
+                okHttpSocket.init(cBLWebSocket);
+                return cBLWebSocket;
+            } catch (URISyntaxException e) {
+                e = e;
+                throw new CBLSocketException(5, 4, String.format("Bad URI for socket: %s//%s:%d/%s", str, str4, Integer.valueOf(i2), str5), e);
+            }
+        } catch (URISyntaxException e2) {
+            e = e2;
+            str4 = str2;
+            i2 = i;
+            str5 = str3;
+        }
+    }
+
+    private Fn.Consumer<SocketFromCore> getTestListener() {
+        Fn.Consumer<SocketFromCore> consumer;
+        synchronized (this.endpoint) {
+            consumer = this.testListener;
+        }
+        return consumer;
+    }
+
+    private String translateScheme(String str) {
+        Preconditions.assertNotNull(str, "scheme");
+        if (C4Replicator.C4_REPLICATOR_SCHEME_2.equalsIgnoreCase(str)) {
+            return C4Replicator.WEBSOCKET_SCHEME;
+        }
+        return C4Replicator.C4_REPLICATOR_TLS_SCHEME_2.equalsIgnoreCase(str) ? C4Replicator.WEBSOCKET_SECURE_CONNECTION_SCHEME : str;
+    }
+
+    protected abstract SocketFromCore createPlatformSocket(SocketToCore socketToCore);
+
+    @Override // com.couchbase.lite.internal.BaseSocketFactory
+    public final SocketFromCore createSocket(SocketToCore socketToCore, String str, String str2, int i, String str3, byte[] bArr) {
+        SocketFromCore socketFromCoreCreateCBLWebSocket = this.endpoint instanceof URLEndpoint ? createCBLWebSocket(socketToCore, str, str2, i, str3, bArr) : createPlatformSocket(socketToCore);
+        if (socketFromCoreCreateCBLWebSocket != null) {
+            Fn.Consumer<SocketFromCore> testListener = getTestListener();
+            if (testListener != null) {
+                testListener.accept(socketFromCoreCreateCBLWebSocket);
+            }
+            return socketFromCoreCreateCBLWebSocket;
+        }
+        throw new CBLSocketException(6, C4Constants.WebSocketError.CANT_FULFILL, "Can't create endpoint: " + this.endpoint);
+    }
+
+    public final void setTestListener(Fn.Consumer<SocketFromCore> consumer) {
+        synchronized (this.endpoint) {
+            this.testListener = consumer;
+        }
+    }
+
+    public String toString() {
+        return "SocketFactory{@" + this.endpoint + '}';
+    }
+}

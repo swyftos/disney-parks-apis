@@ -1,0 +1,139 @@
+package com.disney.wdpro.locationservices.location_regions.data.repositories.remote_config;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.wdpro.locationservices.location_regions.data.repositories.common.model.SourceDTO;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\u0003¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003JE\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001e\u001a\u00020\u001fHÖ\u0001J\t\u0010 \u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\rR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\r¨\u0006!"}, d2 = {"Lcom/disney/wdpro/locationservices/location_regions/data/repositories/remote_config/RemoteConfigRequestParams;", C4Constants.LogDomain.DEFAULT, "manufacturer", C4Constants.LogDomain.DEFAULT, "model", "os", "platform", "source", "Lcom/disney/wdpro/locationservices/location_regions/data/repositories/common/model/SourceDTO;", "version", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/disney/wdpro/locationservices/location_regions/data/repositories/common/model/SourceDTO;Ljava/lang/String;)V", "getManufacturer", "()Ljava/lang/String;", "getModel", "getOs", "getPlatform", "getSource", "()Lcom/disney/wdpro/locationservices/location_regions/data/repositories/common/model/SourceDTO;", "getVersion", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "equals", C4Constants.LogDomain.DEFAULT, "other", "hashCode", C4Constants.LogDomain.DEFAULT, "toString", "location-regions_release"}, k = 1, mv = {2, 2, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public final /* data */ class RemoteConfigRequestParams {
+    private final String manufacturer;
+    private final String model;
+    private final String os;
+    private final String platform;
+    private final SourceDTO source;
+    private final String version;
+
+    public RemoteConfigRequestParams(String str, String str2, String str3, String str4, SourceDTO sourceDTO, String str5) {
+        Intrinsics.checkNotNullParameter(str, "manufacturer");
+        Intrinsics.checkNotNullParameter(str2, "model");
+        Intrinsics.checkNotNullParameter(str3, "os");
+        Intrinsics.checkNotNullParameter(str4, "platform");
+        Intrinsics.checkNotNullParameter(sourceDTO, "source");
+        Intrinsics.checkNotNullParameter(str5, "version");
+        this.manufacturer = str;
+        this.model = str2;
+        this.os = str3;
+        this.platform = str4;
+        this.source = sourceDTO;
+        this.version = str5;
+    }
+
+    public static /* synthetic */ RemoteConfigRequestParams copy$default(RemoteConfigRequestParams remoteConfigRequestParams, String str, String str2, String str3, String str4, SourceDTO sourceDTO, String str5, int i, Object obj) {
+        if ((i & 1) != 0) {
+            str = remoteConfigRequestParams.manufacturer;
+        }
+        if ((i & 2) != 0) {
+            str2 = remoteConfigRequestParams.model;
+        }
+        if ((i & 4) != 0) {
+            str3 = remoteConfigRequestParams.os;
+        }
+        if ((i & 8) != 0) {
+            str4 = remoteConfigRequestParams.platform;
+        }
+        if ((i & 16) != 0) {
+            sourceDTO = remoteConfigRequestParams.source;
+        }
+        if ((i & 32) != 0) {
+            str5 = remoteConfigRequestParams.version;
+        }
+        SourceDTO sourceDTO2 = sourceDTO;
+        String str6 = str5;
+        return remoteConfigRequestParams.copy(str, str2, str3, str4, sourceDTO2, str6);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getManufacturer() {
+        return this.manufacturer;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getModel() {
+        return this.model;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final String getOs() {
+        return this.os;
+    }
+
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final String getPlatform() {
+        return this.platform;
+    }
+
+    /* JADX INFO: renamed from: component5, reason: from getter */
+    public final SourceDTO getSource() {
+        return this.source;
+    }
+
+    /* JADX INFO: renamed from: component6, reason: from getter */
+    public final String getVersion() {
+        return this.version;
+    }
+
+    public final RemoteConfigRequestParams copy(String manufacturer, String model, String os, String platform, SourceDTO source, String version) {
+        Intrinsics.checkNotNullParameter(manufacturer, "manufacturer");
+        Intrinsics.checkNotNullParameter(model, "model");
+        Intrinsics.checkNotNullParameter(os, "os");
+        Intrinsics.checkNotNullParameter(platform, "platform");
+        Intrinsics.checkNotNullParameter(source, "source");
+        Intrinsics.checkNotNullParameter(version, "version");
+        return new RemoteConfigRequestParams(manufacturer, model, os, platform, source, version);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof RemoteConfigRequestParams)) {
+            return false;
+        }
+        RemoteConfigRequestParams remoteConfigRequestParams = (RemoteConfigRequestParams) other;
+        return Intrinsics.areEqual(this.manufacturer, remoteConfigRequestParams.manufacturer) && Intrinsics.areEqual(this.model, remoteConfigRequestParams.model) && Intrinsics.areEqual(this.os, remoteConfigRequestParams.os) && Intrinsics.areEqual(this.platform, remoteConfigRequestParams.platform) && this.source == remoteConfigRequestParams.source && Intrinsics.areEqual(this.version, remoteConfigRequestParams.version);
+    }
+
+    public final String getManufacturer() {
+        return this.manufacturer;
+    }
+
+    public final String getModel() {
+        return this.model;
+    }
+
+    public final String getOs() {
+        return this.os;
+    }
+
+    public final String getPlatform() {
+        return this.platform;
+    }
+
+    public final SourceDTO getSource() {
+        return this.source;
+    }
+
+    public final String getVersion() {
+        return this.version;
+    }
+
+    public int hashCode() {
+        return (((((((((this.manufacturer.hashCode() * 31) + this.model.hashCode()) * 31) + this.os.hashCode()) * 31) + this.platform.hashCode()) * 31) + this.source.hashCode()) * 31) + this.version.hashCode();
+    }
+
+    public String toString() {
+        return "RemoteConfigRequestParams(manufacturer=" + this.manufacturer + ", model=" + this.model + ", os=" + this.os + ", platform=" + this.platform + ", source=" + this.source + ", version=" + this.version + ")";
+    }
+}

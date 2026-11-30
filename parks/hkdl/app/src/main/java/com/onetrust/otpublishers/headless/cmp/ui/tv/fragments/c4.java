@@ -1,0 +1,26 @@
+package com.onetrust.otpublishers.headless.cmp.ui.tv.fragments;
+
+import android.os.Bundle;
+import android.view.View;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes5.dex */
+public final class c4 extends View.AccessibilityDelegate {
+    public final /* synthetic */ j4 a;
+
+    public c4(j4 j4Var) {
+        this.a = j4Var;
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        Intrinsics.checkNotNullParameter(view, "host");
+        if (i != 16) {
+            return super.performAccessibilityAction(view, i, bundle);
+        }
+        j4 j4Var = this.a;
+        int i2 = j4.k0;
+        j4Var.G2();
+        return true;
+    }
+}

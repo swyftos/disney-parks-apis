@@ -1,0 +1,62 @@
+package com.disney.id.android.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import com.disney.id.android.R;
+import s9.a;
+import s9.b;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+public final class ActivityLightboxBinding implements a {
+    public final TextView forceVersionMessage;
+    public final FrameLayout oneidLightbox;
+    public final ImageView oneidLightboxBackground;
+    public final FrameLayout oneidLoaderView;
+    private final FrameLayout rootView;
+
+    private ActivityLightboxBinding(FrameLayout frameLayout, TextView textView, FrameLayout frameLayout2, ImageView imageView, FrameLayout frameLayout3) {
+        this.rootView = frameLayout;
+        this.forceVersionMessage = textView;
+        this.oneidLightbox = frameLayout2;
+        this.oneidLightboxBackground = imageView;
+        this.oneidLoaderView = frameLayout3;
+    }
+
+    public static ActivityLightboxBinding bind(View view) {
+        int i = R.id.force_version_message;
+        TextView textView = (TextView) b.a(view, i);
+        if (textView != null) {
+            FrameLayout frameLayout = (FrameLayout) view;
+            i = R.id.oneid_lightbox_background;
+            ImageView imageView = (ImageView) b.a(view, i);
+            if (imageView != null) {
+                i = R.id.oneid_loader_view;
+                FrameLayout frameLayout2 = (FrameLayout) b.a(view, i);
+                if (frameLayout2 != null) {
+                    return new ActivityLightboxBinding(frameLayout, textView, frameLayout, imageView, frameLayout2);
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static ActivityLightboxBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static ActivityLightboxBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.activity_lightbox, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public FrameLayout getRoot() {
+        return this.rootView;
+    }
+}

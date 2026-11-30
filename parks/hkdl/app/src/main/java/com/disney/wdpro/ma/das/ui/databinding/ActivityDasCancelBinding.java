@@ -1,0 +1,43 @@
+package com.disney.wdpro.ma.das.ui.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import com.disney.wdpro.ma.das.ui.R;
+import s9.a;
+
+/* JADX INFO: loaded from: hkdl-dex\classes16.dex */
+public final class ActivityDasCancelBinding implements a {
+    public final FrameLayout fragmentContainer;
+    private final FrameLayout rootView;
+
+    private ActivityDasCancelBinding(FrameLayout frameLayout, FrameLayout frameLayout2) {
+        this.rootView = frameLayout;
+        this.fragmentContainer = frameLayout2;
+    }
+
+    public static ActivityDasCancelBinding bind(View view) {
+        if (view == null) {
+            throw new NullPointerException("rootView");
+        }
+        FrameLayout frameLayout = (FrameLayout) view;
+        return new ActivityDasCancelBinding(frameLayout, frameLayout);
+    }
+
+    public static ActivityDasCancelBinding inflate(LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    public static ActivityDasCancelBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R.layout.activity_das_cancel, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    public FrameLayout getRoot() {
+        return this.rootView;
+    }
+}

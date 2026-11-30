@@ -1,0 +1,963 @@
+[
+    {
+        "displayName": "Hong Kong (香港)",
+        "areaCode": "852"
+    },
+    {
+        "displayName": "China (中国)",
+        "areaCode": "86"
+    },
+    {
+        "displayName": "United States / Canada / Dominican Republic (República Dominicana) / Puerto Rico",
+        "areaCode": "1"
+    },
+    {
+        "displayName": "Afghanistan (‫افغانستان‬‎)",
+        "areaCode": "93"
+    },
+    {
+        "displayName": "Albania (Shqipëri)",
+        "areaCode": "355"
+    },
+    {
+        "displayName": "Algeria (‫الجزائر‬‎)",
+        "areaCode": "213"
+    },
+    {
+        "displayName": "American Samoa",
+        "areaCode": "1684"
+    },
+    {
+        "displayName": "Andorra",
+        "areaCode": "376"
+    },
+    {
+        "displayName": "Angola",
+        "areaCode": "244"
+    },
+    {
+        "displayName": "Anguilla",
+        "areaCode": "1264"
+    },
+    {
+        "displayName": "Antigua and Barbuda",
+        "areaCode": "1268"
+    },
+    {
+        "displayName": "Argentina",
+        "areaCode": "54"
+    },
+    {
+        "displayName": "Armenia (Հայաստան)",
+        "areaCode": "374"
+    },
+    {
+        "displayName": "Aruba",
+        "areaCode": "297"
+    },
+    {
+        "displayName": "Australia",
+        "areaCode": "61"
+    },
+    {
+        "displayName": "Austria (Österreich)",
+        "areaCode": "43"
+    },
+    {
+        "displayName": "Azerbaijan (Azərbaycan)",
+        "areaCode": "994"
+    },
+    {
+        "displayName": "Bahamas",
+        "areaCode": "1242"
+    },
+    {
+        "displayName": "Bahrain (‫البحرين‬‎)",
+        "areaCode": "973"
+    },
+    {
+        "displayName": "Bangladesh (বাংলাদেশ)",
+        "areaCode": "880"
+    },
+    {
+        "displayName": "Barbados",
+        "areaCode": "1246"
+    },
+    {
+        "displayName": "Belarus (Беларусь)",
+        "areaCode": "375"
+    },
+    {
+        "displayName": "Belgium (België)",
+        "areaCode": "32"
+    },
+    {
+        "displayName": "Belize",
+        "areaCode": "501"
+    },
+    {
+        "displayName": "Benin (Bénin)",
+        "areaCode": "229"
+    },
+    {
+        "displayName": "Bermuda",
+        "areaCode": "1441"
+    },
+    {
+        "displayName": "Bhutan (འབྲུག)",
+        "areaCode": "975"
+    },
+    {
+        "displayName": "Bolivia",
+        "areaCode": "591"
+    },
+    {
+        "displayName": "Bosnia and Herzegovina (Босна и Херцеговина)",
+        "areaCode": "387"
+    },
+    {
+        "displayName": "Botswana",
+        "areaCode": "267"
+    },
+    {
+        "displayName": "Brazil (Brasil)",
+        "areaCode": "55"
+    },
+    {
+        "displayName": "British Indian Ocean Territory",
+        "areaCode": "246"
+    },
+    {
+        "displayName": "British Virgin Islands",
+        "areaCode": "1284"
+    },
+    {
+        "displayName": "Brunei",
+        "areaCode": "673"
+    },
+    {
+        "displayName": "Bulgaria (България)",
+        "areaCode": "359"
+    },
+    {
+        "displayName": "Burkina Faso",
+        "areaCode": "226"
+    },
+    {
+        "displayName": "Burundi (Uburundi)",
+        "areaCode": "257"
+    },
+    {
+        "displayName": "Cambodia (កម្ពុជា)",
+        "areaCode": "855"
+    },
+    {
+        "displayName": "Cameroon (Cameroun)",
+        "areaCode": "237"
+    },
+    {
+        "displayName": "Cape Verde (Kabu Verdi)",
+        "areaCode": "238"
+    },
+    {
+        "displayName": "Caribbean Netherlands",
+        "areaCode": "599"
+    },
+    {
+        "displayName": "Cayman Islands",
+        "areaCode": "1345"
+    },
+    {
+        "displayName": "Central African Republic (République centrafricaine)",
+        "areaCode": "236"
+    },
+    {
+        "displayName": "Chad (Tchad)",
+        "areaCode": "235"
+    },
+    {
+        "displayName": "Chile",
+        "areaCode": "56"
+    },
+    {
+        "displayName": "Christmas Island",
+        "areaCode": "61"
+    },
+    {
+        "displayName": "Cocos (Keeling) Islands",
+        "areaCode": "61"
+    },
+    {
+        "displayName": "Colombia",
+        "areaCode": "57"
+    },
+    {
+        "displayName": "Comoros (‫جزر القمر‬‎)",
+        "areaCode": "269"
+    },
+    {
+        "displayName": "Congo (DRC) (Jamhuri ya Kidemokrasia ya Kongo)",
+        "areaCode": "243"
+    },
+    {
+        "displayName": "Congo (Republic) (Congo-Brazzaville)",
+        "areaCode": "242"
+    },
+    {
+        "displayName": "Cook Islands",
+        "areaCode": "682"
+    },
+    {
+        "displayName": "Costa Rica",
+        "areaCode": "506"
+    },
+    {
+        "displayName": "Côte d’Ivoire",
+        "areaCode": "225"
+    },
+    {
+        "displayName": "Croatia (Hrvatska)",
+        "areaCode": "385"
+    },
+    {
+        "displayName": "Cuba",
+        "areaCode": "53"
+    },
+    {
+        "displayName": "Curaçao",
+        "areaCode": "599"
+    },
+    {
+        "displayName": "Cyprus (Κύπρος)",
+        "areaCode": "357"
+    },
+    {
+        "displayName": "Czech Republic (Česká republika)",
+        "areaCode": "420"
+    },
+    {
+        "displayName": "Denmark (Danmark)",
+        "areaCode": "45"
+    },
+    {
+        "displayName": "Djibouti",
+        "areaCode": "253"
+    },
+    {
+        "displayName": "Dominica",
+        "areaCode": "1767"
+    },
+
+    {
+        "displayName": "Ecuador",
+        "areaCode": "593"
+    },
+    {
+        "displayName": "Egypt (‫مصر‬‎)",
+        "areaCode": "20"
+    },
+    {
+        "displayName": "El Salvador",
+        "areaCode": "503"
+    },
+    {
+        "displayName": "Equatorial Guinea (Guinea Ecuatorial)",
+        "areaCode": "240"
+    },
+    {
+        "displayName": "Eritrea",
+        "areaCode": "291"
+    },
+    {
+        "displayName": "Estonia (Eesti)",
+        "areaCode": "372"
+    },
+    {
+        "displayName": "Ethiopia",
+        "areaCode": "251"
+    },
+    {
+        "displayName": "Falkland Islands (Islas Malvinas)",
+        "areaCode": "500"
+    },
+    {
+        "displayName": "Faroe Islands (Føroyar)",
+        "areaCode": "298"
+    },
+    {
+        "displayName": "Fiji",
+        "areaCode": "679"
+    },
+    {
+        "displayName": "Finland (Suomi)",
+        "areaCode": "358"
+    },
+    {
+        "displayName": "France",
+        "areaCode": "33"
+    },
+    {
+        "displayName": "French Guiana (Guyane française)",
+        "areaCode": "594"
+    },
+    {
+        "displayName": "French Polynesia (Polynésie française)",
+        "areaCode": "689"
+    },
+    {
+        "displayName": "Gabon",
+        "areaCode": "241"
+    },
+    {
+        "displayName": "Gambia",
+        "areaCode": "220"
+    },
+    {
+        "displayName": "Georgia (საქართველო)",
+        "areaCode": "995"
+    },
+    {
+        "displayName": "Germany (Deutschland)",
+        "areaCode": "49"
+    },
+    {
+        "displayName": "Ghana (Gaana)",
+        "areaCode": "233"
+    },
+    {
+        "displayName": "Gibraltar",
+        "areaCode": "350"
+    },
+    {
+        "displayName": "Greece (Ελλάδα)",
+        "areaCode": "30"
+    },
+    {
+        "displayName": "Greenland (Kalaallit Nunaat)",
+        "areaCode": "299"
+    },
+    {
+        "displayName": "Grenada",
+        "areaCode": "1473"
+    },
+    {
+        "displayName": "Guadeloupe",
+        "areaCode": "590"
+    },
+    {
+        "displayName": "Guam",
+        "areaCode": "1671"
+    },
+    {
+        "displayName": "Guatemala",
+        "areaCode": "502"
+    },
+    {
+        "displayName": "Guernsey",
+        "areaCode": "44"
+    },
+    {
+        "displayName": "Guinea (Guinée)",
+        "areaCode": "224"
+    },
+    {
+        "displayName": "Guinea-Bissau (Guiné Bissau)",
+        "areaCode": "245"
+    },
+    {
+        "displayName": "Guyana",
+        "areaCode": "592"
+    },
+    {
+        "displayName": "Haiti",
+        "areaCode": "509"
+    },
+    {
+        "displayName": "Honduras",
+        "areaCode": "504"
+    },
+    {
+        "displayName": "Hungary (Magyarország)",
+        "areaCode": "36"
+    },
+    {
+        "displayName": "Iceland (Ísland)",
+        "areaCode": "354"
+    },
+    {
+        "displayName": "India (भारत)",
+        "areaCode": "91"
+    },
+    {
+        "displayName": "Indonesia",
+        "areaCode": "62"
+    },
+    {
+        "displayName": "Iran (‫ایران‬‎)",
+        "areaCode": "98"
+    },
+    {
+        "displayName": "Iraq (‫العراق‬‎)",
+        "areaCode": "964"
+    },
+    {
+        "displayName": "Ireland",
+        "areaCode": "353"
+    },
+    {
+        "displayName": "Isle of Man",
+        "areaCode": "44"
+    },
+    {
+        "displayName": "Israel (‫ישראל‬‎)",
+        "areaCode": "972"
+    },
+    {
+        "displayName": "Italy (Italia)",
+        "areaCode": "39"
+    },
+    {
+        "displayName": "Jamaica",
+        "areaCode": "1876"
+    },
+    {
+        "displayName": "Japan (日本)",
+        "areaCode": "81"
+    },
+    {
+        "displayName": "Jersey",
+        "areaCode": "44"
+    },
+    {
+        "displayName": "Jordan (‫الأردن‬‎)",
+        "areaCode": "962"
+    },
+    {
+        "displayName": "Kazakhstan (Казахстан)",
+        "areaCode": "7"
+    },
+    {
+        "displayName": "Kenya",
+        "areaCode": "254"
+    },
+    {
+        "displayName": "Kiribati",
+        "areaCode": "686"
+    },
+    {
+        "displayName": "Kosovo",
+        "areaCode": "383"
+    },
+    {
+        "displayName": "Kuwait (‫الكويت‬‎)",
+        "areaCode": "965"
+    },
+    {
+        "displayName": "Kyrgyzstan (Кыргызстан)",
+        "areaCode": "996"
+    },
+    {
+        "displayName": "Laos (ລາວ)",
+        "areaCode": "856"
+    },
+    {
+        "displayName": "Latvia (Latvija)",
+        "areaCode": "371"
+    },
+    {
+        "displayName": "Lebanon (‫لبنان‬‎)",
+        "areaCode": "961"
+    },
+    {
+        "displayName": "Lesotho",
+        "areaCode": "266"
+    },
+    {
+        "displayName": "Liberia",
+        "areaCode": "231"
+    },
+    {
+        "displayName": "Libya (‫ليبيا‬‎)",
+        "areaCode": "218"
+    },
+    {
+        "displayName": "Liechtenstein",
+        "areaCode": "423"
+    },
+    {
+        "displayName": "Lithuania (Lietuva)",
+        "areaCode": "370"
+    },
+    {
+        "displayName": "Luxembourg",
+        "areaCode": "352"
+    },
+    {
+        "displayName": "Macau (澳門)",
+        "areaCode": "853"
+    },
+    {
+        "displayName": "Macedonia (FYROM) (Македонија)",
+        "areaCode": "389"
+    },
+    {
+        "displayName": "Madagascar (Madagasikara)",
+        "areaCode": "261"
+    },
+    {
+        "displayName": "Malawi",
+        "areaCode": "265"
+    },
+    {
+        "displayName": "Malaysia",
+        "areaCode": "60"
+    },
+    {
+        "displayName": "Maldives",
+        "areaCode": "960"
+    },
+    {
+        "displayName": "Mali",
+        "areaCode": "223"
+    },
+    {
+        "displayName": "Malta",
+        "areaCode": "356"
+    },
+    {
+        "displayName": "Marshall Islands",
+        "areaCode": "692"
+    },
+    {
+        "displayName": "Martinique",
+        "areaCode": "596"
+    },
+    {
+        "displayName": "Mauritania (‫موريتانيا‬‎)",
+        "areaCode": "222"
+    },
+    {
+        "displayName": "Mauritius (Moris)",
+        "areaCode": "230"
+    },
+    {
+        "displayName": "Mayotte",
+        "areaCode": "262"
+    },
+    {
+        "displayName": "Mexico (México)",
+        "areaCode": "52"
+    },
+    {
+        "displayName": "Micronesia",
+        "areaCode": "691"
+    },
+    {
+        "displayName": "Moldova (Republica Moldova)",
+        "areaCode": "373"
+    },
+    {
+        "displayName": "Monaco",
+        "areaCode": "377"
+    },
+    {
+        "displayName": "Mongolia (Монгол)",
+        "areaCode": "976"
+    },
+    {
+        "displayName": "Montenegro (Crna Gora)",
+        "areaCode": "382"
+    },
+    {
+        "displayName": "Montserrat",
+        "areaCode": "1664"
+    },
+    {
+        "displayName": "Morocco (‫المغرب‬‎)",
+        "areaCode": "212"
+    },
+    {
+        "displayName": "Mozambique (Moçambique)",
+        "areaCode": "258"
+    },
+    {
+        "displayName": "Myanmar (Burma) (မြန်မာ)",
+        "areaCode": "95"
+    },
+    {
+        "displayName": "Namibia (Namibië)",
+        "areaCode": "264"
+    },
+    {
+        "displayName": "Nauru",
+        "areaCode": "674"
+    },
+    {
+        "displayName": "Nepal (नेपाल)",
+        "areaCode": "977"
+    },
+    {
+        "displayName": "Netherlands (Nederland)",
+        "areaCode": "31"
+    },
+    {
+        "displayName": "New Caledonia (Nouvelle-Calédonie)",
+        "areaCode": "687"
+    },
+    {
+        "displayName": "New Zealand",
+        "areaCode": "64"
+    },
+    {
+        "displayName": "Nicaragua",
+        "areaCode": "505"
+    },
+    {
+        "displayName": "Niger (Nijar)",
+        "areaCode": "227"
+    },
+    {
+        "displayName": "Nigeria",
+        "areaCode": "234"
+    },
+    {
+        "displayName": "Niue",
+        "areaCode": "683"
+    },
+    {
+        "displayName": "Norfolk Island",
+        "areaCode": "672"
+    },
+    {
+        "displayName": "North Korea (조선 민주주의 인민 공화국)",
+        "areaCode": "850"
+    },
+    {
+        "displayName": "Northern Mariana Islands",
+        "areaCode": "1670"
+    },
+    {
+        "displayName": "Norway (Norge)",
+        "areaCode": "47"
+    },
+    {
+        "displayName": "Oman (‫عُمان‬‎)",
+        "areaCode": "968"
+    },
+    {
+        "displayName": "Pakistan (‫پاکستان‬‎)",
+        "areaCode": "92"
+    },
+    {
+        "displayName": "Palau",
+        "areaCode": "680"
+    },
+    {
+        "displayName": "Palestine (‫فلسطين‬‎)",
+        "areaCode": "970"
+    },
+    {
+        "displayName": "Panama (Panamá)",
+        "areaCode": "507"
+    },
+    {
+        "displayName": "Papua New Guinea",
+        "areaCode": "675"
+    },
+    {
+        "displayName": "Paraguay",
+        "areaCode": "595"
+    },
+    {
+        "displayName": "Peru (Perú)",
+        "areaCode": "51"
+    },
+    {
+        "displayName": "Philippines",
+        "areaCode": "63"
+    },
+    {
+        "displayName": "Poland (Polska)",
+        "areaCode": "48"
+    },
+    {
+        "displayName": "Portugal",
+        "areaCode": "351"
+    },
+    {
+        "displayName": "Qatar (‫قطر‬‎)",
+        "areaCode": "974"
+    },
+    {
+        "displayName": "Réunion (La Réunion)",
+        "areaCode": "262"
+    },
+    {
+        "displayName": "Romania (România)",
+        "areaCode": "40"
+    },
+    {
+        "displayName": "Russia (Россия)",
+        "areaCode": "7"
+    },
+    {
+        "displayName": "Rwanda",
+        "areaCode": "250"
+    },
+    {
+        "displayName": "Saint Barthélemy (Saint-Barthélemy)",
+        "areaCode": "590"
+    },
+    {
+        "displayName": "Saint Helena",
+        "areaCode": "290"
+    },
+    {
+        "displayName": "Saint Kitts and Nevis",
+        "areaCode": "1869"
+    },
+    {
+        "displayName": "Saint Lucia",
+        "areaCode": "1758"
+    },
+    {
+        "displayName": "Saint Martin (Saint-Martin (partie française))",
+        "areaCode": "590"
+    },
+    {
+        "displayName": "Saint Pierre and Miquelon (Saint-Pierre-et-Miquelon)",
+        "areaCode": "508"
+    },
+    {
+        "displayName": "Saint Vincent and the Grenadines",
+        "areaCode": "1784"
+    },
+    {
+        "displayName": "Samoa",
+        "areaCode": "685"
+    },
+    {
+        "displayName": "San Marino",
+        "areaCode": "378"
+    },
+    {
+        "displayName": "São Tomé and Príncipe (São Tomé e Príncipe)",
+        "areaCode": "239"
+    },
+    {
+        "displayName": "Saudi Arabia (‫المملكة العربية السعودية‬‎)",
+        "areaCode": "966"
+    },
+    {
+        "displayName": "Senegal (Sénégal)",
+        "areaCode": "221"
+    },
+    {
+        "displayName": "Serbia (Србија)",
+        "areaCode": "381"
+    },
+    {
+        "displayName": "Seychelles",
+        "areaCode": "248"
+    },
+    {
+        "displayName": "Sierra Leone",
+        "areaCode": "232"
+    },
+    {
+        "displayName": "Singapore",
+        "areaCode": "65"
+    },
+    {
+        "displayName": "Sint Maarten",
+        "areaCode": "1721"
+    },
+    {
+        "displayName": "Slovakia (Slovensko)",
+        "areaCode": "421"
+    },
+    {
+        "displayName": "Slovenia (Slovenija)",
+        "areaCode": "386"
+    },
+    {
+        "displayName": "Solomon Islands",
+        "areaCode": "677"
+    },
+    {
+        "displayName": "Somalia (Soomaaliya)",
+        "areaCode": "252"
+    },
+    {
+        "displayName": "South Africa",
+        "areaCode": "27"
+    },
+    {
+        "displayName": "South Korea (대한민국)",
+        "areaCode": "82"
+    },
+    {
+        "displayName": "South Sudan (‫جنوب السودان‬‎)",
+        "areaCode": "211"
+    },
+    {
+        "displayName": "Spain (España)",
+        "areaCode": "34"
+    },
+    {
+        "displayName": "Sri Lanka (ශ්‍රී ලංකාව)",
+        "areaCode": "94"
+    },
+    {
+        "displayName": "Sudan (‫السودان‬‎)",
+        "areaCode": "249"
+    },
+    {
+        "displayName": "Suriname",
+        "areaCode": "597"
+    },
+    {
+        "displayName": "Svalbard and Jan Mayen",
+        "areaCode": "47"
+    },
+    {
+        "displayName": "Swaziland",
+        "areaCode": "268"
+    },
+    {
+        "displayName": "Sweden (Sverige)",
+        "areaCode": "46"
+    },
+    {
+        "displayName": "Switzerland (Schweiz)",
+        "areaCode": "41"
+    },
+    {
+        "displayName": "Syria (‫سوريا‬‎)",
+        "areaCode": "963"
+    },
+    {
+        "displayName": "Taiwan (台灣)",
+        "areaCode": "886"
+    },
+    {
+        "displayName": "Tajikistan",
+        "areaCode": "992"
+    },
+    {
+        "displayName": "Tanzania",
+        "areaCode": "255"
+    },
+    {
+        "displayName": "Thailand (ไทย)",
+        "areaCode": "66"
+    },
+    {
+        "displayName": "Timor-Leste",
+        "areaCode": "670"
+    },
+    {
+        "displayName": "Togo",
+        "areaCode": "228"
+    },
+    {
+        "displayName": "Tokelau",
+        "areaCode": "690"
+    },
+    {
+        "displayName": "Tonga",
+        "areaCode": "676"
+    },
+    {
+        "displayName": "Trinidad and Tobago",
+        "areaCode": "1868"
+    },
+    {
+        "displayName": "Tunisia (‫تونس‬‎)",
+        "areaCode": "216"
+    },
+    {
+        "displayName": "Turkey (Türkiye)",
+        "areaCode": "90"
+    },
+    {
+        "displayName": "Turkmenistan",
+        "areaCode": "993"
+    },
+    {
+        "displayName": "Turks and Caicos Islands",
+        "areaCode": "1649"
+    },
+    {
+        "displayName": "Tuvalu",
+        "areaCode": "688"
+    },
+    {
+        "displayName": "U.S. Virgin Islands",
+        "areaCode": "1340"
+    },
+    {
+        "displayName": "Uganda",
+        "areaCode": "256"
+    },
+    {
+        "displayName": "Ukraine (Україна)",
+        "areaCode": "380"
+    },
+    {
+        "displayName": "United Arab Emirates (‫الإمارات العربية المتحدة‬‎)",
+        "areaCode": "971"
+    },
+    {
+        "displayName": "United Kingdom",
+        "areaCode": "44"
+    },
+    {
+        "displayName": "Uruguay",
+        "areaCode": "598"
+    },
+    {
+        "displayName": "Uzbekistan (Oʻzbekiston)",
+        "areaCode": "998"
+    },
+    {
+        "displayName": "Vanuatu",
+        "areaCode": "678"
+    },
+    {
+        "displayName": "Vatican City (Città del Vaticano)",
+        "areaCode": "39"
+    },
+    {
+        "displayName": "Venezuela",
+        "areaCode": "58"
+    },
+    {
+        "displayName": "Vietnam (Việt Nam)",
+        "areaCode": "84"
+    },
+    {
+        "displayName": "Wallis and Futuna",
+        "areaCode": "681"
+    },
+    {
+        "displayName": "Western Sahara (‫الصحراء الغربية‬‎)",
+        "areaCode": "212"
+    },
+    {
+        "displayName": "Yemen (‫اليمن‬‎)",
+        "areaCode": "967"
+    },
+    {
+        "displayName": "Zambia",
+        "areaCode": "260"
+    },
+    {
+        "displayName": "Zimbabwe",
+        "areaCode": "263"
+    },
+    {
+        "displayName": "Åland Islands",
+        "areaCode": "358"
+    }
+]

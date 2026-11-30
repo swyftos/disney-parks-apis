@@ -1,0 +1,19 @@
+{
+  "id": "hkdl_reservation_webview",
+  "plugins": [
+    {
+      "id": "ReservationHybridPlugin"
+    },
+    {
+      "id": "HKDLLoginPlugin"
+    }
+  ],
+  "entryPoints": [
+    {
+      "id": "hybridWebView",
+      "startUrl": "{webviewURL}",
+      "webViewFinishTimeoutInSec": 60,
+      "readyMessageTimeoutInSec": 60
+    }
+  ]
+}

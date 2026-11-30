@@ -1,0 +1,38 @@
+package com.launchdarkly.sdk.android;
+
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+/* JADX INFO: loaded from: hkdl-dex\classes4.dex */
+class g1<T> implements Future<T> {
+    private final T a;
+
+    g1(T t) {
+        this.a = t;
+    }
+
+    @Override // java.util.concurrent.Future
+    public boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public T get() {
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public boolean isDone() {
+        return true;
+    }
+
+    @Override // java.util.concurrent.Future
+    public T get(long j, TimeUnit timeUnit) {
+        return this.a;
+    }
+}

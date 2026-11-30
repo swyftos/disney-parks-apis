@@ -1,0 +1,54 @@
+package s60;
+
+import android.os.Bundle;
+import com.disney.wdpro.service.business.UserApiClientImpl;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+public class b extends a {
+    private final String content;
+    private final String deeplinkUrl;
+    private final String feature;
+    private final String swid;
+
+    public b(Bundle bundle) {
+        this.title = bundle.getString("title");
+        this.message = bundle.getString("alert");
+        this.feature = bundle.getString(UserApiClientImpl.PARAM_EPC_FEATURE_KEY);
+        this.content = bundle.getString("content");
+        this.imageURL = bundle.getString("imageURL");
+        this.swid = bundle.getString("swid");
+        this.deeplinkUrl = bundle.getString("deeplink-url");
+        this.sound = c(bundle, "sound");
+        this.lights = c(bundle, "lights");
+        this.vibrate = c(bundle, "vibrate");
+    }
+
+    private boolean c(Bundle bundle, String str) {
+        Object obj = bundle.get(str);
+        if (obj != null) {
+            return Boolean.valueOf(obj.toString()).booleanValue();
+        }
+        return false;
+    }
+
+    public String d() {
+        return this.content;
+    }
+
+    public String e() {
+        return this.deeplinkUrl;
+    }
+
+    public b(String str, String str2, String str3, Bundle bundle) {
+        this.title = str;
+        this.message = str2;
+        this.feature = bundle.getString(UserApiClientImpl.PARAM_EPC_FEATURE_KEY);
+        this.content = bundle.getString("content");
+        this.imageURL = str3;
+        this.swid = bundle.getString("swid");
+        this.deeplinkUrl = bundle.getString("deeplink-url");
+        this.sound = c(bundle, "sound");
+        this.lights = c(bundle, "lights");
+        this.vibrate = c(bundle, "vibrate");
+    }
+}

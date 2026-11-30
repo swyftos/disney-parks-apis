@@ -1,0 +1,31 @@
+package com.disney.wdpro.ma.detail.ui.detail.standard.analytics;
+
+import com.disney.wdpro.commons.x;
+import dl0.e;
+import dl0.j;
+
+/* JADX INFO: loaded from: hkdl-dex\classes17.dex */
+public final class MAParkPassDetailsAnalyticsHelper_Factory implements e<MAParkPassDetailsAnalyticsHelper> {
+    private final j<qm.j> analyticsHelperProvider;
+    private final j<String> callingClassProvider;
+    private final j<x> timeProvider;
+
+    private MAParkPassDetailsAnalyticsHelper_Factory(j<String> jVar, j<qm.j> jVar2, j<x> jVar3) {
+        this.callingClassProvider = jVar;
+        this.analyticsHelperProvider = jVar2;
+        this.timeProvider = jVar3;
+    }
+
+    public static MAParkPassDetailsAnalyticsHelper_Factory create(j<String> jVar, j<qm.j> jVar2, j<x> jVar3) {
+        return new MAParkPassDetailsAnalyticsHelper_Factory(jVar, jVar2, jVar3);
+    }
+
+    public static MAParkPassDetailsAnalyticsHelper newInstance(String str, qm.j jVar, x xVar) {
+        return new MAParkPassDetailsAnalyticsHelper(str, jVar, xVar);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public MAParkPassDetailsAnalyticsHelper m141get() {
+        return newInstance((String) this.callingClassProvider.get(), (qm.j) this.analyticsHelperProvider.get(), (x) this.timeProvider.get());
+    }
+}

@@ -1,0 +1,334 @@
+{
+  "responseType": "MDX_APP_GLOBAL",
+  "queryId": "1544abef-6f1c-493c-a038-59e0e86ba388",
+  "answer": {},
+  "search": {
+    "pagination": {
+      "total": 911,
+      "limit": 10,
+      "offset": 0
+    },
+    "hits": [
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "411499845_Attraction"
+        },
+        "document": {
+          "id": "411499845;entityType=Attraction",
+          "recordType": "Attraction",
+          "entityType": "Attraction",
+          "title": "Guardians of the Galaxy: Cosmic Rewind"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "kb_ds_faq_dlr_v0_1",
+          "kbIndex": "faq_dlr",
+          "kbIndexVersion": "v0_1",
+          "sourceName": "faq_dlr",
+          "brand": "dlr",
+          "referenceId": "tcm_304_1804275_64",
+          "timestamp": "2026-01-13T23:48:15.046180+00:00",
+          "relevance": "low"
+        },
+        "document": {
+          "id": "tcm:304-1804275-64",
+          "recordType": "FAQ",
+          "entityType": "FAQ",
+          "deepLink": {
+            "url": "dlr://web_link?url=https%3A%2F%2Fdisneyland.disney.go.com%2Ffaq%2Fapps-devices%2Fapp-operating-system-requirements"
+          },
+          "title": "Disneyland App Device Requirements | FAQ",
+          "description": "Learn what the minimum mobile device requirements are to use the Disneyland app.",
+          "question": "What are the minimum device requirements to use the Disneyland app?",
+          "answer": "iOS devices: Require iOS 17 and aboveAndroid devices: Require Android 10 and above Devices that do not meet the minimum requirements can continue to use older versions of the app, but may experience slower app performance and will not receive any new features or updates.",
+          "faqCategory": "Mobile Apps and Devices \u2013 Frequently Asked Questions"
+        },
+        "display": {
+          "size": "MEDIUM"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "kb_ds_faq_dlr_v0_1",
+          "kbIndex": "faq_dlr",
+          "kbIndexVersion": "v0_1",
+          "sourceName": "faq_dlr",
+          "brand": "dlr",
+          "referenceId": "tcm_304_1804275_64",
+          "timestamp": "2026-01-13T23:48:15.046180+00:00",
+          "relevance": "low"
+        },
+        "document": {
+          "id": "tcm:304-1804275-64",
+          "recordType": "blog",
+          "entityType": "blog",
+          "deepLink": {
+            "title": "Visit the Disney Parks Blog",
+            "url": "dlr://web_link?url=https%3A%2F%2Fdisneyland.disney.go.com%2Ffaq%2Fapps-devices%2Fapp-operating-system-requirements"
+          },
+          "listImageUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/170/96/75/dam/wdpro-assets/help/guest-services/rider-swap/Rider-switch-guest-services-icon-00-outline.png?1727105338195&smartcrop",
+          "listImageUrlAltText": "An icon of parents and their child, symbolizing rider swap",
+          "title": "Disney Eats: May the 4th Foodie Guide 2025",
+          "description": "Learn what the minimum mobile device requirements are to use the Disneyland app.",
+          "contextualLabel": "Disney Parks Blog"
+        },
+        "display": {
+          "size": "MEDIUM"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "90001800_restaurant"
+        },
+        "document": {
+          "id": "90001800;entityType=restaurant",
+          "recordType": "Dining",
+          "entityType": "restaurant",
+          "title": "Leaning Palms"
+        },
+        "display": {
+          "size": "small"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "412226163_Entertainment"
+        },
+        "document": {
+          "id": "412226163;entityType=Entertainment",
+          "recordType": "Entertainment",
+          "entityType": "entertainment",
+          "title": "Beats and Strings"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "18733814_restaurant"
+        },
+        "document": {
+          "id": "18733814;entityType=restaurant",
+          "recordType": "Dining",
+          "entityType": "restaurant",
+          "title": "Ale & Compass Restaurant"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "18705412_restaurant"
+        },
+        "document": {
+          "id": "18705412;entityType=restaurant",
+          "recordType": "Dining",
+          "entityType": "restaurant",
+          "title": "The Market at Ale & Compass"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "80010107_Attraction"
+        },
+        "document": {
+          "id": "80010107;entityType=Attraction",
+          "recordType": "Attraction",
+          "entityType": "Attraction",
+          "title": "Astro Orbiter"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "mnsshp-mobile-categories"
+        },
+        "document": {
+          "id": "mnsshp-mobile-categories",
+          "recordType": "DLC",
+          "entityType": "DLC",
+          "iconId": "0xE144",
+          "deepLink": {
+            "url": "wdw://map/extended-categories?id=mnsshp-mobile-categories"
+          },
+          "title": "Mickey's Not-So-Scary Halloween Party Map"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "15678548_MerchandiseFacility"
+        },
+        "document": {
+          "id": "15678548;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Hundred Acre Goods"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "412451660_MerchandiseFacility"
+        },
+        "document": {
+          "id": "412451660;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Winnie the Pooh Halloween Collection"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "37724_MerchandiseFacility"
+        },
+        "document": {
+          "id": "37724;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Rainforest Cafe\u00ae Retail Village at Disney Springs Marketplace"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "17797839_MerchandiseFacility"
+        },
+        "document": {
+          "id": "17797839;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Happy Hound Kiosk"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "17022785_MerchandiseFacility"
+        },
+        "document": {
+          "id": "17022785;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Memory Lanes"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "90003514_MerchandiseFacility"
+        },
+        "document": {
+          "id": "90003514;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "World of Disney\u00ae"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "15907815_MerchandiseFacility"
+        },
+        "document": {
+          "id": "15907815;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Curtain Call Collectibles"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "18415447_MerchandiseFacility"
+        },
+        "document": {
+          "id": "18415447;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Johnston & Murphy"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "18415481_MerchandiseFacility"
+        },
+        "document": {
+          "id": "18415481;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Lilly Pulitzer"
+        }
+      },
+      {
+        "metadata": {
+          "datastore": "product_knowledge_guest_wdw",
+          "sourceName": "dscribe",
+          "brand": "wdw",
+          "intendedUse": "guest",
+          "referenceId": "16738918_MerchandiseFacility"
+        },
+        "document": {
+          "id": "16738918;entityType=MerchandiseFacility",
+          "entityType": "MerchandiseFacility",
+          "title": "Eyecatchers"
+        }
+      }
+    ]
+  },
+  "request": {
+    "query": "where to get winnie the pooh gear",
+    "context": {
+      "brands": [
+        "WDW"
+      ],
+      "client": "MDX",
+      "platform": "APP"
+    },
+    "mode": "SEARCH"
+  }
+}

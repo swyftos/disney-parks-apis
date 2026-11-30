@@ -1,0 +1,17 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "A1L2R3E4A5D6Y7",
+  "status": "AlreadyConnected",
+  "issuedDateTime": "2025-01-10T00:00:00Z",
+  "expirationDateTime": "2025-01-20T00:00:00Z",
+  "invitationContextType": "FNF",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655410"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  }
+}

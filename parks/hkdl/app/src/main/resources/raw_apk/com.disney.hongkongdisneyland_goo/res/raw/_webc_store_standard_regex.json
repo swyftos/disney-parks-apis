@@ -1,0 +1,19 @@
+{
+    "email": "^[a-zA-Z0-9_]+[+\\-\\.a-zA-Z0-9_]+[a-zA-Z0-9_]+@[a-zA-Z0-9_]+([\\.-]?[a-zA-Z0-9_]+)*(\\.[a-zA-Z0-9_]{2,3})+$",
+    "ticketQrCode": "(?:^HTTPS:\\/\\/T\\.HKDL\\.HK\\/T\\/(?=\\d{18,19}\\?\\d{17}$)|^)(^\\d{8}|^\\d{17,20}$|(?<=^HTTPS:\\/\\/T\\.HKDL\\.HK\\/T\\/)\\d{18,19}(?=\\?\\d{17}$))(?:\\?\\d{17}$|$)",
+    "raWebViewUserAgent": "(?:/)([\\d.]+)(?:-nr|)(?:[^/]*(?:RAHybrid/|rahybrid/).*/)",
+    "mobileNativeUserAgent": "(?:[^/]*(?:ios|android|iOS|Android)/)([\\d.]+)(?:-nr|)(?:/)",
+    "mobileGetA2sReturnUrl": "returnUrl=([^\\u0027]+)",
+    "mobileGetA2sAuthCodeJwt": "a2sAuthCodeJwt=([^\\u0027]+)",
+    "mobileOrderTransactionId": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}-\\d{17}$",
+    "sttScannedFulfillmentLocation": "(?<=fulfillmentLocation=)[^&]+",
+    "sttManualInputFulfillmentLocation": "^[A-Za-z0-9]{1,4}$",
+    "passwordValidationRule": "^(?!.* )(?=.*[\\d])(?=.*[-+_!@#$%^&*.,?])?(?=.*[a-z])(?=.*[A-Z]).{8,25}$",
+    "scannedVoucher": "^\\d{19}$",
+    "manualInputVoucher": "^\\d{19}$",
+    "harmonyOSWebviewUserAgent": "(?:HarmonyOS|OpenHarmony|ArkWeb).*(?:HKDLWebView|hkdlwebview)",
+    "harmonyOSNativeUserAgent": "(?:[^/]*(?:HarmonyOS|harmonyos|OpenHarmony|openharmony)/)([\\d.]+)(?:-nr|)(?:/)",
+    "psrPlatformCheck": "DisneyRAWebView/iOS|DisneyRAWebView/Android|Mobile|Android|iPhone|IEMobile|BlackBerry|Opera Mini|Opera Mobi|Windows Phone|webOS|Fennec|SymbianOS|PalmOS|MeeGo|Maemo|Bada|Tizen|Kindle|Silk-Accelerated|PlayBook|BB10|RIM Tablet OS|HKDLWebView|hkdlwebview|Phone",
+    "psrMobile": "DisneyRAWebView/iOS|DisneyRAWebView/Android|android|webos|iphone|ipod|blackberry|iemobile|opera mini|opera mobi|windows phone|mobile|HKDLWebView|hkdlwebview|Phone",
+    "psrTablet": "ipad|tablet|(android(?!.*mobile))|silk|playbook|kindle|nexus 7|nexus 9|touch|Tablet"
+}

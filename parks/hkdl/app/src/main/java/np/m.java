@@ -1,0 +1,38 @@
+package np;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+public final class m implements s9.a {
+    public final FrameLayout paymentCheckoutFragment;
+    private final FrameLayout rootView;
+
+    private m(FrameLayout frameLayout, FrameLayout frameLayout2) {
+        this.rootView = frameLayout;
+        this.paymentCheckoutFragment = frameLayout2;
+    }
+
+    public static m a(View view) {
+        if (view == null) {
+            throw new NullPointerException("rootView");
+        }
+        FrameLayout frameLayout = (FrameLayout) view;
+        return new m(frameLayout, frameLayout);
+    }
+
+    public static m c(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(pm.h.fragment_payment_checkout, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return a(viewInflate);
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public FrameLayout getRoot() {
+        return this.rootView;
+    }
+}

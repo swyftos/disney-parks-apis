@@ -1,0 +1,55 @@
+package z90;
+
+/* JADX INFO: loaded from: hkdl-dex\classes15.dex */
+public final class g {
+    public static int A = 2131430452;
+    public static int B = 2131430453;
+    public static int C = 2131430456;
+    public static int D = 2131430457;
+    public static int E = 2131430458;
+    public static int F = 2131430459;
+    public static int G = 2131430463;
+    public static int H = 2131430465;
+    public static int I = 2131430469;
+    public static int J = 2131431536;
+    public static int K = 2131431736;
+    public static int L = 2131431801;
+    public static int M = 2131431802;
+    public static int N = 2131432100;
+    public static int O = 2131432101;
+    public static int P = 2131432122;
+    public static int Q = 2131432123;
+    public static int R = 2131432124;
+    public static int S = 2131432125;
+    public static int T = 2131432126;
+    public static int U = 2131432127;
+    public static int V = 2131432330;
+    public static int W = 2131432693;
+    public static int X = 2131432837;
+    public static int a = 2131428124;
+    public static int b = 2131428289;
+    public static int c = 2131428313;
+    public static int d = 2131428477;
+    public static int e = 2131428653;
+    public static int f = 2131428855;
+    public static int g = 2131428857;
+    public static int h = 2131428858;
+    public static int i = 2131429453;
+    public static int j = 2131429797;
+    public static int k = 2131430336;
+    public static int l = 2131430337;
+    public static int m = 2131430338;
+    public static int n = 2131430341;
+    public static int o = 2131430343;
+    public static int p = 2131430344;
+    public static int q = 2131430346;
+    public static int r = 2131430353;
+    public static int s = 2131430438;
+    public static int t = 2131430440;
+    public static int u = 2131430441;
+    public static int v = 2131430442;
+    public static int w = 2131430443;
+    public static int x = 2131430449;
+    public static int y = 2131430450;
+    public static int z = 2131430451;
+}

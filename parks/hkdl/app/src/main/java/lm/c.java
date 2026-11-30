@@ -1,0 +1,94 @@
+package lm;
+
+import io.flutter.plugin.common.BinaryMessenger;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.internal.Intrinsics;
+import kotlinx.coroutines.flow.StateFlow;
+import ln0.d0;
+import ln0.s0;
+import nm.DeviceConfig;
+import om.ComponentThemes;
+import om.VistaTheme;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0007\u0018\u0000 +2\u00020\u0001:\u0001\u0016B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0017\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0007\u0010\bJ\u0017\u0010\u000b\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\tH\u0002¢\u0006\u0004\b\u000b\u0010\fJ'\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\u000f2\b\b\u0002\u0010\u0012\u001a\u00020\u0011¢\u0006\u0004\b\u0013\u0010\u0014R\u001c\u0010\u0018\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\t0\u00158\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0016\u0010\u0017R\u001f\u0010\n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\t0\u00198\u0006¢\u0006\f\n\u0004\b\u0007\u0010\u001a\u001a\u0004\b\u001b\u0010\u001cR\u001c\u0010\u001e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001d0\u00158\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u001b\u0010\u0017R\u001f\u0010 \u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001d0\u00198\u0006¢\u0006\f\n\u0004\b\u0013\u0010\u001a\u001a\u0004\b\u001f\u0010\u001cR\u0018\u0010#\u001a\u0004\u0018\u00010!8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u000b\u0010\"R\u0016\u0010\u0012\u001a\u00020\u00118\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b$\u0010%R(\u0010\u0010\u001a\u0004\u0018\u00010\u000f2\b\u0010&\u001a\u0004\u0018\u00010\u000f8\u0006@BX\u0086\u000e¢\u0006\f\n\u0004\b'\u0010(\u001a\u0004\b)\u0010*¨\u0006,"}, d2 = {"Llm/c;", "", "<init>", "()V", "", "isDarkMode", "", "b", "(Z)V", "Lom/a;", "themes", "e", "(Lom/a;)V", "Lio/flutter/plugin/common/BinaryMessenger;", "binaryMessenger", "Lnm/a;", "deviceConfig", "Llm/m;", "themeName", "d", "(Lio/flutter/plugin/common/BinaryMessenger;Lnm/a;Llm/m;)V", "Lln0/d0;", "a", "Lln0/d0;", "_themes", "Lkotlinx/coroutines/flow/StateFlow;", "Lkotlinx/coroutines/flow/StateFlow;", "c", "()Lkotlinx/coroutines/flow/StateFlow;", "Lom/j;", "_vistaTheme", "getVistaTheme", "vistaTheme", "Llm/i;", "Llm/i;", "flutterApi", "f", "Llm/m;", "value", "g", "Lnm/a;", "getDeviceConfig", "()Lnm/a;", "h", "vista-theme-engine_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class c {
+    public static final int i = 8;
+    private static final m j = m.VISTA_NOW;
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final d0<ComponentThemes> _themes;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private final StateFlow<ComponentThemes> themes;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private final d0<VistaTheme> _vistaTheme;
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    private final StateFlow<VistaTheme> vistaTheme;
+
+    /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+    private i flutterApi;
+
+    /* JADX INFO: renamed from: f, reason: from kotlin metadata */
+    private m themeName;
+
+    /* JADX INFO: renamed from: g, reason: from kotlin metadata */
+    private DeviceConfig deviceConfig;
+
+    @Metadata(d1 = {"\u0000\u0017\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0017\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0003\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"lm/c$b", "Llm/l;", "Llm/a;", "bundle", "", "a", "(Llm/a;)V", "vista-theme-engine_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class b implements l {
+        b() {
+        }
+
+        @Override // lm.l
+        public void a(ComponentThemeBundle bundle) {
+            Intrinsics.checkNotNullParameter(bundle, "bundle");
+            c.this.e(o.a.b(bundle));
+        }
+    }
+
+    public c() {
+        d0<ComponentThemes> d0VarA = s0.a((Object) null);
+        this._themes = d0VarA;
+        this.themes = ln0.k.c(d0VarA);
+        d0<VistaTheme> d0VarA2 = s0.a((Object) null);
+        this._vistaTheme = d0VarA2;
+        this.vistaTheme = ln0.k.c(d0VarA2);
+        this.themeName = j;
+    }
+
+    private final void b(boolean isDarkMode) {
+        e(om.b.a.a(isDarkMode));
+        StringBuilder sb = new StringBuilder();
+        sb.append("Applied default theme values (darkMode=");
+        sb.append(isDarkMode);
+        sb.append(")");
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void e(ComponentThemes themes) {
+        synchronized (this) {
+            this._themes.setValue(themes);
+            this._vistaTheme.setValue(themes.b());
+            Unit unit = Unit.INSTANCE;
+        }
+    }
+
+    public final StateFlow<ComponentThemes> c() {
+        return this.themes;
+    }
+
+    public final void d(BinaryMessenger binaryMessenger, DeviceConfig deviceConfig, m themeName) {
+        Intrinsics.checkNotNullParameter(binaryMessenger, "binaryMessenger");
+        Intrinsics.checkNotNullParameter(deviceConfig, "deviceConfig");
+        Intrinsics.checkNotNullParameter(themeName, "themeName");
+        this.themeName = themeName;
+        this.deviceConfig = deviceConfig;
+        this.flutterApi = new i(binaryMessenger, null, 2, null);
+        l.Companion.f(l.INSTANCE, binaryMessenger, new b(), null, 4, null);
+        b(deviceConfig.getIsDarkMode());
+    }
+}

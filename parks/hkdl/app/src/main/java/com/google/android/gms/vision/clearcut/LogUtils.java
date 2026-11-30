@@ -1,0 +1,43 @@
+package com.google.android.gms.vision.clearcut;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import androidx.annotation.Keep;
+import com.google.android.gms.common.wrappers.Wrappers;
+import com.google.android.gms.internal.vision.zzfi;
+import com.google.android.gms.internal.vision.zzjb;
+import com.google.android.gms.internal.vision.zzs;
+import com.google.android.gms.vision.L;
+import java.util.ArrayList;
+import java.util.List;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Keep
+public class LogUtils {
+    public static zzfi.zzo zza(long j, int i, String str, String str2, List<zzfi.zzn> list, zzs zzsVar) {
+        zzfi.zzi.zza zzaVarZza = zzfi.zzi.zza();
+        zzfi.zzf.zzb zzbVarZzb = zzfi.zzf.zza().zza(str2).zza(j).zzb(i);
+        zzbVarZzb.zza(list);
+        ArrayList arrayList = new ArrayList();
+        arrayList.add((zzjb) zzbVarZzb.zzf());
+        return (zzjb) zzfi.zzo.zza().zza((zzjb) zzaVarZza.zza(arrayList).zza((zzjb) zzfi.zzj.zza().zzb(zzsVar.zzb).zza(zzsVar.zza).zzc(zzsVar.zzc).zzd(zzsVar.zzd).zzf()).zzf()).zzf();
+    }
+
+    private static String zzb(Context context) {
+        try {
+            return Wrappers.packageManager(context).getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            L.e(e, "Unable to find calling package info for %s", context.getPackageName());
+            return null;
+        }
+    }
+
+    public static zzfi.zza zza(Context context) {
+        zzfi.zza.zza zzaVarZza = zzfi.zza.zza().zza(context.getPackageName());
+        String strZzb = zzb(context);
+        if (strZzb != null) {
+            zzaVarZza.zzb(strZzb);
+        }
+        return (zzjb) zzaVarZza.zzf();
+    }
+}

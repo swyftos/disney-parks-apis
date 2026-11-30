@@ -1,0 +1,73 @@
+package com.google.android.recaptcha.internal;
+
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Ref;
+
+/* JADX INFO: loaded from: hkdl-dex\classes18.dex */
+final class zzev extends SuspendLambda implements Function1 {
+    Object zza;
+    int zzb;
+    final /* synthetic */ zzgr zzc;
+    final /* synthetic */ zzfp zzd;
+    final /* synthetic */ zzye zze;
+    final /* synthetic */ Ref.ObjectRef zzf;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    zzev(zzgr zzgrVar, zzfp zzfpVar, zzye zzyeVar, Ref.ObjectRef objectRef, Continuation continuation) {
+        super(1, continuation);
+        this.zzc = zzgrVar;
+        this.zzd = zzfpVar;
+        this.zze = zzyeVar;
+        this.zzf = objectRef;
+    }
+
+    public final Continuation create(Continuation continuation) {
+        return new zzev(this.zzc, this.zzd, this.zze, this.zzf, continuation);
+    }
+
+    public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
+        return create((Continuation) obj).invokeSuspend(Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object obj) throws zzcg {
+        zzgr zzgrVar;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i = this.zzb;
+        try {
+            if (i != 0) {
+                if (i != 1) {
+                    ResultKt.throwOnFailure(obj);
+                } else {
+                    zzgrVar = (zzgr) this.zza;
+                    ResultKt.throwOnFailure(obj);
+                }
+                return (zzyg) obj;
+            }
+            ResultKt.throwOnFailure(obj);
+            zzgrVar = this.zzc;
+            zzfp zzfpVar = this.zzd;
+            zzye zzyeVar = this.zze;
+            this.zza = zzgrVar;
+            this.zzb = 1;
+            obj = new zzhf(48, new zzes(zzfpVar, zzyeVar, null), null);
+            if (obj != coroutine_suspended) {
+            }
+            return coroutine_suspended;
+            this.zza = null;
+            this.zzb = 2;
+            obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
+            if (obj == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            return (zzyg) obj;
+        } catch (zzcg e) {
+            this.zzf.element = e;
+            throw e;
+        }
+    }
+}

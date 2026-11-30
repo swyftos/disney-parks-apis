@@ -1,0 +1,70 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "link123462",
+  "tripId": "trip-id-789",
+  "tripName": "Magic Kingdom Adventure",
+  "status": "Pending",
+  "tripEligibilityStatus": "party_member",
+  "issuedDateTime": "2026-03-05T05:00:00Z",
+  "expirationDateTime": "2026-03-15T04:00:00Z",
+  "invitationContextType": "TRIP",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655408"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  },
+  "fromGuestPlans": [
+    {
+      "type": "admission-entitlement-id",
+      "value": "ticket-1",
+      "startDateTime": "2026-04-01T05:00:00Z",
+      "endDateTime": "2026-04-05T04:59:00Z",
+      "productCode": "MULTI"
+    },
+    {
+      "type": "park-pass-reservation-id",
+      "value": "park-1",
+      "startDateTime": "2026-04-01T07:00:00Z",
+      "endDateTime": "2026-04-05T06:59:00Z",
+      "facilityId": "80007823"
+    },
+    {
+      "type": "dining-reservation-number",
+      "value": "dining",
+      "startDateTime": "2026-04-16T19:00:00Z",
+      "endDateTime": "2026-04-16T19:00:00Z",
+      "facilityId": "98405741"
+    }
+  ],
+  "links": {
+    "accept": {
+      "href": "/assembly/received-link-invitation/link123462",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "accept"
+        }
+      }
+    },
+    "decline": {
+      "href": "/assembly/received-link-invitation/link123462",
+      "post": {
+        "headers": {
+          "contentType": "application/json"
+        },
+        "body": {
+          "status": "decline"
+        }
+      }
+    },
+    "self": {
+      "href": "/assembly/received-link-invitation/link123462"
+    }
+  }
+}

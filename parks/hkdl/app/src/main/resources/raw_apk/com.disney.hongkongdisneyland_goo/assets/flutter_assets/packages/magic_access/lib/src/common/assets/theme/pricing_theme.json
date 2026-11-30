@@ -1,0 +1,452 @@
+{
+  "color-sets": {
+    "light": {
+      "colors": {
+        "background": "FFFFFF",
+        "primary": "00233C",
+        "violet": "8B28A3",
+        "blue": "253B56",
+        "onPrimary": "00233C",
+        "secondary": "ACBAC1",
+        "highlighted": "73777f",
+        "dayOfTheWeek": "78899E",
+        "color/blue/600": "ff187bb7",
+        "color/blue/700": "ff0e5a89",
+        "color/blue/800": "ff004366",
+        "color/green/700": "ff008900",
+        "color/grey/050": "fff1f4f4",
+        "color/grey/100": "ffe2e6e7",
+        "color/grey/400": "ff9ba8ad",
+        "color/grey/600": "ff69787c",
+        "color/grey/800": "ff384044",
+        "color/transparent": "00ffffff",
+        "color/white/000": "ffffffff"
+      },
+      "gradients": {
+        "defaultGradient": {
+          "begin": "centerLeft",
+          "colors": [
+            {
+              "color": "00ff00",
+              "percent": 0.0
+            },
+            {
+              "color": "ff0000",
+              "percent": 1.0
+            }
+          ],
+          "end": "centerRight",
+          "rotationAngle": 0,
+          "type": "linear"
+        },
+        "bluePink": {
+          "colors": [
+            {
+              "color": "86c6f8",
+              "percent": 0.3
+            },
+            {
+              "color": "f48bae",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "rotationAngle": 20,
+          "type": "linear"
+        },
+        "yellowRed": {
+          "colors": [
+            {
+              "color": "f88e86"
+            },
+            {
+              "color": "ffdf80"
+            }
+          ],
+          "begin": "topCenter",
+          "end": "bottomCenter",
+          "type": "linear"
+        },
+        "shimmerPurpleMagenta": {
+          "colors": [
+            {
+              "color": "c2b5f4",
+              "percent": 0.0
+            },
+            {
+              "color": "c2b5f4",
+              "percent": 0.35
+            },
+            {
+              "color": "b54e9d",
+              "percent": 0.5
+            },
+            {
+              "color": "c2b5f4",
+              "percent": 0.65
+            },
+            {
+              "color": "c2b5f4",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "type": "linear"
+        },
+        "slidingSheetGradient": {
+          "colors": [
+            {
+              "color": "00F8FCF3",
+              "percent": 0.0
+            },
+            {
+              "color": "FFF8FCF3",
+              "percent": 1
+            }
+          ],
+          "begin": "topCenter",
+          "end": "bottomCenter",
+          "rotationAngle": 0,
+          "type": "linear"
+        }
+      }
+    },
+    "light-high-contrast": {
+      "colors": {
+        "background": "FFFFFF",
+        "primary": "00233C",
+        "violet": "8B28A3",
+        "blue": "0079BC",
+        "onPrimary": "00233C",
+        "secondary": "ACBAC1",
+        "highlighted": "73777f",
+        "dayOfTheWeek": "78899E"
+      },
+      "gradients": {
+        "bluePink": {
+          "colors": [
+            {
+              "color": "2196f3",
+              "percent": 0.3
+            },
+            {
+              "color": "e91e63",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "rotationAngle": 20,
+          "type": "linear"
+        },
+        "yellowRed": {
+          "colors": [
+            {
+              "color": "ffc414"
+            },
+            {
+              "color": "e31c0d"
+            }
+          ],
+          "begin": "topCenter",
+          "end": "bottomCenter",
+          "type": "linear"
+        }
+      }
+    },
+    "dark": {
+      "colors": {
+        "background": "FFFFFF",
+        "primary": "00233C",
+        "violet": "8B28A3",
+        "blue": "0079BC",
+        "onPrimary": "00233C",
+        "secondary": "ACBAC1",
+        "highlighted": "73777f",
+        "dayOfTheWeek": "78899E"
+      },
+      "gradients": {
+        "bluePink": {
+          "colors": [
+            {
+              "color": "064170",
+              "percent": 0.3
+            },
+            {
+              "color": "8f0e3a",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "rotationAngle": 20,
+          "type": "linear"
+        },
+        "yellowRed": {
+          "colors": [
+            {
+              "color": "9d8d00"
+            },
+            {
+              "color": "761c00"
+            }
+          ],
+          "begin": "topCenter",
+          "end": "bottomCenter",
+          "type": "linear"
+        },
+        "shimmerPurpleMagenta": {
+          "colors": [
+            {
+              "color": "424242",
+              "percent": 0.0
+            },
+            {
+              "color": "424242",
+              "percent": 0.35
+            },
+            {
+              "color": "9e9e9e",
+              "percent": 0.5
+            },
+            {
+              "color": "424242",
+              "percent": 0.65
+            },
+            {
+              "color": "424242",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "type": "linear"
+        }
+      }
+    },
+    "dark-high-contrast": {
+      "colors": {
+        "background": "FFFFFF",
+        "primary": "00233C",
+        "violet": "8B28A3",
+        "blue": "0079BC",
+        "onPrimary": "00233C",
+        "secondary": "ACBAC1",
+        "highlighted": "73777f",
+        "dayOfTheWeek": "78899E"
+      },
+      "gradients": {
+        "bluePink": {
+          "colors": [
+            {
+              "color": "a588d9",
+              "percent": 0.3
+            },
+            {
+              "color": "721c80",
+              "percent": 1
+            }
+          ],
+          "begin": "topLeft",
+          "end": "bottomRight",
+          "rotationAngle": 20,
+          "type": "linear"
+        },
+        "yellowRed": {
+          "colors": [
+            {
+              "color": "a1ce6c"
+            },
+            {
+              "color": "62edff"
+            }
+          ],
+          "begin": "topCenter",
+          "end": "bottomCenter",
+          "type": "linear"
+        }
+      }
+    }
+  },
+  "fonts": {
+    "title": {
+      "font": "InspireTWDC",
+      "size": "18",
+      "fontWeight": "w400"
+    },
+    "subtitle": {
+      "font": "InspireTWDC",
+      "size": "12",
+      "fontWeight": "w400"
+    },
+    "header": {
+      "font": "InspireTWDC",
+      "size": "18",
+      "fontWeight": "w400"
+    },
+    "monthTitle": {
+      "font": "InspireTWDC",
+      "size": "18",
+      "fontWeight": "w700"
+    },
+    "yearTitle": {
+      "font": "InspireTWDC",
+      "size": "18",
+      "fontWeight": "w500"
+    }
+  },
+  "calendar": {
+    "legacy": {
+      "title-bar": {
+        "color": "primary",
+        "font": "monthTitle"
+      },
+      "outline": {
+        "color": "secondary"
+      },
+      "header": {
+        "color": "dayOfTheWeek",
+        "font": "header",
+        "separatorColor": "secondary"
+      },
+      "item-default": {
+        "title": {
+          "backgroundColor": "background",
+          "color": "blue",
+          "font": "title"
+        },
+        "subtitle": {
+          "backgroundColor": "primary",
+          "color": "blue",
+          "font": "subtitle"
+        }
+      },
+      "item-unavailable": {
+        "title": {
+          "backgroundColor": "background",
+          "color": "secondary",
+          "font": "title"
+        },
+        "subtitle": {
+          "backgroundColor": "primary",
+          "color": "secondary",
+          "font": "subtitle"
+        }
+      },
+      "item-disabled": {
+        "title": {
+          "backgroundColor": "background",
+          "color": "secondary",
+          "font": "title"
+        },
+        "subtitle": {
+          "backgroundColor": "primary",
+          "color": "secondary",
+          "font": "subtitle"
+        }
+      },
+      "item-highlighted": {
+        "title": {
+          "backgroundColor": "blue",
+          "color": "background",
+          "font": "title"
+        },
+        "subtitle": {
+          "backgroundColor": "primary",
+          "color": "primary",
+          "font": "subtitle"
+        }
+      }
+    }
+  },
+  "radio": {
+    "primary": {
+      "selected": {
+        "defaultState": {
+          "outerBackgroundColor": "color/grey/400",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "hoverState": {
+          "outerBackgroundColor": "color/grey/600",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "focusState": {
+          "outerBackgroundColor": "color/grey/400",
+          "outerStrokeColor": "color/blue/800",
+          "outerStrokeWidth": "2",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "disabledState": {
+          "outerBackgroundColor": "color/grey/100",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/grey/050",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "pressedState": {
+          "outerBackgroundColor": "color/grey/800",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        }
+      },
+      "unselected": {
+        "defaultState": {
+          "outerBackgroundColor": "color/green/700",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "hoverState": {
+          "outerBackgroundColor": "color/blue/700",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "focusState": {
+          "outerBackgroundColor": "color/blue/600",
+          "outerStrokeColor": "color/blue/800",
+          "outerStrokeWidth": "2",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "disabledState": {
+          "outerBackgroundColor": "color/grey/100",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/grey/050",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        },
+        "pressedState": {
+          "outerBackgroundColor": "color/blue/800",
+          "outerStrokeColor": "color/transparent",
+          "outerStrokeWidth": "0",
+          "innerBackgroundColor": "color/white/000",
+          "innerStrokeColor": "color/transparent",
+          "innerStrokeWidth": "0"
+        }
+      }
+    }
+  }
+}

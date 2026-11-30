@@ -1,0 +1,16 @@
+{
+  "id": "hkdl_hybriud_webview",
+  "plugins": [
+    {
+      "id": "HKDLHybridPlugin"
+    }
+  ],
+  "entryPoints": [
+    {
+      "id": "hybridWebView",
+      "startUrl": "{webviewURL}",
+      "webViewFinishTimeoutInSec": 60,
+      "readyMessageTimeoutInSec": 60
+    }
+  ]
+}

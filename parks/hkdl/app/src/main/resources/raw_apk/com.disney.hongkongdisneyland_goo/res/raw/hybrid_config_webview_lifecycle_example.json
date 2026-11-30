@@ -1,0 +1,24 @@
+{
+  "id": "webview-lifecycle-example",
+  "plugins": [],
+  "entryPoints": [
+    {
+      "id": "validSite",
+      "startUrl": "https://www.hongkongdisneyland.com/login",
+      "webViewFinishTimeoutInSec": 1,
+      "readyMessageTimeoutInSec": 1
+    },
+    {
+      "id": "invalidHostname",
+      "startUrl": "https://jifodajfiodsjio.coaio",
+      "webViewFinishTimeoutInSec": 1,
+      "readyMessageTimeoutInSec": 1
+    },
+    {
+      "id": "statusCode500",
+      "startUrl": "https://httpstat.us/500",
+      "webViewFinishTimeoutInSec": 1,
+      "readyMessageTimeoutInSec": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+package pd;
+
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.collections.MapsKt;
+import kotlin.jvm.internal.Intrinsics;
+import od.g;
+import y1.e;
+
+/* JADX INFO: loaded from: hkdl-dex\classes12.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0017\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0004H\u0000¢\u0006\u0004\b\u0007\u0010\bR \u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00060\t8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\n\u0010\u000bR \u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\r0\t8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u000e\u0010\u000b¨\u0006\u0010"}, d2 = {"Lpd/a;", "", "<init>", "()V", "Lod/g$b;", "alignment", "Ly1/e$c;", "a", "(Lod/g$b;)Ly1/e$c;", "", "b", "Ljava/util/Map;", "verticalAlignmentMap", "Ly1/e$b;", "c", "horizontalAlignmentMap", "core_phoneRelease"}, k = 1, mv = {1, 5, 1}, xi = 48)
+public final class a {
+    public static final a a = new a();
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private static final Map<g.b, e.c> verticalAlignmentMap;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private static final Map<g.b, e.b> horizontalAlignmentMap;
+
+    static {
+        g.b bVar = g.b.TOP;
+        e.a aVar = e.a;
+        Pair pair = TuplesKt.to(bVar, aVar.l());
+        Pair pair2 = TuplesKt.to(g.b.BOTTOM, aVar.a());
+        g.b bVar2 = g.b.CENTER;
+        verticalAlignmentMap = MapsKt.mapOf(new Pair[]{pair, pair2, TuplesKt.to(bVar2, aVar.i())});
+        horizontalAlignmentMap = MapsKt.mapOf(new Pair[]{TuplesKt.to(g.b.LEFT, aVar.k()), TuplesKt.to(g.b.RIGHT, aVar.j()), TuplesKt.to(bVar2, aVar.g())});
+    }
+
+    private a() {
+    }
+
+    public final e.c a(g.b alignment) {
+        Intrinsics.checkNotNullParameter(alignment, "alignment");
+        e.c cVar = verticalAlignmentMap.get(alignment);
+        return cVar == null ? e.a.i() : cVar;
+    }
+}

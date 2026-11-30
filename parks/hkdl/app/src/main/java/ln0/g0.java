@@ -1,0 +1,63 @@
+package ln0;
+
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function3;
+
+/* JADX INFO: loaded from: hkdl-dex\classes.dex */
+@Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a \u0010\u0002\u001a\u00028\u0000\"\u0004\b\u0000\u0010\u0000*\b\u0012\u0004\u0012\u00028\u00000\u0001H\u0086@¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"T", "Lc5/f0;", "a", "(Lc5/f0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "datastore-core_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
+public final class g0 {
+
+    /* JADX INFO: Add missing generic type declarations: [T] */
+    @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0004\u001a\u00028\u0000\"\u0004\b\u0000\u0010\u0000*\b\u0012\u0004\u0012\u00028\u00000\u00012\u0006\u0010\u0003\u001a\u00020\u0002H\u008a@"}, d2 = {"T", "Lc5/y;", "", "it", "<anonymous>"}, k = 3, mv = {1, 8, 0})
+    @DebugMetadata(c = "androidx.datastore.core.StorageConnectionKt$readData$2", f = "StorageConnection.kt", i = {}, l = {74}, m = "invokeSuspend", n = {}, s = {})
+    static final class a<T> extends SuspendLambda implements Function3<y<T>, Boolean, Continuation<? super T>, Object> {
+
+        /* JADX INFO: renamed from: j, reason: collision with root package name */
+        int f10615j;
+
+        /* JADX INFO: renamed from: k, reason: collision with root package name */
+        private /* synthetic */ Object f10616k;
+
+        a(Continuation<? super a> continuation) {
+            super(3, continuation);
+        }
+
+        public final Object a(y<T> yVar, boolean z6, Continuation<? super T> continuation) {
+            a aVar = new a(continuation);
+            aVar.f10616k = yVar;
+            return aVar.invokeSuspend(Unit.INSTANCE);
+        }
+
+        public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3) {
+            return a((y) obj, ((Boolean) obj2).booleanValue(), (Continuation) obj3);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i6 = this.f10615j;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+                return obj;
+            }
+            ResultKt.throwOnFailure(obj);
+            y yVar = (y) this.f10616k;
+            this.f10615j = 1;
+            Object objD = yVar.d(this);
+            return objD == coroutine_suspended ? coroutine_suspended : objD;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final <T> Object a(f0<T> f0Var, Continuation<? super T> continuation) {
+        return f0Var.e(new a(null), continuation);
+    }
+}
