@@ -1,0 +1,20 @@
+{
+  "id": "web-message-example",
+  "entryPoints": [
+    {
+      "id": "messaging",
+      "startUrl": "{webviewURL}"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "HKDLLoginPlugin"
+    },
+    {
+      "id": "DeeplinkWhitelistPlugin"
+    },
+    {
+      "id": "WebDataPlugin"
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+package qn0;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.DebugProbesKt;
+import kotlin.jvm.JvmField;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlinx.coroutines.i1;
+import kotlinx.coroutines.n;
+import kotlinx.coroutines.p;
+import kotlinx.coroutines.q3;
+import kotlinx.coroutines.r;
+import nn0.b0;
+import org.apache.tika.metadata.OfficeOpenXMLExtended;
+
+/* JADX INFO: loaded from: hkdl-dex\classes10.dex */
+@Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0012\n\u0002\u0010!\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0011\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\b\u0012\u0004\u0012\u00028\u00000\u00032\b\u0012\u0004\u0012\u00028\u00000\u0004:\u00012B\u000f\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\t\u001a\u00028\u0000H\u0091@¢\u0006\u0004\b\t\u0010\nJ2\u0010\u0010\u001a\u00020\u000f*\u00020\u000b2\u001c\u0010\u000e\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\r\u0012\u0006\u0012\u0004\u0018\u00010\u00040\fH\u0096\u0002¢\u0006\u0004\b\u0010\u0010\u0011JD\u0010\u0015\u001a\u00020\u000f\"\u0004\b\u0001\u0010\u0012*\b\u0012\u0004\u0012\u00028\u00010\u00132\"\u0010\u000e\u001a\u001e\b\u0001\u0012\u0004\u0012\u00028\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\r\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0014H\u0096\u0002¢\u0006\u0004\b\u0015\u0010\u0016J'\u0010\u001a\u001a\u00020\u000f*\f0\u0017R\b\u0012\u0004\u0012\u00028\u00000\u00002\b\b\u0002\u0010\u0019\u001a\u00020\u0018H\u0001¢\u0006\u0004\b\u001a\u0010\u001bJ\u0017\u0010\u001e\u001a\u00020\u000f2\u0006\u0010\u001d\u001a\u00020\u001cH\u0016¢\u0006\u0004\b\u001e\u0010\u001fJ#\u0010$\u001a\u00020\u000f2\n\u0010!\u001a\u0006\u0012\u0002\b\u00030 2\u0006\u0010#\u001a\u00020\"H\u0016¢\u0006\u0004\b$\u0010%J\u0019\u0010'\u001a\u00020\u000f2\b\u0010&\u001a\u0004\u0018\u00010\u0004H\u0016¢\u0006\u0004\b'\u0010(J!\u0010+\u001a\u00020\u00182\u0006\u0010)\u001a\u00020\u00042\b\u0010*\u001a\u0004\u0018\u00010\u0004H\u0016¢\u0006\u0004\b+\u0010,J\u001f\u0010.\u001a\u00020-2\u0006\u0010)\u001a\u00020\u00042\b\u0010*\u001a\u0004\u0018\u00010\u0004¢\u0006\u0004\b.\u0010/J\u0019\u00102\u001a\u00020\u000f2\b\u00101\u001a\u0004\u0018\u000100H\u0016¢\u0006\u0004\b2\u00103J\u0010\u00104\u001a\u00028\u0000H\u0082@¢\u0006\u0004\b4\u0010\nJ\u0017\u00105\u001a\u00020\u000f2\u0006\u0010)\u001a\u00020\u0004H\u0002¢\u0006\u0004\b5\u0010(J\u0010\u00106\u001a\u00020\u000fH\u0082@¢\u0006\u0004\b6\u0010\nJ\u0017\u00107\u001a\u00020\u000f2\u0006\u0010)\u001a\u00020\u0004H\u0002¢\u0006\u0004\b7\u0010(J!\u00108\u001a\u00020\"2\u0006\u0010)\u001a\u00020\u00042\b\u0010&\u001a\u0004\u0018\u00010\u0004H\u0002¢\u0006\u0004\b8\u00109J#\u0010:\u001a\u000e\u0018\u00010\u0017R\b\u0012\u0004\u0012\u00028\u00000\u00002\u0006\u0010)\u001a\u00020\u0004H\u0002¢\u0006\u0004\b:\u0010;J\u0010\u0010<\u001a\u00028\u0000H\u0082@¢\u0006\u0004\b<\u0010\nJ!\u0010>\u001a\u00020\u000f2\u0010\u0010=\u001a\f0\u0017R\b\u0012\u0004\u0012\u00028\u00000\u0000H\u0002¢\u0006\u0004\b>\u0010?R\u001a\u0010\u0006\u001a\u00020\u00058\u0016X\u0096\u0004¢\u0006\f\n\u0004\b2\u0010@\u001a\u0004\bA\u0010BR(\u0010E\u001a\u0014\u0012\u000e\u0012\f0\u0017R\b\u0012\u0004\u0012\u00028\u00000\u0000\u0018\u00010C8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u0015\u0010DR\u0018\u0010G\u001a\u0004\u0018\u00010\u00048\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u0010\u0010FR\u0016\u0010I\u001a\u00020\"8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b'\u0010HR\u0018\u0010&\u001a\u0004\u0018\u00010\u00048\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u001e\u0010FR\u0014\u0010L\u001a\u00020\u00188BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bJ\u0010KR\u0011\u0010N\u001a\b\u0012\u0004\u0012\u00020\u00040M8\u0002X\u0082\u0004¨\u0006O"}, d2 = {"Lqn0/j;", "R", "Lkotlinx/coroutines/m;", "Lqn0/d;", "", "Lkotlin/coroutines/CoroutineContext;", "context", "<init>", "(Lkotlin/coroutines/CoroutineContext;)V", "o", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Lqn0/e;", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "block", "", "c", "(Lqn0/e;Lkotlin/jvm/functions/Function1;)V", "Q", "Lqn0/g;", "Lkotlin/Function2;", "b", "(Lqn0/g;Lkotlin/jvm/functions/Function2;)V", "Lqn0/j$a;", "", "reregister", "u", "(Lqn0/j$a;Z)V", "Lkotlinx/coroutines/i1;", "disposableHandle", "e", "(Lkotlinx/coroutines/i1;)V", "Lnn0/b0;", "segment", "", "index", "g", "(Lnn0/b0;I)V", "internalResult", "d", "(Ljava/lang/Object;)V", "clauseObject", "result", "f", "(Ljava/lang/Object;Ljava/lang/Object;)Z", "Lqn0/m;", "x", "(Ljava/lang/Object;Ljava/lang/Object;)Lqn0/m;", "", "cause", "a", "(Ljava/lang/Throwable;)V", "q", "l", "z", OfficeOpenXMLExtended.WORD_PROCESSING_PREFIX, "y", "(Ljava/lang/Object;Ljava/lang/Object;)I", "r", "(Ljava/lang/Object;)Lqn0/j$a;", "n", "selectedClause", "m", "(Lqn0/j$a;)V", "Lkotlin/coroutines/CoroutineContext;", "getContext", "()Lkotlin/coroutines/CoroutineContext;", "", "Ljava/util/List;", "clauses", "Ljava/lang/Object;", "disposableHandleOrSegment", "I", "indexInSegment", "t", "()Z", "isSelected", "Lkotlinx/atomicfu/AtomicRef;", "state", "kotlinx-coroutines-core"}, k = 1, mv = {2, 1, 0}, xi = 48)
+@PublishedApi
+@SourceDebugExtension({"SMAP\nSelect.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Select.kt\nkotlinx/coroutines/selects/SelectImplementation\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 CancellableContinuation.kt\nkotlinx/coroutines/CancellableContinuationKt\n+ 5 StackTraceRecovery.kt\nkotlinx/coroutines/internal/StackTraceRecoveryKt\n*L\n1#1,904:1\n1#2:905\n2632#3,3:906\n1863#3,2:918\n1863#3,2:926\n1863#3,2:928\n426#4,9:909\n435#4,2:920\n149#5,4:922\n*S KotlinDebug\n*F\n+ 1 Select.kt\nkotlinx/coroutines/selects/SelectImplementation\n*L\n529#1:906,3\n593#1:918,2\n749#1:926,2\n774#1:928,2\n569#1:909,9\n569#1:920,2\n734#1:922,4\n*E\n"})
+public class j<R> implements kotlinx.coroutines.m, d<R>, k, q3 {
+    private static final /* synthetic */ AtomicReferenceFieldUpdater f = AtomicReferenceFieldUpdater.newUpdater(j.class, Object.class, "state$volatile");
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final CoroutineContext context;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private Object disposableHandleOrSegment;
+    private volatile /* synthetic */ Object state$volatile = l.b;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private List<j<R>.a> clauses = new ArrayList(2);
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    private int indexInSegment = -1;
+
+    /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+    private Object internalResult = l.e;
+
+    @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0011\n\u0002\u0010\b\n\u0002\b\u0004\b\u0080\u0004\u0018\u00002\u00020\u0001BÆ\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0001\u0012U\u0010\u000b\u001aQ\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0002\u0012\u0017\u0012\u0015\u0012\u0002\b\u00030\u0006¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0007\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0003j\u0002`\n\u0012U\u0010\u000e\u001aQ\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0002\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0003j\u0002`\r\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0001\u0012\u0006\u0010\u000f\u001a\u00020\u0001\u0012u\u0010\u0014\u001aq\u0012\u0017\u0012\u0015\u0012\u0002\b\u00030\u0006¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0007\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0010\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\t0\u0003\u0018\u00010\u0003j\u0004\u0018\u0001`\u0013¢\u0006\u0004\b\u0015\u0010\u0016J\u001b\u0010\u0019\u001a\u00020\u00182\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\u0017¢\u0006\u0004\b\u0019\u0010\u001aJ\u0019\u0010\u001c\u001a\u0004\u0018\u00010\u00012\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b\u001c\u0010\u001dJ\u001a\u0010\u001f\u001a\u00028\u00002\b\u0010\u001e\u001a\u0004\u0018\u00010\u0001H\u0086@¢\u0006\u0004\b\u001f\u0010 J\r\u0010!\u001a\u00020\t¢\u0006\u0004\b!\u0010\"J?\u0010#\u001a\u001e\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\t\u0018\u00010\u00032\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\u00062\b\u0010\u0010\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b#\u0010$R\u0014\u0010\u0002\u001a\u00020\u00018\u0006X\u0087\u0004¢\u0006\u0006\n\u0004\b#\u0010%Rc\u0010\u000b\u001aQ\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0002\u0012\u0017\u0012\u0015\u0012\u0002\b\u00030\u0006¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0007\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0003j\u0002`\n8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b!\u0010&Rc\u0010\u000e\u001aQ\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0002\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0003j\u0002`\r8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u001f\u0010&R\u0016\u0010\b\u001a\u0004\u0018\u00010\u00018\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u001c\u0010%R\u0014\u0010\u000f\u001a\u00020\u00018\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0019\u0010%R\u0083\u0001\u0010\u0014\u001aq\u0012\u0017\u0012\u0015\u0012\u0002\b\u00030\u0006¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0007\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\b\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0010\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\t0\u0003\u0018\u00010\u0003j\u0004\u0018\u0001`\u00138\u0006X\u0087\u0004¢\u0006\u0006\n\u0004\b'\u0010&R\u0018\u0010)\u001a\u0004\u0018\u00010\u00018\u0006@\u0006X\u0087\u000e¢\u0006\u0006\n\u0004\b(\u0010%R\u0016\u0010-\u001a\u00020*8\u0006@\u0006X\u0087\u000e¢\u0006\u0006\n\u0004\b+\u0010,¨\u0006."}, d2 = {"Lqn0/j$a;", "", "clauseObject", "Lkotlin/Function3;", "Lkotlin/ParameterName;", "name", "Lqn0/k;", "select", "param", "", "Lkotlinx/coroutines/selects/RegistrationFunction;", "regFunc", "clauseResult", "Lkotlinx/coroutines/selects/ProcessResultFunction;", "processResFunc", "block", "internalResult", "", "Lkotlin/coroutines/CoroutineContext;", "Lkotlinx/coroutines/selects/OnCancellationConstructor;", "onCancellationConstructor", "<init>", "(Lqn0/j;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;)V", "Lqn0/j;", "", "e", "(Lqn0/j;)Z", "result", "d", "(Ljava/lang/Object;)Ljava/lang/Object;", "argument", "c", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "b", "()V", "a", "(Lqn0/k;Ljava/lang/Object;)Lkotlin/jvm/functions/Function3;", "Ljava/lang/Object;", "Lkotlin/jvm/functions/Function3;", "f", "g", "disposableHandleOrSegment", "", "h", "I", "indexInSegment", "kotlinx-coroutines-core"}, k = 1, mv = {2, 1, 0}, xi = 48)
+    @SourceDebugExtension({"SMAP\nSelect.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Select.kt\nkotlinx/coroutines/selects/SelectImplementation$ClauseData\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,904:1\n1#2:905\n*E\n"})
+    public final class a {
+
+        /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+        @JvmField
+        public final Object clauseObject;
+
+        /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+        private final Function3<Object, k<?>, Object, Unit> regFunc;
+
+        /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+        private final Function3<Object, Object, Object, Object> processResFunc;
+
+        /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+        private final Object param;
+
+        /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+        private final Object block;
+
+        /* JADX INFO: renamed from: f, reason: from kotlin metadata */
+        @JvmField
+        public final Function3<k<?>, Object, Object, Function3<Throwable, Object, CoroutineContext, Unit>> onCancellationConstructor;
+
+        /* JADX INFO: renamed from: g, reason: from kotlin metadata */
+        @JvmField
+        public Object disposableHandleOrSegment;
+
+        /* JADX INFO: renamed from: h, reason: from kotlin metadata */
+        @JvmField
+        public int indexInSegment = -1;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public a(Object obj, Function3<Object, ? super k<?>, Object, Unit> function3, Function3<Object, Object, Object, ? extends Object> function4, Object obj2, Object obj3, Function3<? super k<?>, Object, Object, ? extends Function3<? super Throwable, Object, ? super CoroutineContext, Unit>> function5) {
+            this.clauseObject = obj;
+            this.regFunc = function3;
+            this.processResFunc = function4;
+            this.param = obj2;
+            this.block = obj3;
+            this.onCancellationConstructor = function5;
+        }
+
+        public final Function3<Throwable, Object, CoroutineContext, Unit> a(k<?> select, Object internalResult) {
+            Function3<k<?>, Object, Object, Function3<Throwable, Object, CoroutineContext, Unit>> function3 = this.onCancellationConstructor;
+            if (function3 != null) {
+                return function3.invoke(select, this.param, internalResult);
+            }
+            return null;
+        }
+
+        public final void b() {
+            Object obj = this.disposableHandleOrSegment;
+            j<R> jVar = j.this;
+            if (obj instanceof b0) {
+                ((b0) obj).s(this.indexInSegment, null, jVar.getContext());
+                return;
+            }
+            i1 i1Var = obj instanceof i1 ? (i1) obj : null;
+            if (i1Var != null) {
+                i1Var.dispose();
+            }
+        }
+
+        public final Object c(Object obj, Continuation<? super R> continuation) {
+            Object obj2 = this.block;
+            if (this.param == l.i()) {
+                Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type kotlin.coroutines.SuspendFunction0<R of kotlinx.coroutines.selects.SelectImplementation>");
+                return ((Function1) obj2).invoke(continuation);
+            }
+            Intrinsics.checkNotNull(obj2, "null cannot be cast to non-null type kotlin.coroutines.SuspendFunction1<kotlin.Any?, R of kotlinx.coroutines.selects.SelectImplementation>");
+            return ((Function2) obj2).invoke(obj, continuation);
+        }
+
+        public final Object d(Object result) {
+            return this.processResFunc.invoke(this.clauseObject, this.param, result);
+        }
+
+        public final boolean e(j<R> select) {
+            this.regFunc.invoke(this.clauseObject, select, this.param);
+            return ((j) select).internalResult == l.e;
+        }
+    }
+
+    @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
+    @DebugMetadata(c = "kotlinx.coroutines.selects.SelectImplementation", f = "Select.kt", i = {0}, l = {453, 456}, m = "doSelectSuspend", n = {"this"}, s = {"L$0"})
+    static final class b extends ContinuationImpl {
+        Object j;
+        /* synthetic */ Object k;
+        final /* synthetic */ j<R> l;
+        int m;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        b(j<R> jVar, Continuation<? super b> continuation) {
+            super(continuation);
+            this.l = jVar;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            this.k = obj;
+            this.m |= IntCompanionObject.MIN_VALUE;
+            return this.l.q(this);
+        }
+    }
+
+    public j(CoroutineContext coroutineContext) {
+        this.context = coroutineContext;
+    }
+
+    private final void l(Object clauseObject) {
+        List<j<R>.a> list = this.clauses;
+        Intrinsics.checkNotNull(list);
+        List<j<R>.a> list2 = list;
+        if ((list2 instanceof Collection) && list2.isEmpty()) {
+            return;
+        }
+        Iterator<T> it = list2.iterator();
+        while (it.hasNext()) {
+            if (((a) it.next()).clauseObject == clauseObject) {
+                throw new IllegalStateException(("Cannot use select clauses on the same object: " + clauseObject).toString());
+            }
+        }
+    }
+
+    private final void m(j<R>.a selectedClause) {
+        List<j<R>.a> list = this.clauses;
+        if (list == null) {
+            return;
+        }
+        for (j<R>.a aVar : list) {
+            if (aVar != selectedClause) {
+                aVar.b();
+            }
+        }
+        f.set(this, l.c);
+        this.internalResult = l.e;
+        this.clauses = null;
+    }
+
+    private final Object n(Continuation<? super R> continuation) {
+        Object obj = f.get(this);
+        Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlinx.coroutines.selects.SelectImplementation.ClauseData<R of kotlinx.coroutines.selects.SelectImplementation>");
+        j<R>.a aVar = (a) obj;
+        Object obj2 = this.internalResult;
+        m(aVar);
+        return aVar.c(aVar.d(obj2), continuation);
+    }
+
+    @PublishedApi
+    static /* synthetic */ <R> Object p(j<R> jVar, Continuation<? super R> continuation) {
+        return jVar.t() ? jVar.n(continuation) : jVar.q(continuation);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    public final Object q(Continuation<? super R> continuation) {
+        b bVar;
+        if (continuation instanceof b) {
+            bVar = (b) continuation;
+            int i = bVar.m;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                bVar.m = i - IntCompanionObject.MIN_VALUE;
+            } else {
+                bVar = new b(this, continuation);
+            }
+        } else {
+            bVar = new b(this, continuation);
+        }
+        Object obj = bVar.k;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = bVar.m;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(obj);
+            bVar.j = this;
+            bVar.m = 1;
+            if (z(bVar) != coroutine_suspended) {
+            }
+        }
+        if (i2 != 1) {
+            if (i2 != 2) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+            return obj;
+        }
+        this = (j) bVar.j;
+        ResultKt.throwOnFailure(obj);
+        bVar.j = null;
+        bVar.m = 2;
+        Object objN = this.n(bVar);
+        return objN == coroutine_suspended ? coroutine_suspended : objN;
+    }
+
+    private final j<R>.a r(Object clauseObject) {
+        List<j<R>.a> list = this.clauses;
+        Object obj = null;
+        if (list == null) {
+            return null;
+        }
+        for (Object obj2 : list) {
+            if (((a) obj2).clauseObject == clauseObject) {
+                obj = obj2;
+                break;
+            }
+        }
+        j<R>.a aVar = (a) obj;
+        if (aVar != null) {
+            return aVar;
+        }
+        throw new IllegalStateException(("Clause with object " + clauseObject + " is not found").toString());
+    }
+
+    private final boolean t() {
+        return f.get(this) instanceof a;
+    }
+
+    public static /* synthetic */ void v(j jVar, a aVar, boolean z, int i, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: register");
+        }
+        if ((i & 1) != 0) {
+            z = false;
+        }
+        jVar.u(aVar, z);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void w(Object clauseObject) {
+        j<R>.a aVarR = r(clauseObject);
+        Intrinsics.checkNotNull(aVarR);
+        aVarR.disposableHandleOrSegment = null;
+        aVarR.indexInSegment = -1;
+        u(aVarR, true);
+    }
+
+    private final int y(Object clauseObject, Object internalResult) {
+        while (true) {
+            Object obj = f.get(this);
+            if (obj instanceof n) {
+                j<R>.a aVarR = r(clauseObject);
+                if (aVarR == null) {
+                    continue;
+                } else {
+                    Function3<Throwable, Object, CoroutineContext, Unit> function3A = aVarR.a(this, internalResult);
+                    if (androidx.concurrent.futures.b.a(f, this, obj, aVarR)) {
+                        this.internalResult = internalResult;
+                        if (l.j((n) obj, function3A)) {
+                            return 0;
+                        }
+                        this.internalResult = l.e;
+                        return 2;
+                    }
+                }
+            } else {
+                if (Intrinsics.areEqual(obj, l.c) || (obj instanceof a)) {
+                    return 3;
+                }
+                if (Intrinsics.areEqual(obj, l.d)) {
+                    return 2;
+                }
+                if (Intrinsics.areEqual(obj, l.b)) {
+                    if (androidx.concurrent.futures.b.a(f, this, obj, CollectionsKt.listOf(clauseObject))) {
+                        return 1;
+                    }
+                } else {
+                    if (!(obj instanceof List)) {
+                        throw new IllegalStateException(("Unexpected state: " + obj).toString());
+                    }
+                    if (androidx.concurrent.futures.b.a(f, this, obj, CollectionsKt.plus((Collection<? extends Object>) obj, clauseObject))) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+
+    private final Object z(Continuation<? super Unit> continuation) {
+        p pVar = new p(IntrinsicsKt.intercepted(continuation), 1);
+        pVar.D();
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = f;
+        while (true) {
+            Object obj = atomicReferenceFieldUpdater.get(this);
+            if (obj == l.b) {
+                if (androidx.concurrent.futures.b.a(f, this, obj, pVar)) {
+                    r.c(pVar, this);
+                    break;
+                }
+            } else {
+                if (!(obj instanceof List)) {
+                    if (obj instanceof a) {
+                        pVar.j(Unit.INSTANCE, ((a) obj).a(this, this.internalResult));
+                        break;
+                    }
+                    throw new IllegalStateException(("unexpected state: " + obj).toString());
+                }
+                if (androidx.concurrent.futures.b.a(f, this, obj, l.b)) {
+                    Iterator it = ((Iterable) obj).iterator();
+                    while (it.hasNext()) {
+                        w(it.next());
+                    }
+                }
+            }
+        }
+        Object objV = pVar.v();
+        if (objV == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            DebugProbesKt.probeCoroutineSuspended(continuation);
+        }
+        return objV == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objV : Unit.INSTANCE;
+    }
+
+    @Override // kotlinx.coroutines.m
+    public void a(Throwable cause) {
+        Object obj;
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = f;
+        do {
+            obj = atomicReferenceFieldUpdater.get(this);
+            if (obj == l.c) {
+                return;
+            }
+        } while (!androidx.concurrent.futures.b.a(atomicReferenceFieldUpdater, this, obj, l.d));
+        List<j<R>.a> list = this.clauses;
+        if (list == null) {
+            return;
+        }
+        Iterator<T> it = list.iterator();
+        while (it.hasNext()) {
+            ((a) it.next()).b();
+        }
+        this.internalResult = l.e;
+        this.clauses = null;
+    }
+
+    @Override // qn0.d
+    public <Q> void b(g<? extends Q> gVar, Function2<? super Q, ? super Continuation<? super R>, ? extends Object> function2) {
+        v(this, new a(gVar.getClauseObject(), gVar.c(), gVar.b(), null, function2, gVar.a()), false, 1, null);
+    }
+
+    @Override // qn0.d
+    public void c(e eVar, Function1<? super Continuation<? super R>, ? extends Object> function1) {
+        v(this, new a(eVar.getClauseObject(), eVar.c(), eVar.b(), l.i(), function1, eVar.a()), false, 1, null);
+    }
+
+    @Override // qn0.k
+    public void d(Object internalResult) {
+        this.internalResult = internalResult;
+    }
+
+    @Override // qn0.k
+    public void e(i1 disposableHandle) {
+        this.disposableHandleOrSegment = disposableHandle;
+    }
+
+    @Override // qn0.k
+    public boolean f(Object clauseObject, Object result) {
+        return y(clauseObject, result) == 0;
+    }
+
+    @Override // kotlinx.coroutines.q3
+    public void g(b0<?> segment, int index) {
+        this.disposableHandleOrSegment = segment;
+        this.indexInSegment = index;
+    }
+
+    @Override // qn0.k
+    public CoroutineContext getContext() {
+        return this.context;
+    }
+
+    @PublishedApi
+    public Object o(Continuation<? super R> continuation) {
+        return p(this, continuation);
+    }
+
+    @JvmName(name = "register")
+    public final void u(j<R>.a aVar, boolean z) {
+        if (f.get(this) instanceof a) {
+            return;
+        }
+        if (!z) {
+            l(aVar.clauseObject);
+        }
+        if (!aVar.e(this)) {
+            f.set(this, aVar);
+            return;
+        }
+        if (!z) {
+            List<j<R>.a> list = this.clauses;
+            Intrinsics.checkNotNull(list);
+            list.add(aVar);
+        }
+        aVar.disposableHandleOrSegment = this.disposableHandleOrSegment;
+        aVar.indexInSegment = this.indexInSegment;
+        this.disposableHandleOrSegment = null;
+        this.indexInSegment = -1;
+    }
+
+    public final m x(Object clauseObject, Object result) {
+        return l.a(y(clauseObject, result));
+    }
+}

@@ -1,0 +1,65 @@
+package t4;
+
+import android.net.NetworkRequest;
+import androidx.p000work.a0;
+import com.baidu.mapsdkplatform.comapi.d;
+import kotlin.Metadata;
+import kotlin.collections.ArraysKt;
+import kotlin.jvm.JvmStatic;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001f\u0010\b\u001a\u00020\u00072\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0004H\u0007¢\u0006\u0004\b\b\u0010\tJ\u001f\u0010\u000e\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u000bH\u0000¢\u0006\u0004\b\u000e\u0010\u000fJ\u001f\u0010\u0011\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u000bH\u0000¢\u0006\u0004\b\u0011\u0010\u000fJ\u001f\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0004H\u0000¢\u0006\u0004\b\u0013\u0010\u0014¨\u0006\u0015"}, d2 = {"Loa/q;", "", "<init>", "()V", "", "capabilities", "transports", "Landroid/net/NetworkRequest;", "a", "([I[I)Landroid/net/NetworkRequest;", "request", "", "capability", "", "c", "(Landroid/net/NetworkRequest;I)Z", "transport", d.a, "Loa/s;", "b", "([I[I)Loa/s;", "work-runtime_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nNetworkRequestCompat.kt\nKotlin\n*S Kotlin\n*F\n+ 1 NetworkRequestCompat.kt\nandroidx/work/impl/utils/NetworkRequest28\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,177:1\n13600#2,2:178\n13600#2,2:180\n13600#2,2:182\n*S KotlinDebug\n*F\n+ 1 NetworkRequestCompat.kt\nandroidx/work/impl/utils/NetworkRequest28\n*L\n120#1:178,2\n137#1:180,2\n154#1:182,2\n*E\n"})
+public final class q {
+    public static final q a = new q();
+
+    private q() {
+    }
+
+    @JvmStatic
+    public static final NetworkRequest a(int[] capabilities, int[] transports) {
+        Intrinsics.checkNotNullParameter(capabilities, "capabilities");
+        Intrinsics.checkNotNullParameter(transports, "transports");
+        NetworkRequest.Builder builder = new NetworkRequest.Builder();
+        for (int i : capabilities) {
+            try {
+                builder.addCapability(i);
+            } catch (IllegalArgumentException e) {
+                a0.e().l(NetworkRequestCompat.INSTANCE.a(), "Ignoring adding capability '" + i + '\'', e);
+            }
+        }
+        for (int i2 : t.a) {
+            if (!ArraysKt.contains(capabilities, i2)) {
+                try {
+                    builder.removeCapability(i2);
+                } catch (IllegalArgumentException e2) {
+                    a0.e().l(NetworkRequestCompat.INSTANCE.a(), "Ignoring removing default capability '" + i2 + '\'', e2);
+                }
+            }
+        }
+        for (int i3 : transports) {
+            builder.addTransportType(i3);
+        }
+        NetworkRequest networkRequestBuild = builder.build();
+        Intrinsics.checkNotNullExpressionValue(networkRequestBuild, "networkRequest.build()");
+        return networkRequestBuild;
+    }
+
+    public final NetworkRequestCompat b(int[] capabilities, int[] transports) {
+        Intrinsics.checkNotNullParameter(capabilities, "capabilities");
+        Intrinsics.checkNotNullParameter(transports, "transports");
+        return new NetworkRequestCompat(a(capabilities, transports));
+    }
+
+    public final boolean c(NetworkRequest request, int capability) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return request.hasCapability(capability);
+    }
+
+    public final boolean d(NetworkRequest request, int transport) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return request.hasTransport(transport);
+    }
+}

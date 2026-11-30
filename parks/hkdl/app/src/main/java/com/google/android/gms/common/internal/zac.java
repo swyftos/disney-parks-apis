@@ -1,0 +1,184 @@
+package com.google.android.gms.common.internal;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.text.TextUtils;
+import androidx.collection.l1;
+import com.disney.wdpro.profile_ui.utils.RecyclerViewConstants;
+import com.google.android.gms.base.R;
+import com.google.android.gms.common.GooglePlayServicesUtil;
+import com.google.android.gms.common.util.DeviceProperties;
+import com.google.android.gms.common.wrappers.Wrappers;
+import com.newrelic.agent.android.instrumentation.Instrumented;
+import com.newrelic.agent.android.instrumentation.LogInstrumentation;
+import java.util.Locale;
+import p4.g;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Instrumented
+public final class zac {
+    private static final l1 zaa = new l1();
+    private static Locale zab;
+
+    public static String zaa(Context context) {
+        String packageName = context.getPackageName();
+        try {
+            return Wrappers.packageManager(context).getApplicationLabel(packageName).toString();
+        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
+            String str = context.getApplicationInfo().name;
+            return TextUtils.isEmpty(str) ? packageName : str;
+        }
+    }
+
+    public static String zab(Context context, int i) {
+        Resources resources = context.getResources();
+        if (i == 1) {
+            return resources.getString(R.string.common_google_play_services_install_button);
+        }
+        if (i != 2) {
+            return i != 3 ? resources.getString(android.R.string.ok) : resources.getString(R.string.common_google_play_services_enable_button);
+        }
+        return resources.getString(R.string.common_google_play_services_update_button);
+    }
+
+    public static String zac(Context context, int i) {
+        Resources resources = context.getResources();
+        String strZaa = zaa(context);
+        if (i == 1) {
+            return resources.getString(R.string.common_google_play_services_install_text, strZaa);
+        }
+        if (i == 2) {
+            return DeviceProperties.isWearableWithoutPlayStore(context) ? resources.getString(R.string.common_google_play_services_wear_update_text) : resources.getString(R.string.common_google_play_services_update_text, strZaa);
+        }
+        if (i == 3) {
+            return resources.getString(R.string.common_google_play_services_enable_text, strZaa);
+        }
+        if (i == 5) {
+            return zag(context, "common_google_play_services_invalid_account_text", strZaa);
+        }
+        if (i == 7) {
+            return zag(context, "common_google_play_services_network_error_text", strZaa);
+        }
+        if (i == 9) {
+            return resources.getString(R.string.common_google_play_services_unsupported_text, strZaa);
+        }
+        if (i == 20) {
+            return zag(context, "common_google_play_services_restricted_profile_text", strZaa);
+        }
+        switch (i) {
+            case 16:
+                return zag(context, "common_google_play_services_api_unavailable_text", strZaa);
+            case 17:
+                return zag(context, "common_google_play_services_sign_in_failed_text", strZaa);
+            case 18:
+                return resources.getString(R.string.common_google_play_services_updating_text, strZaa);
+            default:
+                return resources.getString(com.google.android.gms.common.R.string.common_google_play_services_unknown_issue, strZaa);
+        }
+    }
+
+    public static String zad(Context context, int i) {
+        return (i == 6 || i == 19) ? zag(context, "common_google_play_services_resolution_required_text", zaa(context)) : zac(context, i);
+    }
+
+    public static String zae(Context context, int i) {
+        String strZah = i == 6 ? zah(context, "common_google_play_services_resolution_required_title") : zaf(context, i);
+        return strZah == null ? context.getResources().getString(R.string.common_google_play_services_notification_ticker) : strZah;
+    }
+
+    public static String zaf(Context context, int i) {
+        Resources resources = context.getResources();
+        switch (i) {
+            case 1:
+                return resources.getString(R.string.common_google_play_services_install_title);
+            case 2:
+                return resources.getString(R.string.common_google_play_services_update_title);
+            case 3:
+                return resources.getString(R.string.common_google_play_services_enable_title);
+            case 4:
+            case 6:
+            case 18:
+                return null;
+            case 5:
+                LogInstrumentation.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
+                return zah(context, "common_google_play_services_invalid_account_title");
+            case 7:
+                LogInstrumentation.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
+                return zah(context, "common_google_play_services_network_error_title");
+            case 8:
+                LogInstrumentation.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
+                return null;
+            case 9:
+                LogInstrumentation.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
+                return null;
+            case 10:
+                LogInstrumentation.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
+                return null;
+            case 11:
+                LogInstrumentation.e("GoogleApiAvailability", "The application is not licensed to the user.");
+                return null;
+            case RecyclerViewConstants.VIEW_AVATAR_SELECTOR_TYPE /* 12 */:
+            case 13:
+            case 14:
+            case 15:
+            case 19:
+            default:
+                LogInstrumentation.e("GoogleApiAvailability", "Unexpected error code " + i);
+                return null;
+            case 16:
+                LogInstrumentation.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
+                return null;
+            case 17:
+                LogInstrumentation.e("GoogleApiAvailability", "The specified account could not be signed in.");
+                return zah(context, "common_google_play_services_sign_in_failed_title");
+            case 20:
+                LogInstrumentation.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
+                return zah(context, "common_google_play_services_restricted_profile_title");
+        }
+    }
+
+    private static String zag(Context context, String str, String str2) {
+        Resources resources = context.getResources();
+        String strZah = zah(context, str);
+        if (strZah == null) {
+            strZah = resources.getString(com.google.android.gms.common.R.string.common_google_play_services_unknown_issue);
+        }
+        return String.format(resources.getConfiguration().locale, strZah, str2);
+    }
+
+    private static String zah(Context context, String str) {
+        l1 l1Var = zaa;
+        synchronized (l1Var) {
+            try {
+                Locale localeC = g.a(context.getResources().getConfiguration()).c(0);
+                if (!localeC.equals(zab)) {
+                    l1Var.clear();
+                    zab = localeC;
+                }
+                String str2 = (String) l1Var.get(str);
+                if (str2 != null) {
+                    return str2;
+                }
+                Resources remoteResource = GooglePlayServicesUtil.getRemoteResource(context);
+                if (remoteResource == null) {
+                    return null;
+                }
+                int identifier = remoteResource.getIdentifier(str, "string", "com.google.android.gms");
+                if (identifier == 0) {
+                    LogInstrumentation.w("GoogleApiAvailability", "Missing resource: " + str);
+                    return null;
+                }
+                String string = remoteResource.getString(identifier);
+                if (!TextUtils.isEmpty(string)) {
+                    l1Var.put(str, string);
+                    return string;
+                }
+                LogInstrumentation.w("GoogleApiAvailability", "Got empty resource: " + str);
+                return null;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+}

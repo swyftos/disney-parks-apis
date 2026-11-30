@@ -1,0 +1,37 @@
+{
+    "collectibles": [
+        {
+            "name": "Friendship Fountain",
+            "type": "badge",
+            "displayStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "displayEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "collectStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "collectEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "metadata": {
+                "storybook": "frozen"
+            }
+        },
+        {
+            "name": "Arendelle Castle",
+            "type": "badge",
+            "displayStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "displayEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "collectStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "collectEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "metadata": {
+                "storybook": "frozen"
+            }
+        },
+        {
+            "name": "Clock Tower",
+            "type": "badge",
+            "displayStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "displayEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "collectStartDateTime": "2025-08-14T16:00:00.000+00:00",
+            "collectEndDateTime": "2099-12-31T16:00:00.000+00:00",
+            "metadata": {
+                "storybook": "frozen"
+            }
+        }
+    ]
+}

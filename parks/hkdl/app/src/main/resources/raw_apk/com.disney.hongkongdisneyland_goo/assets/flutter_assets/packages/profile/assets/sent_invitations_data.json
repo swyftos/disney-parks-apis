@@ -1,0 +1,200 @@
+{
+  "startItem": 0,
+  "itemLimit": 10,
+  "itemCount": 5,
+  "sent-invitations": [
+    {
+      "invitationType": "convert",
+      "issuedDateTime": "2025-01-10T00:00:00Z",
+      "issuedTo": {
+        "links": {
+          "self": {
+            "href": "/assembly/guest/id;guid=wxyz/profile"
+          }
+        },
+        "emailAddress": "guest1@example.com",
+        "firstName": "Guest",
+        "lastName": "One",
+        "avatarId": "15655408",
+        "age": 18
+      },
+      "status": "Pending",
+      "relationshipClassification": "Friend",
+      "accessClassificationCode": "PLAN_MANAGE_VIEW_ALL",
+      "accessClassificationDescription": "Plan All, Manage All, and View All",
+      "groupClassificationCode": "TRAVELLING_PARTY",
+      "groupClassificationDescription": "Travelling Party",
+      "shareClassificationCode": ["SHARE_MEDIA_DOWNLOAD"],
+      "shareClassificationDescription": ["Share Media Download"],
+      "links": {
+        "revoke": {
+          "href": "/assembly/guest/id;swid=mock-swid/sent-invitation/3",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "status": "revoke" }
+          }
+        },
+        "resend": {
+          "href": "/assembly/guest/id;swid=mock-swid/sent-invitations",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "invitation-id": "3" }
+          }
+        },
+        "self": { "href": "/assembly/sent-invitation/3" }
+      }
+    },
+    {
+      "invitationType": "friend-family",
+      "issuedDateTime": "2025-01-10T00:00:00Z",
+      "issuedTo": {
+        "links": {
+          "self": {
+            "href": "/assembly/guest/id;guid=abcd/profile"
+          },
+          "friendFamily": {
+            "href": "/assembly/friends?guest-id-type=guid&guest-id-value=abcd"
+          }
+        },
+        "emailAddress": "guest2@example.com",
+        "firstName": "Guest",
+        "lastName": "Two",
+        "avatarId": "15655408"
+      },
+      "status": "Accepted",
+      "acceptedDateTime": "2025-01-12T00:00:00Z",
+      "relationshipClassification": "Friend",
+      "accessClassificationCode": "PLAN_MANAGE_VIEW_ALL",
+      "accessClassificationDescription": "Plan All, Manage All, and View All",
+      "groupClassificationCode": "TRAVELLING_PARTY",
+      "groupClassificationDescription": "Travelling Party",
+      "shareClassificationCode": ["SHARE_MEDIA_DOWNLOAD"],
+      "shareClassificationDescription": ["Share Media Download"],
+      "links": {
+        "self": { "href": "/assembly/sent-invitation/4" }
+      }
+    },
+    {
+      "invitationType": "managed-guest",
+      "issuedDateTime": "2025-01-10T00:00:00Z",
+      "issuedTo": {
+        "links": {
+          "self": {
+            "href": "/assembly/guest/id;swid=mock-swid/profile"
+          }
+        },
+        "emailAddress": "guest3@example.com",
+        "firstName": "Guest",
+        "lastName": "Three",
+        "avatarId": "17532228"
+      },
+      "fromManagedGuest": {
+        "firstName": "Managed",
+        "lastName": "Child",
+        "middleName": "M",
+        "suffix": "Jr",
+        "title": "Mr.",
+        "guestIdType": "guid",
+        "guestIdValue": "3b0f85e9-125e-8438-0bc6-4b9e791c3d73",
+        "avatarId": "17532228"
+      },
+      "status": "Pending",
+      "relationshipClassification": "friendsManaged",
+      "accessClassificationCode": "PLAN_VIEW_ALL",
+      "accessClassificationDescription": "Plan All and View All",
+      "groupClassificationCode": "TRAVELLING_PARTY",
+      "groupClassificationDescription": "Travelling Party",
+      "shareClassificationCode": ["SHARE_MEDIA_DOWNLOAD"],
+      "shareClassificationDescription": ["Share Media Download"],
+      "links": {
+        "revoke": {
+          "href": "/assembly/guest/id;swid=mock-swid/sent-invitation/5",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "status": "revoke" }
+          }
+        },
+        "resend": {
+          "href": "/assembly/guest/id;swid=mock-swid/sent-invitations",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "invitation-id": "5" }
+          }
+        },
+        "self": { "href": "/assembly/sent-invitation/5" }
+      }
+    },
+    {
+      "invitationType": "link",
+      "linkId": "link123464",
+      "invitationContextType": "TRIP",
+      "tripId": "trip-id-123",
+      "issuedDateTime": "2025-12-11T05:00:00Z",
+      "issuedTo": {
+        "links": {
+          "self": {
+            "href": "/assembly/guest/mock-guid/profile"
+          }
+        },
+        "firstName": "Guest",
+        "lastName": "Four",
+        "avatarId": "15655408",
+        "age": 10
+      },
+      "status": "Pending",
+      "expirationDateTime": "2025-12-21T05:00:00Z",
+      "relationshipClassification": "friend",
+      "accessClassificationCode": "PLAN_VIEW_SHARED",
+      "accessClassificationDescription": "Plan and View Shared",
+      "groupClassificationCode": "TRAVELLING_PARTY",
+      "groupClassificationDescription": "Travelling Party",
+      "shareClassificationCode": ["SHARE_MEDIA_DOWNLOAD"],
+      "shareClassificationDescription": ["Share Media Download"],
+      "links": {
+        "revoke": {
+          "href": "/assembly/guest/mock-swid/sent-invitation/6",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "status": "revoke" }
+          }
+        },
+        "self": { "href": "/assembly/sent-invitation/6" }
+      }
+    },
+    {
+      "invitationType": "convert",
+      "issuedDateTime": "2025-01-10T00:00:00Z",
+      "issuedTo": {
+        "links": {
+          "self": {
+            "href": "/assembly/guest/id;guid=5678/profile"
+          }
+        },
+        "emailAddress": "guest5@example.com",
+        "firstName": "Guest",
+        "lastName": "Five",
+        "avatarId": "15655408",
+        "age": 18
+      },
+      "status": "Declined",
+      "declinedDateTime": "2025-01-12T00:00:00Z",
+      "relationshipClassification": "Friend",
+      "accessClassificationCode": "PLAN_MANAGE_VIEW_ALL",
+      "accessClassificationDescription": "Plan All, Manage All, and View All",
+      "groupClassificationCode": "TRAVELLING_PARTY",
+      "groupClassificationDescription": "Travelling Party",
+      "shareClassificationCode": ["SHARE_MEDIA_DOWNLOAD"],
+      "shareClassificationDescription": ["Share Media Download"],
+      "links": {
+        "resend": {
+          "href": "/assembly/guest/id;swid=mock-swid/sent-invitations",
+          "post": {
+            "headers": { "Content-Type": "application/json" },
+            "body": { "invitation-id": "7" }
+          }
+        },
+        "self": { "href": "/assembly/sent-invitation/7" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+package com.disney.wdpro.service.model;
+
+import com.google.common.collect.u1;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00122\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0012B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J&\u0010\u0005\u001a\u00020\u00022\b\u0010\u0006\u001a\u0004\u0018\u00010\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0016J*\u0010\f\u001a\u00020\r2\b\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0016\u0010\u000e\u001a\u0012\u0012\u0004\u0012\u00020\u00100\u000fj\b\u0012\u0004\u0012\u00020\u0010`\u0011H\u0002¨\u0006\u0013"}, d2 = {"Lcom/disney/wdpro/service/model/AffiliationSummaryCompactResponseDeserializer;", "Lcom/google/gson/JsonDeserializer;", "Lcom/disney/wdpro/service/model/AffiliationSummaryCompactResponse;", "<init>", "()V", "deserialize", "json", "Lcom/google/gson/JsonElement;", "typeOfT", "Ljava/lang/reflect/Type;", "context", "Lcom/google/gson/JsonDeserializationContext;", "deserializeAffiliationsSubTypes", "", AffiliationSummaryCompactResponseDeserializer.COMPACT_AFFILIATIONS_SUBTYPES_FIELD, "Ljava/util/HashSet;", "Lcom/disney/wdpro/service/model/Affiliations$Affiliation$AffiliationWithSubtypes;", "Lkotlin/collections/HashSet;", "Companion", "profile-services_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nAffiliationSummaryCompactResponse.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AffiliationSummaryCompactResponse.kt\ncom/disney/wdpro/service/model/AffiliationSummaryCompactResponseDeserializer\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,70:1\n1869#2,2:71\n1869#2,2:73\n1563#2:75\n1634#2,3:76\n*S KotlinDebug\n*F\n+ 1 AffiliationSummaryCompactResponse.kt\ncom/disney/wdpro/service/model/AffiliationSummaryCompactResponseDeserializer\n*L\n38#1:71,2\n42#1:73,2\n58#1:75\n58#1:76,3\n*E\n"})
+public final class AffiliationSummaryCompactResponseDeserializer implements JsonDeserializer<AffiliationSummaryCompactResponse> {
+    public static final String AFFILIATION_TYPE_COMPACT_FIELD = "affiliationTypeCompact";
+    public static final String COMPACT_AFFILIATIONS_SUBTYPES_FIELD = "compactAffiliationsSubtypes";
+    public static final String SUBTYPES_FIELD = "subtypes";
+    public static final String TYPE_FIELD = "type";
+
+    private final void deserializeAffiliationsSubTypes(JsonElement json, HashSet<Affiliations.Affiliation.AffiliationWithSubtypes> compactAffiliationsSubtypes) {
+        JsonObject asJsonObject;
+        if (json == null || (asJsonObject = json.getAsJsonObject()) == null) {
+            return;
+        }
+        Affiliations.Affiliation.AffiliationWithSubtypes affiliationWithSubtypes = new Affiliations.Affiliation.AffiliationWithSubtypes();
+        affiliationWithSubtypes.setType(Affiliations.Affiliation.AffiliationType.INSTANCE.enumValue(asJsonObject.get("type").getAsString()));
+        JsonArray asJsonArray = asJsonObject.getAsJsonArray(SUBTYPES_FIELD);
+        Intrinsics.checkNotNullExpressionValue(asJsonArray, "getAsJsonArray(...)");
+        List listFilterNotNull = CollectionsKt.filterNotNull(asJsonArray);
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listFilterNotNull, 10));
+        Iterator it = listFilterNotNull.iterator();
+        while (it.hasNext()) {
+            arrayList.add(Affiliations.Affiliation.AffiliationSubtype.INSTANCE.enumValue(((JsonElement) it.next()).getAsString()));
+        }
+        affiliationWithSubtypes.setSubtypes(CollectionsKt.toMutableList(arrayList));
+        compactAffiliationsSubtypes.add(affiliationWithSubtypes);
+    }
+
+    /* JADX INFO: renamed from: deserialize, reason: merged with bridge method [inline-methods] */
+    public AffiliationSummaryCompactResponse m88deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+        JsonObject asJsonObject;
+        HashSet hashSetF = u1.f();
+        HashSet<Affiliations.Affiliation.AffiliationWithSubtypes> hashSetF2 = u1.f();
+        if (json != null && (asJsonObject = json.getAsJsonObject()) != null) {
+            JsonArray asJsonArray = asJsonObject.getAsJsonArray(AFFILIATION_TYPE_COMPACT_FIELD);
+            if (asJsonArray != null) {
+                Iterator it = asJsonArray.iterator();
+                while (it.hasNext()) {
+                    hashSetF.add(Affiliations.Affiliation.AffiliationType.INSTANCE.enumValue(((JsonElement) it.next()).getAsString()));
+                }
+            }
+            JsonArray<JsonElement> asJsonArray2 = asJsonObject.getAsJsonArray(COMPACT_AFFILIATIONS_SUBTYPES_FIELD);
+            if (asJsonArray2 != null) {
+                for (JsonElement jsonElement : asJsonArray2) {
+                    Intrinsics.checkNotNull(hashSetF2);
+                    deserializeAffiliationsSubTypes(jsonElement, hashSetF2);
+                }
+            }
+        }
+        return new AffiliationSummaryCompactResponse(hashSetF, hashSetF2);
+    }
+}

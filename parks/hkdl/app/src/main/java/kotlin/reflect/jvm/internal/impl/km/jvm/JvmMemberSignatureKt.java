@@ -1,0 +1,16 @@
+package kotlin.reflect.jvm.internal.impl.km.jvm;
+
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes10.dex */
+public final class JvmMemberSignatureKt {
+    public static final JvmMethodSignature wrapAsPublic(kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization.JvmMemberSignature.Method method) {
+        Intrinsics.checkNotNullParameter(method, "<this>");
+        return new JvmMethodSignature(method.getName(), method.getDesc());
+    }
+
+    public static final JvmFieldSignature wrapAsPublic(kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization.JvmMemberSignature.Field field) {
+        Intrinsics.checkNotNullParameter(field, "<this>");
+        return new JvmFieldSignature(field.getName(), field.getDesc());
+    }
+}

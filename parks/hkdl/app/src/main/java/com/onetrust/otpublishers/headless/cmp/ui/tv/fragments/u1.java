@@ -1,0 +1,62 @@
+package com.onetrust.otpublishers.headless.cmp.ui.tv.fragments;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.CheckBox;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes5.dex */
+public final class u1 extends View.AccessibilityDelegate {
+    public final /* synthetic */ n1 a;
+
+    public u1(n1 n1Var) {
+        this.a = n1Var;
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        Intrinsics.checkNotNullParameter(view, "host");
+        Intrinsics.checkNotNullParameter(accessibilityNodeInfo, "info");
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        CheckBox checkBox = this.a.s;
+        if (checkBox == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("legIntCheckbox");
+            checkBox = null;
+        }
+        accessibilityNodeInfo.setChecked(checkBox.isChecked());
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        Intrinsics.checkNotNullParameter(view, "host");
+        n1 n1Var = this.a;
+        Context context = n1Var.v;
+        if (context == null) {
+            return super.performAccessibilityAction(view, i, bundle);
+        }
+        if (!com.onetrust.otpublishers.headless.accessibility.d.m(context) || i != 16) {
+            return super.performAccessibilityAction(view, i, bundle);
+        }
+        n1Var.D = true;
+        CheckBox checkBox = n1Var.s;
+        CheckBox checkBox2 = null;
+        if (checkBox == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("legIntCheckbox");
+            checkBox = null;
+        }
+        boolean z = !checkBox.isChecked();
+        CheckBox checkBox3 = n1Var.s;
+        if (checkBox3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("legIntCheckbox");
+        } else {
+            checkBox2 = checkBox3;
+        }
+        checkBox2.setChecked(z);
+        return true;
+    }
+}

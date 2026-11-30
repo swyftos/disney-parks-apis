@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: Hong Kong Disneyland mobile commerce API (unofficial)
+  version: "8.26"
+  description: >-
+    Read-only public endpoints extracted from app version 8.26 and verified
+    against production on 2026-11-28 UTC. See HKDL_API_SPEC.md for evidence,
+    limitations, and unverified private endpoints.
+servers:
+  - url: https://www.hongkongdisneyland.com
+security: []
+tags:
+  - name: Commerce
+    description: Public product catalog and inventory.
+paths:
+  /uds/svc/v2/products/:
+    get:
+      tags: [Commerce]
+      operationId: listProducts
+      summary: List products sold through the mobile app
+      x-source: extracted-and-live-verified
+      x-last-verified: "2026-11-28"
+      parameters:
+        - name: productChannel
+          in: query
+          required: true
+          schema:
+            type: string
+            const: MOBILE_APP
+      responses:
+        "200":
+          description: Product catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  conversationId: {type: string}
+                  paging: {type: object, additionalProperties: true}
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Product"
+  /uds/svc/products/{productId}/inventory/:
+    get:
+      tags: [Commerce]
+      operationId: getProductInventory
+      summary: Get inventory for a catalog product
+      x-source: extracted-and-live-verified
+      x-last-verified: "2026-11-28"
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: {type: string}
+        - name: skipDetails
+          in: query
+          required: true
+          schema:
+            type: boolean
+            default: true
+      responses:
+        "200":
+          description: Inventory status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  conversationId: {type: string}
+                  data:
+                    type: object
+                    required: [productId, available]
+                    properties:
+                      productId: {type: string}
+                      available: {type: boolean}
+                      salesProgram: {type: integer}
+                      resourceId: {type: integer}
+                      poiList: {type: array, items: {type: object, additionalProperties: true}}
+components:
+  schemas:
+    Product:
+      type: object
+      required: [productId]
+      additionalProperties: true
+      properties:
+        productId: {type: string, format: uuid}
+        productCode: {type: string}
+        productName: {type: string}
+        productType: {type: string}
+        productSubType: {type: string}
+        productChannel: {type: string}
+        unitPrice: {type: number}

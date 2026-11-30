@@ -1,0 +1,18 @@
+package com.braze.storage;
+
+import com.braze.enums.DataStoreKey;
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+public final class g0 implements Function0 {
+    public final /* synthetic */ DataStoreKey a;
+
+    public g0(DataStoreKey dataStoreKey) {
+        this.a = dataStoreKey;
+    }
+
+    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final String invoke() {
+        return "Failed to read list from DataStore for key: " + this.a.getKey();
+    }
+}

@@ -1,0 +1,12 @@
+package com.google.android.gms.internal.mlkit_code_scanner;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+public final class zzjk {
+    public final boolean equals(Object obj) {
+        throw null;
+    }
+
+    public final int hashCode() {
+        throw null;
+    }
+}

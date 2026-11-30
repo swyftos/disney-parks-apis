@@ -1,0 +1,89 @@
+package ka0;
+
+import android.animation.TimeInterpolator;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.animation.AnimationUtils;
+import android.view.animation.PathInterpolator;
+import h5.j;
+import z90.m;
+
+/* JADX INFO: loaded from: hkdl-dex\classes15.dex */
+public class h {
+    private static float a(String[] strArr, int i) {
+        float f = Float.parseFloat(strArr[i]);
+        if (f >= 0.0f && f <= 1.0f) {
+            return f;
+        }
+        throw new IllegalArgumentException("Motion easing control point value must be between 0 and 1; instead got: " + f);
+    }
+
+    private static String b(String str, String str2) {
+        return str.substring(str2.length() + 1, str.length() - 1);
+    }
+
+    private static TimeInterpolator c(String str) {
+        if (!e(str, "cubic-bezier")) {
+            if (e(str, "path")) {
+                return new PathInterpolator(i4.g.e(b(str, "path")));
+            }
+            throw new IllegalArgumentException("Invalid motion easing type: " + str);
+        }
+        String[] strArrSplit = b(str, "cubic-bezier").split(",");
+        if (strArrSplit.length == 4) {
+            return new PathInterpolator(a(strArrSplit, 0), a(strArrSplit, 1), a(strArrSplit, 2), a(strArrSplit, 3));
+        }
+        throw new IllegalArgumentException("Motion easing theme attribute must have 4 control points if using bezier curve format; instead got: " + strArrSplit.length);
+    }
+
+    private static boolean d(String str) {
+        return e(str, "cubic-bezier") || e(str, "path");
+    }
+
+    private static boolean e(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(str2);
+        sb.append("(");
+        return str.startsWith(sb.toString()) && str.endsWith(")");
+    }
+
+    public static int f(Context context, int i, int i2) {
+        return ma0.b.d(context, i, i2);
+    }
+
+    public static TimeInterpolator g(Context context, int i, TimeInterpolator timeInterpolator) {
+        TypedValue typedValue = new TypedValue();
+        if (!context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return timeInterpolator;
+        }
+        if (typedValue.type != 3) {
+            throw new IllegalArgumentException("Motion easing theme attribute must be an @interpolator resource for ?attr/motionEasing*Interpolator attributes or a string for ?attr/motionEasing* attributes.");
+        }
+        String strValueOf = String.valueOf(typedValue.string);
+        return d(strValueOf) ? c(strValueOf) : AnimationUtils.loadInterpolator(context, typedValue.resourceId);
+    }
+
+    public static j h(Context context, int i, int i2) {
+        TypedValue typedValueA = ma0.b.a(context, i);
+        TypedArray typedArrayObtainStyledAttributes = typedValueA == null ? context.obtainStyledAttributes(null, m.s5, 0, i2) : context.obtainStyledAttributes(typedValueA.resourceId, m.s5);
+        j jVar = new j();
+        try {
+            float f = typedArrayObtainStyledAttributes.getFloat(m.u5, Float.MIN_VALUE);
+            if (f == Float.MIN_VALUE) {
+                throw new IllegalArgumentException("A MaterialSpring style must have stiffness value.");
+            }
+            float f2 = typedArrayObtainStyledAttributes.getFloat(m.t5, Float.MIN_VALUE);
+            if (f2 == Float.MIN_VALUE) {
+                throw new IllegalArgumentException("A MaterialSpring style must have a damping value.");
+            }
+            jVar.h(f);
+            jVar.f(f2);
+            typedArrayObtainStyledAttributes.recycle();
+            return jVar;
+        } catch (Throwable th) {
+            typedArrayObtainStyledAttributes.recycle();
+            throw th;
+        }
+    }
+}

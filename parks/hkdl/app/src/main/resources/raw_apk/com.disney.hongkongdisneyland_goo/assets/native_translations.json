@@ -1,0 +1,34 @@
+{
+  "translations": [
+    {
+      "language": "en",
+      "translations": {
+        "feature_not_supported_android": "Your device does not support this feature."
+      }
+    },
+    {
+      "language": "ja",
+      "translations": {
+        "feature_not_supported_android": "お使いのデバイスはこの機能をサポートしていません。"
+      }
+    },
+    {
+      "language": "zh-cn",
+      "translations": {
+        "feature_not_supported_android": "您的设备不支持此功能。"
+      }
+    },
+    {
+      "language": "zh-hk",
+      "translations": {
+        "feature_not_supported_android": "您的設備不支持此功能。"
+      }
+    },
+    {
+      "language": "ko",
+      "translations": {
+        "feature_not_supported_android": "귀하의 장치는 이 기능을 지원하지 않습니다."
+      }
+    }
+  ]
+}

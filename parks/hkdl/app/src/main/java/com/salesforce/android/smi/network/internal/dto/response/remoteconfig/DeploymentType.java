@@ -1,0 +1,19 @@
+package com.salesforce.android.smi.network.internal.dto.response.remoteconfig;
+
+import com.squareup.moshi.e;
+import kotlin.Metadata;
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX INFO: loaded from: hkdl-dex\classes6.dex */
+@e(generateAdapter = false)
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0004\b\u0087\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004¨\u0006\u0005"}, d2 = {"Lcom/salesforce/android/smi/network/internal/dto/response/remoteconfig/DeploymentType;", "", "<init>", "(Ljava/lang/String;I)V", "Mobile", "data_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public enum DeploymentType {
+    Mobile;
+
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
+
+    public static EnumEntries<DeploymentType> getEntries() {
+        return $ENTRIES;
+    }
+}

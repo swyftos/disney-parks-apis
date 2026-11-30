@@ -1,0 +1,125 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: sdePkb56CldSOSV94gkGvrwWiic=
+
+Name: lib/arm64-v8a/libAVProMovieCaptureNative.so
+SHA1-Digest: 5sZ3LnB0TLtRcGLUTpf3LV30FHU=
+
+Name: lib/arm64-v8a/libAVProVideo2Native.so
+SHA1-Digest: brsBigJARfvwBMz6vVGRZNPM3pU=
+
+Name: lib/arm64-v8a/libAudio360-JNI.so
+SHA1-Digest: T/XofDVMnxa3hommyOEj2ZCWE40=
+
+Name: lib/arm64-v8a/libAudio360.so
+SHA1-Digest: kIkre7MWIEDl63m1uZAb/9Du8p0=
+
+Name: lib/arm64-v8a/libBaiduMapSDK_base_v7_6_6.so
+SHA1-Digest: cbtHWt1eMKCU3qqw1MQZDw7F4K8=
+
+Name: lib/arm64-v8a/libBaiduMapSDK_map_v7_6_6.so
+SHA1-Digest: Ds83YG4MslJlf3X4mvJzK/LmXyM=
+
+Name: lib/arm64-v8a/libBlinkCard.so
+SHA1-Digest: WpMyBtn7cJIz1hhRmgPa0j/O2/Q=
+
+Name: lib/arm64-v8a/libLiteCore.so
+SHA1-Digest: ZrPeWin8oxTPBBCTvpiqVHKLJkk=
+
+Name: lib/arm64-v8a/libLiteCoreJNI.so
+SHA1-Digest: woZj6nlgPLJleltTzBD7Y1vhYUM=
+
+Name: lib/arm64-v8a/libUnityDriver.so
+SHA1-Digest: Pv56ZwYGnAZFaPy1XaKntPOHo4Q=
+
+Name: lib/arm64-v8a/libVuforiaEngine.so
+SHA1-Digest: rIo0ogi5UBVqVTuwOU3jNvqZ3K4=
+
+Name: lib/arm64-v8a/libVuforiaUnityPlayer.so
+SHA1-Digest: 3ki1bHu/4uqCk/LIUNRj3CBtdp8=
+
+Name: lib/arm64-v8a/lib_burst_generated.so
+SHA1-Digest: QHzr7gx7kzEtO5QtwOYDs2ZfyY4=
+
+Name: lib/arm64-v8a/libakamaibap.so
+SHA1-Digest: vz4KOkgC8WiQnHkA3ODH43PyfE8=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: 18F/y0SzCm7+idQ2qhAqvlLgCKY=
+
+Name: lib/arm64-v8a/libapp.so
+SHA1-Digest: PES+d+Mdq+YRMA1JaTbA9BJU+Ro=
+
+Name: lib/arm64-v8a/libarcore_sdk_c.so
+SHA1-Digest: riUJnkasQxciTKCYUISZ9lF7DCs=
+
+Name: lib/arm64-v8a/libarcore_sdk_jni.so
+SHA1-Digest: 5A+d9kBidbYRUwOioD/Ug8Jg3WY=
+
+Name: lib/arm64-v8a/libbarhopper_v3.so
+SHA1-Digest: uHDsT9xT6obbMJTZT5usErweuv4=
+
+Name: lib/arm64-v8a/libc++_shared.so
+SHA1-Digest: ygmiIpiV4sbhWoUW/tzi9ywXrb4=
+
+Name: lib/arm64-v8a/libcronet.143.0.7445.0.so
+SHA1-Digest: to0+wkkSpFt6mexB9xMMpB32zHg=
+
+Name: lib/arm64-v8a/libdartjni.so
+SHA1-Digest: QkFUB2ajWm8wZ5YM4S3Uw69+a0k=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: CV4WlQQMDBlkJLNYR0xKgZjKOsk=
+
+Name: lib/arm64-v8a/libdpep_core_ffi.so
+SHA1-Digest: zfp526si2a1EvOVtdF9VCTcv5mY=
+
+Name: lib/arm64-v8a/libdpep_database_ffi.so
+SHA1-Digest: R6+dBOPYGyLTbS/NrGpbVhmwo4E=
+
+Name: lib/arm64-v8a/libflutter.so
+SHA1-Digest: 2DbQC1wJxlawX3C7ucQbOOj1qBY=
+
+Name: lib/arm64-v8a/libil2cpp.so
+SHA1-Digest: 4DGOqrjKhnz53/07o+yKHVqHxDQ=
+
+Name: lib/arm64-v8a/liblocSDK8b.so
+SHA1-Digest: G2JTswH3g/Z3lYFBDQUCRPU4sn4=
+
+Name: lib/arm64-v8a/libmain.so
+SHA1-Digest: jm/WMYYoNimOFRukR7JRG8Rm0aI=
+
+Name: lib/arm64-v8a/libopus.so
+SHA1-Digest: UCpciysM/i3Q8Xik8EKRIq36X8o=
+
+Name: lib/arm64-v8a/libopusJNI.so
+SHA1-Digest: bAcIaeWpE2eV349dj6hJnFc2nRw=
+
+Name: lib/arm64-v8a/libresample-rh.so
+SHA1-Digest: qYRIriG/feSZzTH/flAQryE7qTg=
+
+Name: lib/arm64-v8a/librive_native.so
+SHA1-Digest: rYaiPogCnhq+NDByd3LaZsK263k=
+
+Name: lib/arm64-v8a/librtmp-jni.so
+SHA1-Digest: s+FJIlDhqkJoigXCQ8mq/aI8Z9g=
+
+Name: lib/arm64-v8a/libsamplerate-android.so
+SHA1-Digest: c7LLZaifpDF+hp4EjqQmWMB04Xs=
+
+Name: lib/arm64-v8a/libsqlcipher.so
+SHA1-Digest: Pd25r4YCtKN1UFPHxOlQYP+Bbfk=
+
+Name: lib/arm64-v8a/libtiny_magic.so
+SHA1-Digest: a1QOJK/WZqhFsSaIYeHfDnRkGAU=
+
+Name: lib/arm64-v8a/libunity.so
+SHA1-Digest: HfnMY7WXTbEWozs/0gPgMsnBCno=
+
+Name: lib/arm64-v8a/libvncore-lib.so
+SHA1-Digest: XhtCrA16tZd2p9RyXCVimmYl3cc=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

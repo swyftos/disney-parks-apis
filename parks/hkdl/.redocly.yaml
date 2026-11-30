@@ -1,0 +1,8 @@
+extends:
+  - recommended
+rules:
+  # The trailing slashes are present in the extracted and live-tested routes.
+  no-path-trailing-slash: off
+  # No response licensing or 4xx contract was observed for these public routes.
+  info-license: off
+  operation-4xx-response: off

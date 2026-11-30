@@ -1,0 +1,192 @@
+package p002ja;
+
+import androidx.p000work.a0;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import ka.c;
+import ka.d;
+import ka.e;
+import ka.f;
+import ka.g;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.SourceDebugExtension;
+import la.n;
+import ln0.i;
+import ln0.j;
+import ln0.k;
+import mn0.m;
+import na.u;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u0015\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0002¢\u0006\u0004\b\u0005\u0010\u0006B\u0011\b\u0016\u0012\u0006\u0010\b\u001a\u00020\u0007¢\u0006\u0004\b\u0005\u0010\tJ\u001b\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\r0\f2\u0006\u0010\u000b\u001a\u00020\n¢\u0006\u0004\b\u000e\u0010\u000fJ\u0015\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0010\u001a\u00020\n¢\u0006\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0012\u0010\u0014¨\u0006\u0015"}, d2 = {"Lja/h;", "", "", "Lka/d;", "controllers", "<init>", "(Ljava/util/List;)V", "Lla/n;", "trackers", "(Lla/n;)V", "Lna/u;", "spec", "Lln0/i;", "Lja/b;", "b", "(Lna/u;)Lln0/i;", "workSpec", "", "a", "(Lna/u;)Z", "Ljava/util/List;", "work-runtime_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nWorkConstraintsTracker.kt\nKotlin\n*S Kotlin\n*F\n+ 1 WorkConstraintsTracker.kt\nandroidx/work/impl/constraints/WorkConstraintsTracker\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 Zip.kt\nkotlinx/coroutines/flow/FlowKt__ZipKt\n+ 4 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n+ 5 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt\n*L\n1#1,315:1\n766#2:316\n857#2,2:317\n1549#2:319\n1620#2,3:320\n766#2:328\n857#2,2:329\n287#3:323\n288#3:326\n37#4,2:324\n107#5:327\n*S KotlinDebug\n*F\n+ 1 WorkConstraintsTracker.kt\nandroidx/work/impl/constraints/WorkConstraintsTracker\n*L\n94#1:316\n94#1:317,2\n94#1:319\n94#1:320,3\n102#1:328\n102#1:329,2\n95#1:323\n95#1:326\n95#1:324,2\n95#1:327\n*E\n"})
+public final class h {
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final List<d> controllers;
+
+    @Metadata(d1 = {"\u0000\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0002\u0010\u0003\u001a\u00020\u00022\u0006\u0010\u0001\u001a\u00020\u0000H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"Lka/d;", "it", "", "a", "(Lka/d;)Ljava/lang/CharSequence;"}, k = 3, mv = {1, 8, 0})
+    static final class a extends Lambda implements Function1<d, CharSequence> {
+        public static final a a = new a();
+
+        a() {
+            super(1);
+        }
+
+        /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+        public final CharSequence invoke(d dVar) {
+            Intrinsics.checkNotNullParameter(dVar, "it");
+            String simpleName = dVar.getClass().getSimpleName();
+            Intrinsics.checkNotNullExpressionValue(simpleName, "it.javaClass.simpleName");
+            return simpleName;
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0017\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J!\u0010\u0005\u001a\u00020\u00042\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002H\u0096@ø\u0001\u0000¢\u0006\u0004\b\u0005\u0010\u0006\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006\u0007"}, d2 = {"kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1", "Lln0/i;", "Lln0/j;", "collector", "", "collect", "(Lln0/j;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    @SourceDebugExtension({"SMAP\nSafeCollector.common.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1\n+ 2 Zip.kt\nkotlinx/coroutines/flow/FlowKt__ZipKt\n*L\n1#1,113:1\n289#2,5:114\n*E\n"})
+    public static final class b implements i<p002ja.b> {
+        final /* synthetic */ i[] a;
+
+        @Metadata(d1 = {"\u0000\f\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0002\u0010\u0003\u001a\f\u0012\u0006\u0012\u0004\u0018\u00018\u0000\u0018\u00010\u0002\"\u0006\b\u0000\u0010\u0000\u0018\u0001\"\u0004\b\u0001\u0010\u0001H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"T", "R", "", "a", "()[Ljava/lang/Object;"}, k = 3, mv = {1, 8, 0})
+        static final class a extends Lambda implements Function0<p002ja.b[]> {
+            final /* synthetic */ i[] a;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public a(i[] iVarArr) {
+                super(0);
+                this.a = iVarArr;
+            }
+
+            /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+            public final p002ja.b[] invoke() {
+                return new p002ja.b[this.a.length];
+            }
+        }
+
+        /* JADX INFO: renamed from: ja.h$b$b, reason: collision with other inner class name */
+        @Metadata(d1 = {"\u0000\u0016\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0006\u001a\u00020\u0005\"\u0006\b\u0000\u0010\u0000\u0018\u0001\"\u0004\b\u0001\u0010\u0001*\b\u0012\u0004\u0012\u00028\u00010\u00022\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0003H\u008a@¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"T", "R", "Lln0/j;", "", "it", "", "<anonymous>", "(Lln0/j;Lkotlin/Array;)V"}, k = 3, mv = {1, 8, 0})
+        @DebugMetadata(c = "androidx.work.impl.constraints.WorkConstraintsTracker$track$$inlined$combine$1$3", f = "WorkConstraintsTracker.kt", i = {}, l = {292}, m = "invokeSuspend", n = {}, s = {})
+        @SourceDebugExtension({"SMAP\nZip.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Zip.kt\nkotlinx/coroutines/flow/FlowKt__ZipKt$combine$6$2\n+ 2 WorkConstraintsTracker.kt\nandroidx/work/impl/constraints/WorkConstraintsTracker\n+ 3 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,332:1\n96#2:333\n1282#3,2:334\n*S KotlinDebug\n*F\n+ 1 WorkConstraintsTracker.kt\nandroidx/work/impl/constraints/WorkConstraintsTracker\n*L\n96#1:334,2\n*E\n"})
+        public static final class C0193b extends SuspendLambda implements Function3<j<? super p002ja.b>, p002ja.b[], Continuation<? super Unit>, Object> {
+            int j;
+            private /* synthetic */ Object k;
+            /* synthetic */ Object l;
+
+            public C0193b(Continuation continuation) {
+                super(3, continuation);
+            }
+
+            /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+            public final Object invoke(j<? super p002ja.b> jVar, p002ja.b[] bVarArr, Continuation<? super Unit> continuation) {
+                C0193b c0193b = new C0193b(continuation);
+                c0193b.k = jVar;
+                c0193b.l = bVarArr;
+                return c0193b.invokeSuspend(Unit.INSTANCE);
+            }
+
+            public final Object invokeSuspend(Object obj) {
+                p002ja.b bVar;
+                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                int i = this.j;
+                if (i == 0) {
+                    ResultKt.throwOnFailure(obj);
+                    j jVar = (j) this.k;
+                    p002ja.b[] bVarArr = (p002ja.b[]) ((Object[]) this.l);
+                    int length = bVarArr.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= length) {
+                            bVar = null;
+                            break;
+                        }
+                        bVar = bVarArr[i2];
+                        if (!Intrinsics.areEqual(bVar, ja.b.a.a)) {
+                            break;
+                        }
+                        i2++;
+                    }
+                    if (bVar == null) {
+                        bVar = ja.b.a.a;
+                    }
+                    this.j = 1;
+                    if (jVar.emit(bVar, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                } else {
+                    if (i != 1) {
+                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                    }
+                    ResultKt.throwOnFailure(obj);
+                }
+                return Unit.INSTANCE;
+            }
+        }
+
+        public b(i[] iVarArr) {
+            this.a = iVarArr;
+        }
+
+        public Object collect(j jVar, Continuation continuation) {
+            i[] iVarArr = this.a;
+            Object objA = m.a(jVar, iVarArr, new a(iVarArr), new C0193b(null), continuation);
+            return objA == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objA : Unit.INSTANCE;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public h(List<? extends d> list) {
+        Intrinsics.checkNotNullParameter(list, "controllers");
+        this.controllers = list;
+    }
+
+    public final boolean a(u workSpec) {
+        Intrinsics.checkNotNullParameter(workSpec, "workSpec");
+        List<d> list = this.controllers;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (((d) obj).c(workSpec)) {
+                arrayList.add(obj);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            a0.e().a(i.a, "Work " + workSpec.id + " constrained by " + CollectionsKt.joinToString$default(arrayList, (CharSequence) null, (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, a.a, 31, (Object) null));
+        }
+        return arrayList.isEmpty();
+    }
+
+    public final i<p002ja.b> b(u spec) {
+        Intrinsics.checkNotNullParameter(spec, "spec");
+        List<d> list = this.controllers;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (((d) obj).b(spec)) {
+                arrayList.add(obj);
+            }
+        }
+        ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList, 10));
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            arrayList2.add(((d) it.next()).a(spec.constraints));
+        }
+        return k.t(new b((i[]) CollectionsKt.toList(arrayList2).toArray(new i[0])));
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public h(n nVar) {
+        this((List<? extends d>) CollectionsKt.listOfNotNull(new d[]{new ka.b(nVar.a()), new c(nVar.getBatteryNotLowTracker()), new ka.i(nVar.e()), new e(nVar.d()), new ka.h(nVar.d()), new g(nVar.d()), new f(nVar.d()), i.a(nVar.getContext())}));
+        Intrinsics.checkNotNullParameter(nVar, "trackers");
+    }
+}

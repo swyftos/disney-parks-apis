@@ -1,0 +1,17 @@
+# Hong Kong Disneyland public, read-only commerce requests.
+# Send with VS Code REST Client or JetBrains HTTP Client. No account or token.
+# The product ID below was present in the 2026-11-28 UTC catalog; replace it
+# with a current data[].productId from the first response if it disappears.
+
+@base = https://www.hongkongdisneyland.com
+@productId = bf49ea00-2a49-4040-ba0a-1aaac36825be
+
+### Product catalog (about 3 MB) — spec §3.1
+GET {{base}}/uds/svc/v2/products/?productChannel=MOBILE_APP
+Accept: application/json
+User-Agent: HKDL-API-Research/1.0
+
+### Inventory for one catalog product — spec §3.2
+GET {{base}}/uds/svc/products/{{productId}}/inventory/?skipDetails=true
+Accept: application/json
+User-Agent: HKDL-API-Research/1.0

@@ -1,0 +1,73 @@
+package com.disney.wdpro.ma.das.cms.dynamicdata.common;
+
+import com.disney.wdpro.ma.support.assets.MAAssetType;
+import com.disney.wdpro.ma.support.core.common.TextWithAccessibility;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes15.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/disney/wdpro/ma/das/cms/dynamicdata/common/DasTextWithIcon;", "", "assetType", "Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "text", "Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "<init>", "(Lcom/disney/wdpro/ma/support/assets/MAAssetType;Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;)V", "getAssetType", "()Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "getText", "()Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "ma-das-cms_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class DasTextWithIcon {
+    private final MAAssetType assetType;
+    private final TextWithAccessibility text;
+
+    public DasTextWithIcon(MAAssetType mAAssetType, TextWithAccessibility textWithAccessibility) {
+        Intrinsics.checkNotNullParameter(mAAssetType, "assetType");
+        Intrinsics.checkNotNullParameter(textWithAccessibility, "text");
+        this.assetType = mAAssetType;
+        this.text = textWithAccessibility;
+    }
+
+    public static /* synthetic */ DasTextWithIcon copy$default(DasTextWithIcon dasTextWithIcon, MAAssetType mAAssetType, TextWithAccessibility textWithAccessibility, int i, Object obj) {
+        if ((i & 1) != 0) {
+            mAAssetType = dasTextWithIcon.assetType;
+        }
+        if ((i & 2) != 0) {
+            textWithAccessibility = dasTextWithIcon.text;
+        }
+        return dasTextWithIcon.copy(mAAssetType, textWithAccessibility);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final MAAssetType getAssetType() {
+        return this.assetType;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final TextWithAccessibility getText() {
+        return this.text;
+    }
+
+    public final DasTextWithIcon copy(MAAssetType assetType, TextWithAccessibility text) {
+        Intrinsics.checkNotNullParameter(assetType, "assetType");
+        Intrinsics.checkNotNullParameter(text, "text");
+        return new DasTextWithIcon(assetType, text);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof DasTextWithIcon)) {
+            return false;
+        }
+        DasTextWithIcon dasTextWithIcon = (DasTextWithIcon) other;
+        return Intrinsics.areEqual(this.assetType, dasTextWithIcon.assetType) && Intrinsics.areEqual(this.text, dasTextWithIcon.text);
+    }
+
+    public final MAAssetType getAssetType() {
+        return this.assetType;
+    }
+
+    public final TextWithAccessibility getText() {
+        return this.text;
+    }
+
+    public int hashCode() {
+        return (this.assetType.hashCode() * 31) + this.text.hashCode();
+    }
+
+    public String toString() {
+        return "DasTextWithIcon(assetType=" + this.assetType + ", text=" + this.text + ")";
+    }
+}

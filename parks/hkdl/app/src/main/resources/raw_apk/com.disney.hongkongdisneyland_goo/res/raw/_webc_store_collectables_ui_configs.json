@@ -1,0 +1,136 @@
+{
+    "sections": [
+        {
+            "title": "collectible_listing.wof_storybook.title.text",
+            "cardImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/image-2024-03-20-18-16-05-884.png",
+            "detailImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/image-2024-03-20-18-16-05-815.png",
+            "description": "collectible_listing.wof_storybook.description.text",
+            "displayOrder": 1,
+            "isVisible": true,
+            "isAvailable": true,
+            "scope": "public",
+            "actionLink": "hkdl://hkdlar/storybook?poi=entWOFOlaf;entityType=Entertainment;destination=hkdl",
+            "requestLogin": true,
+            "collectables": [
+                {
+                    "collectableId": "17efda51-cd58-4a3c-8226-12577d861038",
+                    "title": "collectible_detail.wof_storybook_olaf.title.text",
+                    "howToCollect": "collectible_detail.wof_storybook_olaf.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/image-2024-03-20-18-16-05-775.png",
+                    "displayOrder": 1,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "daae685e-c80b-4349-8287-4e7f35336caa",
+                    "title": "collectible_detail.wof_storybook_sven.title.text",
+                    "howToCollect": "collectible_detail.wof_storybook_sven.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/image-2024-03-20-18-16-05-764.png",
+                    "displayOrder": 2,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "ac6fee8f-6d4a-4287-868a-409883f3e364",
+                    "title": "collectible_detail.wof_storybook_troll.title.text",
+                    "howToCollect": "collectible_detail.wof_storybook_troll.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/image-2024-03-20-18-16-05-743.png",
+                    "displayOrder": 3,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                }
+            ]
+        },
+        {
+            "title": "collectible_listing.duffy_storybook.title.text",
+            "cardImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/collectible-banner-duffy.png",
+            "detailImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/collectible-detail-duffy.png",
+            "description": "collectible_listing.duffy_storybook.description.text",
+            "displayOrder": 2,
+            "isVisible": true,
+            "isAvailable": true,
+            "scope": "public",
+            "actionLink": "hkdl://hkdlar/storybook?poi=attDuffyAndFriendsPlayHouse;entityType=Attraction;destination=hkdl",
+            "requestLogin": true,
+            "collectables": [
+                {
+                    "collectableId": "5689844e-7e33-4347-9907-29c81e872ecd",
+                    "title": "collectible_detail.duffy_storybook_olumel.title.text",
+                    "howToCollect": "collectible_detail.duffy_storybook_olumel.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/badge-olumel.png",
+                    "displayOrder": 1,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "4ce2a8bf-ab4d-4377-b5d6-aeaba6385c62",
+                    "title": "collectible_detail.duffy_storybook_gelatoni.title.text",
+                    "howToCollect": "collectible_detail.duffy_storybook_gelatoni.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/badge-gelatoni.png",
+                    "displayOrder": 2,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "dbd84072-3488-4ee4-a84e-c1a189bb61b4",
+                    "title": "collectible_detail.duffy_storybook_butterfly.title.text",
+                    "howToCollect": "collectible_detail.duffy_storybook_butterfly.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/ar/badge-butterfly.png",
+                    "displayOrder": 3,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                }
+            ]
+        },
+        {
+            "title": "collectible_listing.frozen_1st_anniversary_storybook.title.text",
+            "cardImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/mobile-app/banner-imageXtra.png",
+            "detailImageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/mobile-app/detail-imageXtra.png",
+            "description": "collectible_listing.frozen_1st_anniversary_storybook.description.text",
+            "displayOrder": 3,
+            "isVisible": true,
+            "isAvailable": true,
+            "scope": "public",
+            "actionLink": "hkdl://hkdlar/storybook?poi=eventSummerSnowDay;entityType=Event;destination=hkdl",
+            "requestLogin": true,
+            "collectables": [
+                {
+                    "collectableId": "7f89f21c-2cf0-49ec-b170-571445af9243",
+                    "title": "collectible_detail.frozen_1st_anniversary_storybook_clocktower.title.text",
+                    "howToCollect": "collectible_detail.frozen_1st_anniversary_storybook_clocktower.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/mobile-app/badge-clocktower.png",
+                    "displayOrder": 1,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "b0f7332e-6e4e-4542-bccd-84ff8f5196a9",
+                    "title": "collectible_detail.frozen_1st_anniversary_storybook_castle.title.text",
+                    "howToCollect": "collectible_detail.frozen_1st_anniversary_storybook_castle.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/mobile-app/badge-castle.png",
+                    "displayOrder": 2,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                },
+                {
+                    "collectableId": "d900488a-99d7-4f9f-8d7f-ba75bc2aa2c3",
+                    "title": "collectible_detail.frozen_1st_anniversary_storybook_fountain.title.text",
+                    "howToCollect": "collectible_detail.frozen_1st_anniversary_storybook_fountain.how_to_collect.text",
+                    "imageUrl": "https://secure.cdn1.wdpromedia.com/media/hkdl/mobile-app/badge-fountain.png",
+                    "displayOrder": 3,
+                    "isVisible": true,
+                    "isAvailable": true,
+                    "scope": "public"
+                }
+            ]
+        }
+    ]
+}

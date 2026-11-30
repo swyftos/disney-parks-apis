@@ -1,0 +1,7 @@
+{
+    "selectedEnvironment":"production",
+    "log":{
+        "level":2
+    },
+    "serviceTimeout":30
+}

@@ -1,0 +1,26 @@
+{
+    "requestedGuest": {
+        "type": "swid",
+        "value": "{48C2E55E-0472-40E7-9949-95E941E7832C}"
+    },
+    "trips": [
+        {
+            "id": "31e1f40a-01ff-4139-a3bd-8a89c468543e",
+            "backgroundImageId": 45678,
+            "tripState": "trip",
+            "name": "Simone's trip",
+            "createDate": "2024-08-01",
+            "startDate": "2024-10-11",
+            "endDate": "2024-10-17"
+        },
+        {
+            "id": "5d94b13b-9ba1-41f0-b160-2dd5b95163c0",
+            "backgroundImageId": 45678,
+            "tripState": "trip",
+            "name": "Simone's trip",
+            "createDate": "2024-10-01",
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-05"
+        }
+    ]
+}

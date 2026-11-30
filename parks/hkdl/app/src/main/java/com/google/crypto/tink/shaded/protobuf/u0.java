@@ -1,0 +1,244 @@
+package com.google.crypto.tink.shaded.protobuf;
+
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/* JADX INFO: loaded from: hkdl-dex\classes3.dex */
+final class u0 {
+    private static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
+    }
+
+    private static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            char[] cArr = a;
+            int length = i > cArr.length ? cArr.length : i;
+            sb.append(cArr, 0, length);
+            i -= length;
+        }
+    }
+
+    private static boolean b(Object obj) {
+        if (obj instanceof Boolean) {
+            return !((Boolean) obj).booleanValue();
+        }
+        if (obj instanceof Integer) {
+            return ((Integer) obj).intValue() == 0;
+        }
+        if (obj instanceof Float) {
+            return Float.floatToRawIntBits(((Float) obj).floatValue()) == 0;
+        }
+        if (obj instanceof Double) {
+            return Double.doubleToRawLongBits(((Double) obj).doubleValue()) == 0;
+        }
+        if (obj instanceof String) {
+            return obj.equals("");
+        }
+        if (obj instanceof h) {
+            return obj.equals(h.b);
+        }
+        if (obj instanceof s0) {
+            return obj == ((s0) obj).getDefaultInstanceForType();
+        }
+        return (obj instanceof Enum) && ((Enum) obj).ordinal() == 0;
+    }
+
+    private static String c(String str) {
+        if (str.isEmpty()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(Character.toLowerCase(str.charAt(0)));
+        for (int i = 1; i < str.length(); i++) {
+            char cCharAt = str.charAt(i);
+            if (Character.isUpperCase(cCharAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(cCharAt));
+        }
+        return sb.toString();
+    }
+
+    static void d(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                d(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                d(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        sb.append(c(str));
+        if (obj instanceof String) {
+            sb.append(": \"");
+            sb.append(l1.c((String) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof h) {
+            sb.append(": \"");
+            sb.append(l1.a((h) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof y) {
+            sb.append(" {");
+            e((y) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i2 = i + 2;
+        d(sb, i2, "key", entry.getKey());
+        d(sb, i2, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code duplicated, block: B:64:0x0174  */
+    /* JADX WARN: Code duplicated, block: B:66:0x0191  */
+    /* JADX WARN: Code duplicated, block: B:68:0x0199  */
+    /* JADX WARN: Code duplicated, block: B:70:0x019f  */
+    /* JADX WARN: Code duplicated, block: B:71:0x01a1  */
+    /* JADX WARN: Code duplicated, block: B:72:0x01a3  */
+    /* JADX WARN: Code duplicated, block: B:74:0x01b1  */
+    /* JADX WARN: Code duplicated, block: B:97:0x00e9 A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:98:0x00e9 A[SYNTHETIC] */
+    /* JADX WARN: Instruction removed from duplicated block: B:64:0x0174, please report this as an issue */
+    private static void e(s0 s0Var, StringBuilder sb, int i) {
+        int i2;
+        int i3;
+        Method method;
+        Method method2;
+        Object objY;
+        boolean zBooleanValue;
+        Method method3;
+        Method method4;
+        HashSet hashSet = new HashSet();
+        HashMap map = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = s0Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i4 = 0;
+        while (true) {
+            i2 = 3;
+            if (i4 >= length) {
+                break;
+            }
+            Method method5 = declaredMethods[i4];
+            if (!Modifier.isStatic(method5.getModifiers()) && method5.getName().length() >= 3) {
+                if (method5.getName().startsWith("set")) {
+                    hashSet.add(method5.getName());
+                } else if (Modifier.isPublic(method5.getModifiers()) && method5.getParameterTypes().length == 0) {
+                    if (method5.getName().startsWith("has")) {
+                        map.put(method5.getName(), method5);
+                    } else if (method5.getName().startsWith("get")) {
+                        treeMap.put(method5.getName(), method5);
+                    }
+                }
+            }
+            i4++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String strSubstring = ((String) entry.getKey()).substring(i2);
+            if (!strSubstring.endsWith("List") || strSubstring.endsWith("OrBuilderList") || strSubstring.equals("List") || (method4 = (Method) entry.getValue()) == null) {
+                i3 = i2;
+            } else {
+                i3 = i2;
+                if (method4.getReturnType().equals(List.class)) {
+                    d(sb, i, strSubstring.substring(0, strSubstring.length() - 4), y.y(method4, s0Var, new Object[0]));
+                }
+                i2 = i3;
+            }
+            if (!strSubstring.endsWith("Map") || strSubstring.equals("Map") || (method3 = (Method) entry.getValue()) == null || !method3.getReturnType().equals(Map.class) || method3.isAnnotationPresent(Deprecated.class) || !Modifier.isPublic(method3.getModifiers())) {
+                if (hashSet.contains("set" + strSubstring)) {
+                    if (strSubstring.endsWith("Bytes")) {
+                        if (!treeMap.containsKey("get" + strSubstring.substring(0, strSubstring.length() - 5))) {
+                            method = (Method) entry.getValue();
+                            method2 = (Method) map.get("has" + strSubstring);
+                            if (method != null) {
+                                objY = y.y(method, s0Var, new Object[0]);
+                                if (method2 == null) {
+                                    zBooleanValue = ((Boolean) y.y(method2, s0Var, new Object[0])).booleanValue();
+                                } else if (b(objY)) {
+                                    zBooleanValue = false;
+                                } else {
+                                    zBooleanValue = true;
+                                }
+                                if (zBooleanValue) {
+                                    d(sb, i, strSubstring, objY);
+                                }
+                            }
+                        }
+                    } else {
+                        method = (Method) entry.getValue();
+                        method2 = (Method) map.get("has" + strSubstring);
+                        if (method != null) {
+                            objY = y.y(method, s0Var, new Object[0]);
+                            if (method2 == null) {
+                                zBooleanValue = ((Boolean) y.y(method2, s0Var, new Object[0])).booleanValue();
+                            } else if (b(objY)) {
+                                zBooleanValue = true;
+                            } else {
+                                zBooleanValue = false;
+                            }
+                            if (zBooleanValue) {
+                                d(sb, i, strSubstring, objY);
+                            }
+                        }
+                    }
+                }
+            } else {
+                d(sb, i, strSubstring.substring(0, strSubstring.length() - 3), y.y(method3, s0Var, new Object[0]));
+            }
+            i2 = i3;
+        }
+        if (s0Var instanceof y.c) {
+            Iterator<Map.Entry<T, Object>> itS = ((y.c) s0Var).extensions.s();
+            while (itS.hasNext()) {
+                Map.Entry entry2 = (Map.Entry) itS.next();
+                d(sb, i, "[" + ((y.d) entry2.getKey()).getNumber() + "]", entry2.getValue());
+            }
+        }
+        o1 o1Var = ((y) s0Var).unknownFields;
+        if (o1Var != null) {
+            o1Var.m(sb, i);
+        }
+    }
+
+    static String f(s0 s0Var, String str) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(str);
+        e(s0Var, sb, 0);
+        return sb.toString();
+    }
+}

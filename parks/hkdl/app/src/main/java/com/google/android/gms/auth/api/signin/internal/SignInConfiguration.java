@@ -1,0 +1,63 @@
+package com.google.android.gms.auth.api.signin.internal;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.internal.Preconditions;
+import com.google.android.gms.common.internal.ReflectedParcelable;
+import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@SafeParcelable.Class(creator = "SignInConfigurationCreator")
+@SafeParcelable.Reserved({1})
+public final class SignInConfiguration extends AbstractSafeParcelable implements ReflectedParcelable {
+    public static final Parcelable.Creator<SignInConfiguration> CREATOR = new zbu();
+
+    @SafeParcelable.Field(getter = "getConsumerPkgName", id = 2)
+    private final String zba;
+
+    @SafeParcelable.Field(getter = "getGoogleConfig", id = 5)
+    private GoogleSignInOptions zbb;
+
+    @SafeParcelable.Constructor
+    public SignInConfiguration(@SafeParcelable.Param(id = 2) String str, @SafeParcelable.Param(id = 5) GoogleSignInOptions googleSignInOptions) {
+        this.zba = Preconditions.checkNotEmpty(str);
+        this.zbb = googleSignInOptions;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof SignInConfiguration)) {
+            return false;
+        }
+        SignInConfiguration signInConfiguration = (SignInConfiguration) obj;
+        if (this.zba.equals(signInConfiguration.zba)) {
+            GoogleSignInOptions googleSignInOptions = this.zbb;
+            if (googleSignInOptions == null) {
+                if (signInConfiguration.zbb == null) {
+                    return true;
+                }
+            } else if (googleSignInOptions.equals(signInConfiguration.zbb)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return new HashAccumulator().addObject(this.zba).addObject(this.zbb).hash();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int iBeginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
+        SafeParcelWriter.writeString(parcel, 2, this.zba, false);
+        SafeParcelWriter.writeParcelable(parcel, 5, this.zbb, i, false);
+        SafeParcelWriter.finishObjectHeader(parcel, iBeginObjectHeader);
+    }
+
+    public final GoogleSignInOptions zba() {
+        return this.zbb;
+    }
+}

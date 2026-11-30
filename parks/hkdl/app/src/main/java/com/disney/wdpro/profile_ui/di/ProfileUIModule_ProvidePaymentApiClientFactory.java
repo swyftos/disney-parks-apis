@@ -1,0 +1,34 @@
+package com.disney.wdpro.profile_ui.di;
+
+import com.disney.wdpro.midichlorian.ProxyFactory;
+import com.disney.wdpro.service.business.PaymentApiClient;
+import com.disney.wdpro.service.business.PaymentApiClientImpl;
+import dl0.e;
+import dl0.i;
+import dl0.j;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+public final class ProfileUIModule_ProvidePaymentApiClientFactory implements e<PaymentApiClient> {
+    private final ProfileUIModule module;
+    private final j<PaymentApiClientImpl> paymentApiClientProvider;
+    private final j<ProxyFactory> proxyFactoryProvider;
+
+    private ProfileUIModule_ProvidePaymentApiClientFactory(ProfileUIModule profileUIModule, j<ProxyFactory> jVar, j<PaymentApiClientImpl> jVar2) {
+        this.module = profileUIModule;
+        this.proxyFactoryProvider = jVar;
+        this.paymentApiClientProvider = jVar2;
+    }
+
+    public static ProfileUIModule_ProvidePaymentApiClientFactory create(ProfileUIModule profileUIModule, j<ProxyFactory> jVar, j<PaymentApiClientImpl> jVar2) {
+        return new ProfileUIModule_ProvidePaymentApiClientFactory(profileUIModule, jVar, jVar2);
+    }
+
+    public static PaymentApiClient providePaymentApiClient(ProfileUIModule profileUIModule, ProxyFactory proxyFactory, PaymentApiClientImpl paymentApiClientImpl) {
+        return (PaymentApiClient) i.e(profileUIModule.providePaymentApiClient(proxyFactory, paymentApiClientImpl));
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public PaymentApiClient m27get() {
+        return providePaymentApiClient(this.module, (ProxyFactory) this.proxyFactoryProvider.get(), (PaymentApiClientImpl) this.paymentApiClientProvider.get());
+    }
+}

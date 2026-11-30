@@ -1,0 +1,121 @@
+{
+  "status": "success",
+  "data": {
+    "memberships": [
+      {
+        "cards": [
+          {
+            "guestType": "ADULT",
+            "type": "MA",
+            "validUntilDateTime": "2021-08-19T15:59:59+0000",
+            "status": "ACTIVE",
+            "tier": "GOLD"
+          }
+        ],
+        "lastName": "Lo",
+        "firstName": "Kelvin",
+        "isPrimary": true,
+        "number": 2405460
+      },
+      {
+        "cards": [
+          {
+            "guestType": "STUDENT",
+            "type": "MA",
+            "validUntilDateTime": "2020-08-08T15:59:59+0000",
+            "status": "INACTIVE",
+            "tier": "PLATINUM"
+          }
+        ],
+        "lastName": "Lo",
+        "firstName": "Kel D",
+        "isPrimary": false,
+        "number": 2405464
+      },
+      {
+        "cards": [
+          {
+            "guestType": "CHILD",
+            "type": "MA",
+            "validUntilDateTime": "2021-07-18T15:59:59+0000",
+            "status": "ACTIVE",
+            "tier": "GOLD"
+          }
+        ],
+        "lastName": "MOUSE 2366511",
+        "firstName": "MICKEY 2366511",
+        "isPrimary": false,
+        "number": 2366511
+      },
+      {
+        "cards": [
+          {
+            "guestType": "SENIOR",
+            "type": "MA",
+            "validUntilDateTime": "2021-08-20T15:59:59+0000",
+            "status": "ACTIVE",
+            "tier": "SILVER"
+          }
+        ],
+        "lastName": "Lo",
+        "firstName": "Kel A",
+        "isPrimary": false,
+        "number": 2405461
+      },
+      {
+        "cards": [
+          {
+            "guestType": "ADULT",
+            "type": "MA",
+            "validUntilDateTime": "2021-07-18T15:59:59+0000",
+            "status": "ACTIVE",
+            "tier": "GOLD"
+          }
+        ],
+        "lastName": "Mouse 2366510",
+        "firstName": "Mickey 2366510",
+        "isPrimary": false,
+        "number": 2366510
+      },
+      {
+        "cards": [
+          {
+            "guestType": "CHILD",
+            "type": "MA",
+            "validUntilDateTime": "2021-08-20T15:59:59+0000",
+            "status": "ACTIVE",
+            "tier": "PLATINUM"
+          }
+        ],
+        "lastName": "Lo",
+        "firstName": "Kel B",
+        "isPrimary": false,
+        "number": 2405462
+      },
+      {
+        "cards": [
+          {
+            "guestType": "ADULT",
+            "type": "MA",
+            "validUntilDateTime": "2020-09-30T15:59:59+0000",
+            "status": "INACTIVE",
+            "tier": "SILVER"
+          }
+        ],
+        "lastName": "Lo",
+        "firstName": "Kel C",
+        "isPrimary": false,
+        "number": 2405463
+      }
+    ],
+    "characterImageMappings": {
+      "characterCircle": "/static/resources/images/avatars/alice.characterCircle.png",
+      "characterBannerMobile": "/static/resources/images/avatars/alice.characterBannerMobile.png"
+    },
+    "characterValue": "alice;entityType=Avatar;destination=hkdl",
+    "lastName": "lawaaa",
+    "firstName": "kelvin",
+    "swid": "f6a1a7be-8046-4a75-ad91-9422d95a6b14",
+    "myDisneyFansId": "SJXTKS"
+  }
+}

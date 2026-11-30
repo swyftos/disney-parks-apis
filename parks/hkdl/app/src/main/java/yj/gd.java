@@ -1,0 +1,217 @@
+package yj;
+
+import android.annotation.SuppressLint;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.jvm.JvmOverloads;
+import kotlin.jvm.JvmStatic;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.CallableReference;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@SourceDebugExtension({"SMAP\nWebViewTrackingManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 WebViewTrackingManager.kt\ncom/contentsquare/android/internal/features/webviewbridge/WebViewTrackingManager\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,213:1\n1#2:214\n1#2:216\n1#2:218\n1#2:220\n1#2:222\n563#3:215\n563#3:217\n563#3:219\n215#3,2:223\n2634#4:221\n*S KotlinDebug\n*F\n+ 1 WebViewTrackingManager.kt\ncom/contentsquare/android/internal/features/webviewbridge/WebViewTrackingManager\n*L\n139#1:216\n146#1:218\n155#1:220\n172#1:222\n139#1:215\n146#1:217\n155#1:219\n200#1:223,2\n172#1:221\n*E\n"})
+public final class gd {
+    public static m0 e;
+    public static boolean f;
+    public static final Handler i;
+    public static final gd a = new gd();
+    public static final Lazy b = LazyKt.lazy(e.a);
+    public static final z7 c = new z7(new l1(xc.f));
+    public static final Lazy d = LazyKt.lazy(f.a);
+    public static final WeakHashMap<WebView, c8> g = new WeakHashMap<>();
+    public static final Handler h = new Handler(Looper.getMainLooper());
+    public static final Lazy j = LazyKt.lazy(d.a);
+
+    public /* synthetic */ class a extends FunctionReferenceImpl implements Function0<com.contentsquare.android.internal.features.webviewbridge.assets.a> {
+        public a(gd gdVar) {
+            super(0, gdVar, gd.class, "buildWebViewAssetProcessor", "buildWebViewAssetProcessor()Lcom/contentsquare/android/internal/features/webviewbridge/assets/WebViewAssetsProcessor;", 0);
+        }
+
+        public final Object invoke() {
+            m0 m0VarN;
+            m0 m0VarN2;
+            ((gd) ((CallableReference) this).receiver).getClass();
+            m0 m0Var = gd.e;
+            if (m0Var == null) {
+                uj.b bVarI = uj.b.i();
+                if (bVarI != null && (m0VarN2 = bVarI.n()) != null) {
+                    gd.e = m0VarN2;
+                }
+                m0Var = gd.e;
+            }
+            if (m0Var != null) {
+                uj.b bVarI2 = uj.b.i();
+                if ((bVarI2 != null ? bVarI2.r() : null) != null) {
+                    uj.b bVarI3 = uj.b.i();
+                    v2 v2VarR = bVarI3 != null ? bVarI3.r() : null;
+                    Intrinsics.checkNotNull(v2VarR);
+                    m0 m0Var2 = gd.e;
+                    if (m0Var2 == null) {
+                        uj.b bVarI4 = uj.b.i();
+                        if (bVarI4 != null && (m0VarN = bVarI4.n()) != null) {
+                            gd.e = m0VarN;
+                        }
+                        m0Var2 = gd.e;
+                    }
+                    Intrinsics.checkNotNull(m0Var2);
+                    return new com.contentsquare.android.internal.features.webviewbridge.assets.a(v2VarR, m0Var2, (m9) gd.j.getValue());
+                }
+            }
+            return null;
+        }
+    }
+
+    public /* synthetic */ class b extends FunctionReferenceImpl implements Function0<d6> {
+        public b(gd gdVar) {
+            super(0, gdVar, gd.class, "getCurrentTransformerMode", "getCurrentTransformerMode()Lcom/contentsquare/android/internal/features/webviewbridge/WebViewAssetTransformerMode;", 0);
+        }
+
+        public final Object invoke() {
+            ((gd) ((CallableReference) this).receiver).getClass();
+            return gd.f ? d6.ONLY_LOCAL_ASSETS : d6.NONE;
+        }
+    }
+
+    public static final class c extends Lambda implements Function0<bj.d> {
+        public static final c a = new c();
+
+        public c() {
+            super(0);
+        }
+
+        public final Object invoke() {
+            ni.a aVarA = ni.a.INSTANCE.a();
+            if (aVarA != null) {
+                return aVarA.getPreferencesStore();
+            }
+            return null;
+        }
+    }
+
+    public static final class d extends Lambda implements Function0<m9> {
+        public static final d a = new d();
+
+        public d() {
+            super(0);
+        }
+
+        public final Object invoke() {
+            return new m9(new x9(), new z8());
+        }
+    }
+
+    public static final class e extends Lambda implements Function0<aj.c> {
+        public static final e a = new e();
+
+        public e() {
+            super(0);
+        }
+
+        public final Object invoke() {
+            return new aj.c("WebViewInjectionManager");
+        }
+    }
+
+    public static final class f extends Lambda implements Function0<v9> {
+        public static final f a = new f();
+
+        public f() {
+            super(0);
+        }
+
+        public final Object invoke() {
+            return new v9();
+        }
+    }
+
+    static {
+        HandlerThread handlerThread = new HandlerThread("WebViewTrackingManager");
+        handlerThread.start();
+        i = new Handler(handlerThread.getLooper());
+    }
+
+    public static void a() {
+        WeakHashMap<WebView, c8> weakHashMap = g;
+        if (weakHashMap.isEmpty()) {
+            return;
+        }
+        final d6 d6Var = f ? d6.ONLY_LOCAL_ASSETS : d6.NONE;
+        if (!Intrinsics.areEqual(Looper.getMainLooper().getThread(), Thread.currentThread())) {
+            h.post(new Runnable() { // from class: yj.fd
+                @Override // java.lang.Runnable
+                public final void run() {
+                    gd.d(d6Var);
+                }
+            });
+            return;
+        }
+        Iterator<Map.Entry<WebView, c8>> it = weakHashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            it.next().getValue().g.c(d6Var);
+        }
+    }
+
+    @JvmStatic
+    public static final void b(WebView webView) {
+        Intrinsics.checkNotNullParameter(webView, "webView");
+        if (webView.getSettings().getJavaScriptEnabled()) {
+            webView.removeJavascriptInterface("CSJavascriptBridge");
+            g.remove(webView);
+        }
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    @SuppressLint({"WebViewApiAvailability"})
+    public static final void c(WebView webView, x8 x8Var) {
+        Intrinsics.checkNotNullParameter(webView, "webView");
+        Intrinsics.checkNotNullParameter(x8Var, "webViewIdProvider");
+        if (!webView.getSettings().getJavaScriptEnabled()) {
+            a.getClass();
+            ((aj.c) b.getValue()).j("Can't attach webview, JavaScript is not enabled on this webView.");
+            return;
+        }
+        long jA = x8Var.a(webView);
+        z7 z7Var = c;
+        gd gdVar = a;
+        a aVar = new a(gdVar);
+        b bVar = new b(gdVar);
+        gdVar.getClass();
+        v9 v9Var = (v9) d.getValue();
+        boolean z = f;
+        v9Var.getClass();
+        Intrinsics.checkNotNullParameter(webView, "webView");
+        k9 k9Var = new k9(webView, z);
+        ej.t tVar = new ej.t();
+        c8 c8Var = new c8(webView, jA, z7Var, aVar, bVar, c.a, k9Var, h, tVar);
+        webView.addJavascriptInterface(c8Var, "CSJavascriptBridge");
+        Intrinsics.checkNotNullExpressionValue(webView.getWebViewClient(), "webView.webViewClient");
+        WebViewClient webViewClient = webView.getWebViewClient();
+        Intrinsics.checkNotNullExpressionValue(webViewClient, "webView.webViewClient");
+        webView.setWebViewClient(new ai.c(webViewClient, null, 2, null));
+        ai.b.a.d(webView, c8Var, "CSJavascriptBridge", i);
+        g.put(webView, c8Var);
+        ((aj.c) b.getValue()).j("Js interface added to the webView");
+    }
+
+    public static final void d(d6 d6Var) {
+        Intrinsics.checkNotNullParameter(d6Var, "$transformerMode");
+        a.getClass();
+        Iterator<Map.Entry<WebView, c8>> it = g.entrySet().iterator();
+        while (it.hasNext()) {
+            it.next().getValue().g.c(d6Var);
+        }
+    }
+}

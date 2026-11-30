@@ -1,0 +1,62 @@
+package u10;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import android.widget.LinearLayout;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import com.disney.wdpro.support.views.HyperionButton;
+import w00.k6;
+import w00.m6;
+
+/* JADX INFO: loaded from: hkdl-dex\classes8.dex */
+public final class i implements s9.a {
+    public final HyperionButton acknowledgeButton;
+    public final LinearLayout advisoryButtons;
+    public final HyperionButton negativeButton;
+    public final HyperionButton positiveButton;
+    private final ConstraintLayout rootView;
+    public final WebView webView;
+
+    private i(ConstraintLayout constraintLayout, HyperionButton hyperionButton, LinearLayout linearLayout, HyperionButton hyperionButton2, HyperionButton hyperionButton3, WebView webView) {
+        this.rootView = constraintLayout;
+        this.acknowledgeButton = hyperionButton;
+        this.advisoryButtons = linearLayout;
+        this.negativeButton = hyperionButton2;
+        this.positiveButton = hyperionButton3;
+        this.webView = webView;
+    }
+
+    public static i a(View view) {
+        HyperionButton hyperionButtonA;
+        HyperionButton hyperionButtonA2;
+        int i = k6.acknowledge_button;
+        HyperionButton hyperionButtonA3 = s9.b.a(view, i);
+        if (hyperionButtonA3 != null) {
+            i = k6.advisory_buttons;
+            LinearLayout linearLayout = (LinearLayout) s9.b.a(view, i);
+            if (linearLayout != null && (hyperionButtonA = s9.b.a(view, (i = k6.negative_button))) != null && (hyperionButtonA2 = s9.b.a(view, (i = k6.positive_button))) != null) {
+                i = k6.web_view;
+                WebView webView = (WebView) s9.b.a(view, i);
+                if (webView != null) {
+                    return new i((ConstraintLayout) view, hyperionButtonA3, linearLayout, hyperionButtonA, hyperionButtonA2, webView);
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static i c(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(m6.fragment_health_advisory, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return a(viewInflate);
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public ConstraintLayout getRoot() {
+        return this.rootView;
+    }
+}

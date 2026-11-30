@@ -1,0 +1,53 @@
+package o8;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+public final class q {
+    public static int A = 2131429161;
+    public static int B = 2131429162;
+    public static int C = 2131429163;
+    public static int D = 2131429166;
+    public static int E = 2131429167;
+    public static int F = 2131429168;
+    public static int G = 2131429169;
+    public static int H = 2131429170;
+    public static int I = 2131429171;
+    public static int J = 2131429172;
+    public static int K = 2131429173;
+    public static int L = 2131429174;
+    public static int M = 2131429175;
+    public static int N = 2131429177;
+    public static int O = 2131429178;
+    public static int P = 2131429179;
+    public static int Q = 2131429180;
+    public static int R = 2131429181;
+    public static int S = 2131429182;
+    public static int T = 2131429183;
+    public static int U = 2131429184;
+    public static int V = 2131429186;
+    public static int a = 2131429135;
+    public static int b = 2131429136;
+    public static int c = 2131429137;
+    public static int d = 2131429138;
+    public static int e = 2131429139;
+    public static int f = 2131429140;
+    public static int g = 2131429141;
+    public static int h = 2131429142;
+    public static int i = 2131429143;
+    public static int j = 2131429144;
+    public static int k = 2131429145;
+    public static int l = 2131429146;
+    public static int m = 2131429147;
+    public static int n = 2131429148;
+    public static int o = 2131429149;
+    public static int p = 2131429150;
+    public static int q = 2131429151;
+    public static int r = 2131429152;
+    public static int s = 2131429153;
+    public static int t = 2131429154;
+    public static int u = 2131429155;
+    public static int v = 2131429156;
+    public static int w = 2131429157;
+    public static int x = 2131429158;
+    public static int y = 2131429159;
+    public static int z = 2131429160;
+}

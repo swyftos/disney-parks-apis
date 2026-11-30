@@ -1,0 +1,20 @@
+package e0;
+
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: hkdl-dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005R\u0017\u0010\u0003\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0006\u0010\u0007\u001a\u0004\b\u0006\u0010\b¨\u0006\t"}, d2 = {"Le0/e;", "", "Le0/d;", "focus", "<init>", "(Le0/d;)V", "a", "Le0/d;", "()Le0/d;", "foundation_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class e implements j {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name and from kotlin metadata */
+    private final d focus;
+
+    public e(d dVar) {
+        this.focus = dVar;
+    }
+
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public final d getFocus() {
+        return this.focus;
+    }
+}

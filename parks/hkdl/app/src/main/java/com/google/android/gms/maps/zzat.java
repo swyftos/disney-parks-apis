@@ -1,0 +1,122 @@
+package com.google.android.gms.maps;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import com.google.android.gms.common.internal.Preconditions;
+import com.google.android.gms.dynamic.ObjectWrapper;
+import com.google.android.gms.maps.internal.IStreetViewPanoramaViewDelegate;
+import com.google.android.gms.maps.internal.StreetViewLifecycleDelegate;
+import com.google.android.gms.maps.internal.zzcb;
+import com.google.android.gms.maps.model.RuntimeRemoteException;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+final class zzat implements StreetViewLifecycleDelegate {
+    private final ViewGroup zza;
+    private final IStreetViewPanoramaViewDelegate zzb;
+    private View zzc;
+
+    public zzat(ViewGroup viewGroup, IStreetViewPanoramaViewDelegate iStreetViewPanoramaViewDelegate) {
+        this.zzb = (IStreetViewPanoramaViewDelegate) Preconditions.checkNotNull(iStreetViewPanoramaViewDelegate);
+        this.zza = (ViewGroup) Preconditions.checkNotNull(viewGroup);
+    }
+
+    @Override // com.google.android.gms.maps.internal.StreetViewLifecycleDelegate
+    public final void getStreetViewPanoramaAsync(OnStreetViewPanoramaReadyCallback onStreetViewPanoramaReadyCallback) {
+        try {
+            this.zzb.getStreetViewPanoramaAsync(new zzas(this, onStreetViewPanoramaReadyCallback));
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onCreate(Bundle bundle) {
+        try {
+            Bundle bundle2 = new Bundle();
+            zzcb.zzb(bundle, bundle2);
+            IStreetViewPanoramaViewDelegate iStreetViewPanoramaViewDelegate = this.zzb;
+            iStreetViewPanoramaViewDelegate.onCreate(bundle2);
+            zzcb.zzb(bundle2, bundle);
+            this.zzc = (View) ObjectWrapper.unwrap(iStreetViewPanoramaViewDelegate.getView());
+            ViewGroup viewGroup = this.zza;
+            viewGroup.removeAllViews();
+            viewGroup.addView(this.zzc);
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+        throw new UnsupportedOperationException("onCreateView not allowed on StreetViewPanoramaViewDelegate");
+    }
+
+    public final void onDestroy() {
+        try {
+            this.zzb.onDestroy();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onDestroyView() {
+        throw new UnsupportedOperationException("onDestroyView not allowed on StreetViewPanoramaViewDelegate");
+    }
+
+    public final void onInflate(Activity activity, Bundle bundle, Bundle bundle2) {
+        throw new UnsupportedOperationException("onInflate not allowed on StreetViewPanoramaViewDelegate");
+    }
+
+    public final void onLowMemory() {
+        try {
+            this.zzb.onLowMemory();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onPause() {
+        try {
+            this.zzb.onPause();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onResume() {
+        try {
+            this.zzb.onResume();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onSaveInstanceState(Bundle bundle) {
+        try {
+            Bundle bundle2 = new Bundle();
+            zzcb.zzb(bundle, bundle2);
+            this.zzb.onSaveInstanceState(bundle2);
+            zzcb.zzb(bundle2, bundle);
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onStart() {
+        try {
+            this.zzb.onStart();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+
+    public final void onStop() {
+        try {
+            this.zzb.onStop();
+        } catch (RemoteException e) {
+            throw new RuntimeRemoteException(e);
+        }
+    }
+}

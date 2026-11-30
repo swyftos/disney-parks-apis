@@ -1,0 +1,83 @@
+package com.disney.id.android.session;
+
+import com.disney.id.android.error.InternalSDKError;
+import com.disney.id.android.model.MagicLink;
+import com.google.gson.annotations.SerializedName;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0081\b\u0018\u00002\u00020\u0001B\u001d\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\u000e\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0018\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0018\u0010\u0004\u001a\u0004\u0018\u00010\u00058\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/disney/id/android/session/GenerateMagicLinkResult;", "", "magicLink", "Lcom/disney/id/android/model/MagicLink;", "error", "Lcom/disney/id/android/error/InternalSDKError;", "<init>", "(Lcom/disney/id/android/model/MagicLink;Lcom/disney/id/android/error/InternalSDKError;)V", "getMagicLink", "()Lcom/disney/id/android/model/MagicLink;", "getError", "()Lcom/disney/id/android/error/InternalSDKError;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "IdentitySDK_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class GenerateMagicLinkResult {
+    public static final int $stable = 8;
+
+    @SerializedName("error")
+    private final InternalSDKError error;
+
+    @SerializedName("magicLink")
+    private final MagicLink magicLink;
+
+    public GenerateMagicLinkResult(MagicLink magicLink, InternalSDKError internalSDKError) {
+        this.magicLink = magicLink;
+        this.error = internalSDKError;
+    }
+
+    public static /* synthetic */ GenerateMagicLinkResult copy$default(GenerateMagicLinkResult generateMagicLinkResult, MagicLink magicLink, InternalSDKError internalSDKError, int i, Object obj) {
+        if ((i & 1) != 0) {
+            magicLink = generateMagicLinkResult.magicLink;
+        }
+        if ((i & 2) != 0) {
+            internalSDKError = generateMagicLinkResult.error;
+        }
+        return generateMagicLinkResult.copy(magicLink, internalSDKError);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final MagicLink getMagicLink() {
+        return this.magicLink;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final InternalSDKError getError() {
+        return this.error;
+    }
+
+    public final GenerateMagicLinkResult copy(MagicLink magicLink, InternalSDKError error) {
+        return new GenerateMagicLinkResult(magicLink, error);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof GenerateMagicLinkResult)) {
+            return false;
+        }
+        GenerateMagicLinkResult generateMagicLinkResult = (GenerateMagicLinkResult) other;
+        return Intrinsics.areEqual(this.magicLink, generateMagicLinkResult.magicLink) && Intrinsics.areEqual(this.error, generateMagicLinkResult.error);
+    }
+
+    public final InternalSDKError getError() {
+        return this.error;
+    }
+
+    public final MagicLink getMagicLink() {
+        return this.magicLink;
+    }
+
+    public int hashCode() {
+        MagicLink magicLink = this.magicLink;
+        int iHashCode = (magicLink == null ? 0 : magicLink.hashCode()) * 31;
+        InternalSDKError internalSDKError = this.error;
+        return iHashCode + (internalSDKError != null ? internalSDKError.hashCode() : 0);
+    }
+
+    public String toString() {
+        return "GenerateMagicLinkResult(magicLink=" + this.magicLink + ", error=" + this.error + ")";
+    }
+
+    public /* synthetic */ GenerateMagicLinkResult(MagicLink magicLink, InternalSDKError internalSDKError, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(magicLink, (i & 2) != 0 ? null : internalSDKError);
+    }
+}

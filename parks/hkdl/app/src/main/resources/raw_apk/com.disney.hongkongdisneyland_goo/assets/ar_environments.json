@@ -1,0 +1,62 @@
+{
+  "production": {
+    "envName": "production",
+    "arApiBaseUrl": "https://www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://www.hongkongdisneyland.com/ar-assets"
+  },
+  "Braze-prod-test": {
+    "envName": "Braze-prod-test",
+    "arApiBaseUrl": "https://www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://www.hongkongdisneyland.com/ar-assets"
+  },
+  "production.Adobe-staging": {
+    "envName": "production.Adobe-staging",
+    "arApiBaseUrl": "https://www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://www.hongkongdisneyland.com/ar-assets"
+  },
+  "stage": {
+    "envName": "stage",
+    "arApiBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets"
+  },
+  "stage.automation": {
+    "envName": "stage.automation",
+    "arApiBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets"
+  },
+  "stage.analytics": {
+    "envName": "stage.analytics",
+    "arApiBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets"
+  },
+  "stage.mobile": {
+    "envName": "stage.mobile",
+    "arApiBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets"
+  },
+  "stage.GQE": {
+    "envName": "stage.GQE",
+    "arApiBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://stage.www.hongkongdisneyland.com/ar-assets"
+  },
+  "latest": {
+    "envName": "latest",
+    "arApiBaseUrl": "https://latest.www.hongkongdisneyland.com/ar-assets",
+    "arCdnBaseUrl": "https://latest.www.hongkongdisneyland.com/ar-assets"
+  },
+  "gusto_dev": {
+    "envName": "gusto_dev",
+    "arApiBaseUrl": "https://disney-gusto-testing.s3.ap-east-1.amazonaws.com",
+    "arCdnBaseUrl": "https://disney-gusto-testing.s3.ap-east-1.amazonaws.com"
+  },
+  "gusto_qa": {
+    "envName": "gusto_qa",
+    "arApiBaseUrl": "https://disney-gusto-qa.s3.ap-east-1.amazonaws.com",
+    "arCdnBaseUrl": "https://disney-gusto-qa.s3.ap-east-1.amazonaws.com"
+  },
+  "gusto-stage": {
+    "envName": "gusto-stage",
+    "arApiBaseUrl": "https://disney-gusto-staging.s3.ap-east-1.amazonaws.com",
+    "arCdnBaseUrl": "https://disney-gusto-staging.s3.ap-east-1.amazonaws.com"
+  }
+}

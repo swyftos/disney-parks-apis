@@ -1,0 +1,98 @@
+package f9;
+
+import android.database.SQLException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.jdk7.AutoCloseableKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.text.StringsKt;
+
+/* JADX INFO: loaded from: hkdl-dex\classes11.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a\u0017\u0010\u0003\u001a\u00020\u00022\u0006\u0010\u0001\u001a\u00020\u0000H\u0007¢\u0006\u0004\b\u0003\u0010\u0004\u001a\u001f\u0010\b\u001a\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u0006H\u0007¢\u0006\u0004\b\b\u0010\t\u001a\u0017\u0010\f\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\f\u0010\r¨\u0006\u000e"}, d2 = {"Lj9/b;", "connection", "", "a", "(Lj9/b;)V", "db", "", "tableName", "b", "(Lj9/b;Ljava/lang/String;)V", "Lj9/d;", "stmt", "c", "(Lj9/d;)Ljava/lang/String;", "room-runtime"}, k = 5, mv = {2, 1, 0}, xi = 48, xs = "androidx/room/util/DBUtil")
+@SourceDebugExtension({"SMAP\nDBUtil.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DBUtil.kt\nandroidx/room/util/DBUtil__DBUtilKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,171:1\n1869#2,2:172\n*S KotlinDebug\n*F\n+ 1 DBUtil.kt\nandroidx/room/util/DBUtil__DBUtilKt\n*L\n109#1:172,2\n*E\n"})
+final /* synthetic */ class d {
+    public static final void a(j9.b bVar) {
+        Intrinsics.checkNotNullParameter(bVar, "connection");
+        List listCreateListBuilder = CollectionsKt.createListBuilder();
+        j9.d dVarD0 = bVar.D0("SELECT name FROM sqlite_master WHERE type = 'trigger'");
+        while (dVarD0.B0()) {
+            try {
+                listCreateListBuilder.add(dVarD0.V1(0));
+            } catch (Throwable th2) {
+                try {
+                    throw th2;
+                } catch (Throwable th3) {
+                    AutoCloseableKt.closeFinally(dVarD0, th2);
+                    throw th3;
+                }
+            }
+        }
+        Unit unit = Unit.INSTANCE;
+        AutoCloseableKt.closeFinally(dVarD0, (Throwable) null);
+        for (String str : CollectionsKt.build(listCreateListBuilder)) {
+            if (StringsKt.startsWith$default(str, "room_fts_content_sync_", false, 2, (Object) null)) {
+                j9.a.a(bVar, "DROP TRIGGER IF EXISTS " + str);
+            }
+        }
+    }
+
+    public static final void b(j9.b bVar, String str) {
+        Intrinsics.checkNotNullParameter(bVar, "db");
+        Intrinsics.checkNotNullParameter(str, "tableName");
+        j9.d dVarD0 = bVar.D0("PRAGMA foreign_key_check(`" + str + "`)");
+        try {
+            if (dVarD0.B0()) {
+                throw new SQLException(c(dVarD0));
+            }
+            Unit unit = Unit.INSTANCE;
+            AutoCloseableKt.closeFinally(dVarD0, (Throwable) null);
+        } catch (Throwable th2) {
+            try {
+                throw th2;
+            } catch (Throwable th3) {
+                AutoCloseableKt.closeFinally(dVarD0, th2);
+                throw th3;
+            }
+        }
+    }
+
+    private static final String c(j9.d dVar) {
+        StringBuilder sb = new StringBuilder();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int i = 0;
+        do {
+            if (i == 0) {
+                sb.append("Foreign key violation(s) detected in '");
+                sb.append(dVar.V1(0));
+                sb.append("'.\n");
+            }
+            String strV1 = dVar.V1(3);
+            if (!linkedHashMap.containsKey(strV1)) {
+                linkedHashMap.put(strV1, dVar.V1(2));
+            }
+            i++;
+        } while (dVar.B0());
+        sb.append("Number of different violations discovered: ");
+        sb.append(linkedHashMap.keySet().size());
+        sb.append("\n");
+        sb.append("Number of rows in violation: ");
+        sb.append(i);
+        sb.append("\n");
+        sb.append("Violation(s) detected in the following constraint(s):\n");
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            String str = (String) entry.getKey();
+            String str2 = (String) entry.getValue();
+            sb.append("\tParent Table = ");
+            sb.append(str2);
+            sb.append(", Foreign Key Constraint Index = ");
+            sb.append(str);
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+}

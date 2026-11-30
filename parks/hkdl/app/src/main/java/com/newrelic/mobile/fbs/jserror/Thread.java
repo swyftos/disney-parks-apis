@@ -1,0 +1,81 @@
+package com.newrelic.mobile.fbs.jserror;
+
+import com.newrelic.com.google.flatbuffers.FlatBufferBuilder;
+import com.newrelic.com.google.flatbuffers.Table;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+/* JADX INFO: loaded from: hkdl-dex\classes5.dex */
+public final class Thread extends Table {
+    public static void addFrames(FlatBufferBuilder flatBufferBuilder, int i) {
+        flatBufferBuilder.addOffset(0, i, 0);
+    }
+
+    public static int createFramesVector(FlatBufferBuilder flatBufferBuilder, int[] iArr) {
+        flatBufferBuilder.startVector(4, iArr.length, 4);
+        for (int length = iArr.length - 1; length >= 0; length--) {
+            flatBufferBuilder.addOffset(iArr[length]);
+        }
+        return flatBufferBuilder.endVector();
+    }
+
+    public static int createThread(FlatBufferBuilder flatBufferBuilder, int i) {
+        flatBufferBuilder.startObject(1);
+        addFrames(flatBufferBuilder, i);
+        return endThread(flatBufferBuilder);
+    }
+
+    public static int endThread(FlatBufferBuilder flatBufferBuilder) {
+        return flatBufferBuilder.endObject();
+    }
+
+    public static Thread getRootAsThread(ByteBuffer byteBuffer) {
+        return getRootAsThread(byteBuffer, new Thread());
+    }
+
+    public static void startFramesVector(FlatBufferBuilder flatBufferBuilder, int i) {
+        flatBufferBuilder.startVector(4, i, 4);
+    }
+
+    public static void startThread(FlatBufferBuilder flatBufferBuilder) {
+        flatBufferBuilder.startObject(1);
+    }
+
+    public Thread __assign(int i, ByteBuffer byteBuffer) {
+        __init(i, byteBuffer);
+        return this;
+    }
+
+    public void __init(int i, ByteBuffer byteBuffer) {
+        this.bb_pos = i;
+        this.bb = byteBuffer;
+        int i2 = i - byteBuffer.getInt(i);
+        this.vtable_start = i2;
+        this.vtable_size = this.bb.getShort(i2);
+    }
+
+    public Frame frames(int i) {
+        return frames(new Frame(), i);
+    }
+
+    public int framesLength() {
+        int i__offset = __offset(4);
+        if (i__offset != 0) {
+            return __vector_len(i__offset);
+        }
+        return 0;
+    }
+
+    public static Thread getRootAsThread(ByteBuffer byteBuffer, Thread thread) {
+        byteBuffer.order(ByteOrder.LITTLE_ENDIAN);
+        return thread.__assign(byteBuffer.getInt(byteBuffer.position()) + byteBuffer.position(), byteBuffer);
+    }
+
+    public Frame frames(Frame frame, int i) {
+        int i__offset = __offset(4);
+        if (i__offset != 0) {
+            return frame.__assign(__indirect(__vector(i__offset) + (i * 4)), this.bb);
+        }
+        return null;
+    }
+}

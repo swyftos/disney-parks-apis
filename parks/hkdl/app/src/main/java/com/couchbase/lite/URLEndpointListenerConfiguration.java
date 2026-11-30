@@ -1,0 +1,164 @@
+package com.couchbase.lite;
+
+import com.couchbase.lite.internal.ImmutableURLEndpointListenerConfiguration;
+import com.couchbase.lite.internal.utils.Preconditions;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* JADX INFO: loaded from: hkdl-dex\classes13.dex */
+public class URLEndpointListenerConfiguration {
+    public static final int MAX_PORT = 65535;
+    public static final int MIN_PORT = 0;
+    ListenerAuthenticator authenticator;
+    private final Set<Collection> collections;
+    private final Database db;
+    private boolean disableTls;
+    private boolean enableDeltaSync;
+    private TLSIdentity identity;
+    private String networkInterface;
+    private int port;
+    private boolean readOnly;
+
+    @Deprecated
+    public URLEndpointListenerConfiguration(Database database) {
+        this((Database) Preconditions.assertNotNull(database, "database"), database.getDefaultCollectionAsSet(), null, 0, false, null, null, false, false);
+    }
+
+    public ListenerAuthenticator getAuthenticator() {
+        return this.authenticator;
+    }
+
+    public Set<Collection> getCollections() {
+        return new HashSet(this.collections);
+    }
+
+    @Deprecated
+    public Database getDatabase() {
+        return this.db;
+    }
+
+    Database getDb() {
+        return this.db;
+    }
+
+    public String getNetworkInterface() {
+        return this.networkInterface;
+    }
+
+    public int getPort() {
+        return this.port;
+    }
+
+    public TLSIdentity getTlsIdentity() {
+        return this.identity;
+    }
+
+    public boolean isDeltaSyncEnabled() {
+        return this.enableDeltaSync;
+    }
+
+    public boolean isReadOnly() {
+        return this.readOnly;
+    }
+
+    public boolean isTlsDisabled() {
+        return this.disableTls;
+    }
+
+    public void setAuthenticator(ListenerAuthenticator listenerAuthenticator) {
+        this.authenticator = listenerAuthenticator;
+    }
+
+    public void setDisableTls(boolean z) {
+        this.disableTls = z;
+    }
+
+    public void setEnableDeltaSync(boolean z) {
+        this.enableDeltaSync = z;
+    }
+
+    public void setNetworkInterface(String str) {
+        this.networkInterface = str;
+    }
+
+    public void setPort(int i) {
+        if (i >= 0 && i <= 65535) {
+            this.port = i;
+            return;
+        }
+        throw new IllegalArgumentException("port " + i + "is not between 0 and " + MAX_PORT + " inclusive");
+    }
+
+    public void setReadOnly(boolean z) {
+        this.readOnly = z;
+    }
+
+    public void setTlsIdentity(TLSIdentity tLSIdentity) {
+        this.identity = tLSIdentity;
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder("URLEndpointListenerConfig{@");
+        sb.append(this.networkInterface);
+        sb.append(':');
+        sb.append(this.port);
+        if (this.authenticator != null) {
+            sb.append('!');
+        }
+        if (this.disableTls) {
+            sb.append('-');
+        }
+        if (this.enableDeltaSync) {
+            sb.append('+');
+        }
+        if (this.readOnly) {
+            sb.append('*');
+        }
+        sb.append(' ');
+        sb.append(this.db);
+        sb.append('[');
+        Iterator<Collection> it = this.collections.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            sb.append(it.next());
+            if (z) {
+                sb.append(", ");
+            } else {
+                z = true;
+            }
+        }
+        sb.append("]}");
+        return sb.toString();
+    }
+
+    public URLEndpointListenerConfiguration(Set<Collection> set) {
+        this(set, null, 0, false, null, null, false, false);
+    }
+
+    @SuppressFBWarnings({"NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"})
+    public URLEndpointListenerConfiguration(Set<Collection> set, String str, int i, boolean z, TLSIdentity tLSIdentity, ListenerAuthenticator listenerAuthenticator, boolean z2, boolean z3) {
+        this(AbstractDatabase.getDbForCollections(set), new HashSet(Preconditions.assertNotEmpty(set, "collections")), str, i, z, tLSIdentity, listenerAuthenticator, z2, z3);
+    }
+
+    public URLEndpointListenerConfiguration(URLEndpointListenerConfiguration uRLEndpointListenerConfiguration) {
+        this(uRLEndpointListenerConfiguration.getDb(), new HashSet(uRLEndpointListenerConfiguration.getCollections()), uRLEndpointListenerConfiguration.getNetworkInterface(), uRLEndpointListenerConfiguration.getPort(), uRLEndpointListenerConfiguration.isTlsDisabled(), uRLEndpointListenerConfiguration.getTlsIdentity(), uRLEndpointListenerConfiguration.getAuthenticator(), uRLEndpointListenerConfiguration.isReadOnly(), uRLEndpointListenerConfiguration.isDeltaSyncEnabled());
+    }
+
+    URLEndpointListenerConfiguration(ImmutableURLEndpointListenerConfiguration immutableURLEndpointListenerConfiguration) {
+        this(immutableURLEndpointListenerConfiguration.getDatabase(), immutableURLEndpointListenerConfiguration.getCollections(), immutableURLEndpointListenerConfiguration.getNetworkInterface(), immutableURLEndpointListenerConfiguration.getPort(), immutableURLEndpointListenerConfiguration.isTlsDisabled(), immutableURLEndpointListenerConfiguration.getTlsIdentity(), immutableURLEndpointListenerConfiguration.getAuthenticator(), immutableURLEndpointListenerConfiguration.isReadOnly(), immutableURLEndpointListenerConfiguration.isDeltaSyncEnabled());
+    }
+
+    private URLEndpointListenerConfiguration(Database database, Set<Collection> set, String str, int i, boolean z, TLSIdentity tLSIdentity, ListenerAuthenticator listenerAuthenticator, boolean z2, boolean z3) {
+        this.db = database;
+        this.collections = set;
+        this.networkInterface = str;
+        this.identity = tLSIdentity;
+        this.authenticator = listenerAuthenticator;
+        this.port = i;
+        this.disableTls = z;
+        this.enableDeltaSync = z3;
+        this.readOnly = z2;
+    }
+}

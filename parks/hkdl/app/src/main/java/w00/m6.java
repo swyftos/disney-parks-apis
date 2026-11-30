@@ -1,0 +1,52 @@
+package w00;
+
+/* JADX INFO: loaded from: hkdl-dex\classes8.dex */
+public final class m6 {
+    public static int about_legal_element = 2131623965;
+    public static int actionsheet_item_row = 2131623966;
+    public static int activity_base = 2131623969;
+    public static int activity_debug_remote_configuration = 2131623978;
+    public static int activity_deeplink_launcher = 2131623979;
+    public static int activity_finder = 2131623982;
+    public static int activity_linking_hub = 2131623989;
+    public static int activity_permissions = 2131623996;
+    public static int baymax_fragment_tab = 2131624076;
+    public static int checklist_item = 2131624102;
+    public static int checklist_item_header = 2131624103;
+    public static int dialog_add_custom_header = 2131624276;
+    public static int dialog_add_debug_remote_configuration = 2131624277;
+    public static int feature_menu_row = 2131624370;
+    public static int fragment_about = 2131624420;
+    public static int fragment_action_sheet = 2131624421;
+    public static int fragment_baymax_more = 2131624437;
+    public static int fragment_checklist = 2131624441;
+    public static int fragment_custom_headers = 2131624446;
+    public static int fragment_health_advisory = 2131624473;
+    public static int fragment_health_thank_you = 2131624474;
+    public static int fragment_home = 2131624476;
+    public static int fragment_hub_campaign = 2131624477;
+    public static int fragment_hub_campaign_page = 2131624478;
+    public static int fragment_know_before_you_go = 2131624484;
+    public static int fragment_linking_hub_camera = 2131624485;
+    public static int fragment_linking_hub_manual_entry = 2131624486;
+    public static int fragment_linking_hub_tab = 2131624487;
+    public static int fragment_map_permission = 2131624497;
+    public static int fragment_more_linking = 2131624500;
+    public static int fragment_park_early_admission = 2131624515;
+    public static int fragment_privacy_and_legal_detail_view = 2131624535;
+    public static int fragment_privacy_and_legal_view = 2131624536;
+    public static int fragment_settings = 2131624542;
+    public static int item_debug_remote_config_spinner = 2131624600;
+    public static int item_debug_remote_configuration = 2131624601;
+    public static int item_header = 2131624607;
+    public static int link_media_item = 2131624668;
+    public static int manual_entry_item = 2131624739;
+    public static int more_linking_activity = 2131624829;
+    public static int more_linking_list_item = 2131624830;
+    public static int more_logout_screen = 2131624831;
+    public static int more_menu_feature_header = 2131624832;
+    public static int more_menu_header = 2131624833;
+    public static int more_menu_item = 2131624834;
+    public static int privacy_and_legal_element = 2131625203;
+    public static int splash_content = 2131625282;
+}

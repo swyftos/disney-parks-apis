@@ -1,0 +1,511 @@
+{
+  "lightColors": {
+    "surface": {
+      "base": {
+        "base": "#FFFFFF",
+        "inverse": "#34348A",
+        "disabled": "#F8FAFF",
+        "disabledAlt": "#8AABBF",
+        "input": "#FFFFFF",
+        "overlay": "#082746",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "selected": "#C0DCED",
+        "hover": "#185796",
+        "focus": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#D34242",
+        "informational": "#6575A1",
+        "success": "#258554",
+        "warning": "#F9D28C",
+        "criticalAlt": "#FFDBD7",
+        "informationalAlt": "#DBE5FF",
+        "successAlt": "#BEF0D6",
+        "warningAlt": "#FCE2B4",
+        "criticalAlt2": "#FFEEEE",
+        "informationalAlt2": "#F0F4FF",
+        "successAlt2": "#E4F9EE",
+        "warningAlt2": "#FFF2D7"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#385A70"
+      },
+      "transactional": {
+        "base": "#45BA7D",
+        "hover": "#258554",
+        "focus": "#064926",
+        "disabled": "#BEF0D6"
+      },
+      "genie": {
+        "base": "#306CCF",
+        "hover": "#A53ABF",
+        "disabled": "#F6EAF9"
+      }
+    },
+    "text": {
+      "base": {
+        "body": "#445582",
+        "heading": "#182549",
+        "label": "#313E63",
+        "inverse": "#FFFFFF",
+        "disabled": "#C0DCED",
+        "disabledAlt": "#8AABBF",
+        "disclaimer": "#6575A1",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#771E1F",
+        "criticalAlt": "#D34242",
+        "informational": "#385A70",
+        "success": "#17633B",
+        "warning": "#593800"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#FFFFFF",
+        "disabled": "#45BA7D"
+      },
+      "genie": {
+        "base": "#FFFFFF",
+        "disabled": "#A53ABF"
+      }
+    },
+    "icon": {
+      "base": {
+        "body": "#445582",
+        "heading": "#182549",
+        "label": "#7A1146",
+        "inverse": "#FFFFFF",
+        "disabled": "#D2D8DA",
+        "disabledAlt": "#8AABBF",
+        "disclaimer": "#6575A1",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#771E1F",
+        "criticalAlt": "#D34242",
+        "informational": "#385A70",
+        "success": "#17633B",
+        "warning": "#593800"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#FFFFFF",
+        "disabled": "#45BA7D"
+      },
+      "genie": {
+        "base": "#FFFFFF",
+        "disabled": "#A53ABF"
+      }
+    },
+    "stroke": {
+      "base": {
+        "base": "#8AABBF",
+        "inverse": "#FFFFFF",
+        "disabled": "#E2E6E7",
+        "disabledAlt": "#F1F4F4",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "baseAlt": "#BEDBF7",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7"
+      },
+      "messaging": {
+        "critical": "#D34242",
+        "criticalAlt": "#F7AAA6",
+        "informational": "#5A7A8C",
+        "informationalAlt": "#A1C2D9",
+        "success": "#258554",
+        "successAlt": "#6BD19C",
+        "warning": "#A36800",
+        "warningAlt": "#EDB545"
+      },
+      "neutral": {
+        "extraLight": "#F9FBFB",
+        "light": "#E2E6E7",
+        "base": "#9BA8AD",
+        "dark": "#69787C",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#258554",
+        "hover": "#064926",
+        "focus": "#0B2C1B",
+        "disabled": "#9EE8C2"
+      }
+    },
+    "page": {
+      "base": "#FFFFFF"
+    }
+  },
+  "darkColors": {
+    "surface": {
+      "base": {
+        "base": "#FFFFFF",
+        "inverse": "#34348A",
+        "disabled": "#F8FAFF",
+        "disabledAlt": "#8AABBF",
+        "input": "#FFFFFF",
+        "overlay": "#082746",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "selected": "#C0DCED",
+        "hover": "#185796",
+        "focus": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#D34242",
+        "informational": "#6575A1",
+        "success": "#258554",
+        "warning": "#F9D28C",
+        "criticalAlt": "#FFDBD7",
+        "informationalAlt": "#DBE5FF",
+        "successAlt": "#BEF0D6",
+        "warningAlt": "#FCE2B4",
+        "criticalAlt2": "#FFEEEE",
+        "informationalAlt2": "#F0F4FF",
+        "successAlt2": "#E4F9EE",
+        "warningAlt2": "#FFF2D7"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#385A70"
+      },
+      "transactional": {
+        "base": "#45BA7D",
+        "hover": "#258554",
+        "focus": "#064926",
+        "disabled": "#BEF0D6"
+      },
+      "genie": {
+        "base": "#306CCF",
+        "hover": "#A53ABF",
+        "disabled": "#F6EAF9"
+      }
+    },
+    "text": {
+      "base": {
+        "body": "#445582",
+        "heading": "#182549",
+        "label": "#313E63",
+        "inverse": "#FFFFFF",
+        "disabled": "#C0DCED",
+        "disabledAlt": "#8AABBF",
+        "disclaimer": "#6575A1",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#771E1F",
+        "criticalAlt": "#D34242",
+        "informational": "#385A70",
+        "success": "#258554",
+        "warning": "#593800"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#FFFFFF",
+        "disabled": "#45BA7D"
+      },
+      "genie": {
+        "base": "#FFFFFF",
+        "disabled": "#A53ABF"
+      }
+    },
+    "icon": {
+      "base": {
+        "body": "#445582",
+        "heading": "#182549",
+        "label": "#7A1146",
+        "inverse": "#FFFFFF",
+        "disabled": "#D2D8DA",
+        "disabledAlt": "#8AABBF",
+        "disclaimer": "#6575A1",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7",
+        "disabledAlt": "#E9F4FF"
+      },
+      "messaging": {
+        "critical": "#771E1F",
+        "criticalAlt": "#D34242",
+        "informational": "#385A70",
+        "success": "#258554",
+        "warning": "#593800"
+      },
+      "neutral": {
+        "extraLight": "#F5FBFF",
+        "light": "#D3E9F7",
+        "base": "#C0DCED",
+        "dark": "#8AABBF",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#FFFFFF",
+        "disabled": "#45BA7D"
+      },
+      "genie": {
+        "base": "#FFFFFF",
+        "disabled": "#A53ABF"
+      }
+    },
+    "stroke": {
+      "base": {
+        "base": "#8AABBF",
+        "inverse": "#FFFFFF",
+        "disabled": "#E2E6E7",
+        "disabledAlt": "#F1F4F4",
+        "transparent": "#00000000"
+      },
+      "actionable": {
+        "base": "#2F78C2",
+        "baseAlt": "#BEDBF7",
+        "hover": "#185796",
+        "focused": "#0C4073",
+        "disabled": "#BEDBF7"
+      },
+      "messaging": {
+        "critical": "#D34242",
+        "criticalAlt": "#F7AAA6",
+        "informational": "#5A7A8C",
+        "informationalAlt": "#A1C2D9",
+        "success": "#258554",
+        "successAlt": "#6BD19C",
+        "warning": "#A36800",
+        "warningAlt": "#EDB545"
+      },
+      "neutral": {
+        "extraLight": "#F9FBFB",
+        "light": "#E2E6E7",
+        "base": "#9BA8AD",
+        "dark": "#69787C",
+        "extraDark": "#384044"
+      },
+      "transactional": {
+        "base": "#258554",
+        "hover": "#064926",
+        "focus": "#0B2C1B",
+        "disabled": "#9EE8C2"
+      }
+    },
+    "page": {
+      "base": "#FFFFFF"
+    }
+  },
+  "lightGradients": {
+    "genie": {
+      "colors": [
+        {
+          "color": "#306CCF",
+          "percent": 0
+        },
+        {
+          "color": "#A53ABF",
+          "percent": 100
+        }
+      ],
+      "begin": {
+        "x": -1.00,
+        "y": -1.00
+      },
+      "end": {
+        "x": 1.00,
+        "y": 1.00
+      },
+      "additionalRotationAngle": 0
+    }
+  },
+  "fonts": {
+    "titleLarge": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 36,
+      "fontWeight": "w800"
+    },
+    "titleLargeAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 36,
+      "fontWeight": "w300"
+    },
+    "titleMedium": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 32,
+      "fontWeight": "w800"
+    },
+    "titleMediumAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 32,
+      "fontWeight": "w300"
+    },
+    "titleSmall": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 28,
+      "fontWeight": "w800"
+    },
+    "titleSmallAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 28,
+      "fontWeight": "w300"
+    },
+    "headingLarge": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 24,
+      "fontWeight": "w800"
+    },
+    "headingLargeAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 24,
+      "fontWeight": "w500"
+    },
+    "headingMedium": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 20,
+      "fontWeight": "w800"
+    },
+    "headingMediumAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 20,
+      "fontWeight": "w500"
+    },
+    "headingSmall": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 18,
+      "fontWeight": "w800"
+    },
+    "headingSmallAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 18,
+      "fontWeight": "w700"
+    },
+    "bodyLarge": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 16,
+      "fontWeight": "w400"
+    },
+    "bodyLargeAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 16,
+      "fontWeight": "w600"
+    },
+    "bodyMedium": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 14,
+      "fontWeight": "w400"
+    },
+    "bodyMediumAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 14,
+      "fontWeight": "w600"
+    },
+    "bodySmall": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 12,
+      "fontWeight": "w400"
+    },
+    "bodySmallAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 12,
+      "fontWeight": "w600"
+    },
+    "labelLarge": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 16,
+      "fontWeight": "w600"
+    },
+    "labelLargeAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 16,
+      "fontWeight": "w500"
+    },
+    "labelMedium": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 14,
+      "fontWeight": "w600"
+    },
+    "labelMediumAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 14,
+      "fontWeight": "w500"
+    },
+    "labelSmall": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 12,
+      "fontWeight": "w600"
+    },
+    "labelSmallAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 12,
+      "fontWeight": "w500"
+    },
+    "labelExtraSmall": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 10,
+      "fontWeight": "w600"
+    },
+    "labelExtraSmallAlt": {
+      "fontFamily": "InspireTWDC",
+      "fontSize": 10,
+      "fontWeight": "w600"
+    }
+  }
+}

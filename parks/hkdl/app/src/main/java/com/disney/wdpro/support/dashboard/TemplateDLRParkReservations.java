@@ -1,0 +1,127 @@
+package com.disney.wdpro.support.dashboard;
+
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewStub;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import com.airbnb.lottie.LottieAnimationView;
+import com.disney.wdpro.support.views.ProgressIndicator;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: hkdl-dex\classes9.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0016\u0010\u000b\u001a\u00020\f2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00020\u000eH\u0016J\u0012\u0010\u000f\u001a\u00020\f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0016J9\u0010\u0012\u001a\u00020\f2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0016¢\u0006\u0002\u0010\u001dJ\u001a\u0010\u001e\u001a\u00020\f2\b\u0010\u001f\u001a\u0004\u0018\u00010 2\u0006\u0010!\u001a\u00020\u001aH\u0002J\u0017\u0010\"\u001a\u00020\f2\b\u0010#\u001a\u0004\u0018\u00010\u001aH\u0002¢\u0006\u0002\u0010$J\b\u0010%\u001a\u00020\fH\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lcom/disney/wdpro/support/dashboard/TemplateDLRParkReservations;", "Lcom/disney/wdpro/support/dashboard/TemplateViewHolderShowcase;", "Lcom/disney/wdpro/support/dashboard/DLRParkReservationShowcaseSmallCardItem;", "itemView", "Landroid/view/View;", "actionHandler", "Lcom/disney/wdpro/support/dashboard/ActionHandler;", "<init>", "(Landroid/view/View;Lcom/disney/wdpro/support/dashboard/ActionHandler;)V", "extraWidget", "Landroid/view/ViewStub;", "bind", "", "cardViewItem", "Lcom/disney/wdpro/support/dashboard/CardViewItem;", "setMiniText", "miniText", "Lcom/disney/wdpro/support/dashboard/Text;", "loadImage", "context", "Landroid/content/Context;", "imageUrl", "", "imgvw", "Landroid/widget/ImageView;", "placeholder", "", "peptasiaDrawable", "Landroid/graphics/drawable/Drawable;", "(Landroid/content/Context;Ljava/lang/String;Landroid/widget/ImageView;Ljava/lang/Integer;Landroid/graphics/drawable/Drawable;)V", "setTextViewDrawableColor", "textView", "Landroid/widget/TextView;", "color", "setProgressIndicator", "selectedIndexForProgressIndicator", "(Ljava/lang/Integer;)V", "clearLottieAnimationOnViewRecycled", "disney-support-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nCardAdapter.kt\nKotlin\n*S Kotlin\n*F\n+ 1 CardAdapter.kt\ncom/disney/wdpro/support/dashboard/TemplateDLRParkReservations\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,2120:1\n1#2:2121\n*E\n"})
+public final class TemplateDLRParkReservations extends TemplateViewHolderShowcase<DLRParkReservationShowcaseSmallCardItem> {
+    public static final int $stable = 8;
+    private final ViewStub extraWidget;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public TemplateDLRParkReservations(View view, ActionHandler actionHandler) {
+        super(view, actionHandler);
+        Intrinsics.checkNotNullParameter(view, "itemView");
+        Intrinsics.checkNotNullParameter(actionHandler, "actionHandler");
+        setTxvwTitle((TextView) view.findViewById(j70.g.tmpshowcase_small_txvw_title));
+        setTxvwSubtitle((TextView) view.findViewById(j70.g.tmpshowcase_small_txvw_subtitle));
+        setTxvwMiniText((TextView) view.findViewById(j70.g.tmpshowcase_small_txvw_minitext));
+        setImgvwRight((ImageView) view.findViewById(j70.g.tmpshowcase_small_imgvw_right));
+        setActionsView((ActionsView) view.findViewById(j70.g.tmpshowcase_small_vw_actions));
+        View viewFindViewById = view.findViewById(j70.g.tmpshowcase_small_extra_widget);
+        Intrinsics.checkNotNullExpressionValue(viewFindViewById, "findViewById(...)");
+        this.extraWidget = (ViewStub) viewFindViewById;
+    }
+
+    private final void setProgressIndicator(Integer selectedIndexForProgressIndicator) {
+        if (selectedIndexForProgressIndicator == null) {
+            this.extraWidget.setVisibility(8);
+            return;
+        }
+        int iIntValue = selectedIndexForProgressIndicator.intValue();
+        int iA = ProgressIndicator.INSTANCE.a();
+        int iIntValue2 = selectedIndexForProgressIndicator.intValue();
+        if (1 > iIntValue2 || iIntValue2 > iA) {
+            this.extraWidget.setVisibility(8);
+        } else {
+            this.extraWidget.setVisibility(0);
+            ((ProgressIndicator) ((RecyclerView.f0) this).itemView.findViewById(j70.g.tmpshowcase_small_extra_widget)).setProgress(iIntValue);
+        }
+    }
+
+    private final void setTextViewDrawableColor(TextView textView, int color) {
+        Intrinsics.checkNotNull(textView);
+        Drawable[] compoundDrawables = textView.getCompoundDrawables();
+        Intrinsics.checkNotNullExpressionValue(compoundDrawables, "getCompoundDrawables(...)");
+        for (Drawable drawable : compoundDrawables) {
+            if (drawable != null) {
+                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+            }
+        }
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.TemplateViewHolderShowcase, com.disney.wdpro.support.dashboard.ViewHolder
+    public void bind(CardViewItem<DLRParkReservationShowcaseSmallCardItem> cardViewItem) {
+        Intrinsics.checkNotNullParameter(cardViewItem, "cardViewItem");
+        super.bind(cardViewItem);
+        setProgressIndicator(((DLRParkReservationShowcaseSmallCardItem) cardViewItem.getCardItem()).getSelectedIndexForProgressIndicator());
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.TemplateViewHolderShowcase, com.disney.wdpro.support.dashboard.ViewHolder
+    public void clearLottieAnimationOnViewRecycled() {
+        super.clearLottieAnimationOnViewRecycled();
+        ImageView imgvwRight = getImgvwRight();
+        LottieAnimationView lottieAnimationView = imgvwRight instanceof LottieAnimationView ? (LottieAnimationView) imgvwRight : null;
+        if (lottieAnimationView != null) {
+            clearLottieAnimationOnViewRecycled(lottieAnimationView);
+        }
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.ViewHolder
+    public void loadImage(Context context, String imageUrl, ImageView imgvw, Integer placeholder, Drawable peptasiaDrawable) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(imageUrl, "imageUrl");
+        Intrinsics.checkNotNullParameter(imgvw, "imgvw");
+        v80.p.j(context, imageUrl, imgvw, null, peptasiaDrawable, false, null, 96, null);
+    }
+
+    @Override // com.disney.wdpro.support.dashboard.TemplateViewHolderShowcase
+    public void setMiniText(Text miniText) {
+        super.setMiniText(miniText);
+        TextView txvwMiniText = getTxvwMiniText();
+        if ((txvwMiniText == null || txvwMiniText.getVisibility() != 8) && miniText != null) {
+            if (TextStyle.VERIFIED == miniText.getTextStyle()) {
+                Context context = ((RecyclerView.f0) this).itemView.getContext();
+                Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
+                c80.a aVar = new c80.a(context, j70.f.peptasia, j70.l.icon_dashboard_checkmark, 20.0f, (Integer) null, 16, (DefaultConstructorMarker) null);
+                TextView txvwMiniText2 = getTxvwMiniText();
+                if (txvwMiniText2 != null) {
+                    txvwMiniText2.setCompoundDrawablesWithIntrinsicBounds(aVar, (Drawable) null, (Drawable) null, (Drawable) null);
+                }
+                setTextViewDrawableColor(getTxvwMiniText(), androidx.core.content.a.getColor(((RecyclerView.f0) this).itemView.getContext(), j70.c.snowball_active_green));
+            } else {
+                TextView txvwMiniText3 = getTxvwMiniText();
+                if (txvwMiniText3 != null) {
+                    txvwMiniText3.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+                }
+                TextView txvwMiniText4 = getTxvwMiniText();
+                if (txvwMiniText4 != null) {
+                    androidx.core.widget.i.l(txvwMiniText4, TextStyle.IMPORTANT == miniText.getTextStyle() ? j70.m.DashboardTextMedium_Alert : j70.m.DashboardTextMedium);
+                }
+            }
+            TextView txvwMiniText5 = getTxvwMiniText();
+            if (txvwMiniText5 != null) {
+                String accessibilityText = miniText.getAccessibilityText();
+                if (accessibilityText == null) {
+                    accessibilityText = miniText.getText();
+                }
+                txvwMiniText5.setContentDescription(accessibilityText);
+            }
+        }
+    }
+}

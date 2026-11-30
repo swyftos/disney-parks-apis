@@ -1,0 +1,11 @@
+package zg0;
+
+/* JADX INFO: loaded from: hkdl-dex\classes4.dex */
+public enum g {
+    RECOGNIZER_SUPPORTED,
+    PROCESSOR_ARCHITECTURE_NOT_SUPPORTED,
+    NO_CAMERA,
+    DEVICE_BLACKLISTED,
+    UNSUPPORTED_ANDROID_VERSION,
+    RECOGNIZER_NOT_SUPPORTED
+}

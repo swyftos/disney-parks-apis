@@ -1,0 +1,121 @@
+package np;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.appcompat.widget.AppCompatImageView;
+
+/* JADX INFO: loaded from: hkdl-dex\classes14.dex */
+public final class r implements s9.a {
+    public final TextView dvicApprovalHeader;
+    public final TextView dvicApprovalHeaderDisclaimer;
+    public final TextView dvicApprovalText;
+    public final LinearLayout dvicCardContainer;
+    public final TextView dvicCardHolderNmTxtView;
+    public final AppCompatImageView dvicCardImageHolder;
+    public final TextView dvicCardIssuerTitle;
+    public final LinearLayout dvicCardTileLayout;
+    public final LinearLayout dvicDisplayOuterLayout;
+    public final CheckBox dvicSaveCardToProfile;
+    public final Button dvicSavePaymentCard;
+    public final TextView dvicTokenTxtView;
+    public final TextView dvicTokenTxtViewPrefix;
+    public final TextView removeDvicButton;
+    private final LinearLayout rootView;
+    public final View separatorLine;
+
+    private r(LinearLayout linearLayout, TextView textView, TextView textView2, TextView textView3, LinearLayout linearLayout2, TextView textView4, AppCompatImageView appCompatImageView, TextView textView5, LinearLayout linearLayout3, LinearLayout linearLayout4, CheckBox checkBox, Button button, TextView textView6, TextView textView7, TextView textView8, View view) {
+        this.rootView = linearLayout;
+        this.dvicApprovalHeader = textView;
+        this.dvicApprovalHeaderDisclaimer = textView2;
+        this.dvicApprovalText = textView3;
+        this.dvicCardContainer = linearLayout2;
+        this.dvicCardHolderNmTxtView = textView4;
+        this.dvicCardImageHolder = appCompatImageView;
+        this.dvicCardIssuerTitle = textView5;
+        this.dvicCardTileLayout = linearLayout3;
+        this.dvicDisplayOuterLayout = linearLayout4;
+        this.dvicSaveCardToProfile = checkBox;
+        this.dvicSavePaymentCard = button;
+        this.dvicTokenTxtView = textView6;
+        this.dvicTokenTxtViewPrefix = textView7;
+        this.removeDvicButton = textView8;
+        this.separatorLine = view;
+    }
+
+    public static r a(View view) {
+        AppCompatImageView appCompatImageViewA;
+        View viewA;
+        int i = pm.f.dvicApprovalHeader;
+        TextView textView = (TextView) s9.b.a(view, i);
+        if (textView != null) {
+            i = pm.f.dvicApprovalHeaderDisclaimer;
+            TextView textView2 = (TextView) s9.b.a(view, i);
+            if (textView2 != null) {
+                i = pm.f.dvicApprovalText;
+                TextView textView3 = (TextView) s9.b.a(view, i);
+                if (textView3 != null) {
+                    i = pm.f.dvicCardContainer;
+                    LinearLayout linearLayout = (LinearLayout) s9.b.a(view, i);
+                    if (linearLayout != null) {
+                        i = pm.f.dvicCardHolderNmTxtView;
+                        TextView textView4 = (TextView) s9.b.a(view, i);
+                        if (textView4 != null && (appCompatImageViewA = s9.b.a(view, (i = pm.f.dvicCardImageHolder))) != null) {
+                            i = pm.f.dvicCardIssuerTitle;
+                            TextView textView5 = (TextView) s9.b.a(view, i);
+                            if (textView5 != null) {
+                                i = pm.f.dvicCardTileLayout;
+                                LinearLayout linearLayout2 = (LinearLayout) s9.b.a(view, i);
+                                if (linearLayout2 != null) {
+                                    i = pm.f.dvicDisplayOuterLayout;
+                                    LinearLayout linearLayout3 = (LinearLayout) s9.b.a(view, i);
+                                    if (linearLayout3 != null) {
+                                        i = pm.f.dvicSaveCardToProfile;
+                                        CheckBox checkBox = (CheckBox) s9.b.a(view, i);
+                                        if (checkBox != null) {
+                                            i = pm.f.dvicSavePaymentCard;
+                                            Button button = (Button) s9.b.a(view, i);
+                                            if (button != null) {
+                                                i = pm.f.dvicTokenTxtView;
+                                                TextView textView6 = (TextView) s9.b.a(view, i);
+                                                if (textView6 != null) {
+                                                    i = pm.f.dvicTokenTxtViewPrefix;
+                                                    TextView textView7 = (TextView) s9.b.a(view, i);
+                                                    if (textView7 != null) {
+                                                        i = pm.f.removeDvicButton;
+                                                        TextView textView8 = (TextView) s9.b.a(view, i);
+                                                        if (textView8 != null && (viewA = s9.b.a(view, (i = pm.f.separatorLine))) != null) {
+                                                            return new r((LinearLayout) view, textView, textView2, textView3, linearLayout, textView4, appCompatImageViewA, textView5, linearLayout2, linearLayout3, checkBox, button, textView6, textView7, textView8, viewA);
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
+    }
+
+    public static r c(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(pm.h.fragment_save_dvic, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return a(viewInflate);
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public LinearLayout getRoot() {
+        return this.rootView;
+    }
+}
