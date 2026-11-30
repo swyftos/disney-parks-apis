@@ -1,0 +1,54 @@
+package com.disney.wdpro.hybrid_framework.bridge;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\3adfac62-039e-4f2d-a613-938c525cee9f\scratchpad\shdr_rebuilt\classes3.dex */
+public class HybridConstant {
+    public static final String ANALYTICS_ACTION_DISMISS = "Dismiss";
+    public static final String ANALYTICS_ACTION_NOGOBACK = "NoGoBack";
+    public static final String ANALYTICS_ACTION_YESCANCEL = "YesCancel";
+    public static final String ANALYTICS_LINK_CATEGORY = "link.category";
+    public static final String ANALYTICS_LINK_CATEGORY_APRENEWAL = "APRenewal";
+    public static final String FILE_HYBRID_DATA_PATH = "hybrid_webapp";
+    public static final String FILE_HYBRID_DATA_VERSION = "hybrid_data_version";
+    public static final String HYBRID_APP_USE_H5_TITLE_KEY = "hybrid_use_h5_title";
+    public static final String HYBRID_AUTH_SIM = "hybrid_auth_sim";
+    public static final String HYBRID_CANCEL_NAVIGATION_KEY = "com.disney.wdpro.hybrid_framework.bridge.HybridConstant.cancelNavigationKey";
+    public static final String HYBRID_COOKIE_KEY = "hybrid_cookie";
+    public static final String HYBRID_DISMISS_NAVIGATION_KEY = "hybrid_dismiss_navigation_key";
+    public static final String HYBRID_EASY_LOGIN_PARAMS = "hybrid_easy_login_params";
+    public static final String HYBRID_FINISH_WHEN_CLICK_PULL_DOWN = "hybrid_finish_when_click_pull_down";
+    public static final String HYBRID_FORM_RIGHT_ANIMATION = "hybrid_from_right_animation";
+    public static final String HYBRID_GET_HEADER_DATA_KEY = "hybrid_get_header_data_key";
+    public static final String HYBRID_IS_LOGIN = "is_login";
+    public static final String HYBRID_IS_TOKEN_EXPIRE = "is_token_expire";
+    public static final String HYBRID_LOGIN_SOURCE_ID = "sourceid";
+    public static final String HYBRID_LOGIN_SUCCESS_NAVIGATOR_ENTRY = "login_success_navigator_entry";
+    public static final String HYBRID_LOGIN_SUCCESS_NAVIGATOR_ENTRY_BUNDLE = "login_success_navigator_entry_bundle";
+    public static final String HYBRID_NAVIGATOR_ENTRY_IS_EDIT_PROFILE = "hybrid_navigator_entry_is_edit_profile";
+    public static final String HYBRID_ORDER_HISTORY_DETAIL = "order_history_detail";
+    public static final String HYBRID_ORDER_LINKING_FROM_DCS = "dcs";
+    public static final String HYBRID_ORDER_LINKING_FROM_SBP = "sbp";
+    public static final String HYBRID_PANEL_KEY = "SwipeToDismissActivity.PendingNavigation";
+    public static final String HYBRID_PASS_RENEW_DATA_KEY = "hybrid_pass_renew_data_key";
+    public static final String HYBRID_POST_HEADER_DATA_KEY = "hybrid_post_header_data_key";
+    public static final String HYBRID_PULL_DOWN_VISIBLE = "hybrid_pull_down_visible";
+    public static final String HYBRID_TITLE_KEY = "hybrid_title";
+    public static final String HYBRID_URL_KEY = "hybrid_url";
+    public static final String HYBRID_USER_BUSINESS_CODE = "hybrid_user_business_code";
+    public static final String HYBRID_USER_REFRESH_TOKEN = "hybrid_user_refresh_token";
+    public static final String KEY_ARG_PAYMENT_INFO_EXTRA = "info_extra";
+    public static final String KEY_ARG_PAYMENT_RESULT_EXTRA = "result_extra";
+    public static final int LAUNCH_LOGIN_NEW_PAGE_INTERVAL = 2500;
+    public static final int LAUNCH_NEW_PAGE_INTERVAL = 1000;
+    public static final int LAUNCH_NEW_PAYMENT_PAGE_INTERVAL = 2000;
+    public static final String MYPLAN_DEEPLINK = "SHDRItineraryMyPlans";
+    public static final String PAYMENT_TYPE_ALIPAY = "ALIPAY";
+    public static final String PAYMENT_TYPE_CUP = "CUP";
+    public static final String PAYMENT_TYPE_INTERNATIONAL = "INTERNATIONAL";
+    public static final String SBP_CATEGORY_CODE = "categoryCode";
+    public static final String SBP_FACILITY_ID_LIST = "facilityIdList";
+    public static final String SBP_FACILITY_NAME_LIST = "facilityNameList";
+    public static final String SBP_FACILITY_SEQUENCE = "sbpFacilitySequence";
+    public static final String SBP_NEED_CHECK_LAST_SELECTION = "sbpNeedCheckLastSelection";
+    public static final String URL_ACTION_SCHEME = "hybrid";
+    public static final String URL_DISNEY_STORE = "disneystore.com";
+}

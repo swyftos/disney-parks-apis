@@ -1,0 +1,218 @@
+package com.disney.wdpro.hybrid_framework.di;
+
+import com.disney.wdpro.analytics.AnalyticsHelper;
+import com.disney.wdpro.httpclient.authentication.AuthenticationManager;
+import com.disney.wdpro.hybrid_framework.hybridactions.ChangeCloseBtnStatusAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.GlimmerSetStorageAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.HybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.HybridActionConstants;
+import com.disney.wdpro.hybrid_framework.hybridactions.LandingToSmedHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.ShareAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.ShareBtnStatusAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.ShareEnableAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsActionHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsEventHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsGetScreenTypeAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsLifeTimeValueIncreaseHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsStatesHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsTimedActionEndAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.analytics.AnalyticsTimedActionStartAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.miniprogram.OpenWXMiniProgramAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.orderlinking.ShowMapViewHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.payment.IsCheckoutHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.payment.PaymentHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.payment.ProductInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.payment.ReturnBackHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.payment.ReturnToMerchantHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.AccessibilityToggleStatusAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.CheckLoginStatusHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetAccessTokenAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetCaptchaResponseAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetDynamicClientIdAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetSourceInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetThirdAuthCodeAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GetUserInfoHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.GotoLoginHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.LoginHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.LoginSuccessAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.LoginSuccessV2Action;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.LogoutSuccessAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.RefreshTokenHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.SaveUserInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.SaveUserSwidAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.ShowAccessibilityPopupAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.SignoutAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.bind.AliPayFetcher;
+import com.disney.wdpro.hybrid_framework.hybridactions.profile.bind.AuthCodeFetcher;
+import com.disney.wdpro.hybrid_framework.hybridactions.shoppingcart.ChangeHomeBottomTabStatusAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.shoppingcart.GetDeviceIDHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.shoppingcart.NavigationToMyPlanAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.unifiedparty.PartyToDSPHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.unifiedparty.PartyToSmedHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.BackToDashboardHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.BannerHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.CameraPermissionCheckAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.CloseHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.CompleteInformationAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.DeviceInfoHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.DisneyBridgeIsReadyAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.EasyLoginInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ExternalBrowserHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.GetDataFromNativeStorageAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.GetSystemInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.HybridHandleBackPressAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.IsInLandAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.IsTcAgreedAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.LanguageHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.LoadingHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.NetworkConnectStateAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ProgressAlertAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ProgressHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.RouteHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.SaveImageAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ScanAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.SetDataToNativeStorageAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ToIdentityScanAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ToOptInOrOutHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ToPassActiveHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.utils.ToastHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.CloseAllPresentViewAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.DeleteZootopiaInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.GetTrackLocationInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.GetVSRedDotInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.GetZootopiaInfoHybridAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.IsFirstEnterZootopiaAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaARAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaARCameraAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaARGameAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaMailBoxAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaSharePageAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.NavigationZootopiaTicketLinkingAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.SaveUserBirthDayAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.SetVSRedDotInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.SyncZProfileEditInfoAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.UpdateZootopiaACPAction;
+import com.disney.wdpro.hybrid_framework.hybridactions.zootopia.UpdateZootopiaInfoAction;
+import com.disney.wdpro.hybrid_framework.services.HybridWebViewEnvironment;
+import com.disney.wdpro.hybrid_framework.ui.manager.HybridWebViewApiClient;
+import com.disney.wdpro.hybrid_framework.ui.manager.HybridWebViewApiClientImpl;
+import com.disney.wdpro.hybrid_framework.ui.manager.HybridWebViewManager;
+import com.disney.wdpro.hybrid_framework.ui.manager.HybridWebViewManagerImpl;
+import com.disney.wdpro.midichlorian.ProxyFactory;
+import com.disney.wdpro.profile_ui.manager.ProfileManager;
+import com.disney.wdpro.support.acp.ACPUtils;
+import com.google.common.collect.Maps;
+import java.util.HashMap;
+import javax.inject.Singleton;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\3adfac62-039e-4f2d-a613-938c525cee9f\scratchpad\shdr_rebuilt\classes3.dex */
+public class HybridModule {
+    @Singleton
+    protected HashMap<String, HybridAction> provideHybridActions(AuthenticationManager authenticationManager, ProfileManager profileManager, HybridWebViewManager hybridWebViewManager, AnalyticsHelper analyticsHelper, HybridWebViewEnvironment hybridWebViewEnvironment, ACPUtils aCPUtils) {
+        HashMap<String, HybridAction> mapNewHashMap = Maps.newHashMap();
+        mapNewHashMap.put("login", new LoginHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GOTO_LOGIN, new GotoLoginHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_LOGIN_SUCCESS, new LoginSuccessAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_LOGIN_SUCCESS_V2, new LoginSuccessV2Action());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_ACCESS_TOKEN, new GetAccessTokenAction(authenticationManager, hybridWebViewManager));
+        mapNewHashMap.put(HybridActionConstants.ACTION_SAVE_USER_INFO, new SaveUserInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SAVE_SWID, new SaveUserSwidAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_LOGOUT_SUCCESS, new LogoutSuccessAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SIGN_OUT, new SignoutAction(authenticationManager));
+        mapNewHashMap.put(HybridActionConstants.ACTION_IS_LOGIN, new CheckLoginStatusHybridAction(authenticationManager));
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_USER_INFO, new GetUserInfoHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_PAY, new PaymentHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SET_PRODUCT_INFO, new ProductInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_TOAST, new ToastHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ROUTE_WITH_URL, new RouteHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_DEVICE_INFO, new DeviceInfoHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_BANNER, new BannerHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_PROGRESS, new ProgressHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_CUSTOM_ALERT, new ProgressAlertAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_LANGUAGE, new LanguageHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_REFRESH_TOKEN, new RefreshTokenHybridAction(authenticationManager, hybridWebViewManager));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_STATE, new AnalyticsStatesHybridAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_ACTION, new AnalyticsActionHybridAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_EVENT, new AnalyticsEventHybridAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_GET_SCREEN_TYPE, new AnalyticsGetScreenTypeAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_LIFE_TIME_VALUE_INCREASE, new AnalyticsLifeTimeValueIncreaseHybridAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_TIMED_ACTION_START, new AnalyticsTimedActionStartAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_TRACK_TIMED_ACTION_END, new AnalyticsTimedActionEndAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_EXTERNAL_BROWSER_WITH_URL, new ExternalBrowserHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_LOADING, new LoadingHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_IS_CHECKOUT, new IsCheckoutHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_FINISH, new CloseHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_POP_FINISH, new CloseHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_IS_INLAND, new IsInLandAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_DEVICE_ID, new GetDeviceIDHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_TO_MY_PLAN, new NavigationToMyPlanAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_HYBRID_HANDLE_BACK_PRESS, new HybridHandleBackPressAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SHOW_MAP_VIEW, new ShowMapViewHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_BACK_TO_DASHBOARD, new BackToDashboardHybridAction());
+        mapNewHashMap.put("scan", new ScanAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ACCESSIBILITY_TOGGLE_STATUS, new AccessibilityToggleStatusAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_DYNAMIC_CLIENT_ID, new GetDynamicClientIdAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_CAPTURE_SUCCESS, new GetCaptchaResponseAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SHOW_ACCESSIBILITY_POP_UP, new ShowAccessibilityPopupAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_SOURCE_INFO, new GetSourceInfoAction(hybridWebViewEnvironment));
+        mapNewHashMap.put(HybridActionConstants.ACTION_CAMERA_PERMISSION_CHECK, new CameraPermissionCheckAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_IS_TC_AGREED, new IsTcAgreedAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_THIRD_AUTH_CODE, new GetThirdAuthCodeAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SET_GLIMMER_STORAGE, new GlimmerSetStorageAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_RETURN_TO_MERCHANT, new ReturnToMerchantHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_RETURN_BACK, new ReturnBackHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_HOME_TAB_SHOW, new ChangeHomeBottomTabStatusAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_OPEN_WX_MINI_PROGRAM, new OpenWXMiniProgramAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_CHANGE_CLOSE_STATUS, new ChangeCloseBtnStatusAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SHARE_BTN_STATUS, new ShareBtnStatusAction());
+        mapNewHashMap.put("share", new ShareAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_IS_SHARE_ENABLE, new ShareEnableAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_BRIDGE_IS_READY, new DisneyBridgeIsReadyAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NETWORK_CONNECT_STATE, new NetworkConnectStateAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SAVE_IMAGE, new SaveImageAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_PARTY_TO_SMED, new PartyToSmedHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_PARTY_TO_DSP, new PartyToDSPHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_H5_TO_PASS_ACTIVE, new ToPassActiveHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_H5_TO_OPT_IN_OR_OUT, new ToOptInOrOutHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_TO_IDENTITY_SCAN, new ToIdentityScanAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_NAVIGATION_LANDING_TO_SMED, new LandingToSmedHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_GET_INFO, new GetZootopiaInfoHybridAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_IS_FIRST_ENTER, new IsFirstEnterZootopiaAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_TICKET_LINKING, new NavigationZootopiaTicketLinkingAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_UPDATE_ZOOTOPIA_INFO, new UpdateZootopiaInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_SHARE_PAGE, new NavigationZootopiaSharePageAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_DELETE_ZOOTOPIA_INFO, new DeleteZootopiaInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_MAILBOX, new NavigationZootopiaMailBoxAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_AR, new NavigationZootopiaARAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_AR_CAMERA, new NavigationZootopiaARCameraAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_ZOOTOPIA_NAVIGATION_AR_GAME, new NavigationZootopiaARGameAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_TRACK_LOCATION_INFO, new GetTrackLocationInfoAction(analyticsHelper));
+        mapNewHashMap.put(HybridActionConstants.ACTION_SAVE_USER_BIRTHDAY, new SaveUserBirthDayAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SYNC_ZPROFILE_EDIT_INFO, new SyncZProfileEditInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_VS_RED_DOT_INFO, new GetVSRedDotInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SET_VS_RED_DOT_INFO, new SetVSRedDotInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_CLOSE_ALL_PRESENT_VIEW, new CloseAllPresentViewAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_LOGIN_INFO, new EasyLoginInfoAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_EASY_LOGIN_COMPLETED_INFO, new CompleteInformationAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_SET_DATA_TO_NATIVE_STORAGE, new SetDataToNativeStorageAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_DATA_FROM_NATIVE_STORAGE, new GetDataFromNativeStorageAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_UPDATE_ZOOTOPIA_ACP, new UpdateZootopiaACPAction());
+        mapNewHashMap.put(HybridActionConstants.ACTION_GET_SYSTEM_INFO, new GetSystemInfoAction(aCPUtils));
+        return mapNewHashMap;
+    }
+
+    @Singleton
+    HybridWebViewApiClient provideHybridWebViewApiClient(ProxyFactory proxyFactory, HybridWebViewApiClientImpl hybridWebViewApiClientImpl) {
+        return (HybridWebViewApiClient) proxyFactory.createProxy(hybridWebViewApiClientImpl);
+    }
+
+    @Singleton
+    protected HybridWebViewManager provideHybridWebViewManager(ProxyFactory proxyFactory, HybridWebViewManagerImpl hybridWebViewManagerImpl) {
+        return (HybridWebViewManager) proxyFactory.createProxy(hybridWebViewManagerImpl);
+    }
+
+    @Singleton
+    protected AuthCodeFetcher provideZhiFuBaoFetcher(ProxyFactory proxyFactory, AliPayFetcher aliPayFetcher) {
+        return (AuthCodeFetcher) proxyFactory.createProxy(aliPayFetcher);
+    }
+}

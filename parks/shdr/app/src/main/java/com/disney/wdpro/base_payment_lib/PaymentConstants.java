@@ -1,0 +1,52 @@
+package com.disney.wdpro.base_payment_lib;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\3adfac62-039e-4f2d-a613-938c525cee9f\scratchpad\shdr_rebuilt\classes3.dex */
+public final class PaymentConstants {
+    public static final String BRAND_HUAWEI = "HUAWEI";
+    public static final String BRAND_OPPO = "OPPO";
+    public static final String BRAND_VIVO = "VIVO";
+    public static final String BRAND_XIAOMI = "XIAOMI";
+    public static final String HUAWEI_PAYMENT_TYPE = "HUAWEI_PAY";
+    public static final String INFO_EXTRA = "info_extra";
+    public static final String IS_MOBILE_PAY_EXTRA = "isMobilePay";
+    public static final String KEY_ARG_ORDER_ID = "key_web_order_id";
+    public static final String KEY_ARG_SUPPORTED_PAYMENT_RES = "key_arg_supported_payment_res";
+    public static final String KEY_ARG_SUPPORTED_PAYMENT_RESULT = "key_arg_payment_result";
+    public static final String KEY_ARG_SUPPORTED_PAYMENT_TYPES = "key_arg_supported_payment_types";
+    public static final long MIN_INTERVAL_VALUE_CLICK = 1000;
+    public static final String MOBILE_PAY_SE_TYPE = "mobilePaySEType";
+    public static final String NEED_WECHAT_PAY_RESULT_EXTRA = "NeedWechatPayResult";
+    public static final String OPPO_PAYMENT_TYPE = "OPPO_PAY";
+    public static final String PAYMENT_NAME_ALIPAY = "ALIPAY";
+    public static final String PAYMENT_NAME_CUP_INSTALLMENT = "CUP_INSTALLMENT";
+    public static final String PAYMENT_NAME_CUP_QUICKPASS = "CUP_QUICKPASS";
+    public static final String PAYMENT_NAME_FOREIGN_CARD = "FOREIGN_CARD";
+    public static final String PAYMENT_NAME_HUABEI = "ALIPAY_HUABEI";
+    public static final String PAYMENT_NAME_ICBC_DOMESTIC_CARD = "ICBC_DOMESTIC_CARD";
+    public static final String PAYMENT_NAME_MOBILE_PAY = "MOBILE_PAY";
+    public static final String PAYMENT_NAME_OTHERS = "";
+    public static final String PAYMENT_NAME_WECHATPAY = "WECHATPAY";
+    public static final int PAYMENT_TYPE_ALIPAY = 1;
+    public static final int PAYMENT_TYPE_ALIPAY_HUABEI = 5;
+    public static final int PAYMENT_TYPE_CUP_INSTALLMENT = 8;
+    public static final int PAYMENT_TYPE_CUP_QUICKPASS = 6;
+    public static final int PAYMENT_TYPE_FOREIGN_CARD = 9;
+    public static final int PAYMENT_TYPE_ICBC_DOMESTIC_CARD = 7;
+    public static final int PAYMENT_TYPE_MOBILE_PAY = 10;
+    public static final int PAYMENT_TYPE_OTHERS = 99;
+    public static final int PAYMENT_TYPE_WECHATPAY = 2;
+    public static final int REQUEST_PAYMENT_CODE = 56;
+    public static final String RESULT_EXTRA = "result_extra";
+    public static final String SE_TYPE_HUAWEI = "04";
+    public static final String SE_TYPE_OPPO = "29";
+    public static final String SE_TYPE_UNAVAILABLE = "99";
+    public static final String SE_TYPE_VIVO = "33";
+    public static final String SE_TYPE_XIAOMI = "25";
+    public static final String SUPPORTED_PAYMENT_TYPES_KEY = "SUPPORTED_PAYMENT_TYPES";
+    public static final int UNSUPPORTED_MOBILE_PAY_IMAGE = 0;
+    public static final int UNSUPPORTED_MOBILE_PAY_NAME = 0;
+    public static final String VIVO_PAYMENT_TYPE = "VIVO_PAY";
+    public static final String WECHAT_PAY_RECEIVER_ACTION = "com.disney.wdpro.payment.wechatpay.broadcast";
+    public static final String WECHAT_PAY_RESULT_EXTRA = "WechatPayResult";
+    public static final String XIAOMI_PAYMENT_TYPE = "XIAOMI_PAY";
+}
