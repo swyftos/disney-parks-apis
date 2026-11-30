@@ -1,0 +1,15 @@
+package com.disney.wdpro.commercecheckout.ui.handlers.errors;
+
+import com.disney.wdpro.commercecheckout.ui.managers.errors.BookingApiErrorMessage;
+import com.disney.wdpro.commercecheckout.ui.managers.errors.BookingApiErrorType;
+import com.disney.wdpro.commercecheckout.ui.model.ErrorMessage;
+
+/* JADX INFO: loaded from: classes35.dex */
+public class UnknownErrorMessageHandler implements ErrorMessageHandler {
+    @Override // com.disney.wdpro.commercecheckout.ui.handlers.errors.ErrorMessageHandler
+    public ErrorMessage handle(Throwable th, BookingApiErrorMessage bookingApiErrorMessage) {
+        ErrorMessage message = bookingApiErrorMessage.getMessage(BookingApiErrorType.UNKNOWN);
+        String.format(ErrorMessageHandler.GENERAL_ERROR_LOG_FORMAT, "Unknown", th.toString(), th.getMessage());
+        return message;
+    }
+}

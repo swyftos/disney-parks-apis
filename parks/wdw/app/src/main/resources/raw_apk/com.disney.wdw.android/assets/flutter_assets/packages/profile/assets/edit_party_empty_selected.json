@@ -1,0 +1,100 @@
+{
+  "title": {
+    "title": "Who's Coming?"
+  },
+  "selectedSection": {
+    "title": "Selected",
+    "members": [],
+    "displayWhenEmpty": true,
+    "emptyStateText": "No one selected. Add some Guests to get the party started!"
+  },
+  "meSection": {
+    "title": "Me",
+    "members": [
+      {
+        "id": "{AA11B22C-33DD-4EE5-FF66-7A8B9C0D1E2F}",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Mickey-Mouse.png",
+        "headline": "Mickey Mouse",
+        "body": "Age 18+",
+        "nonSelectedGroup": "me"
+      }
+    ]
+  },
+  "connectionsSection": {
+    "title": "My Connections",
+    "members": [
+      {
+        "id": "1",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar-125x125-Judy.png?1623766913094",
+        "headline": "Judy Hopps",
+        "body": "Age 18+",
+        "nonSelectedGroup": "connections"
+      },
+      {
+        "id": "4",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Donald.png?1623766928656",
+        "headline": "Donald Duck",
+        "body": "Age 18+",
+        "nonSelectedGroup": "connections"
+      }
+    ]
+  },
+  "bottomDock": {
+    "buttonText": "Confirm Guests"
+  },
+  "partyConfiguration": {
+    "minPartySize": 0,
+    "maxPartySize": 5
+  },
+  "partyMessages": [
+    {
+      "id": "GUEST_CANNOT_BE_REMOVED",
+      "title": "Guest Cannot Be Removed",
+      "description": "{{guestName}} was added to a plan for this trip and cannot be removed.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "IS_CREATOR",
+      "title": "Guest Cannot Be Removed",
+      "description": "{{guestName}} created this trip and cannot be removed.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "MAX_PARTY",
+      "title": "Limit of 5 Guests",
+      "description": "Your travel party may need to create additional trips to accommodate everyone.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "MIN_PARTY",
+      "title": "Limit of 1 Guest",
+      "description": "Your travel party requires at least one guest.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "GUEST_CREATED",
+      "title": "Guest Added!",
+      "description": "Guest has been added",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "PARTY_UPDATED",
+      "title": "Party Updated!",
+      "description": "",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "SOMETHING_WENT_WRONG",
+      "title": "Something Went Wrong",
+      "description": "Please try again.",
+      "style": "error",
+      "action": "close"
+    }
+  ]
+}

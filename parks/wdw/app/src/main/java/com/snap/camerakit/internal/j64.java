@@ -1,0 +1,14 @@
+package com.snap.camerakit.internal;
+
+import java.sql.Date;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class j64 implements tk0 {
+    @Override // com.snap.camerakit.internal.tk0
+    public final va0 a(rk4 rk4Var, np5 np5Var) {
+        if (np5Var.a == Date.class) {
+            return new ji4();
+        }
+        return null;
+    }
+}

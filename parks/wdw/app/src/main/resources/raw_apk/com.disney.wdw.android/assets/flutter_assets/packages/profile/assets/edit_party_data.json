@@ -1,0 +1,266 @@
+{
+  "title": {
+    "title": "Who's Coming?"
+  },
+  "selectedSection": {
+    "title": "Selected",
+    "members": [
+      {
+        "id": "{AA11B22C-33DD-4EE5-FF66-7A8B9C0D1E2F}",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Mickey-Mouse.png",
+        "headline": "Mickey Mouse (Me)",
+        "body": "Age 18+ | Created Trip",
+        "modifiable": false,
+        "actions": [
+          {
+            "type": "DESELECT",
+            "partyMessage": "IS_CREATOR",
+            "tokens": [{ "name": "guestName", "value": "Mickey Mouse" }]
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar-125x125-Judy.png?1623766913094",
+        "headline": "Judy Hopps",
+        "body": "Age 18+"
+      },
+      {
+        "id": "2",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/RetAvatar_125x125_Peter-Pan.png?1623766835105",
+        "headline": "Peter Pan",
+        "body": "Age 18+ | Managed by Me",
+        "modifiable": true,
+        "enabled": false
+      },
+      {
+        "id": "21",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Maui.png",
+        "headline": "Maui [DESELECT:GUEST_CANNOT_BE_REMOVED]",
+        "body": "Age 18+ | On a plan",
+        "modifiable": true,
+        "actions": [
+          {
+            "type": "DESELECT",
+            "partyMessage": "GUEST_CANNOT_BE_REMOVED",
+            "tokens": [{ "name": "guestName", "value": "Maui" }]
+          }
+        ]
+      }
+    ]
+  },
+  "meSection": {
+    "title": "Me",
+    "members": []
+  },
+  "connectionsSection": {
+    "title": "My Connections",
+    "members": [
+      {
+        "id": "3",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_CheshireCat.png?1623766977424",
+        "headline": "Cheshire Cat",
+        "body": "Age 18+"
+      },
+      {
+        "id": "4",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Donald.png?1623766928656",
+        "headline": "Donald Duck",
+        "body": "Age 18+",
+        "displayAlerts": [
+          {
+            "messageText": "Invite Pending. Link expires on 9/4/2026",
+            "iconId": "e900",
+            "isClosable": true
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Kermit.png?1623766909038",
+        "headline": "Kermit",
+        "body": "Age 18+ | Managed by Pluto",
+        "enabled": false
+      },
+      {
+        "id": "6",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Pluto.png?1623766868708",
+        "headline": "Pluto",
+        "body": "Age 18+"
+      },
+      {
+        "id": "22",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Elsa.png",
+        "headline": "Elsa [SELECT:GUEST_CANNOT_BE_ADDED]",
+        "body": "Age 18+ | Has conflicting trip",
+        "modifiable": true,
+        "actions": [
+          {
+            "type": "SELECT",
+            "partyMessage": "GUEST_CANNOT_BE_ADDED",
+            "tokens": [{ "name": "guestName", "value": "Elsa" }]
+          }
+        ]
+      },
+      {
+        "id": "23",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Anna.png",
+        "headline": "Anna [SELECT:GUEST_CANNOT_BE_ADDED, no tokens]",
+        "body": "Age 18+ | Has conflicting trip",
+        "modifiable": true,
+        "actions": [
+          {
+            "type": "SELECT",
+            "partyMessage": "GUEST_CANNOT_BE_ADDED"
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Olaf.png",
+        "headline": "Olaf [modifiable:false, no actions]",
+        "body": "Age 18+",
+        "modifiable": false
+      }
+    ]
+  },
+  "othersSection": {
+    "title": "Others",
+    "members": [
+      {
+        "id": "7",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Hamm.png?1752601540545",
+        "headline": "Hamm",
+        "body": "Age 18+"
+      },
+      {
+        "id": "8",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Dash.png?1752601406014",
+        "headline": "Dash",
+        "body": "Age 10"
+      },
+      {
+        "id": "9",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar-125x125-Flash.png?1752601470712",
+        "headline": "Flash",
+        "body": "Age 18+"
+      },
+      {
+        "id": "10",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/90/90/75/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_C-3PO.png?1752601279644",
+        "headline": "C3PO",
+        "body": "Age 18+"
+      },
+      {
+        "id": "25",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Rapunzel.png",
+        "headline": "Rapunzel [SELECT:GUEST_CANNOT_BE_ADDED]",
+        "body": "Age 18+ | Has conflicting trip",
+        "actions": [
+          {
+            "type": "SELECT",
+            "partyMessage": "GUEST_CANNOT_BE_ADDED",
+            "tokens": [{ "name": "guestName", "value": "Rapunzel" }]
+          }
+        ]
+      },
+      {
+        "id": "26",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Flynn.png",
+        "headline": "Flynn Rider [SELECT+DESELECT dual restriction]",
+        "body": "Age 18+ | Locked both ways",
+        "actions": [
+          {
+            "type": "SELECT",
+            "partyMessage": "GUEST_CANNOT_BE_ADDED",
+            "tokens": [{ "name": "guestName", "value": "Flynn Rider" }]
+          },
+          {
+            "type": "DESELECT",
+            "partyMessage": "GUEST_CANNOT_BE_REMOVED",
+            "tokens": [{ "name": "guestName", "value": "Flynn Rider" }]
+          }
+        ]
+      }
+    ]
+  },
+  "bottomDock": {
+    "buttonText": "Confirm Guests"
+  },
+  "partyConfiguration": {
+    "minPartySize": 3,
+    "maxPartySize": 5
+  },
+  "partyMessages": [
+    {
+      "id": "GUEST_CANNOT_BE_REMOVED",
+      "title": "Guest Cannot Be Removed",
+      "description": "{{guestName}} was added to a plan for this trip and cannot be removed.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "GUEST_CANNOT_BE_ADDED",
+      "title": "Guest Cannot Be Added",
+      "description": "{{guestName}} has another trip during these dates and cannot be added.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "GUEST_CREATED",
+      "title": "Guest Added!",
+      "description": "Guest has been added",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "MAX_PARTY",
+      "title": "Limit of 5 Guests",
+      "description": "Your travel party may need to create additional trips to accommodate everyone.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "MIN_PARTY",
+      "title": "Limit of 3 Guests",
+      "description": "Your travel party requires at least 3 guests.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "IS_CREATOR",
+      "title": "Guest Cannot Be Removed",
+      "description": "{{guestName}} created this trip and cannot be removed.",
+      "style": "warning",
+      "action": "close"
+    },
+    {
+      "id": "INVITE_SENT",
+      "title": "Invite Sent!",
+      "description": "You can make plans for {{guestName}} while the invitation is pending.",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "GUEST_ADDED",
+      "title": "Guest Added!",
+      "description": "Guest has been added",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "PARTY_UPDATED",
+      "title": "Party Updated!",
+      "description": "",
+      "style": "success",
+      "action": "close"
+    },
+    {
+      "id": "SOMETHING_WENT_WRONG",
+      "title": "Something Went Wrong",
+      "description": "Please try again.",
+      "style": "error",
+      "action": "close"
+    }
+  ]
+}

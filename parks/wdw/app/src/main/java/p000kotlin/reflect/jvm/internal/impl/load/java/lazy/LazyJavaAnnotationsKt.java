@@ -1,0 +1,16 @@
+package p000kotlin.reflect.jvm.internal.impl.load.java.lazy;
+
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import p000kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
+import p000kotlin.reflect.jvm.internal.impl.load.java.structure.JavaAnnotationOwner;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class LazyJavaAnnotationsKt {
+    @NotNull
+    public static final Annotations resolveAnnotations(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaAnnotationOwner javaAnnotationOwner) {
+        Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
+        Intrinsics.checkNotNullParameter(javaAnnotationOwner, "annotationsOwner");
+        return new LazyJavaAnnotations(lazyJavaResolverContext, javaAnnotationOwner, false, 4, null);
+    }
+}

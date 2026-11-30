@@ -1,0 +1,93 @@
+%type-base {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+
+%icon-font {
+  font-family: "pepmdx";
+}
+
+%type50 {
+  font-size: 50px;
+  line-height: 60px;
+  font-weight: 100;
+}
+
+%type36 {
+  font-size: 36px;
+  line-height: 48px;
+  font-weight: 100;
+}
+
+%type28 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 100;
+}
+
+%type24 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 100;
+}
+
+%type20 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 100;
+}
+
+%type18 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+%type16 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+%type14 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+%type12 {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+%light {
+  font-weight: 100;
+}
+
+%roman {
+  font-weight: 400;
+}
+
+%heavy {
+  font-weight: 700;
+}
+
+%black {
+  font-weight: 900;
+}
+
+%oblique {
+  font-style: italic;
+}
+
+.header1 {
+  @extend %type50;
+  @extend %black;
+  margin: 0;
+}
+
+.header2 {
+  @extend %type36;
+  @extend %black;
+  margin: 0;
+}

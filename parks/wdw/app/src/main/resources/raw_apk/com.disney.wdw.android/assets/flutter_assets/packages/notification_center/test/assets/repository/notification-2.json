@@ -1,0 +1,40 @@
+{
+  "_id": "wdw.notification-center.1_0.en_us.notification-2",
+  "_rev": "5-b20beb7f0ede03281cc1d1a164a5e83c",
+  "channels": [
+    "wdw.notification-center.1_0.en_us"
+  ],
+  "detailScreenCta": {
+    "accessibility": "Detail Screen CTA Accessibility 2",
+    "deepLink": "Detail Screen CTA Deeplink 2",
+    "title": "Detail Screen CTA Title 2"
+  },
+  "expiration": "2024-02-02T02:02:02.002",
+  "icon": {
+    "hexCharacter": "Icon HexCharacter 2",
+    "accessibility": "Icon Accessibility 2"
+  },
+  "media": {
+    "placeholder": {
+      "icon": {
+        "accessibility": "Placeholder Icon Accessibility 2",
+        "hexCharacter": "Placeholder HexCharacter 2"
+      }
+    },
+    "src": "Image Src 2",
+    "type": "Image Type 2"
+  },
+  "isPinned": true,
+  "moduleCta": {
+    "deepLink": "Module CTA Deeplink 2"
+  },
+  "sentTime": "2024-10-20T18:52:18:481Z",
+  "subtitle": {
+    "accessibility": "Subtitle Accessibility 2",
+    "text": "Subtitle Text 2"
+  },
+  "title": {
+    "accessibility": "Title Accessibility 2",
+    "text": "Title Text 2"
+  }
+}

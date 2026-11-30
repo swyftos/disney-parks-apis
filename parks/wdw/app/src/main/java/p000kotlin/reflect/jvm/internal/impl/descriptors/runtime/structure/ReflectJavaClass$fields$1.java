@@ -1,0 +1,20 @@
+package p000kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure;
+
+import java.lang.reflect.Member;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes4.dex */
+final /* synthetic */ class ReflectJavaClass$fields$1 extends FunctionReferenceImpl implements Function1<Member, Boolean> {
+    public static final ReflectJavaClass$fields$1 INSTANCE = new ReflectJavaClass$fields$1();
+
+    ReflectJavaClass$fields$1() {
+        super(1, Member.class, "isSynthetic", "isSynthetic()Z", 0);
+    }
+
+    public final Boolean invoke(Member member) {
+        Intrinsics.checkNotNullParameter(member, "p0");
+        return Boolean.valueOf(member.isSynthetic());
+    }
+}

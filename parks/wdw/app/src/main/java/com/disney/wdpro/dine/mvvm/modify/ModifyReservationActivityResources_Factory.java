@@ -1,0 +1,27 @@
+package com.disney.wdpro.dine.mvvm.modify;
+
+import android.content.Context;
+import jm0.e;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes33.dex */
+public final class ModifyReservationActivityResources_Factory implements e<ModifyReservationActivityResources> {
+    private final j<Context> contextProvider;
+
+    private ModifyReservationActivityResources_Factory(j<Context> jVar) {
+        this.contextProvider = jVar;
+    }
+
+    public static ModifyReservationActivityResources_Factory create(j<Context> jVar) {
+        return new ModifyReservationActivityResources_Factory(jVar);
+    }
+
+    public static ModifyReservationActivityResources newInstance(Context context) {
+        return new ModifyReservationActivityResources(context);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ModifyReservationActivityResources m354get() {
+        return newInstance((Context) this.contextProvider.get());
+    }
+}

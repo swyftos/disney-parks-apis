@@ -1,0 +1,24 @@
+{
+  "invitationType": "link",
+  "invitationLinkId": "link123461",
+  "tripId": "trip-id-789",
+  "status": "MergeError",
+  "issuedDateTime": "2026-03-05T05:00:00Z",
+  "expirationDateTime": "2026-03-15T04:00:00Z",
+  "invitationContextType": "TRIP",
+  "issuedBy": {
+    "firstName": "Mickey",
+    "lastName": "Mouse",
+    "avatarId": "15655408"
+  },
+  "issuedTo": {
+    "firstName": "Donald",
+    "lastName": "Duck"
+  },
+  "fromGuestPlans": [],
+  "links": {
+    "self": {
+      "href": "/assembly/received-link-invitation/link123461"
+    }
+  }
+}

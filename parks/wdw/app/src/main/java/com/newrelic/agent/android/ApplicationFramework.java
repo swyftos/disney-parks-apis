@@ -1,0 +1,14 @@
+package com.newrelic.agent.android;
+
+/* JADX INFO: loaded from: classes4.dex */
+public enum ApplicationFramework {
+    Native,
+    ReactNative,
+    Cordova,
+    Flutter,
+    Capacitor,
+    Xamarin,
+    MAUI,
+    Unity,
+    Unreal
+}

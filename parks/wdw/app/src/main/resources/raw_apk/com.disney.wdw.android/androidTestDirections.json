@@ -1,0 +1,151 @@
+{
+	"geocoded_waypoints": [{
+		"geocoder_status": "OK",
+		"place_id": "ChIJO52U1dbX3IARKpVhiAS9HZs",
+		"types": ["route"]
+	}, {
+		"geocoder_status": "OK",
+		"place_id": "ChIJb5BnLtHX3IAR4OBzJQrJZW4",
+		"types": ["route"]
+	}],
+	"routes": [{
+		"bounds": {
+			"northeast": {
+				"lat": 33.8125066,
+				"lng": -117.9185822
+			},
+			"southwest": {
+				"lat": 33.8118155,
+				"lng": -117.9192749
+			}
+		},
+		"copyrights": "Map data ©2015 Google",
+		"legs": [{
+			"distance": {
+				"text": "348 ft",
+				"value": 106
+			},
+			"duration": {
+				"text": "2 mins",
+				"value": 100
+			},
+			"end_address": "Parade Route, Anaheim, CA 92802, USA",
+			"end_location": {
+				"lat": 33.8125066,
+				"lng": -117.9185822
+			},
+			"start_address": "Plaza Pavilion, Anaheim, CA 92802, USA",
+			"start_location": {
+				"lat": 33.8118155,
+				"lng": -117.9192749
+			},
+			"steps": [{
+				"distance": {
+					"text": "20 ft",
+					"value": 6
+				},
+				"duration": {
+					"text": "1 min",
+					"value": 4
+				},
+				"end_location": {
+					"lat": 33.8118338,
+					"lng": -117.9192087
+				},
+				"html_instructions": "Head east on Plaza Pavilion",
+				"polyline": {
+					"points": "{zjmElbvnUAK"
+				},
+				"start_location": {
+					"lat": 33.8118155,
+					"lng": -117.9192749
+				},
+				"travel_mode": "WALKING"
+			}, {
+				"distance": {
+					"text": "10 ft",
+					"value": 3
+				},
+				"duration": {
+					"text": "1 min",
+					"value": 10
+				},
+				"end_location": {
+					"lat": 33.8118508,
+					"lng": -117.9191851
+				},
+				"html_instructions": "Slight toward Main Street U.S.A.",
+				"maneuver": "turn-slight-left",
+				"polyline": {
+					"points": "}zjmE`bvnUAAAA"
+				},
+				"start_location": {
+					"lat": 33.8118338,
+					"lng": -117.9192087
+				},
+				"travel_mode": "WALKING"
+			}, {
+				"distance": {
+					"text": "26 ft",
+					"value": 8
+				},
+				"duration": {
+					"text": "1 min",
+					"value": 14
+				},
+				"end_location": {
+					"lat": 33.8119999,
+					"lng": -117.9189791
+				},
+				"html_instructions": "Turn left toward Main Street U.S.A.",
+				"maneuver": "turn-left",
+				"polyline": {
+					"points": "q{jmEv`vnUMC"
+				},
+				"start_location": {
+					"lat": 33.8119286,
+					"lng": -117.919005
+				},
+				"travel_mode": "WALKING"
+			}, {
+				"distance": {
+					"text": "72 ft",
+					"value": 22
+				},
+				"duration": {
+					"text": "1 min",
+					"value": 24
+				},
+				"end_location": {
+					"lat": 33.8125066,
+					"lng": -117.9185822
+				},
+				"html_instructions": "Continue onto Parade Route Destination will be on the right",
+				"polyline": {
+					"points": "a~jmEz~unUEC]S"
+				},
+				"start_location": {
+					"lat": 33.812334,
+					"lng": -117.9187
+				},
+				"travel_mode": "WALKING"
+			}],
+			"via_waypoint": [{
+				"location": {
+					"lat": 33.8120571,
+					"lng": -117.9189218
+				},
+				"step_index": 4,
+				"step_interpolation": 0.3123653603726988
+			}]
+		}],
+		"overview_polyline": {
+			"points": "{zjmElbvnUCMQg@MCMYKOg@Mc@W"
+		},
+		"summary": "Main Street U.S.A.",
+		"warnings": [
+			"Walking directions are in beta.    Use caution – This route may be missing sidewalks or pedestrian paths."],
+		"waypoint_order": []
+	}],
+	"status": "OK"
+}

@@ -1,0 +1,29 @@
+package l60;
+
+import android.content.Context;
+
+/* JADX INFO: loaded from: classes26.dex */
+public final class d implements jm0.e<c> {
+    private final jm0.j<com.disney.wdpro.analytics.k> analyticsHelperProvider;
+    private final jm0.j<Context> contextProvider;
+    private final jm0.j<i> refUnifyMessagingConfigProvider;
+
+    private d(jm0.j<Context> jVar, jm0.j<i> jVar2, jm0.j<com.disney.wdpro.analytics.k> jVar3) {
+        this.contextProvider = jVar;
+        this.refUnifyMessagingConfigProvider = jVar2;
+        this.analyticsHelperProvider = jVar3;
+    }
+
+    public static d a(jm0.j<Context> jVar, jm0.j<i> jVar2, jm0.j<com.disney.wdpro.analytics.k> jVar3) {
+        return new d(jVar, jVar2, jVar3);
+    }
+
+    public static c c(Context context, i iVar, com.disney.wdpro.analytics.k kVar) {
+        return new c(context, iVar, kVar);
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public c get() {
+        return c((Context) this.contextProvider.get(), (i) this.refUnifyMessagingConfigProvider.get(), (com.disney.wdpro.analytics.k) this.analyticsHelperProvider.get());
+    }
+}

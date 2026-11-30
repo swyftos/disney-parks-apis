@@ -1,0 +1,35 @@
+{
+  "_id": "wdw.notification-center.1_0.en_us.flower-and-garden-2024",
+  "_rev": "6-2bb428c4a11f0d792464587f3b2447b7",
+  "channels": [
+    "wdw.notification-center.1_0.en_us"
+  ],
+  "detailScreenCta": {
+    "deepLink": "wdw://finder/detail?facilityId=19531124;entityType=Attraction",
+    "title": "Learn More"
+  },
+  "expiration": "2024-09-15T12:00:00.000",
+  "icon": {
+    "hexCharacter": "e001"
+  },
+  "media": {
+    "placeholder": {
+      "icon": {
+        "hexCharacter": "e144"
+      }
+    },
+    "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-global-assets/disneyland/attractions/web-slingers/0312ZP_0925CR_DS-1x1.jpg?2021-05-26T15:55:24+00:00",
+    "type": "imageUrl"
+  },
+  "isPinned": true,
+  "moduleCta": {
+    "deepLink": "wdw://notification-center-details?id=flower-and-garden-2024"
+  },
+  "sentTime": "2024-10-20T18:52:18:481Z",
+  "subtitle": {
+    "text": "Check out the 2024 EPCOT Flower & Garden Festival guide!"
+  },
+  "title": {
+    "text": "Flower & Garden Festival"
+  }
+}

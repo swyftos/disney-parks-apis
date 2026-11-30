@@ -1,0 +1,20 @@
+{
+  "_id": "{B208072E-104F-4D22-BC94-1FF789E7A82B}.wdw.exp.1_0.en_us.notifications",
+  "_rev": "1-320318b16f9e02ab1adffb4e983209cb",
+  "channels": [
+    "{B208072E-104F-4D22-BC94-1FF789E7A82B}.wdw.exp.1_0.en_us"
+  ],
+  "clExp": 1756425193,
+  "lastUpdate": "2024-08-28T23:53:13.681960Z",
+  "list": [
+    {
+      "id": "notification-1"
+    },
+    {
+      "id": "private-individualized-notification-3"
+    },
+    {
+      "id": "private-personalized-notification-4"
+    }
+  ]
+}

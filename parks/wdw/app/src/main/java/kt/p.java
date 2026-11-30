@@ -1,0 +1,60 @@
+package kt;
+
+import android.util.Base64;
+import com.disney.wdpro.hawkeye.headless.agt.proto.disney.GetPersonalizedColorDirectivePayloadKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.disney.Messages;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EndpointKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EndpointOuterClass;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EnvelopeKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.EnvelopeOuterClass;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.HeaderKt;
+import com.disney.wdpro.hawkeye.headless.agt.proto.v3.HeaderOuterClass;
+import com.google.protobuf.v2;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.text.StringsKt;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes33.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0017\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lkt/p;", "Lkt/e;", "Lcom/disney/wdpro/hawkeye/headless/agt/directive/f$m;", "<init>", "()V", "directive", "", "a", "(Lcom/disney/wdpro/hawkeye/headless/agt/directive/f$m;)[B", "hawkeye-headless-agt_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nHawkeyeAGTGetPersonalizedColorDirectiveComposer.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HawkeyeAGTGetPersonalizedColorDirectiveComposer.kt\ncom/disney/wdpro/hawkeye/headless/agt/directive/composer/HawkeyeAGTGetPersonalizedColorDirectiveComposer\n+ 2 HeaderKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/HeaderKtKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 GetPersonalizedColorDirectivePayloadKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/disney/GetPersonalizedColorDirectivePayloadKtKt\n+ 5 EnvelopeKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/EnvelopeKtKt\n+ 6 EndpointKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/v3/EndpointKtKt\n*L\n1#1,36:1\n8#2:37\n1#3:38\n1#3:40\n1#3:42\n1#3:44\n8#4:39\n8#5:41\n8#6:43\n*S KotlinDebug\n*F\n+ 1 HawkeyeAGTGetPersonalizedColorDirectiveComposer.kt\ncom/disney/wdpro/hawkeye/headless/agt/directive/composer/HawkeyeAGTGetPersonalizedColorDirectiveComposer\n*L\n16#1:37\n16#1:38\n24#1:40\n28#1:42\n30#1:44\n24#1:39\n28#1:41\n30#1:43\n*E\n"})
+public final class p implements e<com.disney.wdpro.hawkeye.headless.agt.directive.f.GetPersonalizedColor> {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.protobuf.v2 */
+    @NotNull
+    public byte[] a(@NotNull com.disney.wdpro.hawkeye.headless.agt.directive.f.GetPersonalizedColor directive) throws v2 {
+        Intrinsics.checkNotNullParameter(directive, "directive");
+        HeaderKt.Dsl.Companion companion = HeaderKt.Dsl.INSTANCE;
+        HeaderOuterClass.Header.Builder builderNewBuilder = HeaderOuterClass.Header.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder(...)");
+        HeaderKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        ht.a aVar = ht.a.INSTANCE;
+        dsl_create.setMessageId(aVar.e());
+        dsl_create.setCorrelationToken(aVar.d());
+        dsl_create.setPayloadVersion(ht.a.INTERFACE_VERSION);
+        dsl_create.setName(directive.getDescriptor().getDirectiveName());
+        dsl_create.setNamespace(directive.getDescriptor().getDirectiveNamespace());
+        HeaderOuterClass.Header header_build = dsl_create._build();
+        GetPersonalizedColorDirectivePayloadKt.Dsl.Companion companion2 = GetPersonalizedColorDirectivePayloadKt.Dsl.INSTANCE;
+        Messages.GetPersonalizedColorDirectivePayload.Builder builderNewBuilder2 = Messages.GetPersonalizedColorDirectivePayload.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder2, "newBuilder(...)");
+        String strTrimIndent = StringsKt.trimIndent("{\"data\":" + Base64.encodeToString(companion2._create(builderNewBuilder2)._build().toByteArray(), 0) + "}");
+        EnvelopeKt.Dsl.Companion companion3 = EnvelopeKt.Dsl.INSTANCE;
+        EnvelopeOuterClass.Envelope.Builder builderNewBuilder3 = EnvelopeOuterClass.Envelope.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder3, "newBuilder(...)");
+        EnvelopeKt.Dsl dsl_create2 = companion3._create(builderNewBuilder3);
+        dsl_create2.setHeader(header_build);
+        EndpointKt.Dsl.Companion companion4 = EndpointKt.Dsl.INSTANCE;
+        EndpointOuterClass.Endpoint.Builder builderNewBuilder4 = EndpointOuterClass.Endpoint.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder4, "newBuilder(...)");
+        EndpointKt.Dsl dsl_create3 = companion4._create(builderNewBuilder4);
+        dsl_create3.setId(directive.getGadget().getEndpointId());
+        dsl_create2.setEndpoint(dsl_create3._build());
+        com.google.protobuf.j jVarR = com.google.protobuf.j.r(strTrimIndent);
+        Intrinsics.checkNotNullExpressionValue(jVarR, "copyFromUtf8(...)");
+        dsl_create2.setPayload(jVarR);
+        byte[] byteArray = dsl_create2._build().toByteArray();
+        Intrinsics.checkNotNullExpressionValue(byteArray, "toByteArray(...)");
+        return byteArray;
+    }
+}

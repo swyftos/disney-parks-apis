@@ -1,0 +1,21 @@
+package mv;
+
+import com.disney.wdpro.ma.support.couchbase.dynamicdata.MagicAccessDynamicData;
+import com.disney.wdpro.ma.support.couchbase.dynamicdata.MagicAccessLocalizedDynamicDataDAO;
+import javax.inject.Singleton;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes37.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J#\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00050\u00072\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004H\u0001¢\u0006\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lmv/v;", "", "<init>", "()V", "Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessLocalizedDynamicDataDAO;", "Llr/d;", "localizedData", "Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessDynamicData;", "a", "(Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessLocalizedDynamicDataDAO;)Lcom/disney/wdpro/ma/support/couchbase/dynamicdata/MagicAccessDynamicData;", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class v {
+    public static final int $stable = 0;
+
+    @Singleton
+    @NotNull
+    public final MagicAccessDynamicData<lr.d> a(@NotNull MagicAccessLocalizedDynamicDataDAO<lr.d> localizedData) {
+        Intrinsics.checkNotNullParameter(localizedData, "localizedData");
+        return localizedData;
+    }
+}

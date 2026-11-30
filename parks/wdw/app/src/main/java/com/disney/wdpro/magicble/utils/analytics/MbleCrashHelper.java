@@ -1,0 +1,139 @@
+package com.disney.wdpro.magicble.utils.analytics;
+
+import com.disney.wdpro.analytics.o;
+import com.disney.wdpro.magicble.common.config.MbleConfigProvider;
+import com.disney.wdpro.magicble.utils.MbleUtils;
+import com.disney.wdpro.mblecore.events.MbleBaseEvent;
+import com.google.common.base.y;
+import com.google.common.collect.t1;
+import java.util.HashMap;
+import java.util.Map;
+import javax.inject.Inject;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: classes20.dex */
+@Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010$\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0003\n\u0002\b\b\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB\u0019\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J3\u0010\u000e\u001a\u00020\r2\u0006\u0010\t\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\b2\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00010\u000bH\u0002¢\u0006\u0004\b\u000e\u0010\u000fJ-\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00010\u000b2\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0012\u001a\u00020\bH\u0002¢\u0006\u0004\b\u0013\u0010\u0014J\u001f\u0010\u0017\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\b2\b\u0010\u0016\u001a\u0004\u0018\u00010\u0015¢\u0006\u0004\b\u0017\u0010\u0018J\u001d\u0010\u0017\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\b2\u0006\u0010\u0011\u001a\u00020\u0010¢\u0006\u0004\b\u0017\u0010\u0019R\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0003\u0010\u001aR\u0014\u0010\u0005\u001a\u00020\u00048\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010\u001b¨\u0006\u001d"}, d2 = {"Lcom/disney/wdpro/magicble/utils/analytics/MbleCrashHelper;", "", "Lcom/disney/wdpro/analytics/o;", "crashHelper", "Lcom/disney/wdpro/magicble/common/config/MbleConfigProvider;", "config", "<init>", "(Lcom/disney/wdpro/analytics/o;Lcom/disney/wdpro/magicble/common/config/MbleConfigProvider;)V", "", "eventType", "eventName", "", "attributes", "", "recordCustomEvent", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V", "Lcom/disney/wdpro/mblecore/events/MbleBaseEvent;", "event", "errorTypeAttr", "createMapWithEvent", "(Lcom/disney/wdpro/mblecore/events/MbleBaseEvent;Ljava/lang/String;)Ljava/util/Map;", "", "throwable", "recordMbleErrorEvent", "(Ljava/lang/String;Ljava/lang/Throwable;)V", "(Ljava/lang/String;Lcom/disney/wdpro/mblecore/events/MbleBaseEvent;)V", "Lcom/disney/wdpro/analytics/o;", "Lcom/disney/wdpro/magicble/common/config/MbleConfigProvider;", "Companion", "magic-ble-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class MbleCrashHelper {
+
+    @NotNull
+    private final MbleConfigProvider config;
+
+    @NotNull
+    private final o crashHelper;
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    @NotNull
+    public static final Companion INSTANCE = new Companion(null);
+
+    @NotNull
+    private static final String EVENT_TYPE = "MbleErrorEvent";
+
+    @NotNull
+    private static final String EVENT_NAME = EventsConstantsKt.MAGIC_BLE_EVENT;
+
+    @NotNull
+    private static final String MBLE_ERROR_TYPE_ATTR = "MbleErrorType";
+
+    @NotNull
+    private static final String MBLE_ERROR_CODE = "MbleErrorCode";
+
+    @NotNull
+    private static final String MBLE_ERROR_DESCRIPTION = "MbleErrorDesc";
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u000b\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080D¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\u0005X\u0080D¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0007R\u0014\u0010\n\u001a\u00020\u0005X\u0080D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0007R\u0014\u0010\f\u001a\u00020\u0005X\u0080D¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u0007R\u0014\u0010\u000e\u001a\u00020\u0005X\u0080D¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0007¨\u0006\u0010"}, d2 = {"Lcom/disney/wdpro/magicble/utils/analytics/MbleCrashHelper$Companion;", "", "<init>", "()V", "EVENT_TYPE", "", "getEVENT_TYPE$magic_ble_lib_release", "()Ljava/lang/String;", "EVENT_NAME", "getEVENT_NAME$magic_ble_lib_release", "MBLE_ERROR_TYPE_ATTR", "getMBLE_ERROR_TYPE_ATTR$magic_ble_lib_release", "MBLE_ERROR_CODE", "getMBLE_ERROR_CODE$magic_ble_lib_release", "MBLE_ERROR_DESCRIPTION", "getMBLE_ERROR_DESCRIPTION$magic_ble_lib_release", "magic-ble-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @NotNull
+        public final String getEVENT_NAME$magic_ble_lib_release() {
+            return MbleCrashHelper.EVENT_NAME;
+        }
+
+        @NotNull
+        public final String getEVENT_TYPE$magic_ble_lib_release() {
+            return MbleCrashHelper.EVENT_TYPE;
+        }
+
+        @NotNull
+        public final String getMBLE_ERROR_CODE$magic_ble_lib_release() {
+            return MbleCrashHelper.MBLE_ERROR_CODE;
+        }
+
+        @NotNull
+        public final String getMBLE_ERROR_DESCRIPTION$magic_ble_lib_release() {
+            return MbleCrashHelper.MBLE_ERROR_DESCRIPTION;
+        }
+
+        @NotNull
+        public final String getMBLE_ERROR_TYPE_ATTR$magic_ble_lib_release() {
+            return MbleCrashHelper.MBLE_ERROR_TYPE_ATTR;
+        }
+
+        private Companion() {
+        }
+    }
+
+    @Inject
+    public MbleCrashHelper(@NotNull o oVar, @NotNull MbleConfigProvider mbleConfigProvider) {
+        Intrinsics.checkNotNullParameter(oVar, "crashHelper");
+        Intrinsics.checkNotNullParameter(mbleConfigProvider, "config");
+        this.crashHelper = oVar;
+        this.config = mbleConfigProvider;
+    }
+
+    private final Map<String, Object> createMapWithEvent(MbleBaseEvent event, String errorTypeAttr) {
+        String strMapMbleCoreErrorCodeToDescription;
+        String message;
+        HashMap mapT = t1.t();
+        mapT.put(MBLE_ERROR_TYPE_ATTR, errorTypeAttr);
+        if (event != null) {
+            Integer errorCode = event.getErrorCode();
+            if (errorCode != null) {
+                int iIntValue = errorCode.intValue();
+                mapT.put(MBLE_ERROR_CODE, Integer.valueOf(iIntValue));
+                strMapMbleCoreErrorCodeToDescription = MbleUtils.INSTANCE.mapMbleCoreErrorCodeToDescription(iIntValue);
+            } else {
+                strMapMbleCoreErrorCodeToDescription = "";
+            }
+            Throwable throwable = event.getThrowable();
+            if (throwable != null && !y.b(throwable.getMessage()) && (message = throwable.getMessage()) != null) {
+                strMapMbleCoreErrorCodeToDescription = message;
+            }
+            mapT.put(MBLE_ERROR_DESCRIPTION, strMapMbleCoreErrorCodeToDescription);
+        }
+        Intrinsics.checkNotNull(mapT);
+        return mapT;
+    }
+
+    private final void recordCustomEvent(String eventType, String eventName, Map<String, ? extends Object> attributes) {
+        attributes.toString();
+        if (this.config.isReportingEnabled()) {
+            this.crashHelper.recordCustomEvent(eventType, eventName, attributes);
+        }
+    }
+
+    public final void recordMbleErrorEvent(@NotNull String errorTypeAttr, @Nullable Throwable throwable) {
+        Intrinsics.checkNotNullParameter(errorTypeAttr, "errorTypeAttr");
+        HashMap mapT = t1.t();
+        mapT.put(MBLE_ERROR_TYPE_ATTR, errorTypeAttr);
+        if (throwable != null && !y.b(throwable.getMessage())) {
+            mapT.put(MBLE_ERROR_DESCRIPTION, throwable.getMessage());
+        }
+        String str = EVENT_TYPE;
+        String str2 = EVENT_NAME;
+        Intrinsics.checkNotNull(mapT);
+        recordCustomEvent(str, str2, mapT);
+    }
+
+    public final void recordMbleErrorEvent(@NotNull String errorTypeAttr, @NotNull MbleBaseEvent event) {
+        Intrinsics.checkNotNullParameter(errorTypeAttr, "errorTypeAttr");
+        Intrinsics.checkNotNullParameter(event, "event");
+        recordCustomEvent(EVENT_TYPE, EVENT_NAME, createMapWithEvent(event, errorTypeAttr));
+    }
+}

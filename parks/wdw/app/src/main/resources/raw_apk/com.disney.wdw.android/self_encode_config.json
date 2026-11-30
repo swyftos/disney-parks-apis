@@ -1,0 +1,263 @@
+{
+  "_id": "wdw.e-services.1_0.en_us.self-encode-config",
+  "_rev": "33-f4aad9c6d765fd5417e344190a24c7d8",
+  "channels": [
+    "wdw.e-services.1_0.en_us"
+  ],
+  "id": "self-encode-config",
+  "lastUpdate": "2024-08-26T17:14:09.770517Z",
+  "name": "self-encode-config",
+  "phoneNumbers": [
+    {
+      "phone": "407-828-7170",
+      "resortId": "80010388"
+    },
+    {
+      "phone": "407-828-7403",
+      "resortId": "80010398"
+    },
+    {
+      "phone": "407-828-7622",
+      "resortId": "80010396"
+    },
+    {
+      "phone": "407-827-5460",
+      "resortId": "80010390"
+    },
+    {
+      "phone": "407-828-4336",
+      "resortId": "80010383"
+    },
+    {
+      "phone": "407-828-7472",
+      "resortId": "80010399"
+    },
+    {
+      "phone": "407-828-7434",
+      "resortId": "80010386"
+    },
+    {
+      "phone": "407-828-7627",
+      "resortId": "80010395"
+    },
+    {
+      "phone": "407-828-7473",
+      "resortId": "80010385"
+    },
+    {
+      "phone": "407-828-7400",
+      "resortId": "80010403"
+    },
+    {
+      "phone": "407-828-7624",
+      "resortId": "80010404"
+    },
+    {
+      "phone": "407-827-5522",
+      "resortId": "80010394"
+    },
+    {
+      "phone": "407-828-7504",
+      "resortId": "80010384"
+    },
+    {
+      "phone": "407-828-7416",
+      "resortId": "80010402"
+    },
+    {
+      "phone": "407-828-7505",
+      "resortId": "80010387"
+    },
+    {
+      "phone": "407-828-7024",
+      "resortId": "18995875"
+    },
+    {
+      "phone": "407-828-7019",
+      "resortId": "17797842"
+    },
+    {
+      "phone": "407-824-3200",
+      "resortId": "80010393"
+    },
+    {
+      "phone": "407-824-1000",
+      "resortId": "1"
+    },
+    {
+      "phone": "407-824-3000",
+      "resortId": "16491822"
+    },
+    {
+      "phone": "407-824-3200",
+      "resortId": "18390992"
+    },
+    {
+      "phone": "407-934-4000",
+      "resortId": "19621562"
+    },
+    {
+      "phone": "407-930-7400",
+      "resortId": "273239"
+    },
+    {
+      "phone": "407-938-4799",
+      "resortId": "5"
+    },
+    {
+      "phone": "407-934-8000",
+      "resortId": "80010389"
+    },
+    {
+      "phone": "407-939-6200",
+      "resortId": "80010391"
+    },
+    {
+      "phone": "407-824-2900",
+      "resortId": "80010392"
+    },
+    {
+      "phone": "407-934-6000",
+      "resortId": "80010397"
+    },
+    {
+      "phone": "407-939-6000",
+      "resortId": "80010400"
+    },
+    {
+      "phone": "407-939-5000",
+      "resortId": "80010401"
+    },
+    {
+      "phone": "407-934-8000",
+      "resortId": "80010407"
+    },
+    {
+      "phone": "407-824-2900",
+      "resortId": "80010408"
+    },
+    {
+      "phone": "407-934-4000",
+      "resortId": "80069788"
+    },
+    {
+      "phone": "407-934-4000",
+      "resortId": "80069789"
+    },
+    {
+      "phone": "407-934-4000",
+      "resortId": "80069790"
+    },
+    {
+      "phone": "407-824-3876",
+      "resortId": "411930769"
+    }
+  ],
+  "strings": {
+    "errorEncode": {
+      "description": "Scan Unsuccessful",
+      "eligibleError": {
+        "inLineMessage": "Your room is not ready yet. Please select \"Go Back\" to make sure you're checked in."
+      },
+      "helpMessage": "Please try again or call {phoneNumber}. Guests younger than 18 years of age must have parent or guardian permission to call. You can also visit the Front Desk.",
+      "networkError": {
+        "description": "Please check your network connection and try again.",
+        "title": "Something Went Wrong"
+      },
+      "nfcError": {
+        "inLineMessage": "This MagicBand is having trouble connecting."
+      },
+      "nfcPermission": {
+        "description": "In order to use your Disney MagicMobile Pass, please turn on NFC in your device's settings",
+        "inLineMessage": "Please check that you've enabled NFC in your device's settings and try again.",
+        "primaryButtonTitle": "Settings",
+        "secondaryButtonTitle": "Close",
+        "title": "Please Turn On NFC"
+      },
+      "nfcUnlinkedBandError": {
+        "inLineMessage": "Assign this MagicBand to an eligible Guest, then scan it to enable room access."
+      },
+      "primaryButtonTitle": "Try Again",
+      "secondaryButtonTitle": "Go Back",
+      "serverError": {
+        "description": "We cannot connect you to the server.",
+        "title": "Something Went Wrong"
+      },
+      "title": "Your MagicBand Does Not Have Resort Hotel Room Entry"
+    },
+    "interstitial": {
+      "avatarDefaultImage": {
+        "alt": "Signed IN",
+        "title": "Signed In",
+        "transcodeTemplate": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/{width}/{height}/75/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_Default_SignedIn.png",
+        "type": "png",
+        "url": "https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/avatars/180x180/RetAvatar_180x180_Default_SignedIn.png"
+      },
+      "closeButtonTitle": "Close",
+      "interstitialStates": {
+        "linkedBand": {
+          "description": "This MagicBand is now assigned to {guest_name}. Scan the band again to enable room access.",
+          "primaryButtonTitle": "Scan MagicBand to Unlock Door",
+          "title": "Success!"
+        },
+        "unlinkedBand": {
+          "description": "To enable Resort hotel room access, assign this MagicBand to a Guest who is on your reservation.",
+          "primaryButtonTitle": "Assign MagicBand to a Guest",
+          "title": "This MagicBand Is Not Assigned"
+        }
+      },
+      "magicBandDefaultImage": {
+        "transcodeTemplate": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/{width}/{height}/75/digital/parks-platform/parks-standard-assets/magicband/bands/Blue-MagicBandPlus-3x.png",
+        "type": "png",
+        "url": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/magicband/bands/Blue-MagicBandPlus-3x.png"
+      }
+    },
+    "loaderTitle": "Let's Unlock Your Resort Hotel Room Door with MagicBand",
+    "readyToEncode": {
+      "bottomSheetDescriptionStates": {
+        "android": {
+          "initial": "Touch your MagicBand at the back of your device."
+        },
+        "ios": {
+          "initial": "Touch your MagicBand near the top of your device",
+          "nfcLostConnection": "Be sure to place your MagicBand near the top of your device",
+          "processing": "Enabling Room Access..."
+        }
+      },
+      "bottomSheetSuccess": "Scan Successful!",
+      "bottomSheetTitle": "Ready to Scan",
+      "description": "Follow the steps below to be able to unlock your Resort hotel room door with your MagicBand.",
+      "helpMessage": "For additional help, please call {phoneNumber}. Guests younger than 18 years of age must have parent or guardian permission to call. You can also visit the Front Desk.",
+      "primaryButtonTitle": "Open Scanner",
+      "secondaryButtonTitle": "Go Back",
+      "stepOne": "Tap \"Open Scanner\" on your screen.",
+      "stepTwo": {
+        "android": "Touch your MagicBand at the back of your device.",
+        "ios": "Touch your MagicBand near the top of your device."
+      },
+      "tapToScanAnimationUrl": {
+        "android": {
+          "componentName": "self-encode-ready_to_encode-tapToScanAnimationUrl-android",
+          "contentType": "appMedia",
+          "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/magicband/animation/LinktoAccount_Revised_Android_v02.json?2024-07-25T10:55:20+00:00",
+          "type": "imageUrl"
+        },
+        "ios": {
+          "componentName": "self-encode-ready_to_encode-tapToScanAnimationUrl-ios",
+          "contentType": "appMedia",
+          "src": "https://stage.cdnvisiondam.parksmedia.wdprapps.disney.com/digital/parks-platform/parks-standard-assets/magicband/animation/LinktoAccount_Revised_iOS_v03.json?2024-07-25T10:55:26+00:00",
+          "type": "imageUrl"
+        }
+      },
+      "title": "Let's unlock your Resort hotel room door."
+    },
+    "successEncode": {
+      "description": "Your MagicBand can now open your Resort hotel room door!",
+      "primaryButtonTitle": "Done",
+      "secondaryButtonTitle": "Scan Another Band",
+      "title": "Scan Successful!"
+    },
+    "title": "MagicBand Resort Hotel Room Entry"
+  },
+  "version": "1.0"
+}

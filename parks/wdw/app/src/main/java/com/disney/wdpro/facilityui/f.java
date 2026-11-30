@@ -1,0 +1,29 @@
+package com.disney.wdpro.facilityui;
+
+import com.disney.wdpro.midichlorian.ProxyFactory;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class f implements jm0.e<com.disney.wdpro.facilityui.manager.a> {
+    private final jm0.j<com.disney.wdpro.facilityui.manager.e> annualPassBlockoutManagerProvider;
+    private final d module;
+    private final jm0.j<ProxyFactory> proxyFactoryProvider;
+
+    private f(d dVar, jm0.j<ProxyFactory> jVar, jm0.j<com.disney.wdpro.facilityui.manager.e> jVar2) {
+        this.module = dVar;
+        this.proxyFactoryProvider = jVar;
+        this.annualPassBlockoutManagerProvider = jVar2;
+    }
+
+    public static f a(d dVar, jm0.j<ProxyFactory> jVar, jm0.j<com.disney.wdpro.facilityui.manager.e> jVar2) {
+        return new f(dVar, jVar, jVar2);
+    }
+
+    public static com.disney.wdpro.facilityui.manager.a c(d dVar, ProxyFactory proxyFactory, com.disney.wdpro.facilityui.manager.e eVar) {
+        return (com.disney.wdpro.facilityui.manager.a) jm0.i.e(dVar.c(proxyFactory, eVar));
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public com.disney.wdpro.facilityui.manager.a get() {
+        return c(this.module, (ProxyFactory) this.proxyFactoryProvider.get(), (com.disney.wdpro.facilityui.manager.e) this.annualPassBlockoutManagerProvider.get());
+    }
+}

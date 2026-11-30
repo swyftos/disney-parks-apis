@@ -1,0 +1,6 @@
+package com.snap.camerakit.internal;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class v61 extends td0 {
+    public static final boolean a = v34.b(v61.class.getClassLoader());
+}

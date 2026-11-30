@@ -1,0 +1,85 @@
+package com.disney.wdpro.support.bottombar;
+
+import android.content.Context;
+import com.disney.wdpro.commons.config.FeatureFlagEvaluator;
+import com.disney.wdpro.commons.config.FlagFilter;
+import com.disney.wdpro.commons.config.RemoteConfiguration;
+import com.disney.wdpro.commons.utils.a;
+import com.disney.wdpro.dash.couchbase.i;
+import com.disney.wdpro.dash.couchbase.w;
+import com.disney.wdpro.dash.dao.c0;
+import com.disney.wdpro.park.settings.b0;
+import com.disney.wdpro.park.settings.n;
+import com.disney.wdpro.park.settings.o;
+import com.disney.wdpro.park.settings.q;
+import com.disney.wdpro.park.settings.x;
+import com.disney.wdpro.support.badging.u;
+import java.util.Optional;
+import javax.inject.Named;
+import javax.inject.Singleton;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlinx.coroutines.l0;
+import oo.s;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes22.dex */
+@Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J/\u0010\r\u001a\u00020\f2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\nH\u0007¢\u0006\u0004\b\r\u0010\u000eJ\u0017\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u000f\u001a\u00020\fH\u0007¢\u0006\u0004\b\u0011\u0010\u0012J\u001f\u0010\u0014\u001a\u00020\u00132\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0007¢\u0006\u0004\b\u0014\u0010\u0015J\u0017\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0016\u001a\u00020\u0013H\u0007¢\u0006\u0004\b\u0018\u0010\u0019J\u0019\u0010\u001d\u001a\u00020\u001c2\b\b\u0001\u0010\u001b\u001a\u00020\u001aH\u0007¢\u0006\u0004\b\u001d\u0010\u001eJ_\u00101\u001a\u0002002\u0006\u0010 \u001a\u00020\u001f2\u0006\u0010\"\u001a\u00020!2\u0006\u0010$\u001a\u00020#2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020&0%2\u0006\u0010)\u001a\u00020(2\u0006\u0010*\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u00172\u0006\u0010-\u001a\u00020,2\b\b\u0001\u0010/\u001a\u00020.H\u0007¢\u0006\u0004\b1\u00102¨\u00063"}, d2 = {"Lcom/disney/wdpro/park/di/r0;", "", "<init>", "()V", "Lcom/disney/wdpro/park/settings/q;", "impl", "Lcom/disney/wdpro/commons/config/RemoteConfiguration;", "remoteConfiguration", "Lcom/disney/wdpro/park/settings/u;", "parkLibSecretConfig", "Lcom/disney/wdpro/commons/utils/a;", "appVersionUtils", "Lcom/disney/wdpro/park/settings/b0;", "f", "(Lcom/disney/wdpro/park/settings/q;Lcom/disney/wdpro/commons/config/RemoteConfiguration;Lcom/disney/wdpro/park/settings/u;Lcom/disney/wdpro/commons/utils/a;)Lcom/disney/wdpro/park/settings/b0;", "tripExploreOmnibusConfig", "Lcom/disney/wdpro/support/bottombar/i0;", "e", "(Lcom/disney/wdpro/park/settings/b0;)Lcom/disney/wdpro/support/bottombar/i0;", "Lcom/disney/wdpro/commons/config/FeatureFlagEvaluator;", "a", "(Lcom/disney/wdpro/commons/config/RemoteConfiguration;Lcom/disney/wdpro/commons/utils/a;)Lcom/disney/wdpro/commons/config/FeatureFlagEvaluator;", "featureFlagEvaluator", "Lcom/disney/wdpro/commons/config/FlagFilter;", "b", "(Lcom/disney/wdpro/commons/config/FeatureFlagEvaluator;)Lcom/disney/wdpro/commons/config/FlagFilter;", "Lcom/disney/wdpro/dash/couchbase/w;", "finderDB", "Loo/s;", "c", "(Lcom/disney/wdpro/dash/couchbase/w;)Loo/s;", "Landroid/content/Context;", "context", "Lcom/disney/wdpro/park/settings/x;", "searchConfig", "Lcom/disney/wdpro/park/settings/o;", "homeFragmentProvider", "Ljava/util/Optional;", "Lcom/disney/wdpro/park/settings/c0;", "tripsFragmentProvider", "Lcom/disney/wdpro/park/settings/n;", "featureMenuFragmentProvider", "globalNavRepository", "flagFilter", "Lcom/disney/wdpro/support/badging/u;", "badgeCounterViewModel", "Lkotlinx/coroutines/l0;", "ioDispatcher", "Lcom/disney/wdpro/support/bottombar/x;", "d", "(Landroid/content/Context;Lcom/disney/wdpro/park/settings/x;Lcom/disney/wdpro/park/settings/o;Ljava/util/Optional;Lcom/disney/wdpro/park/settings/n;Loo/s;Lcom/disney/wdpro/commons/config/FlagFilter;Lcom/disney/wdpro/support/badging/u;Lkotlinx/coroutines/l0;)Lcom/disney/wdpro/support/bottombar/x;", "park-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class r0 {
+    public static final int $stable = 0;
+
+    @Singleton
+    @NotNull
+    public final FeatureFlagEvaluator a(@NotNull RemoteConfiguration remoteConfiguration, @NotNull a appVersionUtils) {
+        Intrinsics.checkNotNullParameter(remoteConfiguration, "remoteConfiguration");
+        Intrinsics.checkNotNullParameter(appVersionUtils, "appVersionUtils");
+        return new FeatureFlagEvaluator(remoteConfiguration, appVersionUtils);
+    }
+
+    @Singleton
+    @NotNull
+    public final FlagFilter b(@NotNull FeatureFlagEvaluator featureFlagEvaluator) {
+        Intrinsics.checkNotNullParameter(featureFlagEvaluator, "featureFlagEvaluator");
+        return new FlagFilter(featureFlagEvaluator);
+    }
+
+    @NotNull
+    public final s c(@Named("finderDB") @NotNull w finderDB) {
+        Intrinsics.checkNotNullParameter(finderDB, "finderDB");
+        i iVarF = finderDB.F(i.a.GLOBAL_NAV);
+        Intrinsics.checkNotNullExpressionValue(iVarF, "getCBChannelByName(...)");
+        return new c0(finderDB, iVarF);
+    }
+
+    @Singleton
+    @NotNull
+    public final x d(@NotNull Context context, @NotNull x searchConfig, @NotNull o homeFragmentProvider, @NotNull Optional<com.disney.wdpro.park.settings.c0> tripsFragmentProvider, @NotNull n featureMenuFragmentProvider, @NotNull s globalNavRepository, @NotNull FlagFilter flagFilter, @NotNull u badgeCounterViewModel, @Named("ioDispatcher") @NotNull l0 ioDispatcher) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(searchConfig, "searchConfig");
+        Intrinsics.checkNotNullParameter(homeFragmentProvider, "homeFragmentProvider");
+        Intrinsics.checkNotNullParameter(tripsFragmentProvider, "tripsFragmentProvider");
+        Intrinsics.checkNotNullParameter(featureMenuFragmentProvider, "featureMenuFragmentProvider");
+        Intrinsics.checkNotNullParameter(globalNavRepository, "globalNavRepository");
+        Intrinsics.checkNotNullParameter(flagFilter, "flagFilter");
+        Intrinsics.checkNotNullParameter(badgeCounterViewModel, "badgeCounterViewModel");
+        Intrinsics.checkNotNullParameter(ioDispatcher, "ioDispatcher");
+        return new q0(context, searchConfig, homeFragmentProvider, tripsFragmentProvider, featureMenuFragmentProvider, globalNavRepository, flagFilter, badgeCounterViewModel, ioDispatcher);
+    }
+
+    @Singleton
+    @NotNull
+    public final i0 e(@NotNull b0 tripExploreOmnibusConfig) {
+        Intrinsics.checkNotNullParameter(tripExploreOmnibusConfig, "tripExploreOmnibusConfig");
+        return tripExploreOmnibusConfig.b();
+    }
+
+    @Singleton
+    @NotNull
+    public final b0 f(@NotNull q impl, @NotNull RemoteConfiguration remoteConfiguration, @NotNull com.disney.wdpro.park.settings.u parkLibSecretConfig, @NotNull a appVersionUtils) {
+        Intrinsics.checkNotNullParameter(impl, "impl");
+        Intrinsics.checkNotNullParameter(remoteConfiguration, "remoteConfiguration");
+        Intrinsics.checkNotNullParameter(parkLibSecretConfig, "parkLibSecretConfig");
+        Intrinsics.checkNotNullParameter(appVersionUtils, "appVersionUtils");
+        return impl;
+    }
+}

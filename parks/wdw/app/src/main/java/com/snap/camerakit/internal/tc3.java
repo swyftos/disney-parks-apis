@@ -1,0 +1,25 @@
+package com.snap.camerakit.internal;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class tc3 implements yd1 {
+    public final pm0 a;
+    public final yd1 b;
+    public final yd1 c;
+
+    public tc3(pm0 pm0Var, yd1 yd1Var, yd1 yd1Var2) {
+        this.a = pm0Var;
+        this.b = yd1Var;
+        this.c = yd1Var2;
+    }
+
+    @Override // com.snap.camerakit.internal.yd1
+    public final Object get() {
+        bd4 bd4Var = (bd4) this.a.a;
+        ro roVar = (ro) this.b.get();
+        sc3 sc3Var = (sc3) this.c.get();
+        vc0.j(bd4Var, "viewViewProvider");
+        vc0.j(roVar, "touchUseCase");
+        vc0.j(sc3Var, "qualifiedSchedulers");
+        return new b23(bd4Var, roVar, sc3Var);
+    }
+}

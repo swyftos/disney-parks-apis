@@ -1,0 +1,82 @@
+package com.google.android.gms.maps;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.StrictMode;
+import android.util.AttributeSet;
+import android.widget.FrameLayout;
+import com.google.android.gms.common.internal.Preconditions;
+import com.google.android.gms.dynamic.DeferredLifecycleHelper;
+
+/* JADX INFO: loaded from: classes30.dex */
+public class StreetViewPanoramaView extends FrameLayout {
+    private final zzau zza;
+
+    public StreetViewPanoramaView(Context context) {
+        super((Context) Preconditions.checkNotNull(context, "context must not be null"));
+        this.zza = new zzau(this, context, null);
+    }
+
+    public void getStreetViewPanoramaAsync(OnStreetViewPanoramaReadyCallback onStreetViewPanoramaReadyCallback) {
+        Preconditions.checkNotNull(onStreetViewPanoramaReadyCallback, "callback must not be null");
+        Preconditions.checkMainThread("getStreetViewPanoramaAsync() must be called on the main thread");
+        this.zza.zza(onStreetViewPanoramaReadyCallback);
+    }
+
+    public final void onCreate(Bundle bundle) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
+        StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder(threadPolicy).permitAll().build());
+        try {
+            zzau zzauVar = this.zza;
+            zzauVar.onCreate(bundle);
+            if (zzauVar.getDelegate() == null) {
+                DeferredLifecycleHelper.showGooglePlayUnavailableMessage(this);
+            }
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
+        }
+    }
+
+    public void onDestroy() {
+        this.zza.onDestroy();
+    }
+
+    public final void onLowMemory() {
+        this.zza.onLowMemory();
+    }
+
+    public final void onPause() {
+        this.zza.onPause();
+    }
+
+    public void onResume() {
+        this.zza.onResume();
+    }
+
+    public final void onSaveInstanceState(Bundle bundle) {
+        this.zza.onSaveInstanceState(bundle);
+    }
+
+    public void onStart() {
+        this.zza.onStart();
+    }
+
+    public void onStop() {
+        this.zza.onStop();
+    }
+
+    public StreetViewPanoramaView(Context context, AttributeSet attributeSet) {
+        super((Context) Preconditions.checkNotNull(context, "context must not be null"), attributeSet);
+        this.zza = new zzau(this, context, null);
+    }
+
+    public StreetViewPanoramaView(Context context, AttributeSet attributeSet, int i) {
+        super((Context) Preconditions.checkNotNull(context, "context must not be null"), attributeSet, i);
+        this.zza = new zzau(this, context, null);
+    }
+
+    public StreetViewPanoramaView(Context context, StreetViewPanoramaOptions streetViewPanoramaOptions) {
+        super((Context) Preconditions.checkNotNull(context, "context must not be null"));
+        this.zza = new zzau(this, context, streetViewPanoramaOptions);
+    }
+}

@@ -1,0 +1,33 @@
+package qy;
+
+import com.disney.wdpro.ma.coroutines.MADispatchers;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class q implements jm0.e<com.disney.wdpro.hawkeye.domain.media.mbp.usecase.d> {
+    private final jm0.j<com.disney.wdpro.analytics.o> crashHelperProvider;
+    private final jm0.j<MADispatchers> dispatchersProvider;
+    private final p module;
+    private final jm0.j<com.disney.wdpro.hawkeye.domain.guest_products.repository.g> productRepositoryProvider;
+    private final jm0.j<bt.a> reporterProvider;
+
+    private q(p pVar, jm0.j<MADispatchers> jVar, jm0.j<com.disney.wdpro.hawkeye.domain.guest_products.repository.g> jVar2, jm0.j<com.disney.wdpro.analytics.o> jVar3, jm0.j<bt.a> jVar4) {
+        this.module = pVar;
+        this.dispatchersProvider = jVar;
+        this.productRepositoryProvider = jVar2;
+        this.crashHelperProvider = jVar3;
+        this.reporterProvider = jVar4;
+    }
+
+    public static q a(p pVar, jm0.j<MADispatchers> jVar, jm0.j<com.disney.wdpro.hawkeye.domain.guest_products.repository.g> jVar2, jm0.j<com.disney.wdpro.analytics.o> jVar3, jm0.j<bt.a> jVar4) {
+        return new q(pVar, jVar, jVar2, jVar3, jVar4);
+    }
+
+    public static com.disney.wdpro.hawkeye.domain.media.mbp.usecase.d c(p pVar, MADispatchers mADispatchers, com.disney.wdpro.hawkeye.domain.guest_products.repository.g gVar, com.disney.wdpro.analytics.o oVar, bt.a aVar) {
+        return (com.disney.wdpro.hawkeye.domain.media.mbp.usecase.d) jm0.i.e(pVar.a(mADispatchers, gVar, oVar, aVar));
+    }
+
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public com.disney.wdpro.hawkeye.domain.media.mbp.usecase.d get() {
+        return c(this.module, (MADispatchers) this.dispatchersProvider.get(), (com.disney.wdpro.hawkeye.domain.guest_products.repository.g) this.productRepositoryProvider.get(), (com.disney.wdpro.analytics.o) this.crashHelperProvider.get(), (bt.a) this.reporterProvider.get());
+    }
+}

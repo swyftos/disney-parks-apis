@@ -1,0 +1,25 @@
+package j4;
+
+import android.annotation.SuppressLint;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class i implements v<Float> {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private static final i f16510a = new i();
+
+    private i() {
+    }
+
+    public static i b() {
+        return f16510a;
+    }
+
+    @Override // j4.v
+    @SuppressLint({"AutoBoxing"})
+    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+    public Float evaluate(float f6, @SuppressLint({"AutoBoxing"}) Float f7, @SuppressLint({"AutoBoxing"}) Float f8) {
+        float fFloatValue = f7.floatValue();
+        return Float.valueOf(fFloatValue + (f6 * (f8.floatValue() - fFloatValue)));
+    }
+}

@@ -1,0 +1,504 @@
+{
+  "_id": "party_invite-resolution",
+  "_rev": "1-flat",
+  "channels": [
+    "wdw.gluetext.1_0.en_us"
+  ],
+  "alreadyConnected": {
+    "description": {
+      "text": "Since you and {{guestName}} are already connected, you can start planning together now!"
+    },
+    "planTripCta": {
+      "text": "Plan a Trip"
+    },
+    "title": {
+      "text": "Good news... You're already connected!"
+    },
+    "viewFnfCta": {
+      "text": "View Family & Friends"
+    }
+  },
+  "alreadyOnTrip": {
+    "acceptInviteCta": {
+      "text": "Accept Invite & Plans"
+    },
+    "description": {
+      "text": "Accept the invite to receive more plans that have been booked for you and connect with {{guestName}} so you can share photos and plan together in the future."
+    },
+    "disclaimer": {
+      "text": "You'll be able to view and modify eligible plans and tickets that have been booked for you"
+    },
+    "learnMore": {
+      "text": "Learn More"
+    },
+    "previewPlansCta": {
+      "text": "Accept Invite & Plans"
+    },
+    "subtitle": {
+      "text": "Good news... You're already connected!"
+    },
+    "title": {
+      "text": "{{guestName}} wants to connect & share more plans!"
+    }
+  },
+  "bookedTripDefaultView": {
+    "bullets": {
+      "bulletOne": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "text": "View the itinerary, add your favorites and help shape the fun."
+      },
+      "bulletTwo": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "learnMoreLabel": {
+          "text": "Learn More"
+        },
+        "text": "Get added to each other's Family & Friends lists to share photos and plan together anytime."
+      }
+    },
+    "disclaimer": {
+      "text": "You'll be able to view and modify eligible plans and tickets that have been booked for you."
+    },
+    "joinTripCta": {
+      "text": "Join Trip"
+    },
+    "title": {
+      "text": "Join {{guestName}} upcoming trip!"
+    }
+  },
+  "bookedTripFnfView": {
+    "acceptInvite": {
+      "text": "Accept Invite"
+    },
+    "bullets": {
+      "bulletOne": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "text": "Link reservations, tickets, and purchases"
+      },
+      "bulletTwo": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "learnMoreLabel": {
+          "text": "Learn More"
+        },
+        "text": "Share photos and dream up future Disney trips together."
+      }
+    },
+    "disclaimer": {
+      "text": "You'll be able to view and modify eligible plans and tickets that have been booked for you."
+    },
+    "title": {
+      "text": "Connect & plan with {{guestName}}!"
+    }
+  },
+  "fnfPrivacyInfo": {
+    "bullets": {
+      "bulletFive": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "See the full name, character images and ages of each other's family and friends. The family and friends of your connection will also be able to see the full names, character images and ages of you and the Guests you manage.*"
+      },
+      "bulletFour": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "subBullets": {
+          "subBulletFour": {
+            "text": "Disney PhotoPass photos and other digital content*"
+          },
+          "subBulletOne": {
+            "text": "Full name"
+          },
+          "subBulletThree": {
+            "text": "Selected character image"
+          },
+          "subBulletTwo": {
+            "text": "Age (or 18+)"
+          }
+        },
+        "text": "View each other's:"
+      },
+      "bulletOne": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Add each other to trips and plan together"
+      },
+      "bulletSix": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Selected character image"
+      },
+      "bulletThree": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Add and manage activities for each other"
+      },
+      "bulletTwo": {
+        "icon": {
+          "accessibility": "Checkmark",
+          "hexCharacter": "e241",
+          "htmlCharacter": "&#57921;",
+          "name": "checkmark"
+        },
+        "text": "Link reservations, tickets, and purchases"
+      }
+    },
+    "disclaimer": {
+      "text": "*You can choose whether to share your Family & Friends list and Disney PhotoPass photos by visiting your settings on your Family & Friends list."
+    },
+    "subtext": {
+      "text": "While connected, you can:"
+    },
+    "title": {
+      "text": "What Information Can My Family & Friends See?"
+    }
+  },
+  "inviteAccepted": {
+    "description": {
+      "text": "Get ready for your trip to Walt Disney World Resort."
+    },
+    "title": {
+      "text": "You're In!"
+    },
+    "viewTripCta": {
+      "text": "View Trip Details"
+    }
+  },
+  "inviteAcceptedAlreadyOnTrip": {
+    "description": {
+      "text": "You and {{guestName}} are connected—and you now have access to more plans that were booked for you."
+    },
+    "title": {
+      "text": "Invite Accepted!"
+    },
+    "viewFnfCta": {
+      "text": "View Family & Friends"
+    },
+    "viewTripDetailsCta": {
+      "text": "View Trip Details"
+    }
+  },
+  "inviteAcceptedFromFnf": {
+    "description": {
+      "text": "You and {{guestName}} are connected—which means you're one step closer to experiencing the magic of a Disney vacation together."
+    },
+    "planTripCta": {
+      "text": "Plan a Trip"
+    },
+    "title": {
+      "text": "Invite Accepted!"
+    },
+    "viewFnfCta": {
+      "text": "View Family & Friends"
+    }
+  },
+  "inviteAcceptedOverlappingTripsNoPlans": {
+    "description": {
+      "text": "You can now start adding each other to plans—and enjoy the magic of a Disney vacation together."
+    },
+    "title": {
+      "text": "You're Connected!"
+    },
+    "viewFnfCta": {
+      "text": "View Family & Friends"
+    },
+    "viewTripsCta": {
+      "text": "View Trips"
+    }
+  },
+  "inviteAcceptedOverlappingTripsSharedPlans": {
+    "description": {
+      "text": "Shared plans and tickets have been added to your trip ({{tripName}})."
+    },
+    "title": {
+      "text": "Trip Updated!"
+    },
+    "viewTripCta": {
+      "text": "View Trip Details"
+    }
+  },
+  "lastUpdate": "2026-07-22T17:52:16.513519500Z",
+  "linkError": {
+    "description": {
+      "text": "This invitation link has expired or is no longer active. Please contact the sender to request a new link."
+    },
+    "dismiss": {
+      "text": "Dismiss"
+    },
+    "title": {
+      "text": "Oops! That link isn't quite right."
+    }
+  },
+  "maxAppVersion": "8.25",
+  "mergeErrorFromFnf": {
+    "callCta": {
+      "text": "Call (407) 939-2273"
+    },
+    "description": {
+      "text": "We've run into a small snag with this request. Please contact us so we can help you get back on track."
+    },
+    "href": {
+      "url": "+45034423423"
+    },
+    "title": {
+      "text": "Contact Us for Assistance Connecting with {{guestName}}"
+    }
+  },
+  "mergeErrorFromTrip": {
+    "callCta": {
+      "text": "Call (407) 939-2273"
+    },
+    "description": {
+      "text": "We've run into a small snag with this request. Please contact us so we can help you get back on track."
+    },
+    "href": {
+      "url": "+45034423423"
+    },
+    "title": {
+      "text": "Contact Us for Assistance Joining This Trip"
+    }
+  },
+  "minAppVersion": "8.21",
+  "months": {
+    "1": {
+      "text": "Jan"
+    },
+    "10": {
+      "text": "Oct"
+    },
+    "11": {
+      "text": "Nov"
+    },
+    "12": {
+      "text": "Dec"
+    },
+    "2": {
+      "text": "Feb"
+    },
+    "3": {
+      "text": "Mar"
+    },
+    "4": {
+      "text": "Apr"
+    },
+    "5": {
+      "text": "May"
+    },
+    "6": {
+      "text": "Jun"
+    },
+    "7": {
+      "text": "Jul"
+    },
+    "8": {
+      "text": "Aug"
+    },
+    "9": {
+      "text": "Sept"
+    }
+  },
+  "overlappingTripNoPlans": {
+    "bullets": {
+      "bulletOne": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "text": "View and modify eligible plans they book for you."
+      },
+      "bulletThree": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "learnMore": {
+          "text": "Learn More"
+        },
+        "text": "Share photos and dream up future Disney trips together."
+      },
+      "bulletTwo": {
+        "icon": {
+          "accessibility": "Dining Plan Accepted",
+          "hexCharacter": "e182",
+          "htmlCharacter": "&#57730;",
+          "name": "dining-plan-accepted"
+        },
+        "text": "Link reservations, tickets, and purchases"
+      }
+    },
+    "connectCta": {
+      "text": "Connect with {{guestName}}"
+    },
+    "description": {
+      "text": "Since you already have a trip during those dates, you can't join {{guestName}}'s trip, but you can connect to:"
+    },
+    "title": {
+      "text": "Connect to plan with {{guestName}} from your own trip!"
+    }
+  },
+  "overlappingTripPlansShared": {
+    "acceptInvitePlansCta": {
+      "text": "Accept Invite & Plans"
+    },
+    "description": {
+      "text": "{{guestName}} invited you to join his trip ({{senderTripName}}). Since you already have a trip during those dates, any shared plans and tickets will be added to your trip ({userTripName}). Learn More"
+    },
+    "disclaimer": {
+      "text": "You'll be connected with {{guestName}} so you can share plans and photos anytime—and you'll be able to view and modify eligible plans and tickets that have been booked for you."
+    },
+    "previewPlansCta": {
+      "text": "Preview Plans"
+    },
+    "title": {
+      "text": "{{guestName}} wants to connect & share plans with you!"
+    }
+  },
+  "plansSharedWithYouView": {
+    "acceptInvitePlansCta": {
+      "text": "Accept Invite & Plans"
+    },
+    "dateTime": {
+      "text": "{{dateTime}}"
+    },
+    "description": {
+      "text": "If you accept, you'll be able to manage shared plans and tickets within your trip. Please note: You may not see all of the plans that will be shared with you below."
+    },
+    "experienceTitle": {
+      "text": "{{experienceTitle}}"
+    },
+    "experienceType": {
+      "text": "{{experienceType}}"
+    },
+    "title": {
+      "text": "Plans Shared with You"
+    }
+  },
+  "shareOptions": {
+    "close": {
+      "icon": {
+        "accessibility": "Close (Reversed)",
+        "hexCharacter": "e33e",
+        "htmlCharacter": "&#58174;",
+        "name": "close-reversed"
+      }
+    },
+    "copyLink": {
+      "icon": {
+        "accessibility": "Link Existing Reservation",
+        "hexCharacter": "e109",
+        "htmlCharacter": "&#57609;",
+        "name": "link-existing-reservation"
+      },
+      "title": {
+        "text": "Copy Link"
+      }
+    },
+    "email": {
+      "icon": {
+        "accessibility": "Email",
+        "hexCharacter": "e252",
+        "htmlCharacter": "&#57938;",
+        "name": "email"
+      },
+      "title": {
+        "text": "Email"
+      }
+    },
+    "joinTrip": {
+      "message": {
+        "text": "You're officially invited! 🏰 Just log in or create your MyDisney account to be part of the planning fun."
+      },
+      "subject": {
+        "text": "Join {{guestName}}'s trip to Walt Disney World Resort! disneyworld.com"
+      }
+    },
+    "sms": {
+      "icon": {
+        "accessibility": "SMS/Text",
+        "hexCharacter": "e245",
+        "htmlCharacter": "&#57925;",
+        "name": "sms-text"
+      },
+      "title": {
+        "text": "Message"
+      }
+    },
+    "subPage": {
+      "description": {
+        "text": "How would you like to send your link?"
+      }
+    },
+    "title": {
+      "text": "Sharing Options"
+    },
+    "tripNotLinked": {
+      "message": {
+        "text": "Let's plan together! ✨ Just log in or create a MyDisney account to get started."
+      },
+      "subject": {
+        "text": "{{guestName}} wants to connect!"
+      }
+    }
+  },
+  "somethingWentWrong": {
+    "title": {
+      "text": "Something Went Wrong!"
+    },
+    "toastStyle": {
+      "text": "error"
+    }
+  },
+  "tripCard": {
+    "daysToGo": {
+      "text": "Days to Go"
+    },
+    "tripDate": {
+      "text": "{{tripDate}}"
+    },
+    "tripName": {
+      "text": "{{tripName}}"
+    }
+  },
+  "version": "1.0"
+}

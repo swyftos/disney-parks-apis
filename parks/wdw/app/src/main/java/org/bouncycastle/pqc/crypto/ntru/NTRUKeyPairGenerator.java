@@ -1,0 +1,34 @@
+package org.bouncycastle.pqc.crypto.ntru;
+
+import java.security.SecureRandom;
+import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
+import org.bouncycastle.crypto.AsymmetricCipherKeyPairGenerator;
+import org.bouncycastle.crypto.KeyGenerationParameters;
+import org.bouncycastle.pqc.math.ntru.parameters.NTRUParameterSet;
+
+/* JADX INFO: loaded from: classes10.dex */
+public class NTRUKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
+    private NTRUKeyGenerationParameters params;
+    private SecureRandom random;
+
+    public AsymmetricCipherKeyPair generateKeyPair() {
+        NTRUParameterSet nTRUParameterSet = this.params.getParameters().parameterSet;
+        byte[] bArr = new byte[nTRUParameterSet.sampleFgBytes()];
+        this.random.nextBytes(bArr);
+        OWCPAKeyPair oWCPAKeyPairKeypair = new NTRUOWCPA(nTRUParameterSet).keypair(bArr);
+        byte[] bArr2 = oWCPAKeyPairKeypair.publicKey;
+        byte[] bArr3 = new byte[nTRUParameterSet.ntruSecretKeyBytes()];
+        byte[] bArr4 = oWCPAKeyPairKeypair.privateKey;
+        System.arraycopy(bArr4, 0, bArr3, 0, bArr4.length);
+        int iPrfKeyBytes = nTRUParameterSet.prfKeyBytes();
+        byte[] bArr5 = new byte[iPrfKeyBytes];
+        this.random.nextBytes(bArr5);
+        System.arraycopy(bArr5, 0, bArr3, nTRUParameterSet.owcpaSecretKeyBytes(), iPrfKeyBytes);
+        return new AsymmetricCipherKeyPair(new NTRUPublicKeyParameters(this.params.getParameters(), bArr2), new NTRUPrivateKeyParameters(this.params.getParameters(), bArr3));
+    }
+
+    public void init(KeyGenerationParameters keyGenerationParameters) {
+        this.params = (NTRUKeyGenerationParameters) keyGenerationParameters;
+        this.random = keyGenerationParameters.getRandom();
+    }
+}

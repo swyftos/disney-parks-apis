@@ -1,0 +1,587 @@
+package p000qk0;
+
+import a0.h0;
+import android.view.View;
+import androidx.compose.animation.f;
+import androidx.compose.foundation.layout.c0;
+import androidx.compose.foundation.layout.g0;
+import androidx.compose.foundation.layout.i3;
+import androidx.compose.ui.c;
+import androidx.compose.ui.e;
+import androidx.compose.ui.platform.AndroidCompositionLocals_androidKt;
+import androidx.compose.ui.window.a;
+import androidx.compose.ui.window.j;
+import androidx.compose.ui.window.s;
+import i1.z7;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import l2.f0;
+import l2.q;
+import n1.b2;
+import n1.b3;
+import n1.h;
+import n1.i0;
+import n1.i4;
+import n1.j4;
+import n1.m;
+import n1.w;
+import n1.w3;
+import n1.z4;
+import org.bouncycastle.i18n.MessageBundle;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sl0.k;
+import v1.v;
+import x2.d0;
+import z.d;
+import z2.g;
+
+/* JADX INFO: loaded from: classes9.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\u001aT\u0010\r\u001a\u00020\u00052\b\b\u0002\u0010\u0001\u001a\u00020\u00002\b\b\u0001\u0010\u0003\u001a\u00020\u00022\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\u0017\u0010\n\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00050\u0007¢\u0006\u0002\b\t2\b\b\u0002\u0010\f\u001a\u00020\u000bH\u0001¢\u0006\u0004\b\r\u0010\u000e\u001aj\u0010\u0014\u001a\u00020\u00052\u0006\u0010\u0001\u001a\u00020\u00002\u0006\u0010\u0003\u001a\u00020\u000f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042-\u0010\n\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00050\u0007¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\u00050\u0007H\u0003¢\u0006\u0004\b\u0014\u0010\u0015\u001a3\u0010\u0016\u001a\u00020\u00052\u0006\u0010\u0001\u001a\u00020\u00002\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004H\u0003¢\u0006\u0004\b\u0016\u0010\u0017¨\u0006\u0019²\u0006\u000e\u0010\u0018\u001a\u00020\u000b8\n@\nX\u008a\u008e\u0002"}, d2 = {"Landroidx/compose/ui/e;", "modifier", "", MessageBundle.TITLE_ENTRY, "Lkotlin/Function0;", "", "onClose", "Lkotlin/Function1;", "Lqk0/q0;", "Lkotlin/ExtensionFunctionType;", "content", "", "initialImmersiveMode", "r", "(Landroidx/compose/ui/e;ILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;ZLn1/m;II)V", "", "onClick", "Lkotlin/ParameterName;", "name", "showSnackBar", "o", "(Landroidx/compose/ui/e;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Ln1/m;I)V", "E", "(Landroidx/compose/ui/e;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Ln1/m;I)V", "immersiveMode", "ui_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nImmersibleScreen.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ImmersibleScreen.kt\ncom/salesforce/android/smi/ui/internal/common/component/ImmersibleScreenKt\n+ 2 Composer.kt\nandroidx/compose/runtime/ComposerKt\n+ 3 SnapshotState.kt\nandroidx/compose/runtime/SnapshotStateKt__SnapshotStateKt\n+ 4 Column.kt\nandroidx/compose/foundation/layout/ColumnKt\n+ 5 Layout.kt\nandroidx/compose/ui/layout/LayoutKt\n+ 6 Composables.kt\nandroidx/compose/runtime/ComposablesKt\n+ 7 Composer.kt\nandroidx/compose/runtime/Updater\n+ 8 CompositionLocal.kt\nandroidx/compose/runtime/CompositionLocal\n+ 9 Box.kt\nandroidx/compose/foundation/layout/BoxKt\n*L\n1#1,155:1\n1282#2,6:156\n1282#2,6:165\n1282#2,6:171\n1282#2,6:177\n1282#2,6:183\n1282#2,6:189\n85#3:162\n117#3,2:163\n87#4,6:195\n94#4:231\n80#5,6:201\n87#5,3:216\n90#5,2:225\n94#5:230\n80#5,6:243\n87#5,3:258\n90#5,2:267\n94#5:272\n391#6,9:207\n400#6,3:227\n391#6,9:249\n400#6,3:269\n4360#7,6:219\n4360#7,6:261\n75#8:232\n70#9:233\n67#9,9:234\n77#9:273\n*S KotlinDebug\n*F\n+ 1 ImmersibleScreen.kt\ncom/salesforce/android/smi/ui/internal/common/component/ImmersibleScreenKt\n*L\n46#1:156,6\n53#1:165,6\n56#1:171,6\n67#1:177,6\n70#1:183,6\n71#1:189,6\n46#1:162\n46#1:163,2\n90#1:195,6\n90#1:231\n90#1:201,6\n90#1:216,3\n90#1:225,2\n90#1:230\n119#1:243,6\n119#1:258,3\n119#1:267,2\n119#1:272\n90#1:207,9\n90#1:227,3\n119#1:249,9\n119#1:269,3\n90#1:219,6\n119#1:261,6\n117#1:232\n119#1:233\n119#1:234,9\n119#1:273\n*E\n"})
+public final class p0 {
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit A(Function3 function3, final b2 b2Var, m mVar, int i) {
+        if (mVar.e((i & 3) != 2, i & 1)) {
+            if (w.P()) {
+                w.Y(-1261507246, i, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen.<anonymous>.<anonymous> (ImmersibleScreen.kt:67)");
+            }
+            boolean zS = s(b2Var);
+            boolean zChanged = mVar.changed(b2Var);
+            Object objN = mVar.N();
+            if (zChanged || objN == m.a.a()) {
+                objN = new Function0() { // from class: qk0.m0
+                    public final Object invoke() {
+                        return p0.B(b2Var);
+                    }
+                };
+                mVar.G(objN);
+            }
+            Function0 function0 = (Function0) objN;
+            Object objN2 = mVar.N();
+            if (objN2 == m.a.a()) {
+                objN2 = new Function1() { // from class: qk0.n0
+                    public final Object invoke(Object obj) {
+                        return p0.C((String) obj);
+                    }
+                };
+                mVar.G(objN2);
+            }
+            function3.invoke(new ImmersibleScreenScope(zS, function0, (Function1) objN2), mVar, 0);
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVar.n();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit B(b2 b2Var) {
+        t(b2Var, !s(b2Var));
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit C(String str) {
+        Intrinsics.checkNotNullParameter(str, "it");
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit D(e eVar, int i, Function0 function0, Function3 function3, boolean z, int i2, int i3, m mVar, int i4) {
+        r(eVar, i, function0, function3, z, mVar, b3.a(i2 | 1), i3);
+        return Unit.INSTANCE;
+    }
+
+    private static final void E(final e eVar, final Function0<Unit> function0, final Function2<? super m, ? super Integer, Unit> function2, m mVar, final int i) {
+        int i2;
+        m mVarA = mVar.A(-872816543);
+        if ((i & 6) == 0) {
+            i2 = (mVarA.changed(eVar) ? 4 : 2) | i;
+        } else {
+            i2 = i;
+        }
+        if ((i & 48) == 0) {
+            i2 |= mVarA.P(function0) ? 32 : 16;
+        }
+        if ((i & 384) == 0) {
+            i2 |= mVarA.P(function2) ? 256 : 128;
+        }
+        if (mVarA.e((i2 & 147) != 146, i2 & 1)) {
+            if (w.P()) {
+                w.Y(-872816543, i2, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersiveDialog (ImmersibleScreen.kt:107)");
+            }
+            a.a(function0, new j(false, false, (s) null, false, false, (String) null, 39, (DefaultConstructorMarker) null), v.e(1472778218, true, new Function2() { // from class: qk0.c0
+                public final Object invoke(Object obj, Object obj2) {
+                    return p0.F(eVar, function0, function2, (m) obj, ((Integer) obj2).intValue());
+                }
+            }, mVarA, 54), mVarA, ((i2 >> 3) & 14) | 432, 0);
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVarA.n();
+        }
+        w3 w3VarC = mVarA.C();
+        if (w3VarC != null) {
+            w3VarC.a(new Function2() { // from class: qk0.d0
+                public final Object invoke(Object obj, Object obj2) {
+                    return p0.G(eVar, function0, function2, i, (m) obj, ((Integer) obj2).intValue());
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit F(e eVar, Function0 function0, Function2 function2, m mVar, int i) {
+        if (mVar.e((i & 3) != 2, i & 1)) {
+            if (w.P()) {
+                w.Y(1472778218, i, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersiveDialog.<anonymous> (ImmersibleScreen.kt:116)");
+            }
+            f0.c((View) mVar.l(AndroidCompositionLocals_androidKt.k()), 0.0f, 1, null);
+            e eVarM = q.m(i3.f(eVar, 0.0f, 1, (Object) null), function0);
+            d0 d0VarI = androidx.compose.foundation.layout.q.i(b2.e.a.o(), false);
+            int iHashCode = Long.hashCode(h.b(mVar, 0));
+            i0 i0VarF = mVar.f();
+            e eVarE = c.e(mVar, eVarM);
+            g.a aVar = g.k0;
+            Function0 function0A = aVar.a();
+            if (mVar.B() == null) {
+                h.d();
+            }
+            mVar.k();
+            if (mVar.z()) {
+                mVar.T(function0A);
+            } else {
+                mVar.g();
+            }
+            m mVarA = z4.a(mVar);
+            z4.b(mVarA, d0VarI, aVar.e());
+            z4.b(mVarA, i0VarF, aVar.g());
+            Function2 function2B = aVar.b();
+            if (mVarA.z() || !Intrinsics.areEqual(mVarA.N(), Integer.valueOf(iHashCode))) {
+                mVarA.G(Integer.valueOf(iHashCode));
+                mVarA.c(Integer.valueOf(iHashCode), function2B);
+            }
+            z4.b(mVarA, eVarE, aVar.f());
+            androidx.compose.foundation.layout.w wVar = androidx.compose.foundation.layout.w.a;
+            function2.invoke(mVar, 0);
+            mVar.i();
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVar.n();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit G(e eVar, Function0 function0, Function2 function2, int i, m mVar, int i2) {
+        E(eVar, function0, function2, mVar, b3.a(i | 1));
+        return Unit.INSTANCE;
+    }
+
+    private static final void o(final e eVar, final String str, final Function0<Unit> function0, final Function0<Unit> function1, final Function3<? super Function1<? super String, Unit>, ? super m, ? super Integer, Unit> function3, m mVar, final int i) {
+        int i2;
+        Function0<Unit> function2;
+        m mVarA = mVar.A(923719841);
+        if ((i & 6) == 0) {
+            i2 = (mVarA.changed(eVar) ? 4 : 2) | i;
+        } else {
+            i2 = i;
+        }
+        if ((i & 48) == 0) {
+            i2 |= mVarA.changed(str) ? 32 : 16;
+        }
+        if ((i & 384) == 0) {
+            i2 |= mVarA.P(function0) ? 256 : 128;
+        }
+        if ((i & 3072) == 0) {
+            function2 = function1;
+            i2 |= mVarA.P(function2) ? 2048 : 1024;
+        } else {
+            function2 = function1;
+        }
+        if ((i & 24576) == 0) {
+            i2 |= mVarA.P(function3) ? 16384 : 8192;
+        }
+        if (mVarA.e((i2 & 9363) != 9362, i2 & 1)) {
+            if (w.P()) {
+                w.Y(923719841, i2, -1, "com.salesforce.android.smi.ui.internal.common.component.DefaultScreen (ImmersibleScreen.kt:83)");
+            }
+            m2.x(str, function2, k.k(z7.a, mVarA, z7.b).k(mVarA, 0), null, 0L, v.e(1599819250, true, new Function3() { // from class: qk0.e0
+                public final Object invoke(Object obj, Object obj2, Object obj3) {
+                    return p0.p(eVar, function0, function3, (Function1) obj, (m) obj2, ((Integer) obj3).intValue());
+                }
+            }, mVarA, 54), mVarA, ((i2 >> 3) & 14) | 196608 | ((i2 >> 6) & 112), 24);
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVarA.n();
+        }
+        w3 w3VarC = mVarA.C();
+        if (w3VarC != null) {
+            w3VarC.a(new Function2() { // from class: qk0.f0
+                public final Object invoke(Object obj, Object obj2) {
+                    return p0.q(eVar, str, function0, function1, function3, i, (m) obj, ((Integer) obj2).intValue());
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit p(e eVar, Function0 function0, Function3 function3, Function1 function1, m mVar, int i) {
+        Intrinsics.checkNotNullParameter(function1, "showSnackBar");
+        if ((i & 6) == 0) {
+            i |= mVar.P(function1) ? 4 : 2;
+        }
+        if (mVar.e((i & 19) != 18, i & 1)) {
+            if (w.P()) {
+                w.Y(1599819250, i, -1, "com.salesforce.android.smi.ui.internal.common.component.DefaultScreen.<anonymous> (ImmersibleScreen.kt:89)");
+            }
+            e eVarF = i3.f(q.m(eVar, function0), 0.0f, 1, (Object) null);
+            d0 d0VarA = c0.a(androidx.compose.foundation.layout.j.a.d(), b2.e.a.g(), mVar, 54);
+            int iHashCode = Long.hashCode(h.b(mVar, 0));
+            i0 i0VarF = mVar.f();
+            e eVarE = c.e(mVar, eVarF);
+            g.a aVar = g.k0;
+            Function0 function0A = aVar.a();
+            if (mVar.B() == null) {
+                h.d();
+            }
+            mVar.k();
+            if (mVar.z()) {
+                mVar.T(function0A);
+            } else {
+                mVar.g();
+            }
+            m mVarA = z4.a(mVar);
+            z4.b(mVarA, d0VarA, aVar.e());
+            z4.b(mVarA, i0VarF, aVar.g());
+            Function2 function2B = aVar.b();
+            if (mVarA.z() || !Intrinsics.areEqual(mVarA.N(), Integer.valueOf(iHashCode))) {
+                mVarA.G(Integer.valueOf(iHashCode));
+                mVarA.c(Integer.valueOf(iHashCode), function2B);
+            }
+            z4.b(mVarA, eVarE, aVar.f());
+            g0 g0Var = g0.a;
+            function3.invoke(function1, mVar, Integer.valueOf(i & 14));
+            mVar.i();
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVar.n();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit q(e eVar, String str, Function0 function0, Function0 function1, Function3 function3, int i, m mVar, int i2) {
+        o(eVar, str, function0, function1, function3, mVar, b3.a(i | 1));
+        return Unit.INSTANCE;
+    }
+
+    /* JADX WARN: Code duplicated, block: B:48:0x0091  */
+    /* JADX WARN: Code duplicated, block: B:49:0x0093  */
+    /* JADX WARN: Code duplicated, block: B:52:0x009c A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:53:0x009e  */
+    /* JADX WARN: Code duplicated, block: B:54:0x00a1  */
+    /* JADX WARN: Code duplicated, block: B:56:0x00a4  */
+    /* JADX WARN: Code duplicated, block: B:57:0x00a7  */
+    /* JADX WARN: Code duplicated, block: B:60:0x00af  */
+    /* JADX WARN: Code duplicated, block: B:63:0x00bb  */
+    /* JADX WARN: Code duplicated, block: B:68:0x00cb  */
+    /* JADX WARN: Code duplicated, block: B:71:0x0137  */
+    /* JADX WARN: Code duplicated, block: B:73:0x013d  */
+    /* JADX WARN: Code duplicated, block: B:76:0x0148  */
+    /* JADX WARN: Code duplicated, block: B:78:? A[RETURN, SYNTHETIC] */
+    public static final void r(@Nullable e eVar, final int i, @NotNull final Function0<Unit> function0, @NotNull Function3<? super ImmersibleScreenScope, ? super m, ? super Integer, Unit> function3, boolean z, @Nullable m mVar, final int i2, final int i3) {
+        e eVar2;
+        int i4;
+        boolean z2;
+        boolean z3;
+        final e eVar3;
+        final boolean z4;
+        w3 w3VarC;
+        boolean z5;
+        boolean z6;
+        Object objN;
+        final Function3<? super ImmersibleScreenScope, ? super m, ? super Integer, Unit> function4 = function3;
+        Intrinsics.checkNotNullParameter(function0, "onClose");
+        Intrinsics.checkNotNullParameter(function4, "content");
+        m mVarA = mVar.A(-974563635);
+        int i5 = i3 & 1;
+        if (i5 != 0) {
+            i4 = i2 | 6;
+            eVar2 = eVar;
+        } else if ((i2 & 6) == 0) {
+            eVar2 = eVar;
+            i4 = (mVarA.changed(eVar2) ? 4 : 2) | i2;
+        } else {
+            eVar2 = eVar;
+            i4 = i2;
+        }
+        if ((i2 & 48) == 0) {
+            i4 |= mVarA.w(i) ? 32 : 16;
+        }
+        if ((i2 & 384) == 0) {
+            i4 |= mVarA.P(function0) ? 256 : 128;
+        }
+        if ((i2 & 3072) == 0) {
+            i4 |= mVarA.P(function4) ? 2048 : 1024;
+        }
+        int i6 = i3 & 16;
+        if (i6 == 0) {
+            if ((i2 & 24576) == 0) {
+                z2 = z;
+                i4 |= mVarA.t(z2) ? 16384 : 8192;
+            }
+            if ((i4 & 9363) != 9362) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (mVarA.e(z3, i4 & 1)) {
+                if (i5 != 0) {
+                    eVar3 = e.a;
+                } else {
+                    eVar3 = eVar2;
+                }
+                if (i6 != 0) {
+                    z5 = false;
+                } else {
+                    z5 = z2;
+                }
+                if (w.P()) {
+                    w.Y(-974563635, i4, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen (ImmersibleScreen.kt:44)");
+                }
+                z6 = (57344 & i4) == 16384;
+                objN = mVarA.N();
+                if (z6 || objN == m.a.a()) {
+                    objN = j4.i(Boolean.valueOf(z5), (i4) null, 2, (Object) null);
+                    mVarA.G(objN);
+                }
+                final b2 b2Var = (b2) objN;
+                boolean z7 = !s(b2Var);
+                androidx.compose.animation.h hVarO = f.o((h0) null, 0.0f, 3, (Object) null);
+                androidx.compose.animation.j jVarQ = f.q((h0) null, 0.0f, 3, (Object) null);
+                Function3 function5 = new Function3() { // from class: qk0.b0
+                    public final Object invoke(Object obj, Object obj2, Object obj3) {
+                        return p0.u(eVar3, i, b2Var, function0, function4, (z.e) obj, (m) obj2, ((Integer) obj3).intValue());
+                    }
+                };
+                function4 = function4;
+                d.g(z7, (e) null, hVarO, jVarQ, (String) null, v.e(-488825947, true, function5, mVarA, 54), mVarA, 200064, 18);
+                d.g(s(b2Var), (e) null, f.o((h0) null, 0.0f, 3, (Object) null), f.q((h0) null, 0.0f, 3, (Object) null), (String) null, v.e(913700700, true, new Function3() { // from class: qk0.g0
+                    public final Object invoke(Object obj, Object obj2, Object obj3) {
+                        return p0.y(eVar3, b2Var, function4, (z.e) obj, (m) obj2, ((Integer) obj3).intValue());
+                    }
+                }, mVarA, 54), mVarA, 200064, 18);
+                if (w.P()) {
+                    w.X();
+                }
+                z4 = z5;
+            } else {
+                mVarA.n();
+                eVar3 = eVar2;
+                z4 = z2;
+            }
+            w3VarC = mVarA.C();
+            if (w3VarC != null) {
+                w3VarC.a(new Function2() { // from class: qk0.h0
+                    public final Object invoke(Object obj, Object obj2) {
+                        return p0.D(eVar3, i, function0, function4, z4, i2, i3, (m) obj, ((Integer) obj2).intValue());
+                    }
+                });
+            }
+        }
+        i4 |= 24576;
+        z2 = z;
+        if ((i4 & 9363) != 9362) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (mVarA.e(z3, i4 & 1)) {
+            if (i5 != 0) {
+                eVar3 = e.a;
+            } else {
+                eVar3 = eVar2;
+            }
+            if (i6 != 0) {
+                z5 = false;
+            } else {
+                z5 = z2;
+            }
+            if (w.P()) {
+                w.Y(-974563635, i4, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen (ImmersibleScreen.kt:44)");
+            }
+            if ((57344 & i4) == 16384) {
+            }
+            objN = mVarA.N();
+            if (z6) {
+                objN = j4.i(Boolean.valueOf(z5), (i4) null, 2, (Object) null);
+                mVarA.G(objN);
+            } else {
+                objN = j4.i(Boolean.valueOf(z5), (i4) null, 2, (Object) null);
+                mVarA.G(objN);
+            }
+            final b2 b2Var2 = (b2) objN;
+            boolean z8 = !s(b2Var2);
+            androidx.compose.animation.h hVarO2 = f.o((h0) null, 0.0f, 3, (Object) null);
+            androidx.compose.animation.j jVarQ2 = f.q((h0) null, 0.0f, 3, (Object) null);
+            Function3 function6 = new Function3() { // from class: qk0.b0
+                public final Object invoke(Object obj, Object obj2, Object obj3) {
+                    return p0.u(eVar3, i, b2Var2, function0, function4, (z.e) obj, (m) obj2, ((Integer) obj3).intValue());
+                }
+            };
+            function4 = function4;
+            d.g(z8, (e) null, hVarO2, jVarQ2, (String) null, v.e(-488825947, true, function6, mVarA, 54), mVarA, 200064, 18);
+            d.g(s(b2Var2), (e) null, f.o((h0) null, 0.0f, 3, (Object) null), f.q((h0) null, 0.0f, 3, (Object) null), (String) null, v.e(913700700, true, new Function3() { // from class: qk0.g0
+                public final Object invoke(Object obj, Object obj2, Object obj3) {
+                    return p0.y(eVar3, b2Var2, function4, (z.e) obj, (m) obj2, ((Integer) obj3).intValue());
+                }
+            }, mVarA, 54), mVarA, 200064, 18);
+            if (w.P()) {
+                w.X();
+            }
+            z4 = z5;
+        } else {
+            mVarA.n();
+            eVar3 = eVar2;
+            z4 = z2;
+        }
+        w3VarC = mVarA.C();
+        if (w3VarC != null) {
+            w3VarC.a(new Function2() { // from class: qk0.h0
+                public final Object invoke(Object obj, Object obj2) {
+                    return p0.D(eVar3, i, function0, function4, z4, i2, i3, (m) obj, ((Integer) obj2).intValue());
+                }
+            });
+        }
+    }
+
+    private static final boolean s(b2<Boolean> b2Var) {
+        return ((Boolean) b2Var.getValue()).booleanValue();
+    }
+
+    private static final void t(b2<Boolean> b2Var, boolean z) {
+        b2Var.setValue(Boolean.valueOf(z));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit u(e eVar, int i, final b2 b2Var, Function0 function0, final Function3 function3, z.e eVar2, m mVar, int i2) {
+        Intrinsics.checkNotNullParameter(eVar2, "$this$AnimatedVisibility");
+        if (w.P()) {
+            w.Y(-488825947, i2, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen.<anonymous> (ImmersibleScreen.kt:52)");
+        }
+        String strA = e3.h.a(i, mVar, 0);
+        boolean zChanged = mVar.changed(b2Var);
+        Object objN = mVar.N();
+        if (zChanged || objN == m.a.a()) {
+            objN = new Function0() { // from class: qk0.i0
+                public final Object invoke() {
+                    return p0.v(b2Var);
+                }
+            };
+            mVar.G(objN);
+        }
+        o(eVar, strA, (Function0) objN, function0, v.e(-1729148826, true, new Function3() { // from class: qk0.j0
+            public final Object invoke(Object obj, Object obj2, Object obj3) {
+                return p0.w(function3, b2Var, (Function1) obj, (m) obj2, ((Integer) obj3).intValue());
+            }
+        }, mVar, 54), mVar, 24576);
+        if (w.P()) {
+            w.X();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit v(b2 b2Var) {
+        t(b2Var, true);
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit w(Function3 function3, final b2 b2Var, Function1 function1, m mVar, int i) {
+        Intrinsics.checkNotNullParameter(function1, "it");
+        if ((i & 6) == 0) {
+            i |= mVar.P(function1) ? 4 : 2;
+        }
+        if (mVar.e((i & 19) != 18, i & 1)) {
+            if (w.P()) {
+                w.Y(-1729148826, i, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen.<anonymous>.<anonymous> (ImmersibleScreen.kt:53)");
+            }
+            boolean zS = s(b2Var);
+            boolean zChanged = mVar.changed(b2Var);
+            Object objN = mVar.N();
+            if (zChanged || objN == m.a.a()) {
+                objN = new Function0() { // from class: qk0.o0
+                    public final Object invoke() {
+                        return p0.x(b2Var);
+                    }
+                };
+                mVar.G(objN);
+            }
+            function3.invoke(new ImmersibleScreenScope(zS, (Function0) objN, function1), mVar, 0);
+            if (w.P()) {
+                w.X();
+            }
+        } else {
+            mVar.n();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit x(b2 b2Var) {
+        t(b2Var, !s(b2Var));
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit y(e eVar, final b2 b2Var, final Function3 function3, z.e eVar2, m mVar, int i) {
+        Intrinsics.checkNotNullParameter(eVar2, "$this$AnimatedVisibility");
+        if (w.P()) {
+            w.Y(913700700, i, -1, "com.salesforce.android.smi.ui.internal.common.component.ImmersibleScreen.<anonymous> (ImmersibleScreen.kt:66)");
+        }
+        boolean zChanged = mVar.changed(b2Var);
+        Object objN = mVar.N();
+        if (zChanged || objN == m.a.a()) {
+            objN = new Function0() { // from class: qk0.k0
+                public final Object invoke() {
+                    return p0.z(b2Var);
+                }
+            };
+            mVar.G(objN);
+        }
+        E(eVar, (Function0) objN, v.e(-1261507246, true, new Function2() { // from class: qk0.l0
+            public final Object invoke(Object obj, Object obj2) {
+                return p0.A(function3, b2Var, (m) obj, ((Integer) obj2).intValue());
+            }
+        }, mVar, 54), mVar, 384);
+        if (w.P()) {
+            w.X();
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit z(b2 b2Var) {
+        t(b2Var, false);
+        return Unit.INSTANCE;
+    }
+}

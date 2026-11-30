@@ -1,0 +1,28 @@
+package am0;
+
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class hc extends Lambda implements Function0 {
+    public final /* synthetic */ o7 l;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hc(o7 o7Var) {
+        super(0);
+        this.l = o7Var;
+    }
+
+    @Override // kotlin.jvm.functions.Function0
+    public final Object invoke() {
+        StringBuilder sb = new StringBuilder("Use externalAudioSource: ");
+        nc ncVar = this.l.n;
+        if (ncVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("config");
+            ncVar = null;
+        }
+        sb.append(ncVar.r);
+        return sb.toString();
+    }
+}

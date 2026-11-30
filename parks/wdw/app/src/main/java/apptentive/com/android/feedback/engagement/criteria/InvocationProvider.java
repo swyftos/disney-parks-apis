@@ -1,0 +1,15 @@
+package apptentive.com.android.feedback.engagement.criteria;
+
+import apptentive.com.android.feedback.engagement.Event;
+import apptentive.com.android.feedback.textmodal.TextModalViewModel;
+import java.util.List;
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: classes24.dex */
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b`\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00032\u0006\u0010\u0005\u001a\u00020\u0006H&¨\u0006\u0007"}, d2 = {"Lapptentive/com/android/feedback/engagement/criteria/InvocationProvider;", "", "getInvocations", "", "Lapptentive/com/android/feedback/engagement/criteria/Invocation;", TextModalViewModel.CODE_POINT_EVENT, "Lapptentive/com/android/feedback/engagement/Event;", "apptentive-feedback_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public interface InvocationProvider {
+    @Nullable
+    List<Invocation> getInvocations(@NotNull Event event);
+}

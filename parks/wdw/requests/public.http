@@ -1,0 +1,18 @@
+# Ressource publique extraite des chaînes DEX de My Disney Experience 8.26.1.
+# Dernier appel réussi : 2026-11-28 UTC. Aucun compte ni jeton requis.
+# L'URL finit en .png, mais le serveur renvoie image/jpeg.
+
+### Avatar statique Disney Parks
+GET https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/avatars/avatar-mobile-square/RetAvatar_125x125_Anna.png?1623779601738
+Accept: image/*
+
+# Remplacer la date par une date actuelle ; le vérificateur Python calcule la date UTC.
+### Calendrier Web WDW — vue du jour (source distincte de l'APK)
+GET https://disneyworld.disney.go.com/finder/api/v1/explorer-service/calendar/wdw/80007798;entityType=destination/2026-11-28/day/
+Accept: application/json
+User-Agent: Mozilla/5.0
+
+### Calendrier Web WDW — cinq jours
+GET https://disneyworld.disney.go.com/finder/api/v1/explorer-service/calendar/wdw/80007798;entityType=destination/2026-11-28/five-day/
+Accept: application/json
+User-Agent: Mozilla/5.0

@@ -1,0 +1,14 @@
+package com.disney.wdpro.recommender.core.interfaces;
+
+import com.disney.wdpro.recommender.services.model.ILinkedGuest;
+import java.util.List;
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes25.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\bf\u0018\u00002\u00020\u0001J0\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u000bH&J\u0016\u0010\f\u001a\u00020\u00032\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00050\u000eH&¨\u0006\u000fÀ\u0006\u0003"}, d2 = {"Lcom/disney/wdpro/recommender/core/interfaces/ConflictActions;", "", "guestRemoved", "", "guest", "Lcom/disney/wdpro/recommender/services/model/ILinkedGuest;", "conflictType", "", "conflictTitle", "conflictMessage", "numGuestsInBucket", "", "allConflictsResolved", "guestsReadyToGo", "", "recommender-lib_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public interface ConflictActions {
+    void allConflictsResolved(@NotNull List<? extends ILinkedGuest> guestsReadyToGo);
+
+    void guestRemoved(@NotNull ILinkedGuest guest, @NotNull String conflictType, @NotNull String conflictTitle, @NotNull String conflictMessage, int numGuestsInBucket);
+}

@@ -1,0 +1,35 @@
+package com.disney.wdpro.ma.orion.ui.confirmation.analytics;
+
+import com.disney.wdpro.analytics.k;
+import com.disney.wdpro.commons.x;
+import com.disney.wdpro.ma.support.analytics.MAAnalyticsSearchDataFactory;
+import jm0.e;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes14.dex */
+public final class OrionPaymentConfirmedAnalyticsHelper_Factory implements e<OrionPaymentConfirmedAnalyticsHelper> {
+    private final j<k> analyticsHelperProvider;
+    private final j<String> callingClassProvider;
+    private final j<MAAnalyticsSearchDataFactory> dataFactoryProvider;
+    private final j<x> timeProvider;
+
+    private OrionPaymentConfirmedAnalyticsHelper_Factory(j<String> jVar, j<MAAnalyticsSearchDataFactory> jVar2, j<x> jVar3, j<k> jVar4) {
+        this.callingClassProvider = jVar;
+        this.dataFactoryProvider = jVar2;
+        this.timeProvider = jVar3;
+        this.analyticsHelperProvider = jVar4;
+    }
+
+    public static OrionPaymentConfirmedAnalyticsHelper_Factory create(j<String> jVar, j<MAAnalyticsSearchDataFactory> jVar2, j<x> jVar3, j<k> jVar4) {
+        return new OrionPaymentConfirmedAnalyticsHelper_Factory(jVar, jVar2, jVar3, jVar4);
+    }
+
+    public static OrionPaymentConfirmedAnalyticsHelper newInstance(String str, MAAnalyticsSearchDataFactory mAAnalyticsSearchDataFactory, x xVar, k kVar) {
+        return new OrionPaymentConfirmedAnalyticsHelper(str, mAAnalyticsSearchDataFactory, xVar, kVar);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public OrionPaymentConfirmedAnalyticsHelper m73get() {
+        return newInstance((String) this.callingClassProvider.get(), (MAAnalyticsSearchDataFactory) this.dataFactoryProvider.get(), (x) this.timeProvider.get(), (k) this.analyticsHelperProvider.get());
+    }
+}

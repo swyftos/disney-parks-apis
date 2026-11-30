@@ -1,0 +1,190 @@
+package jx;
+
+import com.disney.wdpro.facility.model.ResortConfigurationModel;
+import com.disney.wdpro.ma.support.assets.MAAssetType;
+import com.disney.wdpro.ma.support.core.common.TextWithAccessibility;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Ljx/c;", "", "<init>", "()V", "a", "b", "Ljx/c$a;", "Ljx/c$b;", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public abstract class c {
+    public static final int $stable = 0;
+
+    /* JADX INFO: renamed from: jx.c$b, reason: from toString */
+    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\n\b\u0087\b\u0018\u00002\u00020\u0001J\u0010\u0010\u0003\u001a\u00020\u0002HÖ\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0006\u001a\u00020\u0005HÖ\u0001¢\u0006\u0004\b\u0006\u0010\u0007J\u001a\u0010\u000b\u001a\u00020\n2\b\u0010\t\u001a\u0004\u0018\u00010\bHÖ\u0003¢\u0006\u0004\b\u000b\u0010\fR\u001a\u0010\u000e\u001a\u00020\r8\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\u0010\u0010\u0011R\u001c\u0010\u0012\u001a\u0004\u0018\u00010\r8\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0012\u0010\u000f\u001a\u0004\b\u0013\u0010\u0011R\u0017\u0010\u0015\u001a\u00020\u00148\u0006¢\u0006\f\n\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0017\u0010\u0018R\u0017\u0010\u0019\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u0004R\u0017\u0010\u001c\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u001c\u0010\u001a\u001a\u0004\b\u001d\u0010\u0004¨\u0006\u001e"}, d2 = {"Ljx/c$b;", "Ljx/c;", "", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "", "other", "", "equals", "(Ljava/lang/Object;)Z", "Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "name", "Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "d", "()Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", ResortConfigurationModel.MB_DESC_KEY, "getDescription", "Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "icon", "Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "c", "()Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "endText", "Ljava/lang/String;", "b", "endGroupAccessibility", "a", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final /* data */ class RowWithEndTextAndIcon extends c {
+        public static final int $stable = 8;
+
+        @Nullable
+        private final TextWithAccessibility description;
+
+        @NotNull
+        private final String endGroupAccessibility;
+
+        @NotNull
+        private final String endText;
+
+        @NotNull
+        private final MAAssetType icon;
+
+        @NotNull
+        private final TextWithAccessibility name;
+
+        @NotNull
+        /* JADX INFO: renamed from: a, reason: from getter */
+        public final String getEndGroupAccessibility() {
+            return this.endGroupAccessibility;
+        }
+
+        @NotNull
+        /* JADX INFO: renamed from: b, reason: from getter */
+        public final String getEndText() {
+            return this.endText;
+        }
+
+        @NotNull
+        /* JADX INFO: renamed from: c, reason: from getter */
+        public final MAAssetType getIcon() {
+            return this.icon;
+        }
+
+        @NotNull
+        /* JADX INFO: renamed from: d, reason: from getter */
+        public TextWithAccessibility getName() {
+            return this.name;
+        }
+
+        public boolean equals(@Nullable Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RowWithEndTextAndIcon)) {
+                return false;
+            }
+            RowWithEndTextAndIcon rowWithEndTextAndIcon = (RowWithEndTextAndIcon) other;
+            return Intrinsics.areEqual(this.name, rowWithEndTextAndIcon.name) && Intrinsics.areEqual(this.description, rowWithEndTextAndIcon.description) && Intrinsics.areEqual(this.icon, rowWithEndTextAndIcon.icon) && Intrinsics.areEqual(this.endText, rowWithEndTextAndIcon.endText) && Intrinsics.areEqual(this.endGroupAccessibility, rowWithEndTextAndIcon.endGroupAccessibility);
+        }
+
+        public int hashCode() {
+            int iHashCode = this.name.hashCode() * 31;
+            TextWithAccessibility textWithAccessibility = this.description;
+            return ((((((iHashCode + (textWithAccessibility == null ? 0 : textWithAccessibility.hashCode())) * 31) + this.icon.hashCode()) * 31) + this.endText.hashCode()) * 31) + this.endGroupAccessibility.hashCode();
+        }
+
+        @NotNull
+        public String toString() {
+            return "RowWithEndTextAndIcon(name=" + this.name + ", description=" + this.description + ", icon=" + this.icon + ", endText=" + this.endText + ", endGroupAccessibility=" + this.endGroupAccessibility + ")";
+        }
+    }
+
+    public /* synthetic */ c(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    private c() {
+    }
+
+    /* JADX INFO: renamed from: jx.c$a, reason: from toString */
+    @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0012\b\u0087\b\u0018\u00002\u00020\u0001BC\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0002\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0002\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\t0\b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b¢\u0006\u0004\b\r\u0010\u000eJ\u0010\u0010\u0010\u001a\u00020\u000fHÖ\u0001¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010\u0013\u001a\u00020\u0012HÖ\u0001¢\u0006\u0004\b\u0013\u0010\u0014J\u001a\u0010\u0017\u001a\u00020\u00052\b\u0010\u0016\u001a\u0004\u0018\u00010\u0015HÖ\u0003¢\u0006\u0004\b\u0017\u0010\u0018R\u001a\u0010\u0003\u001a\u00020\u00028\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0003\u0010\u0019\u001a\u0004\b\u001a\u0010\u001bR\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u00028\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0004\u0010\u0019\u001a\u0004\b\u001c\u0010\u001bR\u0017\u0010\u0006\u001a\u00020\u00058\u0006¢\u0006\f\n\u0004\b\u0006\u0010\u001d\u001a\u0004\b\u001e\u0010\u001fR\u0017\u0010\u0007\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0007\u0010\u0019\u001a\u0004\b \u0010\u001bR\u001d\u0010\n\u001a\b\u0012\u0004\u0012\u00020\t0\b8\u0006¢\u0006\f\n\u0004\b\n\u0010!\u001a\u0004\b\"\u0010#R\u0019\u0010\f\u001a\u0004\u0018\u00010\u000b8\u0006¢\u0006\f\n\u0004\b\f\u0010$\u001a\u0004\b%\u0010&¨\u0006'"}, d2 = {"Ljx/c$a;", "Ljx/c;", "Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "name", ResortConfigurationModel.MB_DESC_KEY, "", "isBtnEnabled", "buttonText", "Lkotlin/Function0;", "", "action", "Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "descriptionIcon", "<init>", "(Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;ZLcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;Lkotlin/jvm/functions/Function0;Lcom/disney/wdpro/ma/support/assets/MAAssetType;)V", "", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "", "other", "equals", "(Ljava/lang/Object;)Z", "Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "e", "()Lcom/disney/wdpro/ma/support/core/common/TextWithAccessibility;", "c", "Z", "f", "()Z", "b", "Lkotlin/jvm/functions/Function0;", "a", "()Lkotlin/jvm/functions/Function0;", "Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "d", "()Lcom/disney/wdpro/ma/support/assets/MAAssetType;", "hawkeye-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final /* data */ class RowWithButton extends c {
+        public static final int $stable = 8;
+
+        @NotNull
+        private final Function0<Unit> action;
+
+        @NotNull
+        private final TextWithAccessibility buttonText;
+
+        @Nullable
+        private final TextWithAccessibility description;
+
+        @Nullable
+        private final MAAssetType descriptionIcon;
+        private final boolean isBtnEnabled;
+
+        @NotNull
+        private final TextWithAccessibility name;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public RowWithButton(@NotNull TextWithAccessibility textWithAccessibility, @Nullable TextWithAccessibility textWithAccessibility2, boolean z, @NotNull TextWithAccessibility textWithAccessibility3, @NotNull Function0<Unit> function0, @Nullable MAAssetType mAAssetType) {
+            super(null);
+            Intrinsics.checkNotNullParameter(textWithAccessibility, "name");
+            Intrinsics.checkNotNullParameter(textWithAccessibility3, "buttonText");
+            Intrinsics.checkNotNullParameter(function0, "action");
+            this.name = textWithAccessibility;
+            this.description = textWithAccessibility2;
+            this.isBtnEnabled = z;
+            this.buttonText = textWithAccessibility3;
+            this.action = function0;
+            this.descriptionIcon = mAAssetType;
+        }
+
+        @NotNull
+        public final Function0<Unit> a() {
+            return this.action;
+        }
+
+        @NotNull
+        /* JADX INFO: renamed from: b, reason: from getter */
+        public final TextWithAccessibility getButtonText() {
+            return this.buttonText;
+        }
+
+        @Nullable
+        /* JADX INFO: renamed from: c, reason: from getter */
+        public TextWithAccessibility getDescription() {
+            return this.description;
+        }
+
+        @Nullable
+        /* JADX INFO: renamed from: d, reason: from getter */
+        public final MAAssetType getDescriptionIcon() {
+            return this.descriptionIcon;
+        }
+
+        @NotNull
+        /* JADX INFO: renamed from: e, reason: from getter */
+        public TextWithAccessibility getName() {
+            return this.name;
+        }
+
+        public boolean equals(@Nullable Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RowWithButton)) {
+                return false;
+            }
+            RowWithButton rowWithButton = (RowWithButton) other;
+            return Intrinsics.areEqual(this.name, rowWithButton.name) && Intrinsics.areEqual(this.description, rowWithButton.description) && this.isBtnEnabled == rowWithButton.isBtnEnabled && Intrinsics.areEqual(this.buttonText, rowWithButton.buttonText) && Intrinsics.areEqual(this.action, rowWithButton.action) && Intrinsics.areEqual(this.descriptionIcon, rowWithButton.descriptionIcon);
+        }
+
+        /* JADX INFO: renamed from: f, reason: from getter */
+        public final boolean getIsBtnEnabled() {
+            return this.isBtnEnabled;
+        }
+
+        public int hashCode() {
+            int iHashCode = this.name.hashCode() * 31;
+            TextWithAccessibility textWithAccessibility = this.description;
+            int iHashCode2 = (((((((iHashCode + (textWithAccessibility == null ? 0 : textWithAccessibility.hashCode())) * 31) + Boolean.hashCode(this.isBtnEnabled)) * 31) + this.buttonText.hashCode()) * 31) + this.action.hashCode()) * 31;
+            MAAssetType mAAssetType = this.descriptionIcon;
+            return iHashCode2 + (mAAssetType != null ? mAAssetType.hashCode() : 0);
+        }
+
+        @NotNull
+        public String toString() {
+            return "RowWithButton(name=" + this.name + ", description=" + this.description + ", isBtnEnabled=" + this.isBtnEnabled + ", buttonText=" + this.buttonText + ", action=" + this.action + ", descriptionIcon=" + this.descriptionIcon + ")";
+        }
+
+        public /* synthetic */ RowWithButton(TextWithAccessibility textWithAccessibility, TextWithAccessibility textWithAccessibility2, boolean z, TextWithAccessibility textWithAccessibility3, Function0 function0, MAAssetType mAAssetType, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this(textWithAccessibility, textWithAccessibility2, z, textWithAccessibility3, function0, (i & 32) != 0 ? null : mAAssetType);
+        }
+    }
+}

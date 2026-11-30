@@ -1,0 +1,138 @@
+{
+  "geocoded_waypoints": [
+    {
+      "geocoder_status": "OK",
+      "place_id": "ChIJA1P2o5iA54gRb6Sqp8-jhnU",
+      "types": [
+        "premise"
+      ]
+    },
+    {
+      "geocoder_status": "OK",
+      "place_id": "ChIJn0VHYZiA54gR-4nxcuRUdtw",
+      "types": [
+        "route"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "bounds": {
+        "northeast": {
+          "lat": 28.4212088,
+          "lng": -81.5806891
+        },
+        "southwest": {
+          "lat": 28.41942,
+          "lng": -81.58120799999999
+        }
+      },
+      "copyrights": "Map data ©2016 Google",
+      "legs": [
+        {
+          "distance": {
+            "text": "0.1 mi",
+            "value": 210
+          },
+          "duration": {
+            "text": "3 mins",
+            "value": 186
+          },
+          "end_address": "Magic Kingdom Dr, Orlando, FL 32836, USA",
+          "end_location": {
+            "lat": 28.4212088,
+            "lng": -81.5806891
+          },
+          "start_address": "Cinderella Castle, Orlando, FL 32836, USA",
+          "start_location": {
+            "lat": 28.41942,
+            "lng": -81.58120799999999
+          },
+          "steps": [
+            {
+              "distance": {
+                "text": "174 ft",
+                "value": 53
+              },
+              "duration": {
+                "text": "1 min",
+                "value": 44
+              },
+              "end_location": {
+                "lat": 28.4198892,
+                "lng": -81.5811299
+              },
+              "html_instructions": "Head <b>north</b> on <b>Fantasyland</b>",
+              "polyline": {
+                "points": "ktmlDpy|pNS?SAu@M"
+              },
+              "start_location": {
+                "lat": 28.41942,
+                "lng": -81.58120799999999
+              },
+              "travel_mode": "WALKING"
+            },
+            {
+              "distance": {
+                "text": "141 ft",
+                "value": 43
+              },
+              "duration": {
+                "text": "1 min",
+                "value": 58
+              },
+              "end_location": {
+                "lat": 28.4201967,
+                "lng": -81.58086639999999
+              },
+              "html_instructions": "Slight <b>right</b> to stay on <b>Fantasyland</b>",
+              "maneuver": "turn-slight-right",
+              "polyline": {
+                "points": "iwmlD`y|pNq@g@KK"
+              },
+              "start_location": {
+                "lat": 28.4198892,
+                "lng": -81.5811299
+              },
+              "travel_mode": "WALKING"
+            },
+            {
+              "distance": {
+                "text": "374 ft",
+                "value": 114
+              },
+              "duration": {
+                "text": "1 min",
+                "value": 84
+              },
+              "end_location": {
+                "lat": 28.4212088,
+                "lng": -81.5806891
+              },
+              "html_instructions": "Slight <b>left</b> to stay on <b>Fantasyland</b>",
+              "maneuver": "turn-slight-left",
+              "polyline": {
+                "points": "gymlDlw|pN{AYCAiBG"
+              },
+              "start_location": {
+                "lat": 28.4201967,
+                "lng": -81.58086639999999
+              },
+              "travel_mode": "WALKING"
+            }
+          ],
+          "via_waypoint": []
+        }
+      ],
+      "overview_polyline": {
+        "points": "ktmlDpy|pNg@Au@Mq@g@KK{AYmBI"
+      },
+      "summary": "Fantasyland",
+      "warnings": [
+        "Walking directions are in beta.    Use caution – This route may be missing sidewalks or pedestrian paths."
+      ],
+      "waypoint_order": []
+    }
+  ],
+  "status": "OK"
+}

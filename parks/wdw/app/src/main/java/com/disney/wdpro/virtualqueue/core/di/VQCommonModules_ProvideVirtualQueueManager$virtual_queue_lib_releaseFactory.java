@@ -1,0 +1,33 @@
+package com.disney.wdpro.virtualqueue.core.di;
+
+import com.disney.wdpro.midichlorian.ProxyFactory;
+import com.disney.wdpro.virtualqueue.core.manager.VirtualQueueManager;
+import com.disney.wdpro.virtualqueue.core.manager.VirtualQueueManagerImpl;
+import jm0.i;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes30.dex */
+public final class VQCommonModules_ProvideVirtualQueueManager$virtual_queue_lib_releaseFactory implements jm0.e<VirtualQueueManager> {
+    private final VQCommonModules module;
+    private final j<ProxyFactory> proxyFactoryProvider;
+    private final j<VirtualQueueManagerImpl> virtualQueueManagerProvider;
+
+    private VQCommonModules_ProvideVirtualQueueManager$virtual_queue_lib_releaseFactory(VQCommonModules vQCommonModules, j<ProxyFactory> jVar, j<VirtualQueueManagerImpl> jVar2) {
+        this.module = vQCommonModules;
+        this.proxyFactoryProvider = jVar;
+        this.virtualQueueManagerProvider = jVar2;
+    }
+
+    public static VQCommonModules_ProvideVirtualQueueManager$virtual_queue_lib_releaseFactory create(VQCommonModules vQCommonModules, j<ProxyFactory> jVar, j<VirtualQueueManagerImpl> jVar2) {
+        return new VQCommonModules_ProvideVirtualQueueManager$virtual_queue_lib_releaseFactory(vQCommonModules, jVar, jVar2);
+    }
+
+    public static VirtualQueueManager provideVirtualQueueManager$virtual_queue_lib_release(VQCommonModules vQCommonModules, ProxyFactory proxyFactory, VirtualQueueManagerImpl virtualQueueManagerImpl) {
+        return (VirtualQueueManager) i.e(vQCommonModules.provideVirtualQueueManager$virtual_queue_lib_release(proxyFactory, virtualQueueManagerImpl));
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public VirtualQueueManager m10get() {
+        return provideVirtualQueueManager$virtual_queue_lib_release(this.module, (ProxyFactory) this.proxyFactoryProvider.get(), (VirtualQueueManagerImpl) this.virtualQueueManagerProvider.get());
+    }
+}

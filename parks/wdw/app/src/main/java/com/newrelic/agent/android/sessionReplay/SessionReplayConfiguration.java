@@ -1,0 +1,350 @@
+package com.newrelic.agent.android.sessionReplay;
+
+import com.newrelic.agent.android.analytics.AnalyticsAttribute;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class SessionReplayConfiguration {
+    static Double sampleSeed = Double.valueOf(100.0d);
+    private Set<String> maskedViewClasses;
+    private Set<String> maskedViewTags;
+    private Set<String> unmaskedViewClasses;
+    private Set<String> unmaskedViewTags;
+
+    @ci0.c("enabled")
+    private boolean enabled = false;
+
+    @ci0.c("sampling_rate")
+    private double samplingRate = 10.0d;
+
+    @ci0.c("error_sampling_rate")
+    private double errorSamplingRate = 100.0d;
+
+    @ci0.c("mode")
+    private String mode = "default";
+
+    @ci0.c("mask_application_text")
+    private boolean maskApplicationText = true;
+
+    @ci0.c("mask_user_input_text")
+    private boolean maskUserInputText = true;
+
+    @ci0.c("mask_all_user_touches")
+    private boolean maskAllUserTouches = false;
+
+    @ci0.c("mask_all_images")
+    private boolean maskAllImages = true;
+
+    @ci0.c("custom_masking_rules")
+    private List<CustomMaskingRule> customMaskingRules = new ArrayList();
+    private TextMaskingStrategy textMaskingStrategy = TextMaskingStrategy.MASK_ALL_TEXT;
+
+    public static class CustomMaskingRule {
+
+        @ci0.c("identifier")
+        private String identifier;
+
+        @ci0.c("name")
+        private List<String> name = new ArrayList();
+
+        @ci0.c("operator")
+        private String operator;
+
+        @ci0.c(AnalyticsAttribute.TYPE_ATTRIBUTE)
+        private String type;
+
+        public boolean equals(Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj != null && getClass() == obj.getClass()) {
+                CustomMaskingRule customMaskingRule = (CustomMaskingRule) obj;
+                if (Objects.equals(this.identifier, customMaskingRule.identifier) && Objects.equals(this.name, customMaskingRule.name) && Objects.equals(this.operator, customMaskingRule.operator) && Objects.equals(this.type, customMaskingRule.type)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public String getIdentifier() {
+            return this.identifier;
+        }
+
+        public List<String> getName() {
+            return this.name;
+        }
+
+        public String getOperator() {
+            return this.operator;
+        }
+
+        public String getType() {
+            return this.type;
+        }
+
+        public int hashCode() {
+            return Objects.hash(this.identifier, this.name, this.operator, this.type);
+        }
+
+        public void setIdentifier(String str) {
+            this.identifier = str;
+        }
+
+        public void setName(List<String> list) {
+            this.name = list;
+        }
+
+        public void setOperator(String str) {
+            this.operator = str;
+        }
+
+        public void setType(String str) {
+            this.type = str;
+        }
+
+        public String toString() {
+            return "CustomMaskingRule{identifier='" + this.identifier + "', name=" + String.valueOf(this.name) + ", operator='" + this.operator + "', type='" + this.type + "'}";
+        }
+    }
+
+    public static /* synthetic */ void a(SessionReplayConfiguration sessionReplayConfiguration, CustomMaskingRule customMaskingRule) {
+        sessionReplayConfiguration.getClass();
+        if (customMaskingRule == null || customMaskingRule.getOperator() == null || customMaskingRule.getType() == null || customMaskingRule.getIdentifier() == null) {
+            return;
+        }
+        if (customMaskingRule.getOperator().equals("equals") && customMaskingRule.getType().equals("mask") && customMaskingRule.getIdentifier().equals("tag")) {
+            if (customMaskingRule.getName() != null) {
+                sessionReplayConfiguration.maskedViewTags.addAll(customMaskingRule.getName());
+                return;
+            }
+            return;
+        }
+        if (customMaskingRule.getOperator().equals("equals") && customMaskingRule.getType().equals("unmask") && customMaskingRule.getIdentifier().equals("tag")) {
+            if (customMaskingRule.getName() != null) {
+                sessionReplayConfiguration.unmaskedViewTags.addAll(customMaskingRule.getName());
+            }
+        } else if (customMaskingRule.getOperator().equals("equals") && customMaskingRule.getType().equals("mask") && customMaskingRule.getIdentifier().equals("class")) {
+            if (customMaskingRule.getName() != null) {
+                sessionReplayConfiguration.maskedViewClasses.addAll(customMaskingRule.getName());
+            }
+        } else if (customMaskingRule.getOperator().equals("equals") && customMaskingRule.getType().equals("unmask") && customMaskingRule.getIdentifier().equals("class") && customMaskingRule.getName() != null) {
+            sessionReplayConfiguration.unmaskedViewClasses.addAll(customMaskingRule.getName());
+        }
+    }
+
+    public static Double reseed() {
+        Double dValueOf = Double.valueOf(Math.round((Math.random() * 100.0d) * 1000000.0d) / 1000000.0d);
+        sampleSeed = dValueOf;
+        return dValueOf;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && getClass() == obj.getClass()) {
+            SessionReplayConfiguration sessionReplayConfiguration = (SessionReplayConfiguration) obj;
+            if (this.enabled == sessionReplayConfiguration.enabled && Double.compare(sessionReplayConfiguration.samplingRate, this.samplingRate) == 0 && Double.compare(sessionReplayConfiguration.errorSamplingRate, this.errorSamplingRate) == 0 && this.maskApplicationText == sessionReplayConfiguration.maskApplicationText && this.maskUserInputText == sessionReplayConfiguration.maskUserInputText && this.maskAllUserTouches == sessionReplayConfiguration.maskAllUserTouches && this.maskAllImages == sessionReplayConfiguration.maskAllImages && Objects.equals(this.mode, sessionReplayConfiguration.mode) && Objects.equals(this.customMaskingRules, sessionReplayConfiguration.customMaskingRules) && this.textMaskingStrategy == sessionReplayConfiguration.textMaskingStrategy) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<CustomMaskingRule> getCustomMaskingRules() {
+        return this.customMaskingRules;
+    }
+
+    public double getErrorSamplingRate() {
+        return this.errorSamplingRate;
+    }
+
+    public Set<String> getMaskedViewClasses() {
+        return this.maskedViewClasses;
+    }
+
+    public Set<String> getMaskedViewTags() {
+        return this.maskedViewTags;
+    }
+
+    public String getMode() {
+        return this.mode;
+    }
+
+    public double getSamplingRate() {
+        return this.samplingRate;
+    }
+
+    public TextMaskingStrategy getTextMaskingStrategy() {
+        return this.textMaskingStrategy;
+    }
+
+    public Set<String> getUnmaskedViewClasses() {
+        return this.unmaskedViewClasses;
+    }
+
+    public Set<String> getUnmaskedViewTags() {
+        return this.unmaskedViewTags;
+    }
+
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.enabled), Double.valueOf(this.samplingRate), Double.valueOf(this.errorSamplingRate), this.mode, Boolean.valueOf(this.maskApplicationText), Boolean.valueOf(this.maskUserInputText), Boolean.valueOf(this.maskAllUserTouches), Boolean.valueOf(this.maskAllImages), this.customMaskingRules, this.textMaskingStrategy);
+    }
+
+    public boolean isEnabled() {
+        return this.enabled;
+    }
+
+    public boolean isErrorSampled() {
+        return sampleSeed.doubleValue() <= this.errorSamplingRate;
+    }
+
+    public boolean isMaskAllImages() {
+        return this.maskAllImages;
+    }
+
+    public boolean isMaskAllUserTouches() {
+        return this.maskAllUserTouches;
+    }
+
+    public boolean isMaskApplicationText() {
+        return this.maskApplicationText;
+    }
+
+    public boolean isMaskUserInputText() {
+        return this.maskUserInputText;
+    }
+
+    public boolean isSampled() {
+        return sampleSeed.doubleValue() <= this.samplingRate;
+    }
+
+    public boolean isSessionReplayEnabled() {
+        return this.enabled;
+    }
+
+    public void processCustomMaskingRules() {
+        Set<String> set = this.maskedViewTags;
+        if (set == null) {
+            this.maskedViewTags = new HashSet();
+        } else {
+            set.clear();
+        }
+        Set<String> set2 = this.unmaskedViewTags;
+        if (set2 == null) {
+            this.unmaskedViewTags = new HashSet();
+        } else {
+            set2.clear();
+        }
+        Set<String> set3 = this.maskedViewClasses;
+        if (set3 == null) {
+            this.maskedViewClasses = new HashSet();
+        } else {
+            set3.clear();
+        }
+        Set<String> set4 = this.unmaskedViewClasses;
+        if (set4 == null) {
+            this.unmaskedViewClasses = new HashSet();
+        } else {
+            set4.clear();
+        }
+        List<CustomMaskingRule> list = this.customMaskingRules;
+        if (list != null) {
+            list.forEach(new Consumer() { // from class: com.newrelic.agent.android.sessionReplay.m
+                @Override // java.util.function.Consumer
+                public final void accept(Object obj) {
+                    SessionReplayConfiguration.a(this.a, (SessionReplayConfiguration.CustomMaskingRule) obj);
+                }
+            });
+        }
+    }
+
+    public void setConfiguration(SessionReplayConfiguration sessionReplayConfiguration) {
+        if (sessionReplayConfiguration.equals(this)) {
+            return;
+        }
+        this.enabled = sessionReplayConfiguration.enabled;
+        this.samplingRate = sessionReplayConfiguration.samplingRate;
+        this.errorSamplingRate = sessionReplayConfiguration.errorSamplingRate;
+        this.mode = sessionReplayConfiguration.mode;
+        this.maskApplicationText = sessionReplayConfiguration.maskApplicationText;
+        this.maskUserInputText = sessionReplayConfiguration.maskUserInputText;
+        this.maskAllUserTouches = sessionReplayConfiguration.maskAllUserTouches;
+        this.maskAllImages = sessionReplayConfiguration.maskAllImages;
+        this.customMaskingRules = new ArrayList(sessionReplayConfiguration.customMaskingRules);
+        this.textMaskingStrategy = sessionReplayConfiguration.textMaskingStrategy;
+    }
+
+    public void setCustomMaskingRules(List<CustomMaskingRule> list) {
+        this.customMaskingRules = list;
+    }
+
+    public void setEnabled(boolean z) {
+        this.enabled = z;
+    }
+
+    public void setErrorSamplingRate(double d) {
+        this.errorSamplingRate = d;
+    }
+
+    public void setMaskAllImages(boolean z) {
+        this.maskAllImages = z;
+    }
+
+    public void setMaskAllUserTouches(boolean z) {
+        this.maskAllUserTouches = z;
+    }
+
+    public void setMaskApplicationText(boolean z) {
+        this.maskApplicationText = z;
+        if (z) {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_ALL_TEXT;
+        } else if (this.maskUserInputText) {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_USER_INPUT_TEXT;
+        } else {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_NO_TEXT;
+        }
+    }
+
+    public void setMaskUserInputText(boolean z) {
+        this.maskUserInputText = z;
+        if (this.maskApplicationText) {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_ALL_TEXT;
+        } else if (z) {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_USER_INPUT_TEXT;
+        } else {
+            this.textMaskingStrategy = TextMaskingStrategy.MASK_NO_TEXT;
+        }
+    }
+
+    public void setMode(String str) {
+        this.mode = str;
+    }
+
+    public void setSamplingRate(double d) {
+        this.samplingRate = d;
+    }
+
+    public void setTextMaskingStrategy(TextMaskingStrategy textMaskingStrategy) {
+        this.textMaskingStrategy = textMaskingStrategy;
+    }
+
+    public boolean shouldMaskViewTag(String str) {
+        Set<String> set = this.maskedViewTags;
+        return set != null && set.contains(str);
+    }
+
+    public boolean shouldUnmaskViewTag(String str) {
+        Set<String> set = this.unmaskedViewTags;
+        return set != null && set.contains(str);
+    }
+
+    public String toString() {
+        return "MobileSessionReplayConfiguration{enabled=" + this.enabled + ", samplingRate=" + this.samplingRate + ", errorSamplingRate=" + this.errorSamplingRate + ", mode='" + this.mode + "', maskApplicationText=" + this.maskApplicationText + ", maskUserInputText=" + this.maskUserInputText + ", maskAllUserTouches=" + this.maskAllUserTouches + ", maskAllImages=" + this.maskAllImages + ", textMaskingStrategy=" + String.valueOf(this.textMaskingStrategy) + ", customMaskingRules=" + String.valueOf(this.customMaskingRules) + ", maskedViewClasses=" + String.valueOf(this.maskedViewClasses) + ", unmaskedViewClasses=" + String.valueOf(this.unmaskedViewClasses) + ", maskedViewTags=" + String.valueOf(this.maskedViewTags) + ", unmaskedViewTags=" + String.valueOf(this.unmaskedViewTags) + "}";
+    }
+}

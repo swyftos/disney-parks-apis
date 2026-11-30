@@ -1,0 +1,65 @@
+{
+  "title": "My Party",
+  "ctaComponent": {
+    "name": "EDIT_PARTY",
+    "type": "button",
+    "variant": "primary",
+    "text": "Edit Party",
+    "enabled": true,
+    "ariaLabel": ""
+  },
+  "featureParties": [
+    {
+      "guestSelectionEntries": [
+        {
+          "inputComponents": [
+            {
+              "fieldName": "guest1",
+              "fieldType": "checkbox",
+              "displayName": "John Doe",
+              "displayDescription": "Adult",
+              "avatarId": "15655408",
+              "externalReference": {
+                "type": "audienceId",
+                "value": "AUDIENCE_123"
+              },
+              "quickActions": [],
+              "displayAlerts": [
+                {
+                  "messageText": "Invite Pending. Link expires on 8/1/2026",
+                  "iconId": "e900",
+                  "link": {
+                    "text": "Manage Invite",
+                    "mobileUrl": "profile://manage-invite",
+                    "webUrl": "https://example.com/manage-invite"
+                  },
+                  "isClosable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quickActionDefinitions": [],
+  "avatarDetails": {
+    "defaultAvatarId": "15655408",
+    "avatars": []
+  },
+  "educationSection": {
+    "title": "Invite Your Pals!",
+    "description": "Want to plan together? Just add everyone joining the trip to your party.",
+    "image": {
+      "href": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-services/services-standard-assets/test/"
+    },
+    "dismissCtaComponent": {
+      "name": "DISMISS",
+      "type": "text-link",
+      "variant": "primary",
+      "text": "Dismiss",
+      "enabled": true,
+      "ariaLabel": ""
+    }
+  }
+}

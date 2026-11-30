@@ -1,0 +1,20 @@
+package com.snap.camerakit.internal;
+
+import android.opengl.GLES20;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class de extends ec2 implements hc {
+    public final /* synthetic */ int b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public de(int i) {
+        super(0);
+        this.b = i;
+    }
+
+    @Override // com.snap.camerakit.internal.hc
+    public final Object a() {
+        GLES20.glDisableVertexAttribArray(this.b);
+        return u92.a;
+    }
+}

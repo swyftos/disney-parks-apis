@@ -1,0 +1,38 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.disney;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes33.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"setInParkExperiencesEventPayload", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$SetInParkExperiencesEventPayload;", "block", "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/SetInParkExperiencesEventPayloadKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializesetInParkExperiencesEventPayload", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {2, 2, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nSetInParkExperiencesEventPayloadKt.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SetInParkExperiencesEventPayloadKt.kt\ncom/disney/wdpro/hawkeye/headless/agt/proto/disney/SetInParkExperiencesEventPayloadKtKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,47:1\n1#2:48\n*E\n"})
+public final class SetInParkExperiencesEventPayloadKtKt {
+    @JvmName(name = "-initializesetInParkExperiencesEventPayload")
+    @NotNull
+    /* JADX INFO: renamed from: -initializesetInParkExperiencesEventPayload, reason: not valid java name */
+    public static final Messages.SetInParkExperiencesEventPayload m3213initializesetInParkExperiencesEventPayload(@NotNull Function1<? super SetInParkExperiencesEventPayloadKt.Dsl, Unit> function1) {
+        Intrinsics.checkNotNullParameter(function1, "block");
+        SetInParkExperiencesEventPayloadKt.Dsl.Companion companion = SetInParkExperiencesEventPayloadKt.Dsl.INSTANCE;
+        Messages.SetInParkExperiencesEventPayload.Builder builderNewBuilder = Messages.SetInParkExperiencesEventPayload.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder(...)");
+        SetInParkExperiencesEventPayloadKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        function1.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ Messages.SetInParkExperiencesEventPayload copy(Messages.SetInParkExperiencesEventPayload setInParkExperiencesEventPayload, Function1<? super SetInParkExperiencesEventPayloadKt.Dsl, Unit> function1) {
+        Intrinsics.checkNotNullParameter(setInParkExperiencesEventPayload, "<this>");
+        Intrinsics.checkNotNullParameter(function1, "block");
+        SetInParkExperiencesEventPayloadKt.Dsl.Companion companion = SetInParkExperiencesEventPayloadKt.Dsl.INSTANCE;
+        Messages.SetInParkExperiencesEventPayload.Builder builderM2827toBuilder = setInParkExperiencesEventPayload.m2827toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderM2827toBuilder, "toBuilder(...)");
+        SetInParkExperiencesEventPayloadKt.Dsl dsl_create = companion._create(builderM2827toBuilder);
+        function1.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

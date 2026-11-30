@@ -1,0 +1,235 @@
+{
+  "_id": "wdw.gluetext.8_21.en_us.party_toasts",
+  "guestCannotBeRemovedGuestHasPlans": {
+    "title": {
+      "text": "Guest Cannot Be Removed"
+    },
+    "description": {
+      "text": "{{guestName}} was added to a plan for this trip and cannot be removed."
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "guestCannotBeRemovedTripCreator": {
+    "title": {
+      "text": "Guest Cannot Be Removed"
+    },
+    "description": {
+      "text": "{{guestName}} created this trip and cannot be removed."
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "guestCannotBeAddedAdvisory": {
+    "title": {
+      "text": "Guest Cannot Be Added"
+    },
+    "description": {
+      "text": "Guest Cannot Be Added"
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "maxPartyAdvisory": {
+    "title": {
+      "text": "Limit of 20 Guests"
+    },
+    "description": {
+      "text": "Your travel party may need to create additional trips to accommodate everyone."
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "partyUpdated": {
+    "title": {
+      "text": "Party Updated!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "inviteSent": {
+    "title": {
+      "text": "Invite Sent!"
+    },
+    "description": {
+      "text": "You can make plans for {{guestName}} while the invitation is pending."
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "guestRemoved": {
+    "title": {
+      "text": "Guest Removed!"
+    },
+    "description": {
+      "text": "If {{guestName}} accepts your pending invite, they will only be added to your Family & Friends List."
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "inviteCancelled": {
+    "title": {
+      "text": "Invite Cancelled!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "inviteResent": {
+    "title": {
+      "text": "Invite Resent!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "guestAdded": {
+    "title": {
+      "text": "Guest Added!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "noGuestFound": {
+    "title": {
+      "text": "No Result Found"
+    },
+    "description": {
+      "text": "We couldn't find a match for the Guest. Make sure you entered their information correctly and that they allow others to find them via search."
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "noGuestFoundReservation": {
+    "title": {
+      "text": "No Result Found"
+    },
+    "description": {
+      "text": "Make sure you entered the reservation information correctly."
+    },
+    "toastStyle": {
+      "text": "warning"
+    }
+  },
+  "invalidCode": {
+    "title": {
+      "text": "Invalid QR Code"
+    },
+    "description": {
+      "text": "If you need help finding the QR code, tap \"Where do I find this?\""
+    },
+    "toastStyle": {
+      "text": "error"
+    }
+  },
+  "invalidManualCode": {
+    "title": {
+      "text": "Invalid Code. Please check to make sure you entered it correctly."
+    },
+    "toastStyle": {
+      "text": "error"
+    }
+  },
+  "linkCopied": {
+    "title": {
+      "text": "Link Copied!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "profileCreated": {
+    "title": {
+      "text": "Profile Created!"
+    },
+    "toastStyle": {
+      "text": "success"
+    }
+  },
+  "noResultsFound": {
+    "title": {
+      "text": "No Results Found"
+    },
+    "description": {
+      "text": "We couldn't find a match for that Guest. Make sure the code you're scanning is correct."
+    }
+  },
+  "errorAddingGuest": {
+    "title": {
+      "text": "Error Adding Guest"
+    },
+    "description": {
+      "text": "Please try again later."
+    }
+  },
+  "unknown": {
+    "title": {
+      "text": "Unknown Error"
+    },
+    "description": {
+      "text": "Please try again later."
+    }
+  },
+  "errorCreatingManagedGuest": {
+    "title": {
+      "text": "Error Creating Profile"
+    },
+    "description": {
+      "text": "Please try again later."
+    }
+  },
+  "unableToConnectToSelf": {
+    "title": {
+      "text": "That code is yours"
+    },
+    "description": {
+      "text": "You scanned your own linking code. Share your code with someone else to connect."
+    }
+  },
+  "alreadyConnectedInvite": {
+    "title": {
+      "text": "Already connected"
+    },
+    "description": {
+      "text": "You are already connected with this Guest."
+    }
+  },
+  "inviteLinkShared": {
+    "title": {
+      "text": "Invitation ready"
+    },
+    "description": {
+      "text": "Your invite link is ready to share."
+    }
+  },
+  "missingProfileSwid": {
+    "title": {
+      "text": "Sign in to continue"
+    },
+    "description": {
+      "text": "Please sign in to continue."
+    }
+  },
+  "somethingWentWrong": {
+    "title": {
+      "text": "Something Went Wrong!"
+    },
+    "toastStyle": {
+      "text": "error"
+    }
+  },
+  "loader": {
+    "description": {
+      "text": "Loading, please wait."
+    }
+  }
+}

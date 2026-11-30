@@ -1,0 +1,40 @@
+package com.disney.wdpro.ma.detail.ui.detail.di;
+
+import android.content.Context;
+import com.disney.wdpro.ma.detail.ui.common.ScreenNavigationHelper;
+import com.disney.wdpro.ma.detail.ui.detail.mappers.EntitlementGuestDetailsToMAEntitlementPartyGuest;
+import com.disney.wdpro.ma.detail.ui.detail.mappers.MAEntitlementParkModelToMAReplacementParkInfoMapper;
+import com.disney.wdpro.ma.detail.ui.detail.nav_outputs.MADetailNavigationOutputs;
+import jm0.e;
+import jm0.i;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes8.dex */
+public final class MANonStandardDetailsFragmentModule_ProvideMADetailNavigationOutputsFactory implements e<MADetailNavigationOutputs> {
+    private final j<Context> contextProvider;
+    private final j<EntitlementGuestDetailsToMAEntitlementPartyGuest> mapperProvider;
+    private final MANonStandardDetailsFragmentModule module;
+    private final j<MAEntitlementParkModelToMAReplacementParkInfoMapper> parkMapperProvider;
+    private final j<ScreenNavigationHelper> screenNavigationHelperProvider;
+
+    private MANonStandardDetailsFragmentModule_ProvideMADetailNavigationOutputsFactory(MANonStandardDetailsFragmentModule mANonStandardDetailsFragmentModule, j<Context> jVar, j<EntitlementGuestDetailsToMAEntitlementPartyGuest> jVar2, j<ScreenNavigationHelper> jVar3, j<MAEntitlementParkModelToMAReplacementParkInfoMapper> jVar4) {
+        this.module = mANonStandardDetailsFragmentModule;
+        this.contextProvider = jVar;
+        this.mapperProvider = jVar2;
+        this.screenNavigationHelperProvider = jVar3;
+        this.parkMapperProvider = jVar4;
+    }
+
+    public static MANonStandardDetailsFragmentModule_ProvideMADetailNavigationOutputsFactory create(MANonStandardDetailsFragmentModule mANonStandardDetailsFragmentModule, j<Context> jVar, j<EntitlementGuestDetailsToMAEntitlementPartyGuest> jVar2, j<ScreenNavigationHelper> jVar3, j<MAEntitlementParkModelToMAReplacementParkInfoMapper> jVar4) {
+        return new MANonStandardDetailsFragmentModule_ProvideMADetailNavigationOutputsFactory(mANonStandardDetailsFragmentModule, jVar, jVar2, jVar3, jVar4);
+    }
+
+    public static MADetailNavigationOutputs provideMADetailNavigationOutputs(MANonStandardDetailsFragmentModule mANonStandardDetailsFragmentModule, Context context, EntitlementGuestDetailsToMAEntitlementPartyGuest entitlementGuestDetailsToMAEntitlementPartyGuest, ScreenNavigationHelper screenNavigationHelper, MAEntitlementParkModelToMAReplacementParkInfoMapper mAEntitlementParkModelToMAReplacementParkInfoMapper) {
+        return (MADetailNavigationOutputs) i.e(mANonStandardDetailsFragmentModule.provideMADetailNavigationOutputs(context, entitlementGuestDetailsToMAEntitlementPartyGuest, screenNavigationHelper, mAEntitlementParkModelToMAReplacementParkInfoMapper));
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public MADetailNavigationOutputs m90get() {
+        return provideMADetailNavigationOutputs(this.module, (Context) this.contextProvider.get(), (EntitlementGuestDetailsToMAEntitlementPartyGuest) this.mapperProvider.get(), (ScreenNavigationHelper) this.screenNavigationHelperProvider.get(), (MAEntitlementParkModelToMAReplacementParkInfoMapper) this.parkMapperProvider.get());
+    }
+}

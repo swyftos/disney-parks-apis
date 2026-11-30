@@ -1,0 +1,24 @@
+syntax = "proto3";
+package io.heap.core.proto;
+
+import "google/protobuf/timestamp.proto";
+import "common.proto";
+
+option java_package = "io.heap.core.common.proto";
+option java_outer_classname = "IdentifyProtos";
+
+// Post body for identify call
+message UserIdentification {
+  string env_id = 1;
+  string user_id = 2;
+  string identity = 3;
+  google.protobuf.Timestamp time = 4;
+  LibraryInfo library = 5;
+  string ip_override = 6;
+  // The collectors limit data received to the last seven days. By default, we prune
+  // data older than six days, but we allow certain customers to hold data for up to 30
+  // days. Because of this, time_override is always set to true so that configuring
+  // a longer look back window for pruning will succeed in sending data and normal pruning
+  // behavior should remain unaffected.
+  bool time_override = 7;
+}

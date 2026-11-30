@@ -1,0 +1,81 @@
+package p000kotlin.reflect.jvm.internal.impl.load.java;
+
+import kotlin.KotlinVersion;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import p000kotlin.reflect.jvm.internal.impl.name.FqName;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class JavaTypeEnhancementState {
+
+    @NotNull
+    public static final Companion Companion = new Companion(null);
+    private final boolean disabledDefaultAnnotations;
+
+    @NotNull
+    private final Function1<FqName, ReportLevel> getReportLevelForAnnotation;
+
+    @NotNull
+    private final Jsr305Settings jsr305;
+
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public static final ReportLevel getDefault$lambda$0(KotlinVersion kotlinVersion, FqName fqName) {
+            Intrinsics.checkNotNullParameter(fqName, "it");
+            return JavaNullabilityAnnotationSettingsKt.getDefaultReportLevelForAnnotation(fqName, kotlinVersion);
+        }
+
+        @NotNull
+        public final JavaTypeEnhancementState getDefault(@NotNull final KotlinVersion kotlinVersion) {
+            Intrinsics.checkNotNullParameter(kotlinVersion, "kotlinVersion");
+            return new JavaTypeEnhancementState(JavaNullabilityAnnotationSettingsKt.getDefaultJsr305Settings(kotlinVersion), new Function1(kotlinVersion) { // from class: kotlin.reflect.jvm.internal.impl.load.java.JavaTypeEnhancementState$Companion$$Lambda$0
+                private final KotlinVersion arg$0;
+
+                {
+                    this.arg$0 = kotlinVersion;
+                }
+
+                public Object invoke(Object obj) {
+                    return JavaTypeEnhancementState.Companion.getDefault$lambda$0(this.arg$0, (FqName) obj);
+                }
+            });
+        }
+
+        private Companion() {
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public JavaTypeEnhancementState(@NotNull Jsr305Settings jsr305Settings, @NotNull Function1<? super FqName, ? extends ReportLevel> function1) {
+        Intrinsics.checkNotNullParameter(jsr305Settings, "jsr305");
+        Intrinsics.checkNotNullParameter(function1, "getReportLevelForAnnotation");
+        this.jsr305 = jsr305Settings;
+        this.getReportLevelForAnnotation = function1;
+        this.disabledDefaultAnnotations = jsr305Settings.isDisabled() || function1.invoke(JavaNullabilityAnnotationSettingsKt.getJSPECIFY_ANNOTATIONS_PACKAGE()) == ReportLevel.IGNORE;
+    }
+
+    public final boolean getDisabledDefaultAnnotations() {
+        return this.disabledDefaultAnnotations;
+    }
+
+    @NotNull
+    public final Function1<FqName, ReportLevel> getGetReportLevelForAnnotation() {
+        return this.getReportLevelForAnnotation;
+    }
+
+    @NotNull
+    public final Jsr305Settings getJsr305() {
+        return this.jsr305;
+    }
+
+    @NotNull
+    public String toString() {
+        return "JavaTypeEnhancementState(jsr305=" + this.jsr305 + ", getReportLevelForAnnotation=" + this.getReportLevelForAnnotation + ')';
+    }
+}

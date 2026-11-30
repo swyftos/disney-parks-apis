@@ -1,0 +1,31 @@
+package com.disney.wdpro.dine.mvvm.conflict.di;
+
+import com.disney.wdpro.commons.adapter.c;
+import com.disney.wdpro.dine.mvvm.conflict.adapter.OrSeparatorDA;
+import jm0.e;
+import jm0.i;
+import jm0.j;
+
+/* JADX INFO: loaded from: classes33.dex */
+public final class ConflictResolutionModule_ProvideOrSeparatorDAFactory implements e<c<?, ?>> {
+    private final j<OrSeparatorDA> delegateAdapterProvider;
+    private final ConflictResolutionModule module;
+
+    private ConflictResolutionModule_ProvideOrSeparatorDAFactory(ConflictResolutionModule conflictResolutionModule, j<OrSeparatorDA> jVar) {
+        this.module = conflictResolutionModule;
+        this.delegateAdapterProvider = jVar;
+    }
+
+    public static ConflictResolutionModule_ProvideOrSeparatorDAFactory create(ConflictResolutionModule conflictResolutionModule, j<OrSeparatorDA> jVar) {
+        return new ConflictResolutionModule_ProvideOrSeparatorDAFactory(conflictResolutionModule, jVar);
+    }
+
+    public static c<?, ?> provideOrSeparatorDA(ConflictResolutionModule conflictResolutionModule, OrSeparatorDA orSeparatorDA) {
+        return (c) i.e(conflictResolutionModule.provideOrSeparatorDA(orSeparatorDA));
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public c<?, ?> m349get() {
+        return provideOrSeparatorDA(this.module, (OrSeparatorDA) this.delegateAdapterProvider.get());
+    }
+}

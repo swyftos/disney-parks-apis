@@ -1,0 +1,103 @@
+package com.coroutines.auth.api;
+
+import java.lang.annotation.Annotation;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Reflection;
+import kotlin.reflect.KClass;
+import kotlinx.serialization.KSerializer;
+import kotlinx.serialization.SealedClassSerializer;
+import kotlinx.serialization.Serializable;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bq\u0018\u0000 \u00022\u00020\u0001:\u0001\u0002\u0082\u0001\u0004\u0003\u0004\u0005\u0006¨\u0006\u0007"}, d2 = {"Lcom/inmobile/auth/api/AFARequest;", "", "Companion", "Lcom/inmobile/auth/api/AFAAuthenticationChallengeRequest;", "Lcom/inmobile/auth/api/AFAAuthenticationResultRequest;", "Lcom/inmobile/auth/api/AFARegistrationChallengeRequest;", "Lcom/inmobile/auth/api/AFARegistrationResultRequest;", "sse_stNormalRelease"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@Serializable
+public interface AFARequest {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    @NotNull
+    public static final Companion INSTANCE;
+
+    /* JADX INFO: renamed from: ю044E044E044E044Eю044E, reason: contains not printable characters */
+    public static final int f493044E044E044E044E044E;
+
+    /* JADX INFO: renamed from: юю044E044E044Eю044E, reason: contains not printable characters */
+    public static final int f494044E044E044E044E = 17;
+
+    /* JADX INFO: renamed from: ююююю044E044E, reason: contains not printable characters */
+    public static final int f495044E044E = 2;
+
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004HÆ\u0001¨\u0006\u0006"}, d2 = {"Lcom/inmobile/auth/api/AFARequest$Companion;", "", "()V", "serializer", "Lkotlinx/serialization/KSerializer;", "Lcom/inmobile/auth/api/AFARequest;", "sse_stNormalRelease"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    public static final class Companion {
+        static final /* synthetic */ Companion $$INSTANCE;
+
+        /* JADX INFO: renamed from: ю044E044Eюю044E044E, reason: contains not printable characters */
+        public static int f496044E044E044E044E = 2;
+
+        /* JADX INFO: renamed from: ю044Eююю044E044E, reason: contains not printable characters */
+        public static int f497044E044E044E = 65;
+
+        /* JADX INFO: renamed from: юю044E044Eю044E044E, reason: contains not printable characters */
+        public static int f498044E044E044E044E = 0;
+
+        /* JADX INFO: renamed from: юю044Eюю044E044E, reason: contains not printable characters */
+        public static int f499044E044E044E = 1;
+
+        static {
+            Companion companion = new Companion();
+            int i = f497044E044E044E;
+            if (((f499044E044E044E + i) * i) % f496044E044E044E044E != f498044E044E044E044E) {
+                f497044E044E044E = m949044E044E044E044E();
+                f498044E044E044E044E = m949044E044E044E044E();
+                if (((m949044E044E044E044E() + f499044E044E044E) * m949044E044E044E044E()) % m950044E044E044E() != f498044E044E044E044E) {
+                    f497044E044E044E = m949044E044E044E044E();
+                    f498044E044E044E044E = m949044E044E044E044E();
+                }
+            }
+            $$INSTANCE = companion;
+        }
+
+        private Companion() {
+        }
+
+        /* JADX INFO: renamed from: ю044Eю044Eю044E044E, reason: contains not printable characters */
+        public static int m949044E044E044E044E() {
+            return 99;
+        }
+
+        /* JADX INFO: renamed from: ююю044Eю044E044E, reason: contains not printable characters */
+        public static int m950044E044E044E() {
+            return 2;
+        }
+
+        @NotNull
+        public final KSerializer<AFARequest> serializer() {
+            int i = f497044E044E044E;
+            if ((i * (f499044E044E044E + i)) % m950044E044E044E() != 0) {
+                f497044E044E044E = m949044E044E044E044E();
+                f499044E044E044E = m949044E044E044E044E();
+            }
+            SealedClassSerializer sealedClassSerializer = new SealedClassSerializer("com.inmobile.auth.api.AFARequest", Reflection.getOrCreateKotlinClass(AFARequest.class), new KClass[]{Reflection.getOrCreateKotlinClass(AFAAuthenticationChallengeRequest.class), Reflection.getOrCreateKotlinClass(AFAAuthenticationResultRequest.class), Reflection.getOrCreateKotlinClass(AFARegistrationChallengeRequest.class), Reflection.getOrCreateKotlinClass(AFARegistrationResultRequest.class)}, new KSerializer[]{AFAAuthenticationChallengeRequest$$serializer.INSTANCE, AFAAuthenticationResultRequest$$serializer.INSTANCE, AFARegistrationChallengeRequest$$serializer.INSTANCE, AFARegistrationResultRequest$$serializer.INSTANCE}, new Annotation[0]);
+            int i2 = f497044E044E044E;
+            if ((i2 * (f499044E044E044E + i2)) % f496044E044E044E044E != 0) {
+                f497044E044E044E = 88;
+                f499044E044E044E = 48;
+            }
+            return sealedClassSerializer;
+        }
+    }
+
+    static {
+        int i = f494044E044E044E044E;
+        int i2 = (f493044E044E044E044E044E + i) * i;
+        int i3 = f495044E044E;
+        if (i2 % i3 != 0) {
+            f493044E044E044E044E044E = 18;
+        }
+        Companion companion = Companion.$$INSTANCE;
+        if ((i * (f493044E044E044E044E044E + i)) % i3 != 0) {
+            f493044E044E044E044E044E = 95;
+        }
+        INSTANCE = companion;
+    }
+}

@@ -1,0 +1,126 @@
+{
+  "time": "06:30 PM",
+  "specialRequests": {
+    "ids": [
+      "SNWA"
+    ],
+    "labels": [
+      "Wheelchair accessibility"
+    ]
+  },
+  "textStyles": {
+    "1": "bold",
+    "0": "plain"
+  },
+  "restaurant": "Liberty Tree Tavern",
+  "date": "Tue 10\/01\/2013",
+  "termsAndConditions": [
+    {
+      "textStyle": 1,
+      "text": "Character Appearances"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Characters do not make appearances at this meal."
+    },
+    {
+      "textStyle": 1,
+      "text": "Dress Code, Age and Park Ticket Policies"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  In order to participate in this experience, Theme Park admission is required."
+    },
+    {
+      "textStyle": 1,
+      "text": "Directions and Transportation Tips"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Transportation Time: Allow up to 1.5 hours to travel to your destination when traveling within Walt Disney World property."
+    },
+    {
+      "textStyle": 1,
+      "text": "Dietary Policies"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Kosher Meals Available"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Lifestyle Dietary Request Policy"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Walt Disney Parks and Resorts Food & Beverage team is committed to offering a wide range of options to accommodate Guests with food allergies or intolerances. Guests should notate these food allergies and intolerances at the time of booking their dining reservation. Guests are also welcome to speak to a chef or a manager on duty when arriving at the dining location. Learn more about how we can help accommodate special dietary needs."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Disneyworld.com - Dietary Needs Policy"
+    },
+    {
+      "textStyle": 1,
+      "text": "General Information"
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  If applicable, a gratuity of 18% will be automatically added for parties of 6 or more."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Menu items, pricing and hours are subject to change without notice."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Specialty celebration cakes are available for an additional charge and should be ordered 48 hours in advance by calling the Cake Hotline at (407) 827-2253. Guests under age 18 must have parent or guardian permission to call."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  All Walt Disney World dining facilities are non-smoking."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Guests may request a 6\" cake (non-personalized) upon arrival at the dining location for a charge of $21.00 plus tax and gratuity (no advance notice required), with the exception of Victoria & Albert's at Disney's Grand Floridian Resort & Spa. Guests who wish to order a personalized cake may call the \"Cake Hotline\" at (407) 827-2253. Guests under age 18 must have parent or guardian permission to call. Personalized cake orders require 48-hour advance notice."
+    },
+    {
+      "textStyle": 0,
+      "text": "  *  Guests under the age of 3 may share from an adult plate at no charge or may purchase a meal from the menu."
+    }
+  ],
+  "allergies": {
+    "ids": [
+      "Other",
+      "Egg",
+      "Fish",
+      "Milk\/Dairy",
+      "Peanut",
+      "Soy",
+      "Shellfish",
+      "Tree Nut",
+      "Wheat\/Gluten",
+      "Corn"
+    ],
+    "labels": [
+      "Other",
+      "Egg",
+      "Fish",
+      "Milk",
+      "Peanut",
+      "Soy",
+      "Shellfish",
+      "Tree Nut",
+      "Wheat(Gluten)",
+      "Corn"
+    ]
+  },
+  "size": "2",
+  "accessibility": {
+    "ids": [
+      "SNWA"
+    ],
+    "labels": [
+      "Wheelchair accessibility"
+    ]
+  }
+}

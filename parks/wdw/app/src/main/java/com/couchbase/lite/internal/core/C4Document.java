@@ -1,0 +1,330 @@
+package com.couchbase.lite.internal.core;
+
+import com.couchbase.lite.LiteCoreException;
+import com.couchbase.lite.LogDomain;
+import com.couchbase.lite.internal.core.impl.NativeC4Document;
+import com.couchbase.lite.internal.fleece.FLDict;
+import com.couchbase.lite.internal.fleece.FLSharedKeys;
+import com.couchbase.lite.internal.fleece.FLSliceResult;
+import com.couchbase.lite.internal.logging.Log;
+import com.couchbase.lite.internal.utils.Fn;
+import java.util.List;
+import java.util.Objects;
+
+/* JADX INFO: loaded from: classes32.dex */
+public final class C4Document extends C4Peer {
+    private static final NativeImpl NATIVE_IMPL = new NativeC4Document();
+    private final NativeImpl impl;
+
+    public interface NativeImpl {
+        String nBodyAsJSON(long j, boolean z) throws LiteCoreException;
+
+        long nCreateFromSlice(long j, String str, long j2, long j3, int i) throws LiteCoreException;
+
+        boolean nDictContainsBlobs(long j, long j2, long j3);
+
+        void nFree(long j);
+
+        int nGetFlags(long j);
+
+        long nGetFromCollection(long j, String str, boolean z, boolean z2) throws LiteCoreException;
+
+        String nGetRevID(long j);
+
+        String nGetRevisionHistory(long j, long j2, long j3, String[] strArr) throws LiteCoreException;
+
+        long nGetSelectedBody2(long j);
+
+        int nGetSelectedFlags(long j);
+
+        String nGetSelectedRevID(long j);
+
+        long nGetSelectedSequence(long j);
+
+        long nGetSequence(long j);
+
+        long nGetTimestamp(long j);
+
+        void nResolveConflict(long j, String str, String str2, byte[] bArr, int i) throws LiteCoreException;
+
+        void nSave(long j, int i) throws LiteCoreException;
+
+        void nSelectNextLeafRevision(long j, boolean z, boolean z2) throws LiteCoreException;
+
+        long nUpdate(long j, long j2, long j3, int i) throws LiteCoreException;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    private C4Document(final NativeImpl nativeImpl, long j) {
+        super(j, new C4Peer.PeerCleaner() { // from class: com.couchbase.lite.internal.core.y1
+            @Override // com.couchbase.lite.internal.core.C4Peer.PeerCleaner
+            public final void dispose(long j2) {
+                nativeImpl.nFree(j2);
+            }
+        }, true);
+        Objects.requireNonNull(nativeImpl);
+        this.impl = nativeImpl;
+    }
+
+    public static /* synthetic */ C4Document K(String str, FLSliceResult fLSliceResult, int i, Long l) {
+        NativeImpl nativeImpl = NATIVE_IMPL;
+        return new C4Document(nativeImpl, nativeImpl.nCreateFromSlice(l.longValue(), str, fLSliceResult == null ? 0L : fLSliceResult.getBase(), fLSliceResult != null ? fLSliceResult.getSize() : 0L, i));
+    }
+
+    public static /* synthetic */ String c(final C4Document c4Document, final long j, final String[] strArr, final Long l) {
+        c4Document.getClass();
+        return (String) c4Document.withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.i1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return this.a.impl.nGetRevisionHistory(l.longValue(), ((Long) obj).longValue(), j, strArr);
+            }
+        });
+    }
+
+    static C4Document create(C4Collection c4Collection, final String str, final FLSliceResult fLSliceResult, final int i) throws LiteCoreException {
+        return (C4Document) c4Collection.withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.r1
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return C4Document.K(str, fLSliceResult, i, (Long) obj);
+            }
+        });
+    }
+
+    public static boolean dictContainsBlobs(FLSliceResult fLSliceResult, FLSharedKeys fLSharedKeys) {
+        return NATIVE_IMPL.nDictContainsBlobs(fLSliceResult.getBase(), fLSliceResult.getSize(), fLSharedKeys.getHandle());
+    }
+
+    static C4Document get(C4Collection c4Collection, final String str) throws LiteCoreException {
+        long jLongValue = ((Long) c4Collection.withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.s1
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(C4Document.NATIVE_IMPL.nGetFromCollection(((Long) obj).longValue(), str, true, false));
+            }
+        })).longValue();
+        if (jLongValue == 0) {
+            return null;
+        }
+        return new C4Document(NATIVE_IMPL, jLongValue);
+    }
+
+    private int getFlags() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return ((Integer) withPeerOrDefault(0, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.a2
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Integer.valueOf(nativeImpl.nGetFlags(((Long) obj).longValue()));
+            }
+        })).intValue();
+    }
+
+    static C4Document getOrCreateDocument(C4Collection c4Collection, final String str) throws LiteCoreException {
+        long jLongValue = ((Long) c4Collection.withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.l1
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(C4Document.NATIVE_IMPL.nGetFromCollection(((Long) obj).longValue(), str, false, true));
+            }
+        })).longValue();
+        if (jLongValue != 0) {
+            return new C4Document(NATIVE_IMPL, jLongValue);
+        }
+        throw new LiteCoreException(1, 7, "Could not create document: " + str);
+    }
+
+    static C4Document getWithRevs(C4Collection c4Collection, final String str) throws LiteCoreException {
+        long jLongValue = ((Long) c4Collection.withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.t1
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(C4Document.NATIVE_IMPL.nGetFromCollection(((Long) obj).longValue(), str, true, true));
+            }
+        })).longValue();
+        if (jLongValue == 0) {
+            return null;
+        }
+        return new C4Document(NATIVE_IMPL, jLongValue);
+    }
+
+    public String bodyAsJSON(final boolean z) throws LiteCoreException {
+        return (String) withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.n1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return this.a.impl.nBodyAsJSON(((Long) obj).longValue(), z);
+            }
+        });
+    }
+
+    @Override // com.couchbase.lite.internal.core.C4Peer, java.lang.AutoCloseable
+    public void close() {
+        Log.w(LogDomain.DATABASE, "Unsafe call to C4Document.close()", new Exception("Unsafe call at:"));
+    }
+
+    public boolean docExists() {
+        return C4Constants.hasFlags(getFlags(), C4Constants.DocumentFlags.EXISTS);
+    }
+
+    public String getRevID() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return (String) withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.u1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return nativeImpl.nGetRevID(((Long) obj).longValue());
+            }
+        });
+    }
+
+    public String getRevisionHistory(C4Collection c4Collection, final long j, List<String> list) throws LiteCoreException {
+        final String[] strArr = list == null ? null : (String[]) list.toArray(new String[0]);
+        return (String) c4Collection.withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.m1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return C4Document.c(this.a, j, strArr, (Long) obj);
+            }
+        });
+    }
+
+    public FLDict getSelectedBody2() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        long jLongValue = ((Long) withPeerOrThrow(new Fn.NonNullFunctionThrows() { // from class: com.couchbase.lite.internal.core.x1
+            @Override // com.couchbase.lite.internal.utils.Fn.NonNullFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(nativeImpl.nGetSelectedBody2(((Long) obj).longValue()));
+            }
+        })).longValue();
+        if (jLongValue == 0) {
+            return null;
+        }
+        return FLDict.create(jLongValue);
+    }
+
+    public int getSelectedFlags() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return ((Integer) withPeerOrDefault(0, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.w1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Integer.valueOf(nativeImpl.nGetSelectedFlags(((Long) obj).longValue()));
+            }
+        })).intValue();
+    }
+
+    public String getSelectedRevID() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return (String) withPeerOrNull(new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.k1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return nativeImpl.nGetSelectedRevID(((Long) obj).longValue());
+            }
+        });
+    }
+
+    public long getSelectedSequence() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return ((Long) withPeerOrDefault(0L, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.z1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(nativeImpl.nGetSelectedSequence(((Long) obj).longValue()));
+            }
+        })).longValue();
+    }
+
+    public long getSequence() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return ((Long) withPeerOrDefault(0L, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.p1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(nativeImpl.nGetSequence(((Long) obj).longValue()));
+            }
+        })).longValue();
+    }
+
+    public long getTimestamp() {
+        final NativeImpl nativeImpl = this.impl;
+        Objects.requireNonNull(nativeImpl);
+        return ((Long) withPeerOrDefault(-1L, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.v1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                return Long.valueOf(nativeImpl.nGetTimestamp(((Long) obj).longValue()));
+            }
+        })).longValue();
+    }
+
+    public boolean hasDocAttachments() {
+        return C4Constants.hasFlags(getFlags(), 4);
+    }
+
+    public boolean hasRevAttachments() {
+        return C4Constants.hasFlags(getFlags(), 8);
+    }
+
+    public boolean isDocConflicted() {
+        return C4Constants.hasFlags(getFlags(), 2);
+    }
+
+    public boolean isDocDeleted() {
+        return C4Constants.hasFlags(getFlags(), 1);
+    }
+
+    public boolean isRevConflicted() {
+        return C4Constants.hasFlags(getSelectedFlags(), 32);
+    }
+
+    public boolean isRevDeleted() {
+        return C4Constants.hasFlags(getSelectedFlags(), 1);
+    }
+
+    public void resolveConflict(final String str, final String str2, final byte[] bArr, final int i) throws LiteCoreException {
+        voidWithPeerOrThrow(new Fn.ConsumerThrows() { // from class: com.couchbase.lite.internal.core.o1
+            @Override // com.couchbase.lite.internal.utils.Fn.ConsumerThrows
+            public final void accept(Object obj) throws LiteCoreException {
+                this.a.impl.nResolveConflict(((Long) obj).longValue(), str, str2, bArr, i);
+            }
+        });
+    }
+
+    public void save(final int i) throws LiteCoreException {
+        voidWithPeerOrThrow(new Fn.ConsumerThrows() { // from class: com.couchbase.lite.internal.core.j1
+            @Override // com.couchbase.lite.internal.utils.Fn.ConsumerThrows
+            public final void accept(Object obj) throws LiteCoreException {
+                this.a.impl.nSave(((Long) obj).longValue(), i);
+            }
+        });
+    }
+
+    public void selectNextLeafRevision(final boolean z, final boolean z2) throws Exception {
+        voidWithPeerOrThrow(new Fn.ConsumerThrows() { // from class: com.couchbase.lite.internal.core.q1
+            @Override // com.couchbase.lite.internal.utils.Fn.ConsumerThrows
+            public final void accept(Object obj) throws LiteCoreException {
+                this.a.impl.nSelectNextLeafRevision(((Long) obj).longValue(), z, z2);
+            }
+        });
+    }
+
+    @Override // com.couchbase.lite.internal.core.C4Peer
+    public String toString() {
+        return "C4Document" + super.toString();
+    }
+
+    public C4Document update(final FLSliceResult fLSliceResult, final int i) throws LiteCoreException {
+        long jLongValue = ((Long) withPeerOrDefault(0L, new Fn.NullableFunctionThrows() { // from class: com.couchbase.lite.internal.core.h1
+            @Override // com.couchbase.lite.internal.utils.Fn.NullableFunctionThrows
+            public final Object apply(Object obj) {
+                C4Document c4Document = this.a;
+                FLSliceResult fLSliceResult2 = fLSliceResult;
+                return Long.valueOf(c4Document.impl.nUpdate(((Long) obj).longValue(), fLSliceResult2 == null ? 0L : fLSliceResult2.getBase(), fLSliceResult2 != null ? fLSliceResult2.getSize() : 0L, i));
+            }
+        })).longValue();
+        if (jLongValue == 0) {
+            return null;
+        }
+        return new C4Document(this.impl, jLongValue);
+    }
+
+    C4Document(long j) {
+        this(NATIVE_IMPL, j);
+    }
+}

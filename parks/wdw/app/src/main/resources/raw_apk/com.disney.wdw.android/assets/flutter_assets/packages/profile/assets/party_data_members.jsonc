@@ -1,0 +1,77 @@
+{
+  // Section for the party title and edit button
+  "titleSection": {
+    "title": "My Party", // Main title displayed at the top
+    "ctaText": "Edit" // Text for the edit button
+  },
+  // Section containing all party members
+  "memberSection": {
+    "members": [
+      {
+        "id": "1",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Daisy-Duck.png?1626990092087", // Avatar image URL
+        "headline": "Daisy Duck", // Member's name
+        "body": "Age 18+", // Additional info
+        "iconUnicode": "e313" // Icon for card and drawer (Peptasia icon code)
+      },
+      {
+        "id": "2",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Donald.png?1623766928656",
+        "headline": "Donald Duck",
+        "body": "Age 7",
+        "iconUnicode": "e313"
+      },
+      {
+        "id": "3",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Goofy.png?1623766920775",
+        "headline": "Goofy Goof",
+        "body": "Age 18+",
+        "iconUnicode": "e313"
+      },
+      {
+        "id": "4",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Minnie.png?1623766893098",
+        "headline": "Minnie Mouse",
+        "body": "Age 18+ | Managed by Me",
+        "iconUnicode": "e313"
+      },
+      {
+        "id": "5",
+        "avatarUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/125/125/75/dam/wdpro-assets/avatars/avatar-mobile-square/avatar_125x125_Pluto.png?1623766868708",
+        "headline": "Pluto Dog",
+        "body": "Age 18+ | Managed by Me",
+        "iconUnicode": "e313"
+      }
+    ]
+  },
+  // Placeholder section for empty party state
+  "educationSection": {
+    "title": "Invite Your Pals!", // Title for empty state
+    "description": "Want to plan together? Just add everyone joining the trip to your party.", // Description for empty state
+    "editButtonText": "Edit Party", // Edit button text for empty state
+    "dismissButtonText": "Dismiss" // Dismiss button text for empty state
+  },
+  // Section for available actions in the drawer
+  "actionsSection": {
+    "actions": [
+      {
+        "iconUnicode": "e321", // Icon for the action (Peptasia icon code)
+        "title": "Resend Invite", // Action title
+        "description": "Invitation link will expire on 9/4/2025. Last sent on 9/2/2025.", // Action description
+        "type": "resendInvite" //Action type
+      },
+      {
+        "iconUnicode": "e182",
+        "title": "Cancel Invite",
+        "description": "By canceling this invite, you will manage this profile.",
+        "type": "cancelInvite"
+      },
+      {
+        "iconUnicode": "e330",
+        "title": "Remove from Party",
+        "description": "FPO Copy about removing from Party.",
+        "type": "removeFromParty"
+      }
+    ]
+  }
+}

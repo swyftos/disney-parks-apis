@@ -1,0 +1,107 @@
+package com.disney.wdpro.hawkeye.headless.agt.directive.operation;
+
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.ResultKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.Boxing;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SpillingKt;
+import kotlin.jvm.internal.Intrinsics;
+import kotlinx.coroutines.l0;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import qt.Gadget;
+
+/* JADX INFO: loaded from: classes33.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J2\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00030\r2\u0006\u0010\b\u001a\u00020\u00022\b\u0010\n\u001a\u0004\u0018\u00010\t2\b\u0010\f\u001a\u0004\u0018\u00010\u000bH\u0094@¢\u0006\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"Lcom/disney/wdpro/hawkeye/headless/agt/directive/operation/d;", "Lcom/disney/wdpro/hawkeye/headless/agt/directive/operation/a;", "", "", "Lkotlinx/coroutines/l0;", "dispatcher", "<init>", "(Lkotlinx/coroutines/l0;)V", "parameters", "Lqt/b;", "gadget", "Lcom/disney/wdpro/hawkeye/headless/agt/directive/g;", "directiveExecutor", "Lju/a;", "c", "([BLqt/b;Lcom/disney/wdpro/hawkeye/headless/agt/directive/g;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "hawkeye-headless-agt_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class d extends com.disney.wdpro.hawkeye.headless.agt.directive.operation.a<byte[], Boolean> {
+
+    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+    @DebugMetadata(c = "com.disney.wdpro.hawkeye.headless.agt.directive.operation.PlayCustomAnimationAGTDirectiveOperation", f = "PlayCustomAnimationAGTDirectiveOperation.kt", i = {0, 0, 0, 0}, l = {20}, m = "execute", n = {"parameters", "gadget", "directiveExecutor", "gadget"}, s = {"L$0", "L$1", "L$2", "L$3"}, v = 1)
+    static final class a extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        int label;
+        /* synthetic */ Object result;
+
+        a(Continuation<? super a> continuation) {
+            super(continuation);
+        }
+
+        @Nullable
+        public final Object invokeSuspend(@NotNull Object obj) {
+            this.result = obj;
+            this.label |= Integer.MIN_VALUE;
+            return d.this.a(null, null, null, this);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d(@NotNull l0 l0Var) {
+        super(l0Var);
+        Intrinsics.checkNotNullParameter(l0Var, "dispatcher");
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:7:0x0017  */
+    @Override // com.disney.wdpro.hawkeye.headless.agt.directive.operation.a
+    @Nullable
+    /* JADX INFO: renamed from: c, reason: merged with bridge method [inline-methods] */
+    public Object a(@NotNull byte[] bArr, @Nullable Gadget gadget, @Nullable com.disney.wdpro.hawkeye.headless.agt.directive.g gVar, @NotNull Continuation<? super ju.a<Boolean>> continuation) throws Exception {
+        a aVar;
+        if (continuation instanceof a) {
+            aVar = (a) continuation;
+            int i = aVar.label;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                aVar.label = i - Integer.MIN_VALUE;
+            } else {
+                aVar = new a(continuation);
+            }
+        } else {
+            aVar = new a(continuation);
+        }
+        Object objA = aVar.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = aVar.label;
+        if (i2 == 0) {
+            ResultKt.throwOnFailure(objA);
+            if (gadget == null) {
+                throw new Exception(new ot.b());
+            }
+            if (gVar != null) {
+                com.disney.wdpro.hawkeye.headless.agt.directive.f.PlayCustomAnimation playCustomAnimation = new com.disney.wdpro.hawkeye.headless.agt.directive.f.PlayCustomAnimation(gadget, com.disney.wdpro.hawkeye.headless.agt.directive.f.PlayAnimation.c.LED, bArr, 0, 1, 1, 0, 64, null);
+                aVar.L$0 = SpillingKt.nullOutSpilledVariable(bArr);
+                aVar.L$1 = SpillingKt.nullOutSpilledVariable(gadget);
+                aVar.L$2 = SpillingKt.nullOutSpilledVariable(gVar);
+                aVar.L$3 = SpillingKt.nullOutSpilledVariable(gadget);
+                aVar.label = 1;
+                objA = gVar.a(playCustomAnimation, null, aVar);
+                if (objA == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            }
+            return new ju.a.Failure(new ot.a(null, 1, null));
+        }
+        if (i2 != 1) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(objA);
+        ju.a aVar2 = (ju.a) objA;
+        if (aVar2 != null) {
+            if (aVar2 instanceof ju.a.Success) {
+                return new ju.a.Success(Boxing.boxBoolean(true));
+            }
+            if (aVar2 instanceof ju.a.Failure) {
+                return new ju.a.Failure(((ju.a.Failure) aVar2).getException());
+            }
+            throw new NoWhenBranchMatchedException();
+        }
+        return new ju.a.Failure(new ot.a(null, 1, null));
+    }
+}

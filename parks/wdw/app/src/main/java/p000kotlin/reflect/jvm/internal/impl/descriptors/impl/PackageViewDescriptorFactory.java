@@ -1,0 +1,51 @@
+package p000kotlin.reflect.jvm.internal.impl.descriptors.impl;
+
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import p000kotlin.reflect.jvm.internal.impl.descriptors.ModuleCapability;
+import p000kotlin.reflect.jvm.internal.impl.descriptors.PackageViewDescriptor;
+import p000kotlin.reflect.jvm.internal.impl.name.FqName;
+import p000kotlin.reflect.jvm.internal.impl.storage.StorageManager;
+
+/* JADX INFO: loaded from: classes4.dex */
+public interface PackageViewDescriptorFactory {
+
+    @NotNull
+    public static final Companion Companion = Companion.$$INSTANCE;
+
+    public static final class Companion {
+        static final /* synthetic */ Companion $$INSTANCE = new Companion();
+
+        @NotNull
+        private static final ModuleCapability<PackageViewDescriptorFactory> CAPABILITY = new ModuleCapability<>("PackageViewDescriptorFactory");
+
+        private Companion() {
+        }
+
+        @NotNull
+        public final ModuleCapability<PackageViewDescriptorFactory> getCAPABILITY() {
+            return CAPABILITY;
+        }
+    }
+
+    public static final class Default implements PackageViewDescriptorFactory {
+
+        @NotNull
+        public static final Default INSTANCE = new Default();
+
+        private Default() {
+        }
+
+        @Override // p000kotlin.reflect.jvm.internal.impl.descriptors.impl.PackageViewDescriptorFactory
+        @NotNull
+        public PackageViewDescriptor compute(@NotNull ModuleDescriptorImpl moduleDescriptorImpl, @NotNull FqName fqName, @NotNull StorageManager storageManager) {
+            Intrinsics.checkNotNullParameter(moduleDescriptorImpl, "module");
+            Intrinsics.checkNotNullParameter(fqName, "fqName");
+            Intrinsics.checkNotNullParameter(storageManager, "storageManager");
+            return new LazyPackageViewDescriptorImpl(moduleDescriptorImpl, fqName, storageManager);
+        }
+    }
+
+    @NotNull
+    PackageViewDescriptor compute(@NotNull ModuleDescriptorImpl moduleDescriptorImpl, @NotNull FqName fqName, @NotNull StorageManager storageManager);
+}

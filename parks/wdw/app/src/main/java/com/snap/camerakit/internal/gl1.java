@@ -1,0 +1,95 @@
+package com.snap.camerakit.internal;
+
+import com.snap.camerakit.common.Consumer;
+
+/* JADX INFO: loaded from: classes31.dex */
+public final class gl1 {
+    public final pm0 A;
+    public final pm0 B;
+    public final yd1 C;
+    public final pg0 a;
+    public final pm0 b;
+    public final yd1 c;
+    public final a11 d;
+    public final cr0 e;
+    public final yd1 f;
+    public final pm0 g;
+    public final pm0 h;
+    public final pm0 i;
+    public final pm0 j;
+    public final pm0 k;
+    public final pm0 l;
+    public final pm0 m;
+    public final pm0 n;
+    public final pm0 o;
+    public final pm0 p;
+    public final pm0 q;
+    public final pm0 r;
+    public final pm0 s;
+    public final pm0 t;
+    public final pm0 u;
+    public final pm0 v;
+    public final pm0 w;
+    public final pm0 x;
+    public final pm0 y;
+    public final pm0 z;
+
+    public gl1(u44 u44Var, jq0 jq0Var, gz0 gz0Var, sg3 sg3Var, z04 z04Var, fc2 fc2Var, hc hcVar, ab abVar, t3 t3Var, q32 q32Var, Boolean bool, Boolean bool2, ap1 ap1Var, Boolean bool3, bd4 bd4Var, Boolean bool4, Boolean bool5, Boolean bool6, Boolean bool7, bd4 bd4Var2, bd4 bd4Var3, Boolean bool8, c54 c54Var, Consumer consumer) {
+        pg0 pg0Var = new pg0(u44Var);
+        this.a = pg0Var;
+        pm0 pm0Var = pm0.b;
+        this.b = pm0Var;
+        z02 z02Var = new z02(new ru5(new za1(u44Var)));
+        this.c = z02Var;
+        a11 a11Var = new a11(u44Var);
+        this.d = a11Var;
+        cr0 cr0Var = new cr0(u44Var);
+        this.e = cr0Var;
+        z02 z02Var2 = new z02(new sa5(pm0.a(z04Var), z02Var));
+        this.f = z02Var2;
+        pm0 pm0VarA = pm0.a(gz0Var);
+        this.g = pm0VarA;
+        pm0 pm0VarA2 = pm0.a(sg3Var);
+        this.h = pm0VarA2;
+        pm0 pm0VarA3 = pm0.a(fc2Var);
+        this.i = pm0VarA3;
+        pm0 pm0VarB = pm0.b(c54Var);
+        this.j = pm0VarB;
+        pm0 pm0VarA4 = pm0.a(abVar);
+        this.k = pm0VarA4;
+        pm0 pm0VarA5 = pm0.a(hcVar);
+        this.l = pm0VarA5;
+        pm0 pm0VarA6 = pm0.a(t3Var);
+        this.m = pm0VarA6;
+        pm0 pm0VarA7 = pm0.a(q32Var);
+        this.n = pm0VarA7;
+        pm0 pm0VarB2 = pm0.b(jq0Var);
+        this.o = pm0VarB2;
+        pm0 pm0VarA8 = pm0.a(bool);
+        this.p = pm0VarA8;
+        pm0 pm0VarA9 = pm0.a(bool2);
+        this.q = pm0VarA9;
+        pm0 pm0VarA10 = pm0.a(ap1Var);
+        this.r = pm0VarA10;
+        pm0 pm0VarA11 = pm0.a(bool3);
+        this.s = pm0VarA11;
+        pm0 pm0VarA12 = pm0.a(bd4Var);
+        this.t = pm0VarA12;
+        pm0 pm0VarA13 = pm0.a(bool4);
+        this.u = pm0VarA13;
+        pm0 pm0VarA14 = pm0.a(bool5);
+        this.v = pm0VarA14;
+        pm0 pm0VarA15 = pm0.a(bool6);
+        this.w = pm0VarA15;
+        pm0 pm0VarA16 = pm0.a(bool7);
+        this.x = pm0VarA16;
+        pm0 pm0VarA17 = pm0.a(bd4Var2);
+        this.y = pm0VarA17;
+        pm0 pm0VarA18 = pm0.a(bd4Var3);
+        this.z = pm0VarA18;
+        pm0 pm0VarA19 = pm0.a(bool8);
+        this.A = pm0VarA19;
+        this.B = pm0Var;
+        this.C = new z02(new tk5(pg0Var, pm0Var, z02Var, a11Var, cr0Var, z02Var2, pm0VarA, pm0VarA2, pm0VarA3, pm0VarB, pm0VarA4, pm0VarA5, pm0VarA6, pm0VarA7, pm0VarB2, pm0VarA8, pm0VarA9, pm0VarA10, pm0VarA11, pm0VarA12, pm0VarA13, pm0VarA14, pm0VarA15, pm0VarA16, pm0VarA17, pm0VarA18, pm0VarA19, pm0Var, pm0.b(consumer)));
+    }
+}

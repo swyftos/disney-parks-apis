@@ -1,0 +1,9 @@
+package p000kotlin.reflect.jvm.internal.impl.types.model;
+
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: classes4.dex */
+@SourceDebugExtension({"SMAP\nTypeSystemContext.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeSystemContext.kt\norg/jetbrains/kotlin/types/model/TypeSystemInferenceExtensionContext\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,685:1\n1#2:686\n1563#3:687\n1634#3,3:688\n*S KotlinDebug\n*F\n+ 1 TypeSystemContext.kt\norg/jetbrains/kotlin/types/model/TypeSystemInferenceExtensionContext\n*L\n375#1:687\n375#1:688,3\n*E\n"})
+public interface TypeSystemInferenceExtensionContext extends TypeSystemCommonSuperTypesContext {
+    boolean isK2();
+}

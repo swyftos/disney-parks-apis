@@ -1,0 +1,56 @@
+package com.disney.wdpro.dine.mvvm.modify.search;
+
+import com.disney.wdpro.commons.config.RemoteConfiguration;
+import com.disney.wdpro.commons.x;
+import com.disney.wdpro.dine.mvvm.common.flow.OrderCreatorOrchestrator;
+import com.disney.wdpro.dine.mvvm.modify.model.ModifySession;
+import com.disney.wdpro.dine.mvvm.modify.search.resources.ModifyResources;
+import com.disney.wdpro.dine.service.manager.DineBookingManager;
+import com.disney.wdpro.dine.service.manager.DineSearchCalendarManager;
+import com.disney.wdpro.dine.service.manager.error.BookingErrorMessageHandler;
+import com.disney.wdpro.dine.util.DineAnalyticsHelper;
+import com.disney.wdpro.dine.util.DineCrashHelper;
+
+/* JADX INFO: loaded from: classes33.dex */
+public final class ModifyReservationViewModel_Factory implements jm0.e<ModifyReservationViewModel> {
+    private final jm0.j<com.disney.wdpro.commons.utils.a> appVersionUtilsProvider;
+    private final jm0.j<BookingErrorMessageHandler> bookingErrorMessageHandlerProvider;
+    private final jm0.j<DineAnalyticsHelper> dineAnalyticsHelperProvider;
+    private final jm0.j<DineBookingManager> dineBookingManagerProvider;
+    private final jm0.j<DineCrashHelper> dineCrashHelperProvider;
+    private final jm0.j<DineSearchCalendarManager> dineSearchCalendarManagerProvider;
+    private final jm0.j<ModifySession.ModifySessionProvider> modifySessionProvider;
+    private final jm0.j<ModifyReservationFlowNavigator> navigatorProvider;
+    private final jm0.j<OrderCreatorOrchestrator> orderCreatorProvider;
+    private final jm0.j<RemoteConfiguration> remoteConfigurationProvider;
+    private final jm0.j<ModifyResources> resourcesProvider;
+    private final jm0.j<x> timeProvider;
+
+    private ModifyReservationViewModel_Factory(jm0.j<x> jVar, jm0.j<DineBookingManager> jVar2, jm0.j<ModifyResources> jVar3, jm0.j<ModifyReservationFlowNavigator> jVar4, jm0.j<DineAnalyticsHelper> jVar5, jm0.j<OrderCreatorOrchestrator> jVar6, jm0.j<RemoteConfiguration> jVar7, jm0.j<com.disney.wdpro.commons.utils.a> jVar8, jm0.j<ModifySession.ModifySessionProvider> jVar9, jm0.j<DineSearchCalendarManager> jVar10, jm0.j<DineCrashHelper> jVar11, jm0.j<BookingErrorMessageHandler> jVar12) {
+        this.timeProvider = jVar;
+        this.dineBookingManagerProvider = jVar2;
+        this.resourcesProvider = jVar3;
+        this.navigatorProvider = jVar4;
+        this.dineAnalyticsHelperProvider = jVar5;
+        this.orderCreatorProvider = jVar6;
+        this.remoteConfigurationProvider = jVar7;
+        this.appVersionUtilsProvider = jVar8;
+        this.modifySessionProvider = jVar9;
+        this.dineSearchCalendarManagerProvider = jVar10;
+        this.dineCrashHelperProvider = jVar11;
+        this.bookingErrorMessageHandlerProvider = jVar12;
+    }
+
+    public static ModifyReservationViewModel_Factory create(jm0.j<x> jVar, jm0.j<DineBookingManager> jVar2, jm0.j<ModifyResources> jVar3, jm0.j<ModifyReservationFlowNavigator> jVar4, jm0.j<DineAnalyticsHelper> jVar5, jm0.j<OrderCreatorOrchestrator> jVar6, jm0.j<RemoteConfiguration> jVar7, jm0.j<com.disney.wdpro.commons.utils.a> jVar8, jm0.j<ModifySession.ModifySessionProvider> jVar9, jm0.j<DineSearchCalendarManager> jVar10, jm0.j<DineCrashHelper> jVar11, jm0.j<BookingErrorMessageHandler> jVar12) {
+        return new ModifyReservationViewModel_Factory(jVar, jVar2, jVar3, jVar4, jVar5, jVar6, jVar7, jVar8, jVar9, jVar10, jVar11, jVar12);
+    }
+
+    public static ModifyReservationViewModel newInstance(x xVar, DineBookingManager dineBookingManager, ModifyResources modifyResources, ModifyReservationFlowNavigator modifyReservationFlowNavigator, DineAnalyticsHelper dineAnalyticsHelper, OrderCreatorOrchestrator orderCreatorOrchestrator, RemoteConfiguration remoteConfiguration, com.disney.wdpro.commons.utils.a aVar, ModifySession.ModifySessionProvider modifySessionProvider, DineSearchCalendarManager dineSearchCalendarManager, DineCrashHelper dineCrashHelper, BookingErrorMessageHandler bookingErrorMessageHandler) {
+        return new ModifyReservationViewModel(xVar, dineBookingManager, modifyResources, modifyReservationFlowNavigator, dineAnalyticsHelper, orderCreatorOrchestrator, remoteConfiguration, aVar, modifySessionProvider, dineSearchCalendarManager, dineCrashHelper, bookingErrorMessageHandler);
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ModifyReservationViewModel m420get() {
+        return newInstance((x) this.timeProvider.get(), (DineBookingManager) this.dineBookingManagerProvider.get(), (ModifyResources) this.resourcesProvider.get(), (ModifyReservationFlowNavigator) this.navigatorProvider.get(), (DineAnalyticsHelper) this.dineAnalyticsHelperProvider.get(), (OrderCreatorOrchestrator) this.orderCreatorProvider.get(), (RemoteConfiguration) this.remoteConfigurationProvider.get(), (com.disney.wdpro.commons.utils.a) this.appVersionUtilsProvider.get(), (ModifySession.ModifySessionProvider) this.modifySessionProvider.get(), (DineSearchCalendarManager) this.dineSearchCalendarManagerProvider.get(), (DineCrashHelper) this.dineCrashHelperProvider.get(), (BookingErrorMessageHandler) this.bookingErrorMessageHandlerProvider.get());
+    }
+}

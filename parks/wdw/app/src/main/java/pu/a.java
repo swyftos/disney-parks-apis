@@ -1,0 +1,38 @@
+package pu;
+
+import com.disney.wdpro.ma.services.controllers.BaseController;
+import com.disney.wdpro.ma.services.controllers.ControllerConfiguration;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes37.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0017\u0010\n\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\n\u0010\u000bJ\u0015\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00030\fH\u0016¢\u0006\u0004\b\r\u0010\u000eJ\u0017\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Lpu/a;", "Lcom/disney/wdpro/ma/services/controllers/BaseController;", "Lpu/b;", "", "Lcom/disney/wdpro/ma/services/controllers/ControllerConfiguration;", "config", "<init>", "(Lcom/disney/wdpro/ma/services/controllers/ControllerConfiguration;)V", "parameters", "", "a", "(Lpu/b;)Ljava/lang/String;", "Lcom/disney/wdpro/ma/services/controllers/BaseController$RestRequestType$Post;", "getRestRequestType", "()Lcom/disney/wdpro/ma/services/controllers/BaseController$RestRequestType$Post;", "", "b", "(Lpu/b;)Ljava/lang/Object;", "hawkeye-services_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class a extends BaseController<AssignProductPayload, Unit> {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a(@NotNull ControllerConfiguration controllerConfiguration) {
+        super(controllerConfiguration);
+        Intrinsics.checkNotNullParameter(controllerConfiguration, "config");
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+    public String endpoint(@NotNull AssignProductPayload parameters) {
+        Intrinsics.checkNotNullParameter(parameters, "parameters");
+        return "products/assign";
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public Object getRequestBody(@NotNull AssignProductPayload parameters) {
+        Intrinsics.checkNotNullParameter(parameters, "parameters");
+        return parameters.getRequestBody();
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: getRestRequestType, reason: merged with bridge method [inline-methods] */
+    public BaseController.RestRequestType.Post<Unit> m134getRestRequestType() {
+        return new BaseController.RestRequestType.Post<>(Unit.class);
+    }
+}

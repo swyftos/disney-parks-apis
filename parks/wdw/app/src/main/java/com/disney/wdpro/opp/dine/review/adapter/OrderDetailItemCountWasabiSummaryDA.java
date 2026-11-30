@@ -1,0 +1,25 @@
+package com.disney.wdpro.opp.dine.review.adapter;
+
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.wdpro.fnb.commons.compose.ui.components.location.FetchHomeLocationsUseCaseImpl;
+import com.disney.wdpro.opp.dine.R;
+import java.util.List;
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes15.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\r\u0010\u0004\u001a\u00020\u0005H\u0014¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/disney/wdpro/opp/dine/review/adapter/OrderDetailItemCountWasabiSummaryDA;", "Lcom/disney/wdpro/opp/dine/review/adapter/BaseItemCountDA;", "<init>", "()V", "getLayoutId", FetchHomeLocationsUseCaseImpl.EMPTY_STRING, "()Ljava/lang/Integer;", "opp-dine-ui_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class OrderDetailItemCountWasabiSummaryDA extends BaseItemCountDA {
+    public static final int $stable = 8;
+
+    @Override // com.disney.wdpro.opp.dine.review.adapter.BaseItemCountDA
+    @NotNull
+    protected Integer getLayoutId() {
+        return Integer.valueOf(R.layout.opp_order_detail_item_count_wasabi_summary);
+    }
+
+    @Override // com.disney.wdpro.opp.dine.review.adapter.BaseItemCountDA
+    public /* bridge */ /* synthetic */ void onBindViewHolder(RecyclerView.g0 g0Var, com.disney.wdpro.commons.adapter.g gVar, List list) {
+        super.onBindViewHolder(g0Var, gVar, list);
+    }
+}

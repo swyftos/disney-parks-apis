@@ -1,0 +1,56 @@
+package p50;
+
+/* JADX INFO: loaded from: classes23.dex */
+public final class h {
+    public static int country_codes = 2130903079;
+    public static int exo_controls_playback_speeds = 2130903091;
+    public static int fnf_accept_invitation_legal_disclaimer_1 = 2130903183;
+    public static int fnf_accept_invitation_legal_disclaimer_2 = 2130903184;
+    public static int fnf_accept_invitation_legal_disclaimer_3 = 2130903185;
+    public static int fnf_accept_invitation_legal_disclaimer_4 = 2130903186;
+    public static int fnf_accept_invitation_legal_disclaimer_5 = 2130903187;
+    public static int fnf_accept_invitation_legal_disclaimer_6 = 2130903188;
+    public static int fnf_accept_invitation_legal_disclaimer_bullet_1 = 2130903189;
+    public static int fnf_accept_invitation_legal_disclaimer_bullet_2 = 2130903190;
+    public static int fnf_accept_invitation_legal_disclaimer_bullet_3 = 2130903191;
+    public static int fnf_accept_invitation_legal_disclaimer_bullet_4 = 2130903192;
+    public static int fnf_accept_invitation_legal_disclaimer_bullet_5 = 2130903193;
+    public static int fnf_confirmation_button_no_go_back = 2130903242;
+    public static int full_day_of_week = 2130903409;
+    public static int mid_day_of_week = 2130903428;
+    public static int preferences_front_light_options = 2130903459;
+    public static int preferences_front_light_values = 2130903460;
+    public static int qr_are_you_a_planner = 2130903483;
+    public static int qr_button_continue = 2130903484;
+    public static int qr_button_status = 2130903485;
+    public static int qr_check_status_error_message = 2130903486;
+    public static int qr_check_status_error_title = 2130903487;
+    public static int qr_code_display_code = 2130903488;
+    public static int qr_code_expiry = 2130903489;
+    public static int qr_code_expiry_plurals = 2130903490;
+    public static int qr_code_fnf_connect_message = 2130903491;
+    public static int qr_code_scanner_enable_camera_msg = 2130903492;
+    public static int qr_code_screen_title = 2130903493;
+    public static int qr_code_wait_message = 2130903494;
+    public static int qr_code_wait_message_ext = 2130903495;
+    public static int qr_generate_qr_error_message = 2130903496;
+    public static int qr_generate_qr_error_title = 2130903497;
+    public static int qr_linking_reservation = 2130903498;
+    public static int qr_loading = 2130903499;
+    public static int qr_manual_code_howto_instructions_default = 2130903500;
+    public static int qr_manual_code_howto_instructions_starwars = 2130903501;
+    public static int qr_manual_code_howto_label = 2130903502;
+    public static int qr_manual_code_label = 2130903503;
+    public static int qr_network_error_message = 2130903504;
+    public static int qr_network_error_title = 2130903505;
+    public static int qr_not_linked_message = 2130903506;
+    public static int qr_not_linked_title = 2130903507;
+    public static int qr_text_confirmation_message_adult = 2130903508;
+    public static int qr_text_confirmation_message_adult_starwars = 2130903509;
+    public static int qr_text_confirmation_message_child = 2130903510;
+    public static int qr_text_confirmation_message_child_fab50 = 2130903511;
+    public static int qr_text_scan_complete = 2130903512;
+    public static int qr_what_information_my_fnf_can_see_expanded_accessibility = 2130903513;
+    public static int qr_what_information_my_fnf_can_see_header = 2130903514;
+    public static int single_day_of_week = 2130903534;
+}

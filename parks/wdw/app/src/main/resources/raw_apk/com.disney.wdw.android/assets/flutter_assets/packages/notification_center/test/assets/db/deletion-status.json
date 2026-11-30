@@ -1,0 +1,16 @@
+{
+  "appId": "wDLR-1bb7a905-c27f-43f5-88bb-d7647295e9a4",
+  "appVersion": "8.5-nr",
+  "brand": "dlr",
+  "dashMeta": {
+    "docId": "e9a469523122",
+    "docType": "status"
+  },
+  "deviceOs": "Android",
+  "eventData": {
+    "notificationId": "flower-and-garden-2024"
+  },
+  "eventType": "NOTIFICATION_DELETION",
+  "swid": "{A23ADB3F-8B44-4CCB-97DE-03EE8CF613F9}",
+  "timestamp": "2024-09-22T22:32:030Z"
+}
