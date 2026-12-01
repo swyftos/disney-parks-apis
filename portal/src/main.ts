@@ -177,16 +177,13 @@ const globeMat = new THREE.ShaderMaterial({
       float lng = radians(vUv.x * 360.0 - 180.0);
       float lat = radians(90.0 - vUv.y * 180.0);
       float cosZ = sin(lat) * sin(uSunLat) + cos(lat) * cos(uSunLat) * cos(lng - uSunLng);
-      float day = smoothstep(-0.12, 0.16, cosZ);         // soft terminator
-      vec3 dayC = texture2D(dayMap, vUv).rgb * 1.3;      // bright, clearly lit daytime
+      float day = smoothstep(-0.10, 0.12, cosZ);         // clear but soft terminator
+      // bright, vivid daytime so it clearly contrasts the dark night side
+      vec3 dayC = pow(texture2D(dayMap, vUv).rgb, vec3(0.8)) * 2.1;
       vec3 cities = texture2D(nightMap, vUv).rgb;
-      float lum = dot(dayC, vec3(0.299, 0.587, 0.114));
-      // strongly glowing warm city lights + faint land, so the night side reads as "illuminated"
-      vec3 nightC = cities * vec3(3.6, 3.1, 2.5) + vec3(0.05, 0.08, 0.15) * lum;
+      // glowing warm city lights on a dark night side (kept dark so day/night read differently)
+      vec3 nightC = cities * vec3(3.8, 3.2, 2.5) + vec3(0.015, 0.03, 0.07);
       vec3 col = mix(nightC, dayC, day);
-      // very subtle warm tint exactly at the terminator (no bright streak)
-      float band = smoothstep(0.0, 0.5, day) * (1.0 - smoothstep(0.5, 1.0, day));
-      col += vec3(0.6, 0.32, 0.14) * band * 0.05;
       gl_FragColor = vec4(col, 1.0);
     }`,
 });
@@ -867,7 +864,9 @@ computeSun(); uSunLat.value = sunLat; uSunLng.value = sunLng;
 // instead of landing on whatever hemisphere is currently in night.
 {
   const sp = latLng(sunLat / DEG, sunLng / DEG);
-  globe.rotation.y = -Math.atan2(sp.x, sp.z) - 0.8; // day side centre-left, terminator + night to the right
+  // put the subsolar point at a limb so the terminator runs down the middle:
+  // one half clearly day, the other clearly night, in a single view.
+  globe.rotation.y = -Math.atan2(sp.x, sp.z) - Math.PI / 2;
 }
 buildMarkers();
 resize();
