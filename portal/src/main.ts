@@ -2,9 +2,9 @@ import * as THREE from "three";
 import ThreeGlobe from "three-globe";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
-import { feature } from "topojson-client";
-import countries from "world-atlas/countries-110m.json";
 import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
+import earthNight from "./assets/earth-night.jpg";
+import earthTopology from "./assets/earth-topology.png";
 import "./styles.css";
 
 /* ───────────────────────── palette ───────────────────────── */
@@ -93,74 +93,112 @@ stage.appendChild(labelRenderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
-controls.minDistance = 120;
-controls.maxDistance = 460;
+controls.minDistance = 150; // stay clear of the atmosphere shell so no band appears when zooming in
+controls.maxDistance = 440;
 controls.rotateSpeed = 0.6;
 controls.autoRotateSpeed = 0.35;
 
-// Low ambient + one strong key light gives the globe a clear lit/shadow terminator,
-// so the sphere reads as a sphere instead of a flat disc.
-scene.add(new THREE.AmbientLight(0xbfe6ff, 0.95));
-const key = new THREE.DirectionalLight(0xffffff, 3.0);
-key.position.set(-150, 120, 260);
+// Night-Earth: fairly even light so city lights glow all around, plus a cool
+// directional for gentle relief. Section nodes (emissive) read well under this too.
+scene.add(new THREE.AmbientLight(0x9ec6ea, 1.5));
+const key = new THREE.DirectionalLight(0xdcefff, 1.4);
+key.position.set(-150, 120, 240);
 scene.add(key);
-const fill = new THREE.DirectionalLight(0x8fd0f5, 1.0);
-fill.position.set(180, -40, -120);
+const fill = new THREE.DirectionalLight(0x6fb8ea, 0.7);
+fill.position.set(170, -50, -130);
 scene.add(fill);
 
 /* ───────────────────────── globe ───────────────────────── */
-const topo = countries as unknown as { objects: { countries: object } };
-const countryFeatures = (feature(topo as never, topo.objects.countries as never) as unknown as { features: object[] }).features;
+// animated arcs weaving the destinations together (sorted around the globe)
+type Arc = { startLat: number; startLng: number; endLat: number; endLng: number };
+const arcs: Arc[] = (() => {
+  const byLng = [...parks].sort((a, b) => a.lng - b.lng);
+  return byLng.map((p, i) => {
+    const q = byLng[(i + 1) % byLng.length];
+    return { startLat: p.lat, startLng: p.lng, endLat: q.lat, endLng: q.lng };
+  });
+})();
 
-const globe = new ThreeGlobe({ animateIn: false })
+const globe = new ThreeGlobe({ animateIn: false });
+// `as any` for three-globe's fluent config: its generics fight strict TS otherwise.
+(globe as any)
+  .globeImageUrl(earthNight)
+  .bumpImageUrl(earthTopology)
   .showAtmosphere(true)
-  .atmosphereColor("#8ad4ff")
-  .atmosphereAltitude(0.28)
-  .polygonsData(countryFeatures)
-  .polygonCapColor(() => "rgba(196, 238, 255, 0.96)")
-  .polygonSideColor(() => "rgba(120, 200, 240, 0.25)")
-  .polygonStrokeColor(() => "rgba(11, 64, 104, 0.55)")
-  .polygonAltitude(0.013);
-// Deep ocean so the bright land contrasts, with a glossy sky-blue specular sheen.
+  .atmosphereColor("#7ec8ff")
+  .atmosphereAltitude(0.16)
+  // ripple rings pulsing under each destination
+  .ringsData(parks)
+  .ringLat((d: any) => d.lat)
+  .ringLng((d: any) => d.lng)
+  .ringColor((d: any) => {
+    const c = new THREE.Color(d.accent);
+    const r = (c.r * 255) | 0, g = (c.g * 255) | 0, b = (c.b * 255) | 0;
+    return (t: number) => `rgba(${r},${g},${b},${1 - t})`;
+  })
+  .ringMaxRadius(3.6)
+  .ringPropagationSpeed(1.3)
+  .ringRepeatPeriod(1500)
+  // glowing animated arcs between the parks
+  .arcsData(arcs)
+  .arcStartLat((d: any) => d.startLat)
+  .arcStartLng((d: any) => d.startLng)
+  .arcEndLat((d: any) => d.endLat)
+  .arcEndLng((d: any) => d.endLng)
+  .arcColor(() => ["rgba(150,220,255,0)", "rgba(150,220,255,0.6)", "rgba(150,220,255,0)"])
+  .arcStroke(0.35)
+  .arcDashLength(0.5)
+  .arcDashGap(1.4)
+  .arcDashAnimateTime(3400);
 const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
-gm.color = new THREE.Color("#0c5a93");
-gm.emissive = new THREE.Color("#083a63");
-gm.emissiveIntensity = 0.32;
-gm.specular = new THREE.Color("#a9d6f2");
-gm.shininess = 42;
+gm.bumpScale = 6;
+gm.shininess = 7;
+gm.specular = new THREE.Color("#16324b");
 globe.rotation.y = -0.6;
 const globeGroup = new THREE.Group();
 globeGroup.add(globe);
 scene.add(globeGroup);
 
-const GLOBE_R = 100;
-// Use three-globe's own projection so markers sit exactly on the country polygons
-// (a hand-rolled formula put them on the wrong continents). alt is a fraction of the radius.
+// ── deep-space starfield background ──
+const stars = (() => {
+  const n = 1800;
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const r = 950 + Math.random() * 1500;
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+    pos[i * 3 + 2] = r * Math.cos(ph);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.PointsMaterial({ color: 0xbfe0ff, size: 2.1, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false });
+  const p = new THREE.Points(g, m);
+  scene.add(p);
+  return p;
+})();
+
+// Use three-globe's own projection so markers sit exactly on the map. alt is a fraction of the radius.
 const geo = globe as unknown as { getCoords(lat: number, lng: number, alt?: number): { x: number; y: number; z: number } };
-function latLng(lat: number, lng: number, alt = 0.02): THREE.Vector3 {
+function latLng(lat: number, lng: number, alt = 0.01): THREE.Vector3 {
   const c = geo.getCoords(lat, lng, alt);
   return new THREE.Vector3(c.x, c.y, c.z);
 }
 
-const markerObjs: Array<{ label: CSS2DObject; pin: THREE.Mesh }> = [];
+const markerObjs: Array<{ label: CSS2DObject }> = [];
 function buildMarkers() {
   parks.forEach((park) => {
-    const pin = new THREE.Mesh(
-      new THREE.SphereGeometry(1.6, 16, 16),
-      new THREE.MeshBasicMaterial({ color: park.accent })
-    );
-    pin.position.copy(latLng(park.lat, park.lng));
-    globe.add(pin);
-
     const el = document.createElement("button");
-    el.className = "marker";
+    // DCL shares Florida with WDW — push its chip below so the two don't collide.
+    el.className = "marker" + (park.id === "dcl" ? " marker-below" : "");
     el.style.setProperty("--accent", park.accent);
     el.innerHTML = `<span class="marker-dot"></span><span class="marker-txt"><strong>${park.shortName}</strong><small>${park.country}</small></span>`;
     el.addEventListener("click", (e) => { e.stopPropagation(); focusMarker(park); });
     const label = new CSS2DObject(el);
-    label.position.copy(latLng(park.lat, park.lng, 0.05));
+    label.position.copy(latLng(park.lat, park.lng, 0.006)); // flush to the surface
     globe.add(label);
-    markerObjs.push({ label, pin });
+    markerObjs.push({ label });
   });
 }
 
@@ -169,9 +207,7 @@ function updateMarkerOcclusion() {
   const camDir = camera.position.clone().normalize();
   for (const m of markerObjs) {
     m.label.getWorldPosition(_wp);
-    const front = _wp.clone().normalize().dot(camDir) > 0.12;
-    m.label.visible = front;
-    m.pin.visible = front;
+    m.label.visible = _wp.clone().normalize().dot(camDir) > 0.12;
   }
 }
 
@@ -586,9 +622,11 @@ const ray = new THREE.Raycaster();
 const ptr = new THREE.Vector2();
 let pointerDown = false;
 let dragged = false;
+let lastPointerTs = 0; // pause the idle globe spin while the user is interacting
 
 renderer.domElement.addEventListener("pointerdown", () => { pointerDown = true; dragged = false; });
 renderer.domElement.addEventListener("pointermove", (e) => {
+  lastPointerTs = performance.now();
   if (pointerDown) dragged = true;
   const r = stage.getBoundingClientRect();
   ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -634,6 +672,7 @@ window.addEventListener("resize", resize);
 
 function animate() {
   requestAnimationFrame(animate);
+  stars.rotation.y += 0.00015;
   if (tween) {
     const k = Math.min((performance.now() - tween.t0) / tween.dur, 1);
     const e = ease(k);
@@ -642,7 +681,8 @@ function animate() {
     camera.lookAt(controls.target);
     if (k >= 1) { tween = null; controls.enabled = true; }
   } else {
-    if (state === "globe" && !pointerDown && !spinTween) globe.rotation.y += 0.0009;
+    // idle drift only; pauses the moment the pointer moves so markers are easy to click
+    if (state === "globe" && !pointerDown && !spinTween && performance.now() - lastPointerTs > 1600) globe.rotation.y += 0.0006;
     controls.update();
   }
   if (spinTween) {
