@@ -1,0 +1,633 @@
+import * as THREE from "three";
+import ThreeGlobe from "three-globe";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
+import { feature } from "topojson-client";
+import countries from "world-atlas/countries-110m.json";
+import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
+import "./styles.css";
+
+/* ───────────────────────── palette ───────────────────────── */
+const KIND_COLORS: Record<NodeKind, string> = {
+  client: "#1b6fa8",
+  platform: "#2f86b8",
+  service: "#36a6cf",
+  sdk: "#7cc4e0",
+  store: "#145f86",
+  native: "#4ec4bd",
+};
+const STATUS_COLOR = { verified: "#0a8f6f", protected: "#b5761f", extracted: "#5b74a8" };
+const STATUS_LABEL = { verified: "Vérifié", protected: "Protégé", extracted: "Extrait" };
+
+/* ───────────────────────── shell (HUD) ───────────────────────── */
+const app = document.querySelector<HTMLDivElement>("#app")!;
+app.innerHTML = `
+  <div id="stage"></div>
+
+  <header class="hud-top">
+    <button class="brand" id="home" aria-label="Revenir au globe">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><strong>ATLAS</strong><small>Disney Parks · reverse engineering 3D</small></span>
+    </button>
+    <div class="hud-top-right">
+      <span class="idx"><i></i> 8 destinations · ~236 k classes</span>
+      <a class="ghost" id="repo-link" href="https://github.com/swyftos/disney-parks-apis" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <section class="hud-context" id="context" aria-hidden="true">
+    <div class="ctx-id">
+      <p class="ctx-country" id="ctx-country"></p>
+      <h1 id="ctx-name"></h1>
+      <code id="ctx-pkg"></code>
+    </div>
+    <div class="ctx-version">
+      <button class="apk-badge" id="apk-badge" type="button" aria-label="Historique et comparaison des versions">
+        <span class="apk-line"><i id="apk-dot"></i><em id="apk-status"></em></span>
+        <strong id="apk-ver"></strong>
+        <small id="apk-note"></small>
+      </button>
+    </div>
+    <nav class="ctx-tabs" id="tabs" aria-label="Vues du parc"></nav>
+    <button class="ctx-back" id="to-hub" type="button" aria-hidden="true">↶ Menu</button>
+  </section>
+
+  <aside class="hud-detail" id="detail" aria-hidden="true">
+    <button class="detail-close" id="detail-close" aria-label="Fermer">×</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <p class="hud-hint" id="hint"><span aria-hidden="true">↔</span> Glissez pour orbiter · molette pour zoomer · cliquez un nœud</p>
+
+  <aside class="compare" id="compare" aria-hidden="true">
+    <div class="compare-head">
+      <div><p class="ctx-country">Historique APK</p><h2 id="compare-title">Versions</h2></div>
+      <button class="detail-close" id="compare-close" aria-label="Fermer">×</button>
+    </div>
+    <div id="compare-body"></div>
+  </aside>
+`;
+
+const stage = document.querySelector<HTMLDivElement>("#stage")!;
+const ctx = document.querySelector<HTMLElement>("#context")!;
+const detail = document.querySelector<HTMLElement>("#detail")!;
+const detailBody = document.querySelector<HTMLDivElement>("#detail-body")!;
+const tabsRoot = document.querySelector<HTMLElement>("#tabs")!;
+const hint = document.querySelector<HTMLParagraphElement>("#hint")!;
+const compare = document.querySelector<HTMLElement>("#compare")!;
+
+/* ───────────────────────── renderers ───────────────────────── */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 5000);
+camera.position.set(0, 30, 330);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = "label-layer";
+stage.appendChild(labelRenderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.minDistance = 120;
+controls.maxDistance = 460;
+controls.rotateSpeed = 0.6;
+controls.autoRotateSpeed = 0.35;
+
+scene.add(new THREE.AmbientLight(0xdff2ff, 1.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.6);
+key.position.set(-120, 160, 220);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x6fc0f0, 2.2);
+rim.position.set(160, -70, -140);
+scene.add(rim);
+
+/* ───────────────────────── globe ───────────────────────── */
+const topo = countries as unknown as { objects: { countries: object } };
+const countryFeatures = (feature(topo as never, topo.objects.countries as never) as unknown as { features: object[] }).features;
+
+const globe = new ThreeGlobe({ animateIn: false })
+  .showAtmosphere(true)
+  .atmosphereColor("#cfeeff")
+  .atmosphereAltitude(0.18)
+  .polygonsData(countryFeatures)
+  .polygonCapColor(() => "rgba(228, 246, 255, 0.82)")
+  .polygonSideColor(() => "rgba(90, 170, 215, 0.10)")
+  .polygonStrokeColor(() => "rgba(58, 130, 176, 0.32)")
+  .polygonAltitude(0.007);
+const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
+gm.color = new THREE.Color("#6fc3ec");
+gm.emissive = new THREE.Color("#1f74a3");
+gm.emissiveIntensity = 0.18;
+gm.shininess = 22;
+globe.rotation.y = -0.6;
+const globeGroup = new THREE.Group();
+globeGroup.add(globe);
+scene.add(globeGroup);
+
+const GLOBE_R = 100;
+function latLng(lat: number, lng: number, r = GLOBE_R + 1): THREE.Vector3 {
+  const phi = ((90 - lat) * Math.PI) / 180;
+  const theta = ((lng + 180) * Math.PI) / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+    r * Math.cos(phi),
+    r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+const markerObjs: Array<{ label: CSS2DObject; pin: THREE.Mesh }> = [];
+function buildMarkers() {
+  parks.forEach((park) => {
+    const pin = new THREE.Mesh(
+      new THREE.SphereGeometry(1.6, 16, 16),
+      new THREE.MeshBasicMaterial({ color: park.accent })
+    );
+    pin.position.copy(latLng(park.lat, park.lng));
+    globe.add(pin);
+
+    const el = document.createElement("button");
+    el.className = "marker";
+    el.style.setProperty("--accent", park.accent);
+    el.innerHTML = `<span class="marker-dot"></span><span class="marker-txt"><strong>${park.shortName}</strong><small>${park.country}</small></span>`;
+    el.addEventListener("click", (e) => { e.stopPropagation(); selectPark(park); });
+    const label = new CSS2DObject(el);
+    label.position.copy(latLng(park.lat, park.lng, GLOBE_R + 4));
+    globe.add(label);
+    markerObjs.push({ label, pin });
+  });
+}
+
+const _wp = new THREE.Vector3();
+function updateMarkerOcclusion() {
+  const camDir = camera.position.clone().normalize();
+  for (const m of markerObjs) {
+    m.label.getWorldPosition(_wp);
+    const front = _wp.clone().normalize().dot(camDir) > 0.12;
+    m.label.visible = front;
+    m.pin.visible = front;
+  }
+}
+
+/* ───────────────────────── world (hub + sections) ───────────────────────── */
+const world = new THREE.Group();
+scene.add(world);
+
+type BuiltNode = { mesh: THREE.Mesh; node: GraphNode | null; pos: THREE.Vector3; base: number };
+type BuiltEdge = { line: THREE.Line; from: string; to: string; curve: THREE.Curve<THREE.Vector3> };
+let nodesById = new Map<string, BuiltNode>();
+let edges: BuiltEdge[] = [];
+let packets: Array<{ mesh: THREE.Mesh; curve: THREE.Curve<THREE.Vector3>; t: number; speed: number }> = [];
+let pickables: THREE.Mesh[] = [];
+let selectedId: string | null = null;
+let hoverId: string | null = null;
+
+function clearWorld() {
+  world.traverse((o) => {
+    if (o instanceof CSS2DObject) o.element.remove();
+    const m = o as THREE.Mesh;
+    if (m.geometry) m.geometry.dispose();
+    const mat = (m as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+    if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
+    else if (mat) mat.dispose();
+  });
+  world.clear();
+  nodesById = new Map();
+  edges = [];
+  packets = [];
+  pickables = [];
+  selectedId = null;
+  hoverId = null;
+}
+
+function nodeMesh(color: string, r: number): THREE.Mesh {
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(r, 28, 28),
+    new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4, roughness: 0.32, metalness: 0.12 })
+  );
+}
+
+function labelObj(html: string, cls: string, onClick?: () => void, y = 0): CSS2DObject {
+  const div = document.createElement("div");
+  div.className = cls;
+  div.innerHTML = html;
+  if (onClick) {
+    div.classList.add("clickable");
+    div.addEventListener("click", (e) => { e.stopPropagation(); onClick(); });
+  }
+  const obj = new CSS2DObject(div);
+  obj.position.y = y;
+  return obj;
+}
+
+function edgeCurve(a: THREE.Vector3, b: THREE.Vector3): THREE.QuadraticBezierCurve3 {
+  const mid = a.clone().add(b).multiplyScalar(0.5);
+  const lift = b.clone().sub(a).length() * 0.16;
+  mid.add(new THREE.Vector3(0, lift, lift * 0.4));
+  return new THREE.QuadraticBezierCurve3(a, mid, b);
+}
+
+function addEdge(from: string, to: string, color: string, opacity: number): BuiltEdge | null {
+  const a = nodesById.get(from), b = nodesById.get(to);
+  if (!a || !b) return null;
+  const curve = edgeCurve(a.pos, b.pos);
+  const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(26));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+  world.add(line);
+  const e = { line, from, to, curve };
+  edges.push(e);
+  return e;
+}
+
+function placeNode(id: string, node: GraphNode | null, pos: THREE.Vector3, color: string, r: number, labelHtml: string, onClick?: () => void, labelClass = "node-lbl") {
+  const mesh = nodeMesh(color, r);
+  mesh.position.copy(pos);
+  mesh.userData.id = id;
+  world.add(mesh);
+  pickables.push(mesh);
+  mesh.add(labelObj(labelHtml, labelClass, onClick, r + 4));
+  nodesById.set(id, { mesh, node, pos, base: 0.4 });
+}
+
+/* ───────────────────────── highlighting ───────────────────────── */
+function applyHighlight() {
+  const focus = selectedId ?? hoverId;
+  nodesById.forEach((n, id) => {
+    const mat = n.mesh.material as THREE.MeshStandardMaterial;
+    const on = !focus || id === focus;
+    mat.emissiveIntensity = id === focus ? 1.1 : on ? n.base : 0.12;
+    const s = id === focus ? 1.35 : 1;
+    n.mesh.scale.setScalar(THREE.MathUtils.lerp(n.mesh.scale.x, s, 1));
+    const el = (n.mesh.children[0] as CSS2DObject | undefined)?.element as HTMLElement | undefined;
+    if (el) el.classList.toggle("dim", !on);
+  });
+  edges.forEach((e) => {
+    const mat = e.line.material as THREE.LineBasicMaterial;
+    const linked = focus ? e.from === focus || e.to === focus : true;
+    mat.opacity = focus ? (linked ? 0.9 : 0.06) : 0.34;
+  });
+}
+
+/* ───────────────────────── detail panel ───────────────────────── */
+function openDetail(html: string) {
+  detailBody.innerHTML = html;
+  detail.setAttribute("aria-hidden", "false");
+}
+function closeDetail() {
+  detail.setAttribute("aria-hidden", "true");
+  selectedId = null;
+  applyHighlight();
+}
+
+function selectNode(id: string) {
+  if (!currentPark) return;
+  selectedId = id;
+  applyHighlight();
+  if (currentView === "architecture") {
+    const n = currentPark.arch.nodes.find((x) => x.id === id);
+    if (n) openDetail(`<p class="d-kind" style="--k:${KIND_COLORS[n.kind]}">${n.kind}</p><h3>${n.label}</h3><p class="d-text">${n.detail}</p>`);
+  } else if (currentView === "apis") {
+    const e = currentPark.endpoints[Number(id.split(":")[1])];
+    if (e) openDetail(`
+      <p class="d-kind" style="--k:${STATUS_COLOR[e.status]}">${e.group} · ${STATUS_LABEL[e.status]}</p>
+      <h3><code>${e.method}</code> ${e.path}</h3>
+      <p class="d-host">${e.host}</p>
+      <p class="d-text"><strong>Répond :</strong> ${e.responds}</p>`);
+  } else if (currentView === "source") {
+    const p = currentPark.source[Number(id.split(":")[1])];
+    if (p) openDetail(`
+      <p class="d-kind" style="--k:${currentPark.accent}">${p.count.toLocaleString("fr-FR")} classes</p>
+      <h3><code>${p.path}</code></h3>
+      <p class="d-text">${p.role}</p>
+      <a class="d-link" href="${currentPark.docs.find((d) => d.label.includes("ource"))?.href ?? currentPark.docs[0].href}" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a>`);
+  }
+}
+
+/* ───────────────────────── builders ───────────────────────── */
+function buildHub(park: Park) {
+  clearWorld();
+  const core = nodeMesh(park.accent, 13);
+  core.userData.id = "core";
+  world.add(core);
+  pickables.push(core);
+  core.add(labelObj(`<strong>${park.shortName}</strong><small>${park.version}</small>`, "hub-core-lbl", undefined, 20));
+  nodesById.set("core", { mesh: core, node: null, pos: new THREE.Vector3(), base: 0.55 });
+
+  const n = views.length;
+  views.forEach((v, i) => {
+    const k = i - (n - 1) / 2;
+    const pos = new THREE.Vector3(78, -k * 36 - 15, k * 12);
+    placeNode(
+      "v:" + v.id, null, pos, KIND_COLORS.service, 7,
+      `<span class="opt-no">${v.eyebrow}</span><strong>${v.label}</strong><small>${v.blurb}</small>`,
+      () => enterSection(v.id), "opt-lbl"
+    );
+    addEdge("core", "v:" + v.id, park.accent, 0.5);
+  });
+  applyHighlight();
+}
+
+function buildArch(park: Park) {
+  clearWorld();
+  const layerOf: Record<NodeKind, number> = { client: 0, platform: 1, service: 2, store: 3, sdk: 3, native: 3 };
+  const layerZ = [120, 25, -85, -195];
+  const layerR = [0, 72, 128, 182];
+  const groups: Record<number, GraphNode[]> = {};
+  park.arch.nodes.forEach((n) => { (groups[layerOf[n.kind]] ??= []).push(n); });
+
+  Object.entries(groups).forEach(([lk, list]) => {
+    const l = Number(lk);
+    list.forEach((n, i) => {
+      const count = list.length;
+      const ang = count === 1 ? -Math.PI / 2 : (i / count) * Math.PI * 2;
+      const r = count === 1 ? 0 : layerR[l];
+      const pos = new THREE.Vector3(Math.cos(ang) * r, Math.sin(ang) * r * 0.62, layerZ[l]);
+      placeNode(n.id, n, pos, n.kind === "client" ? park.accent : KIND_COLORS[n.kind], n.kind === "client" ? 9 : 5.5,
+        `<strong>${n.label}</strong>`, () => selectNode(n.id));
+    });
+  });
+  park.arch.links.forEach((lk) => addEdge(lk.from, lk.to, "#5aa6cf", 0.34));
+  applyHighlight();
+}
+
+function buildApis(park: Park) {
+  clearWorld();
+  const client = nodeMesh(park.accent, 10);
+  client.userData.id = "client";
+  world.add(client);
+  pickables.push(client);
+  client.add(labelObj(`<strong>${park.shortName}</strong><small>client</small>`, "node-lbl", undefined, 15));
+  nodesById.set("client", { mesh: client, node: null, pos: new THREE.Vector3(), base: 0.5 });
+
+  const n = park.endpoints.length;
+  park.endpoints.forEach((e, i) => {
+    const ang = (i / n) * Math.PI * 2 + 0.45;
+    const pos = new THREE.Vector3(Math.cos(ang) * 150 + 28, Math.sin(ang) * 80, Math.sin(ang * 1.7) * 50);
+    placeNode("ep:" + i, null, pos, STATUS_COLOR[e.status], 5,
+      `<span class="ep-m">${e.method}</span><strong>${e.group}</strong><small>${e.path.length > 26 ? e.path.slice(0, 25) + "…" : e.path}</small>`,
+      () => selectNode("ep:" + i));
+    const edge = addEdge("client", "ep:" + i, STATUS_COLOR[e.status], 0.4);
+    if (edge) {
+      const pk = new THREE.Mesh(new THREE.SphereGeometry(1.5, 10, 10), new THREE.MeshBasicMaterial({ color: STATUS_COLOR[e.status] }));
+      world.add(pk);
+      packets.push({ mesh: pk, curve: edge.curve, t: Math.random(), speed: 0.004 + Math.random() * 0.004 });
+    }
+  });
+  applyHighlight();
+}
+
+function buildSource(park: Park) {
+  clearWorld();
+  if (!park.source.length) {
+    world.add(labelObj(`<strong>Source non publiée</strong><small>${park.shortName} est vérifié en direct — voir la spec et les clients</small>`, "empty-lbl"));
+    return;
+  }
+  const core = nodeMesh(park.accent, 8);
+  core.userData.id = "root";
+  core.position.set(35, 0, 0);
+  world.add(core);
+  pickables.push(core);
+  core.add(labelObj(`<strong>app/src/main/java</strong>`, "node-lbl", undefined, 12));
+  nodesById.set("root", { mesh: core, node: null, pos: new THREE.Vector3(35, 0, 0), base: 0.5 });
+
+  const max = Math.max(...park.source.map((s) => s.count));
+  const n = park.source.length;
+  park.source.forEach((p, i) => {
+    // fibonacci-ish sphere distribution
+    const y = 1 - (i / Math.max(n - 1, 1)) * 2;
+    const rad = Math.sqrt(Math.max(0, 1 - y * y));
+    const phi = i * 2.3999632;
+    const dir = new THREE.Vector3(Math.cos(phi) * rad, y, Math.sin(phi) * rad);
+    const pos = new THREE.Vector3(dir.x * 120 + 35, dir.y * 86, dir.z * 120);
+    const size = 3 + (Math.log10(p.count + 1) / Math.log10(max + 1)) * 12;
+    placeNode("pk:" + i, null, pos, KIND_COLORS.sdk, size,
+      `<strong>${p.path.split("/").slice(-2).join("/")}</strong><small>${p.count.toLocaleString("fr-FR")}</small>`,
+      () => selectNode("pk:" + i));
+    addEdge("root", "pk:" + i, park.accent, 0.22);
+  });
+  applyHighlight();
+}
+
+function buildImpl(park: Park) {
+  clearWorld();
+  const n = park.commands.length;
+  park.commands.forEach((c, i) => {
+    const ang = (i - (n - 1) / 2) * 0.5;
+    const pos = new THREE.Vector3(Math.sin(ang) * 118 + 55, (i - (n - 1) / 2) * -42, Math.cos(ang) * 40);
+    const card = document.createElement("div");
+    card.className = "cmd-card clickable";
+    card.innerHTML = `<span class="cmd-label">${c.label}</span><code>${c.command}</code><button type="button">Copier</button>`;
+    card.querySelector("button")!.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await navigator.clipboard.writeText(c.command);
+      const b = card.querySelector("button")!; b.textContent = "Copié ✓";
+      setTimeout(() => (b.textContent = "Copier"), 1200);
+    });
+    const obj = new CSS2DObject(card);
+    obj.position.copy(pos);
+    world.add(obj);
+    const dot = nodeMesh(park.accent, 3);
+    dot.position.copy(pos);
+    world.add(dot);
+  });
+}
+
+/* ───────────────────────── camera fly ───────────────────────── */
+let tween: { fromP: THREE.Vector3; toP: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3; t0: number; dur: number; done?: () => void } | null = null;
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+function flyTo(p: THREE.Vector3, t: THREE.Vector3, dur = 1100, done?: () => void) {
+  tween = { fromP: camera.position.clone(), toP: p, fromT: controls.target.clone(), toT: t, t0: performance.now(), dur, done };
+  controls.enabled = false;
+}
+
+/* ───────────────────────── state machine ───────────────────────── */
+let currentPark: Park | null = null;
+let currentView: ViewId = "architecture";
+type State = "globe" | "hub" | "section";
+let state: State = "globe";
+
+function renderTabs() {
+  tabsRoot.innerHTML = views.map((v) =>
+    `<button type="button" data-v="${v.id}" aria-selected="${v.id === currentView}"><span>${v.eyebrow}</span>${v.label}</button>`
+  ).join("");
+  tabsRoot.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+    b.addEventListener("click", () => enterSection(b.dataset.v as ViewId)));
+}
+
+function updateContext() {
+  if (!currentPark) { ctx.setAttribute("aria-hidden", "true"); return; }
+  const p = currentPark;
+  ctx.setAttribute("aria-hidden", "false");
+  (document.querySelector("#ctx-country") as HTMLElement).textContent = `${p.country} · ${p.stack}`;
+  (document.querySelector("#ctx-name") as HTMLElement).textContent = p.name;
+  (document.querySelector("#ctx-pkg") as HTMLElement).textContent = p.packageId;
+  (document.querySelector("#apk-ver") as HTMLElement).textContent = "v" + p.version;
+  (document.querySelector("#apk-status") as HTMLElement).textContent = p.status === "live" ? "Vérifié en direct" : "Version indexée";
+  (document.querySelector("#apk-note") as HTMLElement).textContent = p.apks[0]?.note ?? "";
+  (document.querySelector("#apk-dot") as HTMLElement).style.background = p.status === "live" ? "#0a8f6f" : p.accent;
+  ctx.style.setProperty("--accent", p.accent);
+  (document.querySelector("#to-hub") as HTMLElement).setAttribute("aria-hidden", String(state !== "section"));
+  tabsRoot.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+    b.setAttribute("aria-selected", String(b.dataset.v === currentView && state === "section")));
+}
+
+function selectPark(park: Park) {
+  currentPark = park;
+  state = "hub";
+  globeGroup.visible = false;
+  controls.autoRotate = true;
+  buildHub(park);
+  renderTabs();
+  updateContext();
+  closeDetail();
+  hint.innerHTML = `Choisissez une vue · 4 mondes 3D pour <strong>${park.name}</strong>`;
+  flyTo(new THREE.Vector3(0, 0, 215), new THREE.Vector3(0, 0, 0));
+  history.replaceState(null, "", `#${park.id}`);
+}
+
+function enterSection(view: ViewId) {
+  if (!currentPark) return;
+  currentView = view;
+  state = "section";
+  controls.autoRotate = false;
+  const p = currentPark;
+  if (view === "architecture") { buildArch(p); flyTo(new THREE.Vector3(0, 25, 330), new THREE.Vector3(0, 0, -45)); }
+  else if (view === "apis") { buildApis(p); flyTo(new THREE.Vector3(0, 0, 300), new THREE.Vector3(0, 0, 0)); }
+  else if (view === "source") { buildSource(p); flyTo(new THREE.Vector3(0, 0, 340), new THREE.Vector3(0, 0, 0)); }
+  else { buildImpl(p); flyTo(new THREE.Vector3(0, 0, 225), new THREE.Vector3(0, 0, 0)); }
+  closeDetail();
+  updateContext();
+  const v = views.find((x) => x.id === view)!;
+  hint.innerHTML = `<strong>${v.label}</strong> — ${v.blurb}`;
+  history.replaceState(null, "", `#${p.id}/${view}`);
+}
+
+function backToHub() {
+  if (!currentPark) return;
+  state = "hub";
+  controls.autoRotate = true;
+  buildHub(currentPark);
+  updateContext();
+  closeDetail();
+  hint.innerHTML = `Choisissez une vue · 4 mondes 3D pour <strong>${currentPark.name}</strong>`;
+  flyTo(new THREE.Vector3(0, 0, 215), new THREE.Vector3(0, 0, 0));
+}
+
+function backToGlobe() {
+  state = "globe";
+  currentPark = null;
+  clearWorld();
+  globeGroup.visible = true;
+  controls.autoRotate = false;
+  updateContext();
+  detail.setAttribute("aria-hidden", "true");
+  compare.setAttribute("aria-hidden", "true");
+  hint.innerHTML = `<span aria-hidden="true">↔</span> Faites tourner le globe · cliquez une destination`;
+  flyTo(new THREE.Vector3(0, 30, 330), new THREE.Vector3(0, 0, 0));
+  history.replaceState(null, "", location.pathname);
+}
+
+/* ───────────────────────── compare drawer ───────────────────────── */
+function openCompare() {
+  if (!currentPark) return;
+  const p = currentPark;
+  (document.querySelector("#compare-title") as HTMLElement).textContent = p.name;
+  (document.querySelector("#compare-body") as HTMLElement).innerHTML = `
+    <div class="ver-track">
+      <div class="ver indexed" style="--accent:${p.accent}">
+        <span>APK 1 · INDEXÉE</span><strong>v${p.version}</strong><small>${p.apks[0]?.note ?? ""}</small>
+      </div>
+      <span class="ver-arrow">⇄</span>
+      <div class="ver future"><span>APK 2 · À IMPORTER</span><strong>—</strong><small>Déposez la prochaine version</small></div>
+    </div>
+    <button class="diff-btn" disabled>Charger le diff (classes · routes · contrats)</button>
+    <p class="compare-note">Une seule version est indexée pour l'instant. Dès qu'une nouvelle sera ajoutée, ce panneau affichera les différences de classes, d'endpoints et d'assets entre les deux APK.</p>`;
+  compare.setAttribute("aria-hidden", "false");
+}
+
+/* ───────────────────────── interactions ───────────────────────── */
+const ray = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let pointerDown = false;
+let dragged = false;
+
+renderer.domElement.addEventListener("pointerdown", () => { pointerDown = true; dragged = false; });
+renderer.domElement.addEventListener("pointermove", (e) => {
+  if (pointerDown) dragged = true;
+  const r = stage.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  if (state === "globe") return;
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  const id = hit ? (hit.object.userData.id as string) : null;
+  if (id !== hoverId) { hoverId = id; applyHighlight(); stage.style.cursor = id ? "pointer" : "grab"; }
+});
+window.addEventListener("pointerup", () => { pointerDown = false; });
+renderer.domElement.addEventListener("click", () => {
+  if (dragged || state === "globe") return;
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  if (!hit) return;
+  const id = hit.object.userData.id as string;
+  if (state === "hub" && id.startsWith("v:")) enterSection(id.slice(2) as ViewId);
+  else if (state === "section" && id.includes(":")) selectNode(id);
+});
+
+document.querySelector("#home")!.addEventListener("click", backToGlobe);
+document.querySelector("#to-hub")!.addEventListener("click", backToHub);
+document.querySelector("#detail-close")!.addEventListener("click", closeDetail);
+document.querySelector("#apk-badge")!.addEventListener("click", openCompare);
+document.querySelector("#compare-close")!.addEventListener("click", () => compare.setAttribute("aria-hidden", "true"));
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (compare.getAttribute("aria-hidden") === "false") compare.setAttribute("aria-hidden", "true");
+  else if (detail.getAttribute("aria-hidden") === "false") closeDetail();
+  else if (state === "section") backToHub();
+  else if (state === "hub") backToGlobe();
+});
+
+/* ───────────────────────── loop ───────────────────────── */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  labelRenderer.setSize(w, h);
+}
+window.addEventListener("resize", resize);
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (tween) {
+    const k = Math.min((performance.now() - tween.t0) / tween.dur, 1);
+    const e = ease(k);
+    camera.position.lerpVectors(tween.fromP, tween.toP, e);
+    controls.target.lerpVectors(tween.fromT, tween.toT, e);
+    camera.lookAt(controls.target);
+    if (k >= 1) { tween = null; controls.enabled = true; }
+  } else {
+    if (state === "globe" && !pointerDown) globe.rotation.y += 0.0009;
+    controls.update();
+  }
+  if (globeGroup.visible) updateMarkerOcclusion();
+  for (const p of packets) { p.t = (p.t + p.speed) % 1; p.mesh.position.copy(p.curve.getPoint(p.t)); }
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+}
+
+/* ───────────────────────── init ───────────────────────── */
+buildMarkers();
+resize();
+animate();
+
+const hashParts = location.hash.replace(/^#/, "").split("/");
+const hp = parks.find((p) => p.id === hashParts[0]);
+if (hp) {
+  selectPark(hp);
+  const hv = views.find((v) => v.id === hashParts[1]);
+  if (hv) enterSection(hv.id);
+}
