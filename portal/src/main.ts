@@ -4,7 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
 import earthNight from "./assets/earth-night.jpg";
-import earthTopology from "./assets/earth-topology.png";
+import earthDay from "./assets/earth-day.jpg";
 import "./styles.css";
 
 /* ───────────────────────── palette ───────────────────────── */
@@ -122,8 +122,6 @@ const arcs: Arc[] = (() => {
 const globe = new ThreeGlobe({ animateIn: false });
 // `as any` for three-globe's fluent config: its generics fight strict TS otherwise.
 (globe as any)
-  .globeImageUrl(earthNight)
-  .bumpImageUrl(earthTopology)
   .showAtmosphere(true)
   .atmosphereColor("#7ec8ff")
   .atmosphereAltitude(0.16)
@@ -150,10 +148,43 @@ const globe = new ThreeGlobe({ animateIn: false });
   .arcDashLength(0.5)
   .arcDashGap(1.4)
   .arcDashAnimateTime(3400);
-const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
-gm.bumpScale = 6;
-gm.shininess = 7;
-gm.specular = new THREE.Color("#16324b");
+// Day/night Earth: a custom shader blends the daytime marble and the night
+// city-lights texture along the real solar terminator (sun position from the clock),
+// so parks currently in daylight look like day and those at night stay illuminated.
+const texLoader = new THREE.TextureLoader();
+const dayTex = texLoader.load(earthDay);
+const nightTex = texLoader.load(earthNight);
+dayTex.colorSpace = THREE.SRGBColorSpace;
+nightTex.colorSpace = THREE.SRGBColorSpace;
+const sunUniform = { value: new THREE.Vector3(1, 0, 0) };
+const globeMat = new THREE.ShaderMaterial({
+  uniforms: { dayMap: { value: dayTex }, nightMap: { value: nightTex }, uSunDir: sunUniform },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vN;
+    void main() {
+      vUv = uv;
+      vN = normalize(normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    uniform sampler2D dayMap;
+    uniform sampler2D nightMap;
+    uniform vec3 uSunDir;
+    varying vec2 vUv;
+    varying vec3 vN;
+    void main() {
+      float s = dot(normalize(vN), normalize(uSunDir));
+      float day = smoothstep(-0.12, 0.28, s);
+      vec3 dayC = texture2D(dayMap, vUv).rgb;
+      vec3 nightC = texture2D(nightMap, vUv).rgb;
+      vec3 col = mix(nightC * 1.3, dayC, day);
+      float dusk = 1.0 - abs(day - 0.5) * 2.0;      // peaks on the terminator
+      col += vec3(0.22, 0.10, 0.0) * dusk * 0.35;   // warm sunrise/sunset band
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+(globe as any).globeMaterial(globeMat);
 globe.rotation.y = -0.6;
 const globeGroup = new THREE.Group();
 globeGroup.add(globe);
@@ -186,28 +217,46 @@ function latLng(lat: number, lng: number, alt = 0.01): THREE.Vector3 {
   return new THREE.Vector3(c.x, c.y, c.z);
 }
 
-const markerObjs: Array<{ label: CSS2DObject }> = [];
+// Subsolar point → sun direction in the globe's own frame (same frame as getCoords/pins),
+// so the terminator stays painted on the correct geography while the globe spins.
+function computeSunDir(d = new Date()): THREE.Vector3 {
+  const rad = Math.PI / 180;
+  const jd = d.getTime() / 86400000 + 2440587.5;
+  const n = jd - 2451545.0;
+  const Ldeg = (280.46 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * rad;
+  const lambda = (Ldeg + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+  const eps = 23.439 * rad;
+  const declDeg = Math.asin(Math.sin(eps) * Math.sin(lambda)) / rad;
+  const utcH = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+  const subLng = -15 * (utcH - 12); // equation of time ignored (≤ ~4° drift)
+  return latLng(declDeg, subLng, 0).normalize();
+}
+
+const markerObjs: Array<{ label: CSS2DObject; park: Park; dir: THREE.Vector3 }> = [];
 function buildMarkers() {
   parks.forEach((park) => {
     const el = document.createElement("button");
     // DCL shares Florida with WDW — push its chip below so the two don't collide.
     el.className = "marker" + (park.id === "dcl" ? " marker-below" : "");
     el.style.setProperty("--accent", park.accent);
-    el.innerHTML = `<span class="marker-dot"></span><span class="marker-txt"><strong>${park.shortName}</strong><small>${park.country}</small></span>`;
+    el.innerHTML = `<span class="marker-dot"></span><span class="marker-txt"><strong>${park.shortName}</strong><small>${park.country}</small><i class="marker-dn"></i></span>`;
     el.addEventListener("click", (e) => { e.stopPropagation(); focusMarker(park); });
     const label = new CSS2DObject(el);
     label.position.copy(latLng(park.lat, park.lng, 0.006)); // flush to the surface
     globe.add(label);
-    markerObjs.push({ label });
+    markerObjs.push({ label, park, dir: latLng(park.lat, park.lng).normalize() });
   });
 }
 
 const _wp = new THREE.Vector3();
 function updateMarkerOcclusion() {
   const camDir = camera.position.clone().normalize();
+  const sun = sunUniform.value;
   for (const m of markerObjs) {
     m.label.getWorldPosition(_wp);
     m.label.visible = _wp.clone().normalize().dot(camDir) > 0.12;
+    (m.label.element as HTMLElement).classList.toggle("is-night", m.dir.dot(sun) < -0.04);
   }
 }
 
@@ -355,12 +404,13 @@ function selectNode(id: string) {
   } else if (currentView === "source") {
     const p = currentPark.source[Number(id.split(":")[1])];
     if (p) openDetail(`
-      <p class="d-kind" style="--k:${currentPark.accent}">${p.count.toLocaleString("fr-FR")} classes</p>
+      <p class="d-kind" style="--k:${currentPark.accent}">${p.count ? p.count.toLocaleString("fr-FR") + " classes" : "module natif"}</p>
       <h3><code>${p.path}</code></h3>
       <p class="d-text">${p.detail ?? p.role}</p>
       ${p.detail ? `<p class="d-sub">${p.role}</p>` : ""}
       <a class="d-link" href="${currentPark.docs.find((d) => d.label.includes("ource"))?.href ?? currentPark.docs[0].href}" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a>`);
   } else if (currentView === "implementation") {
+    if (id === "impl-core") { openImplCalls(currentPark); return; }
     if (id.startsWith("step:")) {
       const steps = currentPark.implementation ?? currentPark.commands.map((c) => ({ title: c.label, body: "Commande à rejouer dans le dépôt.", command: c.command }));
       const s = steps[Number(id.split(":")[1])];
@@ -378,6 +428,31 @@ function selectNode(id: string) {
         <p class="d-field"><span class="d-field-h">Utilisation</span>${x.usage}</p>`);
     }
   }
+}
+
+/* ── "run the calls yourself" quickstart (Implémentation centre) ── */
+function exampleCall(e: { method: string; host: string; path: string }): string {
+  const host = e.host.replace(/\s*\(.*?\)\s*/g, "").trim();
+  const url = /^https?:\/\//.test(e.path) ? e.path : `https://${host}${e.path.startsWith("/") ? "" : "/"}${e.path}`;
+  const verb = e.method.split("/")[0].trim().toUpperCase();
+  return verb === "GET"
+    ? `curl -H 'Accept: application/json' \\\n  '${url}'`
+    : `curl -X ${verb} -H 'Accept: application/json' \\\n  '${url}'`;
+}
+function openImplCalls(park: Park) {
+  const pub = park.endpoints.filter((e) => e.status === "verified");
+  const list = (pub.length ? pub : park.endpoints).slice(0, 4);
+  const intro = pub.length
+    ? `${pub.length} endpoint(s) répondent <strong>sans compte</strong>. Exemples d'appels à rejouer tels quels :`
+    : `Pas d'endpoint anonyme ici — ces appels exigent une session ou une signature du parc. Forme des requêtes :`;
+  const body = list.map((e) => `
+    <div class="d-cmd"><span class="d-field-h">${e.method} · ${e.group}</span><code>${esc(exampleCall(e))}</code><button type="button" class="copy-btn" data-cmd="${esc(exampleCall(e))}">Copier</button></div>`).join("");
+  openDetail(`
+    <p class="d-kind" style="--k:${park.accent}">Faire les appels soi-même</p>
+    <h3>Appels de démarrage</h3>
+    <p class="d-text">${intro}</p>
+    ${body}
+    <p class="d-sub">Les routes « protégées » exigent votre propre jeton OneID (ou la signature du parc) — aucun secret n'est fourni ici. Les étapes autour détaillent la marche à suivre.</p>`);
 }
 
 /* ───────────────────────── builders ───────────────────────── */
@@ -437,17 +512,29 @@ function buildApis(park: Park) {
   nodesById.set("client", { mesh: client, node: null, pos: new THREE.Vector3(), base: 0.5 });
 
   const n = park.endpoints.length;
+  const spread = Math.min(1 + n / 16, 1.9); // widen the cloud when there are many endpoints
   park.endpoints.forEach((e, i) => {
     const ang = (i / n) * Math.PI * 2 + 0.45;
-    const pos = new THREE.Vector3(Math.cos(ang) * 150 + 28, Math.sin(ang) * 80, Math.sin(ang * 1.7) * 50);
+    const ring = i % 2 === 0 ? 1 : 0.68;      // two concentric shells so nodes don't pile up
+    const R = 140 * ring * spread;
+    const pos = new THREE.Vector3(
+      Math.cos(ang) * R + 26,
+      Math.sin(ang) * R * 0.56,
+      Math.sin(ang * 2.3) * 56 * spread + (ring < 1 ? -24 : 24)
+    );
     placeNode("ep:" + i, null, pos, STATUS_COLOR[e.status], 5,
       `<span class="ep-m">${e.method}</span><strong>${e.group}</strong><small>${e.path.length > 26 ? e.path.slice(0, 25) + "…" : e.path}</small>`,
       () => selectNode("ep:" + i));
     const edge = addEdge("client", "ep:" + i, STATUS_COLOR[e.status], 0.4);
     if (edge) {
-      const pk = new THREE.Mesh(new THREE.SphereGeometry(1.5, 10, 10), new THREE.MeshBasicMaterial({ color: STATUS_COLOR[e.status] }));
-      world.add(pk);
-      packets.push({ mesh: pk, curve: edge.curve, t: Math.random(), speed: 0.004 + Math.random() * 0.004 });
+      for (let k = 0; k < 2; k++) {
+        const pk = new THREE.Mesh(
+          new THREE.SphereGeometry(1.7, 10, 10),
+          new THREE.MeshBasicMaterial({ color: STATUS_COLOR[e.status], transparent: true, opacity: 0.8, depthWrite: false })
+        );
+        world.add(pk);
+        packets.push({ mesh: pk, curve: edge.curve, t: Math.random() * 0.5 + k * 0.5, speed: 0.0045 + Math.random() * 0.004 });
+      }
     }
   });
   applyHighlight();
@@ -464,7 +551,7 @@ function buildSource(park: Park) {
   core.position.set(35, 0, 0);
   world.add(core);
   pickables.push(core);
-  core.add(labelObj(`<strong>app/src/main/java</strong>`, "node-lbl", undefined, 12));
+  core.add(labelObj(`<strong>Code source</strong><small>${park.shortName}</small>`, "node-lbl", undefined, 12));
   nodesById.set("root", { mesh: core, node: null, pos: new THREE.Vector3(35, 0, 0), base: 0.5 });
 
   const max = Math.max(...park.source.map((s) => s.count));
@@ -478,7 +565,7 @@ function buildSource(park: Park) {
     const pos = new THREE.Vector3(dir.x * 120 + 35, dir.y * 86, dir.z * 120);
     const size = 3 + (Math.log10(p.count + 1) / Math.log10(max + 1)) * 12;
     placeNode("pk:" + i, null, pos, KIND_COLORS.sdk, size,
-      `<strong>${p.path.split("/").slice(-2).join("/")}</strong><small>${p.count.toLocaleString("fr-FR")}</small>`,
+      `<strong>${p.path.split("/").slice(-2).join("/")}</strong><small>${p.count ? p.count.toLocaleString("fr-FR") : "natif"}</small>`,
       () => selectNode("pk:" + i));
     addEdge("root", "pk:" + i, park.accent, 0.22);
   });
@@ -603,14 +690,15 @@ function enterSection(view: ViewId) {
   controls.autoRotate = false;
   const p = currentPark;
   if (view === "architecture") { buildArch(p); flyTo(new THREE.Vector3(0, 25, 330), new THREE.Vector3(0, 0, -45)); }
-  else if (view === "apis") { buildApis(p); flyTo(new THREE.Vector3(0, 0, 300), new THREE.Vector3(0, 0, 0)); }
+  else if (view === "apis") { buildApis(p); const d = Math.min(300 + Math.max(0, p.endpoints.length - 12) * 7, 440); flyTo(new THREE.Vector3(0, 0, d), new THREE.Vector3(0, 0, 0)); }
   else if (view === "source") { buildSource(p); flyTo(new THREE.Vector3(0, 0, 340), new THREE.Vector3(0, 0, 0)); }
   else { buildImpl(p); flyTo(new THREE.Vector3(0, 0, 300), new THREE.Vector3(0, 0, 0)); }
   closeDetail();
-  // In Fonctionnement, show the end-to-end overview straight away so there's always doc on screen.
+  // Always leave documentation on screen when entering a world.
   if (view === "architecture" && p.howItWorks) {
     openDetail(`<p class="d-kind" style="--k:${p.accent}">Vue d'ensemble</p><h3>${p.name}</h3><p class="d-text">${p.howItWorks}</p><p class="d-sub">Cliquez un nœud pour le détail de chaque service.</p>`);
   }
+  if (view === "implementation") openImplCalls(p);
   updateContext();
   const v = views.find((x) => x.id === view)!;
   hint.innerHTML = `<strong>${v.label}</strong> — ${v.blurb}`;
@@ -713,9 +801,13 @@ function resize() {
 }
 window.addEventListener("resize", resize);
 
+let sunTick = 0;
 function animate() {
   requestAnimationFrame(animate);
+  const now = performance.now();
   stars.rotation.y += 0.00015;
+  // refresh the solar terminator ~twice a second (it moves slowly)
+  if (now - sunTick > 500) { sunUniform.value.copy(computeSunDir()); sunTick = now; }
   if (tween) {
     const k = Math.min((performance.now() - tween.t0) / tween.dur, 1);
     const e = ease(k);
@@ -746,7 +838,17 @@ function animate() {
     }
   }
   if (globeGroup.visible) updateMarkerOcclusion();
-  for (const p of packets) { p.t = (p.t + p.speed) % 1; p.mesh.position.copy(p.curve.getPoint(p.t)); }
+  // gentle idle life on hub/section nodes (breathing bob)
+  if (state !== "globe") {
+    nodesById.forEach((nd) => {
+      nd.mesh.position.y = nd.pos.y + Math.sin(now * 0.0016 + nd.pos.x * 0.06 + nd.pos.z * 0.05) * 2.2;
+    });
+  }
+  for (const p of packets) {
+    p.t = (p.t + p.speed) % 1;
+    p.mesh.position.copy(p.curve.getPoint(p.t));
+    (p.mesh.material as THREE.MeshBasicMaterial).opacity = 0.3 + 0.7 * Math.sin(p.t * Math.PI);
+  }
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
 }

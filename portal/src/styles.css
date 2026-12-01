@@ -19,10 +19,10 @@ body {
   min-width: 320px;
   color: var(--ink);
   background:
-    radial-gradient(1200px 820px at 14% 8%, rgba(46, 96, 168, 0.34), transparent 60%),
-    radial-gradient(1000px 720px at 86% 88%, rgba(126, 66, 168, 0.20), transparent 60%),
-    radial-gradient(900px 900px at 72% 18%, rgba(28, 120, 150, 0.18), transparent 55%),
-    linear-gradient(165deg, #050a16 0%, #071022 48%, #060c1e 100%);
+    radial-gradient(1200px 820px at 14% 8%, rgba(46, 116, 178, 0.32), transparent 60%),
+    radial-gradient(1000px 720px at 86% 88%, rgba(34, 146, 150, 0.18), transparent 60%),
+    radial-gradient(900px 900px at 72% 18%, rgba(40, 140, 165, 0.16), transparent 55%),
+    linear-gradient(165deg, #04101c 0%, #06131f 48%, #05121d 100%);
 }
 /* soft vignette for depth */
 body::after {
@@ -69,6 +69,10 @@ button, a, code, input { font: inherit; color: inherit; }
 .marker.marker-below .marker-txt { bottom: auto; top: 190%; }
 .marker-txt strong { display: block; font: 500 .72rem "DM Mono", monospace; letter-spacing: .06em; color: var(--accent); }
 .marker-txt small { display: block; color: var(--muted); font-size: .58rem; }
+.marker-dn { display: block; margin-top: .12rem; font-size: .54rem; letter-spacing: .04em; }
+.marker-dn::before { content: "\2600 jour"; color: #ffce7a; }
+.marker.is-night .marker-dn::before { content: "\263E nuit"; color: #9fc2ef; }
+.marker.is-night .marker-dot { box-shadow: 0 0 .5rem var(--accent), 0 0 1.4rem color-mix(in srgb, var(--accent) 80%, transparent); }
 .marker:hover .marker-txt, .marker:focus-visible .marker-txt {
   opacity: 1; transform: translateX(-50%) scale(1.04); border-color: var(--accent);
   box-shadow: 0 .5rem 1.3rem rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);

@@ -194,8 +194,13 @@ export const parks: Park[] = [
         how: "POST JSON (restaurantId, date, partyMix). Clé x-api-key + Bearer high-trust (non reproduits). Vérifié en direct avec un compte propre." },
     ],
     source: [
-      { path: "parks/dlp/auth_manager.py", count: 1, role: "Client OneID de référence (login, refresh, Device Trust)", detail: "Montre la connexion OneID JGC v8 et le refresh 180 j (Device Trust), prêt à réutiliser avec votre propre compte." },
-      { path: "parks/dlp/dining_scanner.py", count: 1, role: "Scanner de créneaux DRS + horaires", detail: "Récupère les horaires restaurants publics (GraphQL) puis scanne les créneaux DRS en direct avec une session sécurisée." },
+      { path: "index.android.bundle (Hermes)", count: 53751, role: "Bundle React Native · Hermes (UI + logique)", detail: "≈37,5 Mo de bytecode Hermes (v96), soit ~53 751 fonctions : toute l'UI React Native, le client Apollo GraphQL, la navigation et les écrans. Compilé → l'analyse se fait au niveau du bytecode, pas par classe Java." },
+      { path: "com/disney/id/android", count: 0, role: "SDK natif OneID", detail: "Authentification Disney (GuestHandler, Token, Session) et AuthorizationInterceptor qui injecte BEARER/APIKEY. Pont natif vers le SDK OneID — non décompilé par classe." },
+      { path: "com/urbanairship", count: 0, role: "SDK natif Airship", detail: "Moteur de push géolocalisé et de messagerie in-app : alertes d'arrivée au parc, rappels de file virtuelle. Pont natif." },
+      { path: "com/appdynamics/eumagent", count: 0, role: "SDK natif AppDynamics", detail: "End User Monitoring : intercepte OkHttp pour mesurer les temps de réponse et détecter les anomalies réseau. Pont natif." },
+      { path: "com/allegion/accessblecredential", count: 0, role: "SDK natif Allegion (clé BLE)", detail: "Clé de chambre Bluetooth des hôtels Disney (déverrouillage BLE, Disneyland Hotel, Newport Bay…). Pont natif." },
+      { path: "parks/dlp/auth_manager.py", count: 1, role: "Client Python de référence — OneID", detail: "Connexion OneID JGC v8 + refresh 180 j (Device Trust), prêt à réutiliser avec votre propre compte. Vrai code exécutable, lisible dans le dépôt." },
+      { path: "parks/dlp/dining_scanner.py", count: 1, role: "Client Python de référence — horaires & DRS", detail: "Récupère les horaires publics (GraphQL) puis scanne les créneaux DRS en direct avec une session sécurisée. Code exécutable fourni." },
     ],
     commands: [
       { label: "Horaires resto publics (sans compte)", command: "python dining_scanner.py 2026-11-27 --popular" },
