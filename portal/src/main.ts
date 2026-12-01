@@ -79,7 +79,7 @@ const compare = document.querySelector<HTMLElement>("#compare")!;
 /* ───────────────────────── renderers ───────────────────────── */
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 5000);
-camera.position.set(0, 30, 330);
+camera.position.set(0, 24, 300);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -98,13 +98,15 @@ controls.maxDistance = 460;
 controls.rotateSpeed = 0.6;
 controls.autoRotateSpeed = 0.35;
 
-scene.add(new THREE.AmbientLight(0xdff2ff, 1.9));
-const key = new THREE.DirectionalLight(0xffffff, 2.6);
-key.position.set(-120, 160, 220);
+// Low ambient + one strong key light gives the globe a clear lit/shadow terminator,
+// so the sphere reads as a sphere instead of a flat disc.
+scene.add(new THREE.AmbientLight(0xbfe6ff, 0.95));
+const key = new THREE.DirectionalLight(0xffffff, 3.0);
+key.position.set(-150, 120, 260);
 scene.add(key);
-const rim = new THREE.DirectionalLight(0x6fc0f0, 2.2);
-rim.position.set(160, -70, -140);
-scene.add(rim);
+const fill = new THREE.DirectionalLight(0x8fd0f5, 1.0);
+fill.position.set(180, -40, -120);
+scene.add(fill);
 
 /* ───────────────────────── globe ───────────────────────── */
 const topo = countries as unknown as { objects: { countries: object } };
@@ -112,32 +114,32 @@ const countryFeatures = (feature(topo as never, topo.objects.countries as never)
 
 const globe = new ThreeGlobe({ animateIn: false })
   .showAtmosphere(true)
-  .atmosphereColor("#cfeeff")
-  .atmosphereAltitude(0.18)
+  .atmosphereColor("#8ad4ff")
+  .atmosphereAltitude(0.28)
   .polygonsData(countryFeatures)
-  .polygonCapColor(() => "rgba(228, 246, 255, 0.82)")
-  .polygonSideColor(() => "rgba(90, 170, 215, 0.10)")
-  .polygonStrokeColor(() => "rgba(58, 130, 176, 0.32)")
-  .polygonAltitude(0.007);
+  .polygonCapColor(() => "rgba(196, 238, 255, 0.96)")
+  .polygonSideColor(() => "rgba(120, 200, 240, 0.25)")
+  .polygonStrokeColor(() => "rgba(11, 64, 104, 0.55)")
+  .polygonAltitude(0.013);
+// Deep ocean so the bright land contrasts, with a glossy sky-blue specular sheen.
 const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
-gm.color = new THREE.Color("#6fc3ec");
-gm.emissive = new THREE.Color("#1f74a3");
-gm.emissiveIntensity = 0.18;
-gm.shininess = 22;
+gm.color = new THREE.Color("#0c5a93");
+gm.emissive = new THREE.Color("#083a63");
+gm.emissiveIntensity = 0.32;
+gm.specular = new THREE.Color("#a9d6f2");
+gm.shininess = 42;
 globe.rotation.y = -0.6;
 const globeGroup = new THREE.Group();
 globeGroup.add(globe);
 scene.add(globeGroup);
 
 const GLOBE_R = 100;
-function latLng(lat: number, lng: number, r = GLOBE_R + 1): THREE.Vector3 {
-  const phi = ((90 - lat) * Math.PI) / 180;
-  const theta = ((lng + 180) * Math.PI) / 180;
-  return new THREE.Vector3(
-    -r * Math.sin(phi) * Math.cos(theta),
-    r * Math.cos(phi),
-    r * Math.sin(phi) * Math.sin(theta)
-  );
+// Use three-globe's own projection so markers sit exactly on the country polygons
+// (a hand-rolled formula put them on the wrong continents). alt is a fraction of the radius.
+const geo = globe as unknown as { getCoords(lat: number, lng: number, alt?: number): { x: number; y: number; z: number } };
+function latLng(lat: number, lng: number, alt = 0.02): THREE.Vector3 {
+  const c = geo.getCoords(lat, lng, alt);
+  return new THREE.Vector3(c.x, c.y, c.z);
 }
 
 const markerObjs: Array<{ label: CSS2DObject; pin: THREE.Mesh }> = [];
@@ -154,9 +156,9 @@ function buildMarkers() {
     el.className = "marker";
     el.style.setProperty("--accent", park.accent);
     el.innerHTML = `<span class="marker-dot"></span><span class="marker-txt"><strong>${park.shortName}</strong><small>${park.country}</small></span>`;
-    el.addEventListener("click", (e) => { e.stopPropagation(); selectPark(park); });
+    el.addEventListener("click", (e) => { e.stopPropagation(); focusMarker(park); });
     const label = new CSS2DObject(el);
-    label.position.copy(latLng(park.lat, park.lng, GLOBE_R + 4));
+    label.position.copy(latLng(park.lat, park.lng, 0.05));
     globe.add(label);
     markerObjs.push({ label, pin });
   });
@@ -444,6 +446,36 @@ function flyTo(p: THREE.Vector3, t: THREE.Vector3, dur = 1100, done?: () => void
   controls.enabled = false;
 }
 
+/* ── click a destination: spin it to the front, zoom in, pulse, then open the hub ── */
+let spinTween: { from: number; to: number; t0: number; dur: number } | null = null;
+const pulses: Array<{ mesh: THREE.Mesh; t0: number; dur: number }> = [];
+function nearestAngle(from: number, to: number): number {
+  let d = (to - from) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return from + d;
+}
+function pulseAt(pos: THREE.Vector3, color: string) {
+  const ring = new THREE.Mesh(
+    new THREE.SphereGeometry(2.4, 24, 24),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false })
+  );
+  ring.position.copy(pos);
+  globe.add(ring);
+  pulses.push({ mesh: ring, t0: performance.now(), dur: 950 });
+}
+function focusMarker(park: Park) {
+  if (state !== "globe") { selectPark(park); return; }
+  controls.autoRotate = false;
+  const pos = latLng(park.lat, park.lng);
+  // rotate the globe so this point faces the camera (+Z), taking the shortest path
+  spinTween = { from: globe.rotation.y, to: nearestAngle(globe.rotation.y, -Math.atan2(pos.x, pos.z)), t0: performance.now(), dur: 950 };
+  pulseAt(pos, park.accent);
+  const y = THREE.MathUtils.clamp(pos.y * 0.45, -42, 60);
+  flyTo(new THREE.Vector3(0, y, 188), new THREE.Vector3(0, y * 0.5, 0), 950);
+  window.setTimeout(() => selectPark(park), 990);
+}
+
 /* ───────────────────────── state machine ───────────────────────── */
 let currentPark: Park | null = null;
 let currentView: ViewId = "architecture";
@@ -527,7 +559,7 @@ function backToGlobe() {
   detail.setAttribute("aria-hidden", "true");
   compare.setAttribute("aria-hidden", "true");
   hint.innerHTML = `<span aria-hidden="true">↔</span> Faites tourner le globe · cliquez une destination`;
-  flyTo(new THREE.Vector3(0, 30, 330), new THREE.Vector3(0, 0, 0));
+  flyTo(new THREE.Vector3(0, 24, 300), new THREE.Vector3(0, 0, 0));
   history.replaceState(null, "", location.pathname);
 }
 
@@ -610,8 +642,25 @@ function animate() {
     camera.lookAt(controls.target);
     if (k >= 1) { tween = null; controls.enabled = true; }
   } else {
-    if (state === "globe" && !pointerDown) globe.rotation.y += 0.0009;
+    if (state === "globe" && !pointerDown && !spinTween) globe.rotation.y += 0.0009;
     controls.update();
+  }
+  if (spinTween) {
+    const k = Math.min((performance.now() - spinTween.t0) / spinTween.dur, 1);
+    globe.rotation.y = THREE.MathUtils.lerp(spinTween.from, spinTween.to, ease(k));
+    if (k >= 1) spinTween = null;
+  }
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const pz = pulses[i];
+    const k = Math.min((performance.now() - pz.t0) / pz.dur, 1);
+    pz.mesh.scale.setScalar(THREE.MathUtils.lerp(1, 7, ease(k)));
+    (pz.mesh.material as THREE.MeshBasicMaterial).opacity = 0.6 * (1 - k);
+    if (k >= 1) {
+      globe.remove(pz.mesh);
+      pz.mesh.geometry.dispose();
+      (pz.mesh.material as THREE.Material).dispose();
+      pulses.splice(i, 1);
+    }
   }
   if (globeGroup.visible) updateMarkerOcclusion();
   for (const p of packets) { p.t = (p.t + p.speed) % 1; p.mesh.position.copy(p.curve.getPoint(p.t)); }

@@ -38,9 +38,15 @@ button, a, code, input { font: inherit; color: inherit; }
   transform: translate(-50%, -50%); white-space: nowrap;
 }
 .marker-dot {
+  position: relative;
   width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent);
   border: 2px solid #fff; box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--accent) 30%, transparent), 0 4px 12px rgba(13, 53, 77, .3);
 }
+.marker-dot::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--accent); animation: ping 2.6s cubic-bezier(.2, .7, .3, 1) infinite;
+}
+@keyframes ping { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
 .marker-txt {
   background: var(--glass-strong); border: 1px solid rgba(255, 255, 255, .8);
   padding: .3rem .55rem; border-radius: .4rem; box-shadow: 0 .5rem 1.2rem rgba(24, 85, 119, .16); text-align: left;
@@ -187,4 +193,5 @@ button, a, code, input { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; }
+  .marker-dot::after { animation: none; }
 }
