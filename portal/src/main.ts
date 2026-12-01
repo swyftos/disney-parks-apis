@@ -4,7 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
 import earthNight from "./assets/earth-night.jpg";
-import earthDay from "./assets/earth-day.jpg";
+import earthTopology from "./assets/earth-topology.png";
 import "./styles.css";
 
 /* ───────────────────────── palette ───────────────────────── */
@@ -122,6 +122,8 @@ const arcs: Arc[] = (() => {
 const globe = new ThreeGlobe({ animateIn: false });
 // `as any` for three-globe's fluent config: its generics fight strict TS otherwise.
 (globe as any)
+  .globeImageUrl(earthNight)
+  .bumpImageUrl(earthTopology)
   .showAtmosphere(true)
   .atmosphereColor("#7ec8ff")
   .atmosphereAltitude(0.16)
@@ -148,50 +150,13 @@ const globe = new ThreeGlobe({ animateIn: false });
   .arcDashLength(0.5)
   .arcDashGap(1.4)
   .arcDashAnimateTime(3400);
-// Day/night: a dark-themed shader. The day side is a cool steel-blue planet (no muddy
-// brown marble), the night side keeps the glowing city lights, and a cyan band marks the
-// terminator — placed from the real sun position so it tracks the time of day.
-const texLoader = new THREE.TextureLoader();
-const dayTex = texLoader.load(earthDay);
-const nightTex = texLoader.load(earthNight);
-dayTex.colorSpace = THREE.SRGBColorSpace;
-nightTex.colorSpace = THREE.SRGBColorSpace;
-const sunUniform = { value: new THREE.Vector3(1, 0, 0) };
-const globeMat = new THREE.ShaderMaterial({
-  uniforms: { dayMap: { value: dayTex }, nightMap: { value: nightTex }, uSunDir: sunUniform },
-  vertexShader: `
-    varying vec2 vUv;
-    varying vec3 vN;
-    void main() {
-      vUv = uv;
-      vN = normalize(normal);
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }`,
-  fragmentShader: `
-    uniform sampler2D dayMap;
-    uniform sampler2D nightMap;
-    uniform vec3 uSunDir;
-    varying vec2 vUv;
-    varying vec3 vN;
-    void main() {
-      float s = dot(normalize(vN), normalize(uSunDir));
-      float day = smoothstep(-0.08, 0.25, s);
-      vec3 marble = texture2D(dayMap, vUv).rgb;
-      float lum = dot(marble, vec3(0.299, 0.587, 0.114));
-      // day side: luminous cool steel-blue planet (no muddy brown)
-      vec3 dayC = mix(vec3(lum), marble, 0.30) * vec3(0.66, 0.90, 1.30) * 1.15;
-      // night side: glowing city lights + faint blue continents (so it isn't a black ball)
-      vec3 cities = texture2D(nightMap, vUv).rgb;
-      vec3 nightC = cities * 1.9 + mix(vec3(lum), marble, 0.25) * vec3(0.07, 0.13, 0.26);
-      vec3 col = mix(nightC, dayC, day);
-      // soft cyan dawn/dusk band along the terminator
-      float term = pow(1.0 - abs(s), 5.0);
-      col += vec3(0.16, 0.45, 0.85) * term * 0.5;
-      gl_FragColor = vec4(col, 1.0);
-    }`,
-});
-(globe as any).globeMaterial(globeMat);
+const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
+gm.bumpScale = 6;
+gm.shininess = 7;
+gm.specular = new THREE.Color("#16324b");
 globe.rotation.y = -0.6;
+// current sun direction (globe frame) — only used to flag each pin as day/night.
+const sunUniform = { value: new THREE.Vector3(1, 0, 0) };
 const globeGroup = new THREE.Group();
 globeGroup.add(globe);
 scene.add(globeGroup);
