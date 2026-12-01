@@ -17,6 +17,10 @@ export type GraphNode = {
   label: string;
   kind: NodeKind;
   detail: string;
+  /** Longer explanation: what this component does and why it matters. */
+  purpose?: string;
+  /** Concrete resources tied to it: classes, services, endpoints, stores. */
+  resources?: string[];
 };
 
 export type GraphLink = { from: string; to: string; label?: string };
@@ -28,9 +32,25 @@ export type Endpoint = {
   host: string;
   status: "verified" | "protected" | "extracted";
   responds: string;
+  /** What the endpoint is for, in plain terms. */
+  purpose?: string;
+  /** How it is called: auth, headers, signing, notable params. */
+  how?: string;
 };
 
-export type SourcePkg = { path: string; count: number; role: string };
+export type SourcePkg = { path: string; count: number; role: string; detail?: string };
+
+/** A third-party SDK / service the app relies on, and how to work with it. */
+export type ExternalApi = {
+  name: string;
+  purpose: string;
+  usage: string;
+  /** false when the integration needs a credential the analyst must bring. */
+  keyless?: boolean;
+};
+
+/** One step of the "run it at home" integration guide. */
+export type ImplStep = { title: string; body: string; command?: string };
 
 export type ApkRelease = {
   version: string;
@@ -63,6 +83,12 @@ export type Park = {
   commands: Array<{ label: string; command: string }>;
   apks: ApkRelease[];
   docs: DocLink[];
+  /** One-paragraph overview of how the app works end to end. */
+  howItWorks?: string;
+  /** Step-by-step guide to reproduce / integrate at home. */
+  implementation?: ImplStep[];
+  /** Third-party APIs/SDKs the app depends on, documented for integrators. */
+  externalApis?: ExternalApi[];
 };
 
 const REPO = "https://github.com/swyftos/disney-parks-apis";
@@ -327,19 +353,39 @@ export const parks: Park[] = [
     description:
       "Plateforme Disney Parks greffée sur un SDK commerce propriétaire (hkdlcommercelib), de l'AR Unity/Vuforia et des cartes Baidu. Commerce UDS vérifié.",
     evidence: "APK natif décompilé · HKDLRetrofitManager / NetworkClient reconstruits · 476 produits commerce vérifiés (public). HKDLARConstants.API_KEY_NAME = nom d'en-tête, pas un secret.",
-    counts: { java: 37730, dex: 18, endpoints: 5 },
+    counts: { java: 37730, dex: 18, endpoints: 11 },
     arch: {
       nodes: [
-        { id: "app", label: "HKDL App", kind: "client", detail: "com.disney.hongkongdisneyland_goo" },
-        { id: "net", label: "NetworkClient", kind: "platform", detail: "createRequest — fabrique de requêtes" },
-        { id: "retro", label: "HKDLRetrofitManager", kind: "platform", detail: "Retrofit annoté par service" },
-        { id: "oneid", label: "GraphQL OneID", kind: "platform", detail: "Identité Disney via GraphQL" },
-        { id: "commerce", label: "hkdlcommercelib", kind: "service", detail: "SDK commerce propriétaire — a2sAccessToken" },
-        { id: "uds", label: "UDS Commerce", kind: "service", detail: "Catalogue + inventaire (vérifié : 476 produits)" },
-        { id: "profile", label: "Profile service", kind: "service", detail: "api.wdpro — profil visiteur" },
-        { id: "ar", label: "Unity / Vuforia / ARCore", kind: "native", detail: "Réalité augmentée (chasses, effets)" },
-        { id: "baidu", label: "Baidu Maps", kind: "sdk", detail: "Cartographie (build régional)" },
-        { id: "nr", label: "New Relic", kind: "sdk", detail: "Observabilité mobile" },
+        { id: "app", label: "HKDL App", kind: "client", detail: "com.disney.hongkongdisneyland_goo",
+          purpose: "Application mobile officielle de Hong Kong Disneyland : socle Disney Parks 8.26 greffé sur un SDK commerce propriétaire, de l'AR Unity/Vuforia et des cartes Baidu pour le marché régional.",
+          resources: ["18 DEX · ~38 451 classes chargées (REA/JADX 0.7.1)", "minSdk 29 (Android 10+) · versionCode 82603", "default_config.json → environnement production, timeout 30 s"] },
+        { id: "net", label: "NetworkClient", kind: "platform", detail: "createRequest — fabrique de requêtes",
+          purpose: "Point de passage de toutes les requêtes : ajoute un conversationId aléatoire, un en-tête Cache-Control: no-cache et un User-Agent, peut activer un traitement Akamai, et transforme un jeton A2S fourni en « Bearer <token> ».",
+          resources: ["NetworkClient.createRequest()", "AuthorizationInterceptor : BEARER + X_DISNEY_DEVICE_ID_HEADER", "Intercepteur User-Agent · Akamai optionnel"] },
+        { id: "retro", label: "HKDLRetrofitManager", kind: "platform", detail: "Retrofit annoté par service",
+          purpose: "Construit un client Retrofit par domaine à partir de HKDLCoreEnvironmentModel (hkdlBaseUrl, serviceBaseUrl, profileServiceBaseUrl, fastPassServiceUrl…). uds() et commonResource() pointent sur la base HKDL (www.hongkongdisneyland.com).",
+          resources: ["HKDLRetrofitManager.uds() / commonResource()", "HKDLCoreEnvironmentModel (8+ URLs de services)", "ProductService · BasketService · MyPurchaseService · ProfileApiService"] },
+        { id: "oneid", label: "GraphQL OneID", kind: "platform", detail: "Identité Disney via GraphQL",
+          purpose: "Identité Disney (OneID JGC v8 + OAuth2) : orchestration GraphQL sur l'edge bamgrid, flux DSL, et services invité (login, register, refresh, OTP). Le BEARER est injecté dans les appels protégés.",
+          resources: ["OrchestrationGraphService (/api/graphql/)", "GCService (guest/login, refresh-auth, otp…)", "IdentityProviderService (authorize, token, revoke)", "disney.api.edge.bamgrid.com"] },
+        { id: "commerce", label: "hkdlcommercelib", kind: "service", detail: "SDK commerce propriétaire — a2sAccessToken",
+          purpose: "SDK commerce maison : catalogue, panier, achats et objets de collection. Les routes protégées passent un jeton A2S (a2sAccessToken) transformé en Bearer par NetworkClient.",
+          resources: ["ProductService (list, inventory)", "BasketService (POST /uds/svc/basket/)", "MyPurchaseService · ProfileApiService (collectables)"] },
+        { id: "uds", label: "UDS Commerce", kind: "service", detail: "Catalogue + inventaire (vérifié : 476 produits)",
+          purpose: "Back-end commerce UDS sur www.hongkongdisneyland.com — le seul hôte d'API HKDL confirmé par une réponse métier publique. Catalogue de ~476 produits mobiles (dont F&B) et stock par produit, en GET anonyme.",
+          resources: ["GET /uds/svc/v2/products/?productChannel=MOBILE_APP (≈3 Mo)", "GET /uds/svc/products/{id}/inventory/", "Table facilityId↔productId embarquée (40 lieux)"] },
+        { id: "profile", label: "Profile service", kind: "service", detail: "api.wdpro — profil visiteur",
+          purpose: "Profil visiteur et objets de collection, servis par la plateforme WDPR (api.wdpro). Accès protégé (GraphQL / session).",
+          resources: ["ProfileApiService (uds/svc/collectables/)", "profileServiceBaseUrl", "api.wdpro.disney.go.com"] },
+        { id: "ar", label: "Unity / Vuforia / ARCore", kind: "native", detail: "Réalité augmentée (chasses, effets)",
+          purpose: "Expériences de réalité augmentée via Unity + Vuforia + ARCore. Les assets AR sont servis par /ar-assets (base distincte, non-JSON).",
+          resources: ["HKDLARConstants.API_KEY_NAME (nom d'en-tête, pas un secret)", "arApiBaseUrl / arCdnBaseUrl = /ar-assets", "assets/ar_environments.json"] },
+        { id: "baidu", label: "Baidu Maps", kind: "sdk", detail: "Cartographie (build régional)",
+          purpose: "Cartographie Baidu pour le marché chinois/régional (build goo). Nécessite une clé Baidu propre pour toute réutilisation.",
+          resources: ["com/baidu/mapapi (379 classes)", "Clé API embarquée — à ne pas réutiliser"] },
+        { id: "nr", label: "New Relic", kind: "sdk", detail: "Observabilité mobile",
+          purpose: "Observabilité mobile (performances, erreurs, traces réseau) via l'agent New Relic. Jeton d'ingestion propre à l'app.",
+          resources: ["com/newrelic/agent (379 classes)", "Jeton d'ingestion embarqué — à ne pas réutiliser"] },
       ],
       links: [
         { from: "app", to: "net" }, { from: "net", to: "retro" }, { from: "retro", to: "oneid", label: "GraphQL" },
@@ -348,26 +394,82 @@ export const parks: Park[] = [
       ],
     },
     endpoints: [
-      { group: "Commerce", method: "GET", path: "/uds/svc/products", host: "hongkongdisneyland.com", status: "verified", responds: "Catalogue : 476 produits mobiles (vérifié)" },
-      { group: "Commerce", method: "GET", path: "/uds/svc/products/{id}/inventory", host: "hongkongdisneyland.com", status: "verified", responds: "Inventaire d'un produit (vérifié)" },
-      { group: "Profile", method: "POST", path: "/profile-service/graphql", host: "api.wdpro.disney.go.com", status: "protected", responds: "Profil visiteur (GraphQL, protégé)" },
-      { group: "OneID", method: "POST", path: "/graphql", host: "registerdisney.go.com", status: "protected", responds: "Identité Disney" },
-      { group: "Location", method: "POST", path: "/location", host: "locationsvc-hkdl.wdprapps.disney.com", status: "extracted", responds: "Position / présence" },
+      { group: "Commerce", method: "GET", path: "/uds/svc/v2/products/?productChannel=MOBILE_APP", host: "www.hongkongdisneyland.com", status: "verified",
+        responds: "Catalogue : ~476 produits mobiles (≈3 Mo) ; conversationId, data[], paging",
+        purpose: "Catalogue commerce mobile complet : produits, prix, images, lieux de vente (dont F&B). Ce n'est pas un flux d'horaires ni de réservation resto.",
+        how: "GET anonyme (sans compte, cookie ni jeton) sur hkdlBaseUrl. Accept: application/json. Vérifié en direct — HTTP 200 le 2026-11-28." },
+      { group: "Commerce", method: "GET", path: "/uds/svc/products/{productId}/inventory/?skipDetails=true", host: "www.hongkongdisneyland.com", status: "verified",
+        responds: "Disponibilité : available, salesProgram, resourceId, poiList",
+        purpose: "Stock/disponibilité d'un produit du catalogue. Ne renseigne pas sur les temps d'attente des attractions.",
+        how: "GET anonyme. productId provient de data[].productId du catalogue. Vérifié en direct — HTTP 200 le 2026-11-28." },
+      { group: "Commerce", method: "POST", path: "/uds/svc/basket/", host: "www.hongkongdisneyland.com", status: "extracted",
+        responds: "Panier commerce (création / mise à jour)",
+        purpose: "Panier d'achat du SDK commerce.",
+        how: "Extrait de BasketService — non testé. Requiert vraisemblablement une session + jeton A2S (Bearer)." },
+      { group: "Commerce", method: "GET", path: "/uds/svc/my-purchase/", host: "www.hongkongdisneyland.com", status: "extracted",
+        responds: "Historique d'achats de l'invité",
+        purpose: "Achats passés rattachés au compte.",
+        how: "Extrait de MyPurchaseService — non testé. Session requise." },
+      { group: "Profil", method: "GET", path: "/uds/svc/collectables/", host: "www.hongkongdisneyland.com", status: "extracted",
+        responds: "Objets de collection de l'invité",
+        purpose: "Collectables liés au profil visiteur.",
+        how: "Extrait de ProfileApiService — non testé. Session requise." },
+      { group: "OneID", method: "POST", path: "/api/graphql/", host: "disney.api.edge.bamgrid.com", status: "protected",
+        responds: "Orchestration d'identité (GraphQL)",
+        purpose: "Identité Disney : orchestration des flux de connexion/inscription en GraphQL.",
+        how: "POST/GET application/json sur l'edge bamgrid. AuthorizationInterceptor : BEARER + X_DISNEY_DEVICE_ID_HEADER." },
+      { group: "OneID", method: "POST", path: "/jgc/v8/.../guest/login", host: "registerdisney.go.com", status: "protected",
+        responds: "Jetons d'identité Disney (login invité)",
+        purpose: "Connexion / inscription / rafraîchissement de session OneID.",
+        how: "Extrait de GCService (guest/login, guest/register, guest/refresh-auth, otp/redeem…). Compte requis ; aucun jeton publié." },
+      { group: "OneID", method: "POST", path: "/token", host: "registerdisney.go.com", status: "protected",
+        responds: "Échange de jeton OAuth2",
+        purpose: "Flux OAuth2 d'autorisation et de jetons.",
+        how: "Extrait de IdentityProviderService (authorize, token, finish-authorize, migrate-token, revoke)." },
+      { group: "Location", method: "POST", path: "/location-service/api/v1/location", host: "locationsvc-hkdl.wdprapps.disney.com", status: "extracted",
+        responds: "Position / présence dans le parc",
+        purpose: "Service de présence / géolocalisation.",
+        how: "locationServicesBaseUrl déchiffré de la config production — non testé ; protégé." },
+      { group: "Config", method: "GET", path: "/lists-service/configurations/MODEL_HKDL_MOBILE_SETTINGS/HKDL_Mobile_Settings_V1", host: "api.wdpro.disney.go.com", status: "protected",
+        responds: "Configuration distante (remoteConfigurationUrl)",
+        purpose: "Réglages mobiles pilotés serveur (feature flags, versions d'API).",
+        how: "GET anonyme → HTTP 401 application/json (2026-11-28). Session requise." },
+      { group: "Télémétrie", method: "POST", path: "/v5/log", host: "FEETService", status: "extracted",
+        responds: "Journalisation d'événements applicatifs",
+        purpose: "Télémétrie / journalisation interne.",
+        how: "Extrait de FEETService — non testé." },
     ],
     source: [
-      { path: "com/google/android", count: 5806, role: "Google Play Services" },
-      { path: "com/disney/wdpro", count: 5366, role: "Plateforme WDPR" },
-      { path: "com/disney/id", count: 742, role: "OneID" },
-      { path: "com/disney/commerce", count: 668, role: "SDK commerce HKDL (a2s)" },
-      { path: "com/fasterxml/jackson", count: 412, role: "Sérialisation JSON" },
-      { path: "com/newrelic/agent", count: 379, role: "Observabilité New Relic" },
-      { path: "com/baidu/mapapi", count: 379, role: "Cartes Baidu (régional)" },
-      { path: "org/apache/tika", count: 365, role: "Détection de type de fichier" },
-      { path: "com/onetrust/otpublishers", count: 524, role: "Consentement" },
+      { path: "com/google/android", count: 5806, role: "Google Play Services", detail: "Localisation, ML Kit, cartes, auth — socle Android commun à tous les builds." },
+      { path: "com/disney/wdpro", count: 5366, role: "Plateforme WDPR", detail: "Socle Disney Parks (réseau OAuthApiClient, navigation, modules parc) partagé avec WDW/DLR." },
+      { path: "com/disney/id", count: 742, role: "OneID", detail: "Identité Disney : JGC v8, OAuth2, orchestration GraphQL, intercepteur BEARER." },
+      { path: "com/disney/commerce", count: 668, role: "SDK commerce HKDL (a2s)", detail: "hkdlcommercelib : catalogue, panier, achats, collectables ; jeton A2S → Bearer." },
+      { path: "com/fasterxml/jackson", count: 412, role: "Sérialisation JSON", detail: "Désérialisation des réponses API (catalogue, inventaire, profils)." },
+      { path: "com/newrelic/agent", count: 379, role: "Observabilité New Relic", detail: "Agent mobile : performances, erreurs, traces réseau (jeton d'ingestion propre)." },
+      { path: "com/baidu/mapapi", count: 379, role: "Cartes Baidu (régional)", detail: "SDK cartographie pour le build chinois/régional (clé propre requise)." },
+      { path: "org/apache/tika", count: 365, role: "Détection de type de fichier", detail: "Détection MIME des médias téléchargés / assets." },
+      { path: "com/onetrust/otpublishers", count: 524, role: "Consentement", detail: "Gestion du consentement / confidentialité (bannières de type RGPD)." },
     ],
     commands: [
       { label: "Tester le commerce public", command: "python parks/hkdl/tools/verify_endpoints.py --json" },
       { label: "Ouvrir le contrat OpenAPI", command: "code parks/hkdl/openapi.yaml" },
+    ],
+    howItWorks:
+      "Au lancement, l'app sélectionne l'environnement production (default_config.json, timeout 30 s) puis déchiffre ses fichiers d'environnement (AES/GCM) pour obtenir les URLs de services. HKDLRetrofitManager construit un client Retrofit par domaine ; chaque requête passe par NetworkClient (conversationId, no-cache, User-Agent, Akamai optionnel) et l'AuthorizationInterceptor injecte le BEARER OneID. Le commerce (catalogue, stock) est servi par UDS sur www.hongkongdisneyland.com et répond en GET anonyme ; l'identité passe par OneID (GraphQL bamgrid + JGC v8) ; l'AR (Unity/Vuforia/ARCore) et les cartes Baidu complètent l'expérience régionale.",
+    implementation: [
+      { title: "Récupérer l'APK v8.26", body: "Télécharger hkdl.apk (versionCode 82603) et vérifier son SHA-256 (d0c958…f86621) avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum hkdl.apk" },
+      { title: "Charger dans JADX / REA", body: "Décompiler les 18 DEX (~38 451 classes) et repérer les interfaces Retrofit sous com.disney.commerce (ProductService, BasketService…) et com.disney.id (OneID).", command: "jadx -d out hkdl.apk" },
+      { title: "Vérifier le commerce public", body: "Rejouer les 2 endpoints UDS vérifiés (catalogue + stock) sans compte. Le vérificateur borne chaque réponse à 8 Mo et chaque appel à 15 s, deux requêtes par exécution.", command: "python parks/hkdl/tools/verify_endpoints.py --json" },
+      { title: "Lire les requêtes reproductibles", body: "Les requêtes HTTP prêtes à rejouer (catalogue, inventaire, appels négatifs) sont dans requests/public.http.", command: "code parks/hkdl/requests/public.http" },
+      { title: "Mapper lieux ↔ produits", body: "La table embarquée _webc_store_hkdl_mobile_facility.json relie 40 facilityId (23 attractions, 15 spectacles, 2 POI) à des productId du catalogue — utile pour relier commerce et lieux." },
+      { title: "Routes protégées (OneID, panier, profil)", body: "Les routes d'auth, de panier, d'achats et de profil sont extraites du code mais non testées : elles exigent une session / un compte propre. Aucun jeton réel n'est fourni — apportez le vôtre et ne réutilisez jamais une clé embarquée." },
+    ],
+    externalApis: [
+      { name: "Baidu Maps", purpose: "Cartographie pour le build régional chinois.", usage: "SDK com.baidu.mapapi. Nécessite votre propre clé Baidu — ne jamais réutiliser la clé embarquée de l'app.", keyless: false },
+      { name: "New Relic Mobile", purpose: "Observabilité : performances, erreurs, traces réseau.", usage: "Agent com.newrelic.agent. Fournissez votre propre jeton d'ingestion ; la clé embarquée ne doit pas être réutilisée.", keyless: false },
+      { name: "Unity + Vuforia + ARCore", purpose: "Réalité augmentée (chasses, effets).", usage: "Moteur AR Unity/Vuforia ; assets servis par /ar-assets (base AR distincte, non-JSON). HKDLARConstants.API_KEY_NAME est un NOM d'en-tête, pas un secret.", keyless: true },
+      { name: "Akamai", purpose: "Durcissement anti-bot et distribution (CDN) des requêtes.", usage: "Activé optionnellement par NetworkClient (traitement Akamai + en-têtes). Transparent côté client.", keyless: true },
+      { name: "OneTrust", purpose: "Consentement et confidentialité (bannières).", usage: "SDK com.onetrust.otpublishers pour la gestion du consentement de type RGPD.", keyless: true },
     ],
     apks: [{ version: "8.26", indexed: true, note: "Dernière version analysée · 18 DEX conservés" }],
     docs: [

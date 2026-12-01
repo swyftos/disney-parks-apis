@@ -311,10 +311,20 @@ function applyHighlight() {
 }
 
 /* ───────────────────────── detail panel ───────────────────────── */
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function openDetail(html: string) {
   detailBody.innerHTML = html;
   detail.setAttribute("aria-hidden", "false");
 }
+// delegated copy for command snippets rendered inside the detail panel
+detailBody.addEventListener("click", async (e) => {
+  const b = (e.target as HTMLElement).closest(".copy-btn") as HTMLElement | null;
+  if (!b) return;
+  e.stopPropagation();
+  try { await navigator.clipboard.writeText(b.dataset.cmd ?? ""); } catch { /* clipboard blocked */ }
+  const old = b.textContent; b.textContent = "Copié ✓";
+  setTimeout(() => { b.textContent = old; }, 1200);
+});
 function closeDetail() {
   detail.setAttribute("aria-hidden", "true");
   selectedId = null;
@@ -327,21 +337,46 @@ function selectNode(id: string) {
   applyHighlight();
   if (currentView === "architecture") {
     const n = currentPark.arch.nodes.find((x) => x.id === id);
-    if (n) openDetail(`<p class="d-kind" style="--k:${KIND_COLORS[n.kind]}">${n.kind}</p><h3>${n.label}</h3><p class="d-text">${n.detail}</p>`);
+    if (n) openDetail(`
+      <p class="d-kind" style="--k:${KIND_COLORS[n.kind]}">${n.kind}</p>
+      <h3>${n.label}</h3>
+      <p class="d-text">${n.purpose ?? n.detail}</p>
+      ${n.purpose ? `<p class="d-sub">${n.detail}</p>` : ""}
+      ${n.resources?.length ? `<div class="d-res"><span class="d-res-h">Ressources liées</span><ul>${n.resources.map((r) => `<li>${r}</li>`).join("")}</ul></div>` : ""}`);
   } else if (currentView === "apis") {
     const e = currentPark.endpoints[Number(id.split(":")[1])];
     if (e) openDetail(`
       <p class="d-kind" style="--k:${STATUS_COLOR[e.status]}">${e.group} · ${STATUS_LABEL[e.status]}</p>
       <h3><code>${e.method}</code> ${e.path}</h3>
       <p class="d-host">${e.host}</p>
-      <p class="d-text"><strong>Répond :</strong> ${e.responds}</p>`);
+      ${e.purpose ? `<p class="d-text">${e.purpose}</p>` : ""}
+      ${e.how ? `<p class="d-field"><span class="d-field-h">Comment c'est appelé</span>${e.how}</p>` : ""}
+      <p class="d-field"><span class="d-field-h">Répond</span>${e.responds}</p>`);
   } else if (currentView === "source") {
     const p = currentPark.source[Number(id.split(":")[1])];
     if (p) openDetail(`
       <p class="d-kind" style="--k:${currentPark.accent}">${p.count.toLocaleString("fr-FR")} classes</p>
       <h3><code>${p.path}</code></h3>
-      <p class="d-text">${p.role}</p>
+      <p class="d-text">${p.detail ?? p.role}</p>
+      ${p.detail ? `<p class="d-sub">${p.role}</p>` : ""}
       <a class="d-link" href="${currentPark.docs.find((d) => d.label.includes("ource"))?.href ?? currentPark.docs[0].href}" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a>`);
+  } else if (currentView === "implementation") {
+    if (id.startsWith("step:")) {
+      const steps = currentPark.implementation ?? currentPark.commands.map((c) => ({ title: c.label, body: "Commande à rejouer dans le dépôt.", command: c.command }));
+      const s = steps[Number(id.split(":")[1])];
+      if (s) openDetail(`
+        <p class="d-kind" style="--k:${currentPark.accent}">Étape ${Number(id.split(":")[1]) + 1}</p>
+        <h3>${s.title}</h3>
+        <p class="d-text">${s.body}</p>
+        ${s.command ? `<div class="d-cmd"><code>${esc(s.command)}</code><button type="button" class="copy-btn" data-cmd="${esc(s.command)}">Copier</button></div>` : ""}`);
+    } else if (id.startsWith("ext:") && currentPark.externalApis) {
+      const x = currentPark.externalApis[Number(id.split(":")[1])];
+      if (x) openDetail(`
+        <p class="d-kind" style="--k:${KIND_COLORS.sdk}">API externe${x.keyless === false ? " · clé requise" : ""}</p>
+        <h3>${x.name}</h3>
+        <p class="d-text">${x.purpose}</p>
+        <p class="d-field"><span class="d-field-h">Utilisation</span>${x.usage}</p>`);
+    }
   }
 }
 
@@ -452,26 +487,30 @@ function buildSource(park: Park) {
 
 function buildImpl(park: Park) {
   clearWorld();
-  const n = park.commands.length;
-  park.commands.forEach((c, i) => {
-    const ang = (i - (n - 1) / 2) * 0.5;
-    const pos = new THREE.Vector3(Math.sin(ang) * 118 + 55, (i - (n - 1) / 2) * -42, Math.cos(ang) * 40);
-    const card = document.createElement("div");
-    card.className = "cmd-card clickable";
-    card.innerHTML = `<span class="cmd-label">${c.label}</span><code>${c.command}</code><button type="button">Copier</button>`;
-    card.querySelector("button")!.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      await navigator.clipboard.writeText(c.command);
-      const b = card.querySelector("button")!; b.textContent = "Copié ✓";
-      setTimeout(() => (b.textContent = "Copier"), 1200);
-    });
-    const obj = new CSS2DObject(card);
-    obj.position.copy(pos);
-    world.add(obj);
-    const dot = nodeMesh(park.accent, 3);
-    dot.position.copy(pos);
-    world.add(dot);
+  // Fall back to the old command list if a park has no rich guide yet.
+  const steps: Array<{ title: string; body: string; command?: string }> =
+    park.implementation ?? park.commands.map((c) => ({ title: c.label, body: "Commande à rejouer dans le dépôt.", command: c.command }));
+  const exts = park.externalApis ?? [];
+
+  const core = nodeMesh(park.accent, 9);
+  core.userData.id = "impl-core";
+  world.add(core); pickables.push(core);
+  core.add(labelObj(`<strong>Implémentation</strong><small>${steps.length} étapes · ${exts.length} API externes</small>`, "node-lbl", undefined, 14));
+  nodesById.set("impl-core", { mesh: core, node: null, pos: new THREE.Vector3(), base: 0.5 });
+
+  type Item = { id: string; color: string; html: string };
+  const items: Item[] = [
+    ...steps.map((s, i) => ({ id: "step:" + i, color: KIND_COLORS.service, html: `<span class="ep-m">${String(i + 1).padStart(2, "0")}</span><strong>${s.title}</strong>` })),
+    ...exts.map((x, i) => ({ id: "ext:" + i, color: KIND_COLORS.sdk, html: `<strong>${x.name}</strong><small>API externe</small>` })),
+  ];
+  const n = items.length;
+  items.forEach((it, i) => {
+    const ang = (i / Math.max(n, 1)) * Math.PI * 2 + 0.3;
+    const pos = new THREE.Vector3(Math.cos(ang) * 135 + 24, Math.sin(ang) * 82, Math.sin(ang * 1.6) * 44);
+    placeNode(it.id, null, pos, it.color, 5, it.html, () => selectNode(it.id));
+    addEdge("impl-core", it.id, it.color, 0.32);
   });
+  applyHighlight();
 }
 
 /* ───────────────────────── camera fly ───────────────────────── */
@@ -566,8 +605,12 @@ function enterSection(view: ViewId) {
   if (view === "architecture") { buildArch(p); flyTo(new THREE.Vector3(0, 25, 330), new THREE.Vector3(0, 0, -45)); }
   else if (view === "apis") { buildApis(p); flyTo(new THREE.Vector3(0, 0, 300), new THREE.Vector3(0, 0, 0)); }
   else if (view === "source") { buildSource(p); flyTo(new THREE.Vector3(0, 0, 340), new THREE.Vector3(0, 0, 0)); }
-  else { buildImpl(p); flyTo(new THREE.Vector3(0, 0, 225), new THREE.Vector3(0, 0, 0)); }
+  else { buildImpl(p); flyTo(new THREE.Vector3(0, 0, 300), new THREE.Vector3(0, 0, 0)); }
   closeDetail();
+  // In Fonctionnement, show the end-to-end overview straight away so there's always doc on screen.
+  if (view === "architecture" && p.howItWorks) {
+    openDetail(`<p class="d-kind" style="--k:${p.accent}">Vue d'ensemble</p><h3>${p.name}</h3><p class="d-text">${p.howItWorks}</p><p class="d-sub">Cliquez un nœud pour le détail de chaque service.</p>`);
+  }
   updateContext();
   const v = views.find((x) => x.id === view)!;
   hint.innerHTML = `<strong>${v.label}</strong> — ${v.blurb}`;
@@ -644,7 +687,7 @@ renderer.domElement.addEventListener("click", () => {
   if (!hit) return;
   const id = hit.object.userData.id as string;
   if (state === "hub" && id.startsWith("v:")) enterSection(id.slice(2) as ViewId);
-  else if (state === "section" && id.includes(":")) selectNode(id);
+  else if (state === "section") selectNode(id);
 });
 
 document.querySelector("#home")!.addEventListener("click", backToGlobe);
@@ -713,10 +756,15 @@ buildMarkers();
 resize();
 animate();
 
-const hashParts = location.hash.replace(/^#/, "").split("/");
-const hp = parks.find((p) => p.id === hashParts[0]);
-if (hp) {
-  selectPark(hp);
-  const hv = views.find((v) => v.id === hashParts[1]);
+function routeFromHash() {
+  const parts = location.hash.replace(/^#/, "").split("/");
+  const hp = parks.find((p) => p.id === parts[0]);
+  if (!hp) { if (state !== "globe") backToGlobe(); return; }
+  if (!currentPark || currentPark.id !== hp.id) selectPark(hp);
+  const hv = views.find((v) => v.id === parts[1]);
   if (hv) enterSection(hv.id);
+  else if (state === "section") backToHub();
 }
+// Deep links + browser back/forward (internal moves use replaceState, which doesn't fire this).
+window.addEventListener("hashchange", routeFromHash);
+routeFromHash();

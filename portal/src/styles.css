@@ -181,6 +181,17 @@ button, a, code, input { font: inherit; color: inherit; }
 .hud-detail h3 code { font: 500 .8rem "DM Mono", monospace; background: rgba(123, 196, 255, .12); padding: .05rem .3rem; border-radius: .25rem; color: #bfe9ff; }
 .d-host { margin: 0 0 .6rem; font: .64rem "DM Mono", monospace; color: var(--muted); overflow-wrap: anywhere; }
 .d-text { font-size: .8rem; line-height: 1.6; color: var(--ink); }
+.d-sub { margin: .55rem 0 0; font-size: .72rem; line-height: 1.5; color: var(--muted); }
+.d-field { margin: .7rem 0 0; font-size: .78rem; line-height: 1.55; color: var(--ink); }
+.d-field-h { display: block; font: 500 .56rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .18rem; }
+.d-res { margin-top: .8rem; }
+.d-res-h { display: block; font: 500 .56rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem; }
+.d-res ul { margin: 0; padding-left: 1rem; }
+.d-res li { font-size: .74rem; line-height: 1.5; color: var(--ink); margin-bottom: .18rem; }
+.d-cmd { margin-top: .8rem; }
+.d-cmd code { display: block; background: #020814; color: #bfe9ff; padding: .55rem .6rem; border-radius: .35rem; font: .62rem "DM Mono", monospace; overflow-x: auto; white-space: pre-wrap; word-break: break-word; border: 1px solid var(--line-soft); }
+.copy-btn { margin-top: .5rem; border: 1px solid var(--line); background: transparent; padding: .3rem .7rem; border-radius: .3rem; cursor: pointer; font-size: .66rem; color: var(--accent); }
+.copy-btn:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .d-link { display: inline-block; margin-top: .8rem; font-size: .72rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
 .d-link:hover { text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
 
