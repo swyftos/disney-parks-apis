@@ -4,7 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
 import earthNight from "./assets/earth-night.jpg";
-import earthTopology from "./assets/earth-topology.png";
+import earthDay from "./assets/earth-day.jpg";
 import "./styles.css";
 
 /* ───────────────────────── palette ───────────────────────── */
@@ -122,8 +122,6 @@ const arcs: Arc[] = (() => {
 const globe = new ThreeGlobe({ animateIn: false });
 // `as any` for three-globe's fluent config: its generics fight strict TS otherwise.
 (globe as any)
-  .globeImageUrl(earthNight)
-  .bumpImageUrl(earthTopology)
   .showAtmosphere(true)
   .atmosphereColor("#7ec8ff")
   .atmosphereAltitude(0.16)
@@ -150,13 +148,48 @@ const globe = new ThreeGlobe({ animateIn: false });
   .arcDashLength(0.5)
   .arcDashGap(1.4)
   .arcDashAnimateTime(3400);
-const gm = globe.globeMaterial() as THREE.MeshPhongMaterial;
-gm.bumpScale = 6;
-gm.shininess = 7;
-gm.specular = new THREE.Color("#16324b");
+// Apple Maps-style day/night: realistic daytime Earth, glowing city lights at night,
+// a soft warm terminator, all tracking the real sun position (time of day).
+const texLoader = new THREE.TextureLoader();
+const dayTex = texLoader.load(earthDay);
+const nightTex = texLoader.load(earthNight);
+dayTex.colorSpace = THREE.SRGBColorSpace;
+nightTex.colorSpace = THREE.SRGBColorSpace;
+// day/night driven by lat/lng vs the subsolar point, so the globe and the pins agree exactly.
+let sunLat = 0, sunLng = 0; // subsolar point (radians), refreshed each frame
+const uSunLat = { value: 0 };
+const uSunLng = { value: 0 };
+const globeMat = new THREE.ShaderMaterial({
+  uniforms: { dayMap: { value: dayTex }, nightMap: { value: nightTex }, uSunLat, uSunLng },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    uniform sampler2D dayMap;
+    uniform sampler2D nightMap;
+    uniform float uSunLat;
+    uniform float uSunLng;
+    varying vec2 vUv;
+    void main() {
+      float lng = radians(vUv.x * 360.0 - 180.0);
+      float lat = radians(90.0 - vUv.y * 180.0);
+      float cosZ = sin(lat) * sin(uSunLat) + cos(lat) * cos(uSunLat) * cos(lng - uSunLng);
+      float day = smoothstep(-0.18, 0.20, cosZ);        // soft, wide terminator
+      vec3 dayC = texture2D(dayMap, vUv).rgb * 1.08;     // natural daytime colours
+      vec3 cities = texture2D(nightMap, vUv).rgb;
+      float lum = dot(dayC, vec3(0.299, 0.587, 0.114));
+      vec3 nightC = cities * 1.6 + vec3(0.02, 0.04, 0.09) * lum; // warm cities + faint land
+      vec3 col = mix(nightC, dayC, day);
+      float band = smoothstep(0.0, 0.5, day) * (1.0 - smoothstep(0.5, 1.0, day));
+      col += vec3(0.95, 0.5, 0.2) * band * 0.22;         // warm dusk/dawn band
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+(globe as any).globeMaterial(globeMat);
 globe.rotation.y = -0.6;
-// current sun direction (globe frame) — only used to flag each pin as day/night.
-const sunUniform = { value: new THREE.Vector3(1, 0, 0) };
 const globeGroup = new THREE.Group();
 globeGroup.add(globe);
 scene.add(globeGroup);
@@ -188,9 +221,9 @@ function latLng(lat: number, lng: number, alt = 0.01): THREE.Vector3 {
   return new THREE.Vector3(c.x, c.y, c.z);
 }
 
-// Subsolar point → sun direction in the globe's own frame (same frame as getCoords/pins),
-// so the terminator stays painted on the correct geography while the globe spins.
-function computeSunDir(d = new Date()): THREE.Vector3 {
+// Subsolar point (declination + hour angle) → sunLat/sunLng, used identically by the
+// globe shader and the pins so day/night always agrees.
+function computeSun(d = new Date()): void {
   const rad = Math.PI / 180;
   const jd = d.getTime() / 86400000 + 2440587.5;
   const n = jd - 2451545.0;
@@ -200,8 +233,8 @@ function computeSunDir(d = new Date()): THREE.Vector3 {
   const eps = 23.439 * rad;
   const declDeg = Math.asin(Math.sin(eps) * Math.sin(lambda)) / rad;
   const utcH = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
-  const subLng = -15 * (utcH - 12); // equation of time ignored (≤ ~4° drift)
-  return latLng(declDeg, subLng, 0).normalize();
+  sunLat = declDeg * rad;
+  sunLng = -15 * (utcH - 12) * rad; // equation of time ignored (≤ ~4° drift)
 }
 
 const markerObjs: Array<{ label: CSS2DObject; park: Park; dir: THREE.Vector3 }> = [];
@@ -221,13 +254,15 @@ function buildMarkers() {
 }
 
 const _wp = new THREE.Vector3();
+const DEG = Math.PI / 180;
 function updateMarkerOcclusion() {
   const camDir = camera.position.clone().normalize();
-  const sun = sunUniform.value;
   for (const m of markerObjs) {
     m.label.getWorldPosition(_wp);
     m.label.visible = _wp.clone().normalize().dot(camDir) > 0.12;
-    (m.label.element as HTMLElement).classList.toggle("is-night", m.dir.dot(sun) < -0.04);
+    const pLat = m.park.lat * DEG, pLng = m.park.lng * DEG;
+    const cosZ = Math.sin(pLat) * Math.sin(sunLat) + Math.cos(pLat) * Math.cos(sunLat) * Math.cos(pLng - sunLng);
+    (m.label.element as HTMLElement).classList.toggle("is-night", cosZ < -0.04);
   }
 }
 
@@ -778,7 +813,7 @@ function animate() {
   const now = performance.now();
   stars.rotation.y += 0.00015;
   // refresh the solar terminator ~twice a second (it moves slowly)
-  if (now - sunTick > 500) { sunUniform.value.copy(computeSunDir()); sunTick = now; }
+  if (now - sunTick > 500) { computeSun(); uSunLat.value = sunLat; uSunLng.value = sunLng; sunTick = now; }
   if (tween) {
     const k = Math.min((performance.now() - tween.t0) / tween.dur, 1);
     const e = ease(k);
@@ -825,6 +860,7 @@ function animate() {
 }
 
 /* ───────────────────────── init ───────────────────────── */
+computeSun(); uSunLat.value = sunLat; uSunLng.value = sunLng;
 buildMarkers();
 resize();
 animate();
