@@ -91,7 +91,7 @@ export type Park = {
   externalApis?: ExternalApi[];
 };
 
-const REPO = "https://github.com/swyftos/disney-parks-apis";
+export const REPO = "https://github.com/swyftos/disney-parks-apis";
 
 export const parks: Park[] = [
   // ───────────────────────────── DLP ─────────────────────────────

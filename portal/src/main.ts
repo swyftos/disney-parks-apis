@@ -2,10 +2,20 @@ import * as THREE from "three";
 import ThreeGlobe from "three-globe";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
-import { parks, views, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
+import { parks as parksFr, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
+import { parksEn } from "./data.en";
+import { parksEs } from "./data.es";
+import { UI, getLang, LANGS, type Lang } from "./i18n";
 import earthNight from "./assets/earth-night.jpg";
 import earthDay from "./assets/earth-day.jpg";
 import "./styles.css";
+
+/* ───────────────────────── language ───────────────────────── */
+const lang: Lang = getLang();
+const T = UI[lang];
+const parks: Park[] = lang === "en" ? parksEn : lang === "es" ? parksEs : parksFr;
+const views = T.views;
+function setLang(l: Lang) { localStorage.setItem("atlas-lang", l); location.reload(); }
 
 /* ───────────────────────── palette ───────────────────────── */
 const KIND_COLORS: Record<NodeKind, string> = {
@@ -17,7 +27,7 @@ const KIND_COLORS: Record<NodeKind, string> = {
   native: "#4ec4bd",
 };
 const STATUS_COLOR = { verified: "#0a8f6f", protected: "#b5761f", extracted: "#5b74a8" };
-const STATUS_LABEL = { verified: "Vérifié", protected: "Protégé", extracted: "Extrait" };
+const STATUS_LABEL = { verified: T.statusVerified, protected: T.statusProtected, extracted: T.statusExtracted };
 
 /* ───────────────────────── shell (HUD) ───────────────────────── */
 const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -27,10 +37,13 @@ app.innerHTML = `
   <header class="hud-top">
     <button class="brand" id="home" aria-label="Revenir au globe">
       <span class="brand-mark" aria-hidden="true"></span>
-      <span><strong>ATLAS</strong><small>Disney Parks · reverse engineering 3D</small></span>
+      <span><strong>ATLAS</strong><small>${T.tagline}</small></span>
     </button>
     <div class="hud-top-right">
-      <span class="idx"><i></i> 8 destinations · ~236 k classes</span>
+      <span class="idx"><i></i> 8 ${T.destinations} · ~236 k ${T.classesWord}</span>
+      <div class="langsw" id="langsw" role="group" aria-label="Language">
+        ${LANGS.map((l) => `<button type="button" data-l="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}
+      </div>
       <a class="ghost" id="repo-link" href="https://github.com/swyftos/disney-parks-apis" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
@@ -49,7 +62,7 @@ app.innerHTML = `
       </button>
     </div>
     <nav class="ctx-tabs" id="tabs" aria-label="Vues du parc"></nav>
-    <button class="ctx-back" id="to-hub" type="button" aria-hidden="true">↶ Menu</button>
+    <button class="ctx-back" id="to-hub" type="button" aria-hidden="true">${T.menu}</button>
   </section>
 
   <aside class="hud-detail" id="detail" aria-hidden="true">
@@ -81,8 +94,8 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 5000);
 camera.position.set(0, 24, 300);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // cap DPR: big fps win on hi-dpi screens
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 stage.appendChild(renderer.domElement);
 
@@ -195,7 +208,7 @@ scene.add(globeGroup);
 
 // ── deep-space starfield background ──
 const stars = (() => {
-  const n = 1800;
+  const n = 1100;
   const pos = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const r = 950 + Math.random() * 1500;
@@ -254,11 +267,12 @@ function buildMarkers() {
 
 const _wp = new THREE.Vector3();
 const DEG = Math.PI / 180;
+const _camDir = new THREE.Vector3();
 function updateMarkerOcclusion() {
-  const camDir = camera.position.clone().normalize();
+  _camDir.copy(camera.position).normalize();
   for (const m of markerObjs) {
     m.label.getWorldPosition(_wp);
-    m.label.visible = _wp.clone().normalize().dot(camDir) > 0.12;
+    m.label.visible = _wp.normalize().dot(_camDir) > 0.12;
     const pLat = m.park.lat * DEG, pLng = m.park.lng * DEG;
     const cosZ = Math.sin(pLat) * Math.sin(sunLat) + Math.cos(pLat) * Math.cos(sunLat) * Math.cos(pLng - sunLng);
     (m.label.element as HTMLElement).classList.toggle("is-night", cosZ < -0.04);
@@ -783,6 +797,8 @@ renderer.domElement.addEventListener("click", () => {
   else if (state === "section") selectNode(id);
 });
 
+document.querySelectorAll<HTMLButtonElement>("#langsw button").forEach((b) =>
+  b.addEventListener("click", () => setLang(b.dataset.l as Lang)));
 document.querySelector("#home")!.addEventListener("click", backToGlobe);
 document.querySelector("#to-hub")!.addEventListener("click", backToHub);
 document.querySelector("#detail-close")!.addEventListener("click", closeDetail);

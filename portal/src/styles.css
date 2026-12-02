@@ -137,6 +137,10 @@ button, a, code, input { font: inherit; color: inherit; }
 .hud-top-right { display: flex; align-items: center; gap: 1rem; }
 .idx { display: flex; align-items: center; gap: .5rem; font: 500 .66rem "DM Mono", monospace; letter-spacing: .06em; color: #a7c6e6; background: var(--glass); padding: .4rem .7rem; border-radius: 2rem; border: 1px solid var(--line); backdrop-filter: blur(8px); }
 .idx i { width: .45rem; height: .45rem; border-radius: 50%; background: #2fe0a6; box-shadow: 0 0 .5rem #2fe0a6; }
+.langsw { display: flex; gap: 2px; background: var(--glass); border: 1px solid var(--line); border-radius: 2rem; padding: 2px; backdrop-filter: blur(8px); }
+.langsw button { border: 0; background: transparent; color: var(--muted); font: 600 .62rem "DM Mono", monospace; letter-spacing: .04em; padding: .32rem .5rem; border-radius: 2rem; cursor: pointer; }
+.langsw button:hover { color: var(--ink); }
+.langsw button[aria-current="true"] { background: var(--accent); color: #042033; }
 .ghost { text-decoration: none; font-size: .72rem; font-weight: 600; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--glass); backdrop-filter: blur(8px); }
 .ghost:hover { background: var(--glass-strong); border-color: var(--accent); }
 
