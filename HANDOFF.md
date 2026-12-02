@@ -68,3 +68,17 @@ All binaries are already downloaded locally and **do not need to be re-downloade
    - Add live-tested wait-time / schedule / dining scanners under `parks/<code >/`.
 4. **Update `README.md`, `README.en.md`, `README.es.md`** as each park moves from `⏳` to `✅`.
 5. **Never commit secrets**: `.env`, `authenticated_session.json`, `.disney_browser_profile/`, and `code.txt` are gitignored.
+
+---
+
+## 5. Full application exports (2026-11-28)
+
+WDW, DLR, HKDL and Aulani now follow the DLP repository layout under `parks/<code>/app/src/main/`:
+
+- `java/`: complete JADX 1.5.6 output, produced DEX by DEX because loading each full APK exceeded the available heap;
+- `dex/`: every original DEX from the base APK, retained for classes or methods JADX could not reconstruct cleanly;
+- `resources/raw_apk/`: every non-DEX file from every APK split in the XAPK, plus external XAPK metadata. This includes assets, compiled Android resources, manifests and native libraries;
+- `app/jadx-logs/` or `app/classes*.jadx.log`: per-DEX completion and decompilation errors;
+- `app/run_export.ps1`: resumable export command.
+
+Final counts: WDW 65,431 Java / 37 DEX / 6,914 resources; DLR 63,884 / 35 / 6,538; HKDL 37,730 / 18 / 5,703; Aulani 37,580 / 8 / 2,140. All 98 DEX have a completed JADX log. Aulani's main DEX required `-m simple` after the normal pass slowed at 99%; its Flutter business code remains compiled in the included ARM64 `libapp.so`. Across the four exports there are 226,151 files (about 3.42 GB), with no individual file over 100 MiB. SHDR and DCL were not included in this export work.

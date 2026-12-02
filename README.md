@@ -18,12 +18,12 @@ Ce dépôt centralise l'ingénierie inversée, les spécifications d'APIs offici
 | Parc / Destination | Application | Package ID | Statut | Dossier |
 | :--- | :--- | :--- | :--- | :--- |
 | 🇫🇷 **Disneyland Paris** | Disneyland Paris (`v7.17.2`) | `fr.disneylandparis.android` | ✅ **Complet & Vérifié** | [`parks/dlp/`](./parks/dlp) |
-| 🇺🇸 **Walt Disney World** | My Disney Experience (`v8.26.1`) | `com.disney.wdw.android` | 📄 [**Spec API Extraite**](./parks/wdw/WDW_API_SPEC.md) | [`parks/wdw/`](./parks/wdw) |
-| 🇺🇸 **Disneyland Resort** (CA) | Disneyland® (`v8.26.1`) | `com.disney.wdpro.dlr` | 📄 [**Spec API Extraite**](./parks/dlr/DLR_API_SPEC.md) | [`parks/dlr/`](./parks/dlr) |
+| 🇺🇸 **Walt Disney World** | My Disney Experience (`v8.26.1`) | `com.disney.wdw.android` | 🔎 [**APK analysé ; calendrier Web vérifié**](./parks/wdw/WDW_API_SPEC.md) | [`parks/wdw/`](./parks/wdw) |
+| 🇺🇸 **Disneyland Resort** (CA) | Disneyland® (`v8.26.1`) | `com.disney.wdpro.dlr` | 🔎 [**APK analysé ; calendrier Web vérifié**](./parks/dlr/DLR_API_SPEC.md) | [`parks/dlr/`](./parks/dlr) |
 | 🇯🇵 **Tokyo Disney Resort** | Tokyo Disney Resort App | `jp.tokyodisneyresort.portalapp` | ✅ `TDR_API_SPEC.md` (v3.12.3 / live) | [`parks/tdr/`](./parks/tdr) |
-| 🇭🇰 **Hong Kong Disneyland** | Hong Kong Disneyland (`v8.26`) | `com.disney.hongkongdisneyland_goo` | 📄 [**Spec API Extraite**](./parks/hkdl/HKDL_API_SPEC.md) | [`parks/hkdl/`](./parks/hkdl) |
-| 🇨🇳 **Shanghai Disney Resort** | Shanghai Disney Resort (`v14.1`) | `com.disney.shanghaidisneyresort_goo` | 📄 [**Spec API Extraite**](./parks/shdr/SHDR_API_SPEC.md) | [`parks/shdr/`](./parks/shdr) |
-| 🌺 **Aulani Resort** | Aulani Resort (`v2.4.0`) | `com.disney.myaulanimobile_goo` | 📄 [**Spec API Extraite**](./parks/aulani/AULANI_API_SPEC.md) | [`parks/aulani/`](./parks/aulani) |
+| 🇭🇰 **Hong Kong Disneyland** | Hong Kong Disneyland (`v8.26`) | `com.disney.hongkongdisneyland_goo` | ✅ [**Commerce public vérifié**](./parks/hkdl/HKDL_API_SPEC.md) | [`parks/hkdl/`](./parks/hkdl) |
+| 🇨🇳 **Shanghai Disney Resort** | Shanghai Disney Resort (`v14.1`) | `com.disney.shanghaidisneyland_goo` | 📄 [**Spec API Extraite**](./parks/shdr/SHDR_API_SPEC.md) | [`parks/shdr/`](./parks/shdr) |
+| 🌺 **Aulani Resort** | Aulani Resort (`v2.4.0`) | `com.disney.myaulanimobile_goo` | ✅ [**10 GET publics vérifiés**](./parks/aulani/AULANI_API_SPEC.md) | [`parks/aulani/`](./parks/aulani) |
 | 🚢 **Disney Cruise Line** | Disney Cruise Line Navigator (`v5.51.0`) | `com.disney.cruise.sept_goo` | 📄 [**Spec API Extraite**](./parks/dcl/DCL_API_SPEC.md) | [`parks/dcl/`](./parks/dcl) |
 
 ---
@@ -41,7 +41,7 @@ La majorité des parcs Disney occidentaux (DLP, WDW, DLR, Aulani, DCL) partagent
 ```bash
 cd parks/dlp
 
-# Temps d'attente en direct (sans compte) & horaires restaurants
+# Horaires publics des restaurants (sans compte)
 python dining_scanner.py 2026-11-27 --popular
 
 # Authentification OneID (Device Trust / Refresh 180j)

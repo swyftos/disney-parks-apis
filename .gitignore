@@ -28,4 +28,12 @@ scratch/
 .disney_browser_profile/
 *.profile/
 *code*.txt
+.playwright-cli/
 
+
+# Large APK binaries (kept locally / in Releases)
+apk/
+*.apk
+*.xapk
+# Local archives of decompiled source
+*.rar
