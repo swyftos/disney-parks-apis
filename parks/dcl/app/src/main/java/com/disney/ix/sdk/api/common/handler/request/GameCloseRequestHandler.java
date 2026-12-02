@@ -1,0 +1,17 @@
+package com.disney.ix.sdk.api.common.handler.request;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.ix.sdk.api.common.model.request.CloseRequest;
+import com.disney.ix.sdk.api.common.model.response.CloseResponse;
+import com.disney.ix.sdk.api.core.handler.HandlerContext;
+import com.disney.ix.sdk.api.core.handler.RequestHandler;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: GameCloseRequestHandler.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b&\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\u0014\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u0002H\u00010\u0003B\u0005¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/disney/ix/sdk/api/common/handler/request/GameCloseRequestHandler;", "HC", "Lcom/disney/ix/sdk/api/core/handler/HandlerContext;", "Lcom/disney/ix/sdk/api/core/handler/RequestHandler;", "Lcom/disney/ix/sdk/api/common/model/request/CloseRequest;", "Lcom/disney/ix/sdk/api/common/model/response/CloseResponse;", "()V", "ix-container-sdk_release"}, k = 1, mv = {1, 9, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public abstract class GameCloseRequestHandler<HC extends HandlerContext> extends RequestHandler<CloseRequest, CloseResponse, HC> {
+    public GameCloseRequestHandler() {
+        super("GAME_CLOSE");
+    }
+}

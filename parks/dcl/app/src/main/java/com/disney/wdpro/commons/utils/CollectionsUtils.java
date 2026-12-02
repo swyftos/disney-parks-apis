@@ -1,0 +1,29 @@
+package com.disney.wdpro.commons.utils;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public final class CollectionsUtils {
+    private CollectionsUtils() {
+    }
+
+    public static boolean isNullOrEmpty(Collection<?> collection) {
+        return collection == null || collection.isEmpty();
+    }
+
+    public static boolean isNullOrEmpty(Map<?, ?> map) {
+        return map == null || map.isEmpty();
+    }
+
+    public static boolean equals(List<?> list, List<?> list2) {
+        if (isNullOrEmpty(list) && isNullOrEmpty(list2)) {
+            return true;
+        }
+        if (list != null) {
+            return list.equals(list2);
+        }
+        return false;
+    }
+}

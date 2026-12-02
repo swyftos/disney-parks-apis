@@ -1,0 +1,32 @@
+package com.disney.cruise.disneycruise.viewmodels;
+
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
+import com.couchbase.lite.internal.core.C4Constants;
+import com.go.disney.disneycruise.onboard.feature.dashboard.data.DashboardRepository;
+import com.go.disney.disneycruise.util.RefreshSchedulerLiveData;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: OnboardBookablesViewModelFactory.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J%\u0010\b\u001a\u0002H\t\"\b\b\u0000\u0010\t*\u00020\n2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u0002H\t0\fH\u0016¢\u0006\u0002\u0010\rR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/disney/cruise/disneycruise/viewmodels/OnboardBookablesViewModelFactory;", "Landroidx/lifecycle/ViewModelProvider$Factory;", "dashboardRepository", "Lcom/go/disney/disneycruise/onboard/feature/dashboard/data/DashboardRepository;", "refreshSchedulerLiveData", "Lcom/go/disney/disneycruise/util/RefreshSchedulerLiveData;", "<init>", "(Lcom/go/disney/disneycruise/onboard/feature/dashboard/data/DashboardRepository;Lcom/go/disney/disneycruise/util/RefreshSchedulerLiveData;)V", "create", "T", "Landroidx/lifecycle/ViewModel;", "modelClass", "Ljava/lang/Class;", "(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public final class OnboardBookablesViewModelFactory implements ViewModelProvider.Factory {
+    private final DashboardRepository dashboardRepository;
+    private final RefreshSchedulerLiveData refreshSchedulerLiveData;
+
+    public OnboardBookablesViewModelFactory(DashboardRepository dashboardRepository, RefreshSchedulerLiveData refreshSchedulerLiveData) {
+        Intrinsics.checkNotNullParameter(dashboardRepository, "dashboardRepository");
+        Intrinsics.checkNotNullParameter(refreshSchedulerLiveData, "refreshSchedulerLiveData");
+        this.dashboardRepository = dashboardRepository;
+        this.refreshSchedulerLiveData = refreshSchedulerLiveData;
+    }
+
+    public <T extends ViewModel> T create(Class<T> modelClass) {
+        Intrinsics.checkNotNullParameter(modelClass, "modelClass");
+        if (modelClass.isAssignableFrom(OnboardBookablesViewModel.class)) {
+            return new OnboardBookablesViewModel(this.dashboardRepository, this.refreshSchedulerLiveData);
+        }
+        throw new IllegalArgumentException("Unknown ViewModel class");
+    }
+}

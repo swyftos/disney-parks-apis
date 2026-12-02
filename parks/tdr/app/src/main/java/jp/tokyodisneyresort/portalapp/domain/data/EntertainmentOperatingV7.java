@@ -1,0 +1,241 @@
+package jp.tokyodisneyresort.portalapp.domain.data;
+
+import O7.L;
+import O7.w0;
+import io.realm.AbstractC1490c0;
+import io.realm.J1;
+import io.realm.internal.o;
+import java.util.Date;
+import kotlin.Metadata;
+import kotlin.jvm.internal.k;
+import kotlin.jvm.internal.t;
+import p050r6.c;
+
+/* JADX INFO: compiled from: EntertainmentOperatingV7.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b&\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0096\b\u0018\u00002\u00020\u0001Bm\u0012\b\b\u0002\u0010\u0003\u001a\u00020\u0002\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0002\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0007\u0012\b\b\u0002\u0010\n\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b\u000e\u0010\u000fJ\u0010\u0010\u0010\u001a\u00020\u0007HÖ\u0001¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010\u0013\u001a\u00020\u0012HÖ\u0001¢\u0006\u0004\b\u0013\u0010\u0014J\u001a\u0010\u0017\u001a\u00020\u00052\b\u0010\u0016\u001a\u0004\u0018\u00010\u0015HÖ\u0003¢\u0006\u0004\b\u0017\u0010\u0018R\"\u0010\u0003\u001a\u00020\u00028\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR$\u0010\u0004\u001a\u0004\u0018\u00010\u00028\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b\u001f\u0010\u001a\u001a\u0004\b \u0010\u001c\"\u0004\b!\u0010\u001eR\"\u0010\u0006\u001a\u00020\u00058\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b\"\u0010#\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R$\u0010\b\u001a\u0004\u0018\u00010\u00078\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b(\u0010)\u001a\u0004\b*\u0010\u0011\"\u0004\b+\u0010,R$\u0010\t\u001a\u0004\u0018\u00010\u00078\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b-\u0010)\u001a\u0004\b.\u0010\u0011\"\u0004\b/\u0010,R\"\u0010\n\u001a\u00020\u00058\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b0\u0010#\u001a\u0004\b1\u0010%\"\u0004\b2\u0010'R$\u0010\u000b\u001a\u0004\u0018\u00010\u00078\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b3\u0010)\u001a\u0004\b4\u0010\u0011\"\u0004\b5\u0010,R$\u0010\f\u001a\u0004\u0018\u00010\u00078\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b6\u0010)\u001a\u0004\b7\u0010\u0011\"\u0004\b8\u0010,R$\u0010\r\u001a\u0004\u0018\u00010\u00078\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b9\u0010)\u001a\u0004\b:\u0010\u0011\"\u0004\b;\u0010,R(\u0010B\u001a\u0004\u0018\u00010<2\b\u0010=\u001a\u0004\u0018\u00010<8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b>\u0010?\"\u0004\b@\u0010AR(\u0010H\u001a\u0004\u0018\u00010C2\b\u0010=\u001a\u0004\u0018\u00010C8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bD\u0010E\"\u0004\bF\u0010G¨\u0006I"}, d2 = {"Ljp/tokyodisneyresort/portalapp/domain/data/EntertainmentOperatingV7;", "Lio/realm/c0;", "Ljava/util/Date;", "startAt", "endAt", "", "isSunset", "", "operatingStatusV2Value", "operatingStatusMessage", "entryRequest", "showLineCutStatusTypeValue", "showLineCutStatusMessage", "passAcceptanceTypeValue", "<init>", "(Ljava/util/Date;Ljava/util/Date;ZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "", "other", "equals", "(Ljava/lang/Object;)Z", "a", "Ljava/util/Date;", "in", "()Ljava/util/Date;", "setStartAt", "(Ljava/util/Date;)V", "b", "Zm", "setEndAt", "c", "Z", "jn", "()Z", "setSunset", "(Z)V", "d", "Ljava/lang/String;", "dn", "setOperatingStatusV2Value", "(Ljava/lang/String;)V", "e", "cn", "setOperatingStatusMessage", "f", "an", "setEntryRequest", "g", "hn", "setShowLineCutStatusTypeValue", "h", "gn", "setShowLineCutStatusMessage", "i", "en", "setPassAcceptanceTypeValue", "LO7/L;", "value", "bn", "()LO7/L;", "setOperatingStatus", "(LO7/L;)V", "operatingStatus", "LO7/w0;", "fn", "()LO7/w0;", "setShowLineCutStatus", "(LO7/w0;)V", "showLineCutStatus", "portalapp_v3.12.3_20260917_prdRelease"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public /* data */ class EntertainmentOperatingV7 extends AbstractC1490c0 implements J1 {
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    @c("startAt")
+    private Date startAt;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    @c("endAt")
+    private Date endAt;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    @c("isSunset")
+    private boolean isSunset;
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    @c("operatingStatus")
+    private String operatingStatusV2Value;
+
+    /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+    @c("operatingStatusMessage")
+    private String operatingStatusMessage;
+
+    /* JADX INFO: renamed from: f, reason: from kotlin metadata */
+    @c("entryRequest")
+    private boolean entryRequest;
+
+    /* JADX INFO: renamed from: g, reason: from kotlin metadata */
+    @c("showLineCutStatus")
+    private String showLineCutStatusTypeValue;
+
+    /* JADX INFO: renamed from: h, reason: from kotlin metadata */
+    @c("showLineCutStatusMessage")
+    private String showLineCutStatusMessage;
+
+    /* JADX INFO: renamed from: i, reason: from kotlin metadata */
+    @c("passAcceptanceType")
+    private String passAcceptanceTypeValue;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public EntertainmentOperatingV7() {
+        this(null, null, false, null, null, false, null, null, null, 511, null);
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+    }
+
+    public void B(Date date) {
+        this.startAt = date;
+    }
+
+    public void E(Date date) {
+        this.endAt = date;
+    }
+
+    /* JADX INFO: renamed from: F, reason: from getter */
+    public Date getEndAt() {
+        return this.endAt;
+    }
+
+    public void Kc(String str) {
+        this.showLineCutStatusTypeValue = str;
+    }
+
+    public void Rd(String str) {
+        this.showLineCutStatusMessage = str;
+    }
+
+    /* JADX INFO: renamed from: T, reason: from getter */
+    public boolean getEntryRequest() {
+        return this.entryRequest;
+    }
+
+    /* JADX INFO: renamed from: Vc, reason: from getter */
+    public String getShowLineCutStatusMessage() {
+        return this.showLineCutStatusMessage;
+    }
+
+    public void W0(boolean z) {
+        this.isSunset = z;
+    }
+
+    public void W1(String str) {
+        this.passAcceptanceTypeValue = str;
+    }
+
+    /* JADX INFO: renamed from: Xh, reason: from getter */
+    public String getShowLineCutStatusTypeValue() {
+        return this.showLineCutStatusTypeValue;
+    }
+
+    public void Y0(String str) {
+        this.operatingStatusV2Value = str;
+    }
+
+    public Date Zm() {
+        return getEndAt();
+    }
+
+    public boolean an() {
+        return getEntryRequest();
+    }
+
+    public void b0(boolean z) {
+        this.entryRequest = z;
+    }
+
+    public L bn() {
+        for (L l : L.values()) {
+            if (t.a(l.getValue(), dn())) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    /* JADX INFO: renamed from: c0, reason: from getter */
+    public boolean getIsSunset() {
+        return this.isSunset;
+    }
+
+    public String cn() {
+        return getOperatingStatusMessage();
+    }
+
+    public String dn() {
+        return getOperatingStatusV2Value();
+    }
+
+    public void e1(String str) {
+        this.operatingStatusMessage = str;
+    }
+
+    public String en() {
+        return getPassAcceptanceTypeValue();
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof EntertainmentOperatingV7)) {
+            return false;
+        }
+        EntertainmentOperatingV7 entertainmentOperatingV7 = (EntertainmentOperatingV7) other;
+        return t.a(in(), entertainmentOperatingV7.in()) && t.a(Zm(), entertainmentOperatingV7.Zm()) && jn() == entertainmentOperatingV7.jn() && t.a(dn(), entertainmentOperatingV7.dn()) && t.a(cn(), entertainmentOperatingV7.cn()) && an() == entertainmentOperatingV7.an() && t.a(hn(), entertainmentOperatingV7.hn()) && t.a(gn(), entertainmentOperatingV7.gn()) && t.a(en(), entertainmentOperatingV7.en());
+    }
+
+    /* JADX INFO: renamed from: f1, reason: from getter */
+    public String getOperatingStatusV2Value() {
+        return this.operatingStatusV2Value;
+    }
+
+    /* JADX INFO: renamed from: f2, reason: from getter */
+    public String getPassAcceptanceTypeValue() {
+        return this.passAcceptanceTypeValue;
+    }
+
+    public w0 fn() {
+        for (w0 w0Var : w0.values()) {
+            if (t.a(w0Var.getValue(), hn())) {
+                return w0Var;
+            }
+        }
+        return null;
+    }
+
+    public String gn() {
+        return getShowLineCutStatusMessage();
+    }
+
+    /* JADX INFO: renamed from: h1, reason: from getter */
+    public String getOperatingStatusMessage() {
+        return this.operatingStatusMessage;
+    }
+
+    public int hashCode() {
+        return (((((((((((((((in().hashCode() * 31) + (Zm() == null ? 0 : Zm().hashCode())) * 31) + Boolean.hashCode(jn())) * 31) + (dn() == null ? 0 : dn().hashCode())) * 31) + (cn() == null ? 0 : cn().hashCode())) * 31) + Boolean.hashCode(an())) * 31) + (hn() == null ? 0 : hn().hashCode())) * 31) + (gn() == null ? 0 : gn().hashCode())) * 31) + (en() != null ? en().hashCode() : 0);
+    }
+
+    public String hn() {
+        return getShowLineCutStatusTypeValue();
+    }
+
+    public Date in() {
+        return getStartAt();
+    }
+
+    public boolean jn() {
+        return getIsSunset();
+    }
+
+    public String toString() {
+        return "EntertainmentOperatingV7(startAt=" + in() + ", endAt=" + Zm() + ", isSunset=" + jn() + ", operatingStatusV2Value=" + dn() + ", operatingStatusMessage=" + cn() + ", entryRequest=" + an() + ", showLineCutStatusTypeValue=" + hn() + ", showLineCutStatusMessage=" + gn() + ", passAcceptanceTypeValue=" + en() + ")";
+    }
+
+    /* JADX INFO: renamed from: w, reason: from getter */
+    public Date getStartAt() {
+        return this.startAt;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ EntertainmentOperatingV7(Date date, Date date2, boolean z, String str, String str2, boolean z2, String str3, String str4, String str5, int i, k kVar) {
+        this((i & 1) != 0 ? new Date() : date, (i & 2) != 0 ? null : date2, (i & 4) != 0 ? false : z, (i & 8) != 0 ? null : str, (i & 16) != 0 ? null : str2, (i & 32) != 0 ? false : z2, (i & 64) != 0 ? null : str3, (i & 128) != 0 ? null : str4, (i & 256) != 0 ? null : str5);
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public EntertainmentOperatingV7(Date date, Date date2, boolean z, String str, String str2, boolean z2, String str3, String str4, String str5) {
+        t.f(date, "startAt");
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+        B(date);
+        E(date2);
+        W0(z);
+        Y0(str);
+        e1(str2);
+        b0(z2);
+        Kc(str3);
+        Rd(str4);
+        W1(str5);
+    }
+}

@@ -1,0 +1,12 @@
+package com.disney.wdpro.profile_ui.di;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import dagger.Module;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: ProfileUIInjectorModule.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\b'\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/wdpro/profile_ui/di/ProfileUIInjectorModule;", "", "<init>", "()V", "profile-ui_release"}, k = 1, mv = {1, 8, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+@Module
+public abstract class ProfileUIInjectorModule {
+}

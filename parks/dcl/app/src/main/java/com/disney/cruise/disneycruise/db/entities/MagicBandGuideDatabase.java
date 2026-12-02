@@ -1,0 +1,54 @@
+package com.disney.cruise.disneycruise.db.entities;
+
+import android.app.Application;
+import android.content.Context;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.cruise.disneycruise.db.dao.HomeScreenContentDao;
+import com.go.disney.disneycruise.util.DbCipherUtils;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: MagicBandGuideDatabase.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b'\u0018\u0000 \u00062\u00020\u0001:\u0001\u0006B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0007"}, d2 = {"Lcom/disney/cruise/disneycruise/db/entities/MagicBandGuideDatabase;", "Landroidx/room/RoomDatabase;", "<init>", "()V", "homeScreenDao", "Lcom/disney/cruise/disneycruise/db/dao/HomeScreenContentDao;", "Companion", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public abstract class MagicBandGuideDatabase extends RoomDatabase {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private static volatile MagicBandGuideDatabase INSTANCE;
+
+    public abstract HomeScreenContentDao homeScreenDao();
+
+    /* JADX INFO: compiled from: MagicBandGuideDatabase.kt */
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\bR\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/disney/cruise/disneycruise/db/entities/MagicBandGuideDatabase$Companion;", "", "<init>", "()V", "INSTANCE", "Lcom/disney/cruise/disneycruise/db/entities/MagicBandGuideDatabase;", "getInstance", "context", "Landroid/content/Context;", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final MagicBandGuideDatabase getInstance(Context context) {
+            MagicBandGuideDatabase magicBandGuideDatabase;
+            Intrinsics.checkNotNullParameter(context, "context");
+            synchronized (this) {
+                magicBandGuideDatabase = MagicBandGuideDatabase.INSTANCE;
+                if (magicBandGuideDatabase == null) {
+                    DbCipherUtils dbCipherUtils = DbCipherUtils.INSTANCE;
+                    Context applicationContext = context.getApplicationContext();
+                    Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type android.app.Application");
+                    dbCipherUtils.fixCorruptDB((Application) applicationContext, "magic_band_guide");
+                    Context applicationContext2 = context.getApplicationContext();
+                    Intrinsics.checkNotNullExpressionValue(applicationContext2, "getApplicationContext(...)");
+                    magicBandGuideDatabase = (MagicBandGuideDatabase) Room.databaseBuilder(applicationContext2, MagicBandGuideDatabase.class, "magic_band_guide").fallbackToDestructiveMigration().build();
+                    MagicBandGuideDatabase.INSTANCE = magicBandGuideDatabase;
+                }
+            }
+            return magicBandGuideDatabase;
+        }
+    }
+}

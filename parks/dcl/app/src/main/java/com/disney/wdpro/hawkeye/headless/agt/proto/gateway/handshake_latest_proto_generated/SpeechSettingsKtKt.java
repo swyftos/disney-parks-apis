@@ -1,0 +1,35 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.gateway.handshake_latest_proto_generated;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: SpeechSettingsKt.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"speechSettings", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Speech$SpeechSettings;", "block", "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/SpeechSettingsKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializespeechSettings", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class SpeechSettingsKtKt {
+    @JvmName(name = "-initializespeechSettings")
+    /* JADX INFO: renamed from: -initializespeechSettings, reason: not valid java name */
+    public static final Speech.SpeechSettings m4984initializespeechSettings(Function1<? super SpeechSettingsKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        SpeechSettingsKt.Dsl.Companion companion = SpeechSettingsKt.Dsl.INSTANCE;
+        Speech.SpeechSettings.Builder builderNewBuilder = Speech.SpeechSettings.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        SpeechSettingsKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ Speech.SpeechSettings copy(Speech.SpeechSettings speechSettings, Function1<? super SpeechSettingsKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(speechSettings, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        SpeechSettingsKt.Dsl.Companion companion = SpeechSettingsKt.Dsl.INSTANCE;
+        Speech.SpeechSettings.Builder builderM4854toBuilder = speechSettings.m4854toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderM4854toBuilder, "this.toBuilder()");
+        SpeechSettingsKt.Dsl dsl_create = companion._create(builderM4854toBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

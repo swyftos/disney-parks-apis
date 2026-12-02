@@ -1,0 +1,67 @@
+package com.disney.id.android;
+
+import androidx.annotation.Keep;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: LookupValue.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0001\u0003B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0001\u0004¨\u0006\u0005"}, d2 = {"Lcom/disney/id/android/LookupValue;", "", "()V", "Email", "Lcom/disney/id/android/LookupValue$Email;", "OneID_release"}, k = 1, mv = {1, p123z0.e.DOUBLE_FIELD_NUMBER, 1}, xi = 48)
+public abstract class LookupValue {
+
+    /* JADX INFO: compiled from: LookupValue.kt */
+    @Keep
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, d2 = {"Lcom/disney/id/android/LookupValue$Email;", "Lcom/disney/id/android/LookupValue;", "email", "", "(Ljava/lang/String;)V", "getEmail", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "OneID_release"}, k = 1, mv = {1, p123z0.e.DOUBLE_FIELD_NUMBER, 1}, xi = 48)
+    public static final /* data */ class Email extends LookupValue {
+        private final String email;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public Email(String str) {
+            super(null);
+            kotlin.jvm.internal.t.f(str, "email");
+            this.email = str;
+        }
+
+        public static /* synthetic */ Email copy$default(Email email, String str, int i5, Object obj) {
+            if ((i5 & 1) != 0) {
+                str = email.email;
+            }
+            return email.copy(str);
+        }
+
+        /* JADX INFO: renamed from: component1, reason: from getter */
+        public final String getEmail() {
+            return this.email;
+        }
+
+        public final Email copy(String email) {
+            kotlin.jvm.internal.t.f(email, "email");
+            return new Email(email);
+        }
+
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            return (other instanceof Email) && kotlin.jvm.internal.t.a(this.email, ((Email) other).email);
+        }
+
+        public final String getEmail() {
+            return this.email;
+        }
+
+        public int hashCode() {
+            return this.email.hashCode();
+        }
+
+        public String toString() {
+            return "Email(email=" + this.email + ")";
+        }
+    }
+
+    public /* synthetic */ LookupValue(kotlin.jvm.internal.k kVar) {
+        this();
+    }
+
+    private LookupValue() {
+    }
+}

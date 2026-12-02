@@ -1,0 +1,241 @@
+package com.disney.id.android;
+
+import androidx.annotation.Keep;
+import java.util.Date;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: Guest.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes.dex */
+@Keep
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b#\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B}\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\t\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\n\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\f\u001a\u0004\u0018\u00010\r\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\b\u0010\u0010\u001a\u0004\u0018\u00010\u000f¢\u0006\u0002\u0010\u0011J\u000b\u0010\"\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010#\u001a\u0004\u0018\u00010\rHÆ\u0003¢\u0006\u0002\u0010\u001eJ\u000b\u0010$\u001a\u0004\u0018\u00010\u000fHÆ\u0003J\u000b\u0010%\u001a\u0004\u0018\u00010\u000fHÆ\u0003J\u000b\u0010&\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010'\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010(\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010)\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010*\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010+\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010,\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010-\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u009e\u0001\u0010.\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u000fHÆ\u0001¢\u0006\u0002\u0010/J\u0013\u00100\u001a\u00020\r2\b\u00101\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u00102\u001a\u000203HÖ\u0001J\t\u00104\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0013R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0013R\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0017R\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0013R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0013R\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0013R\u0013\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0013R\u0015\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b\u001d\u0010\u001eR\u0013\u0010\t\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u0013R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0013¨\u00065"}, d2 = {"Lcom/disney/id/android/Address;", "", "addressGuid", "", "type", "line1", "line2", "line3", "city", "stateProvince", "postalCode", "country", "preferred", "", "dateCreated", "Ljava/util/Date;", "dateLastModified", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/Date;Ljava/util/Date;)V", "getAddressGuid", "()Ljava/lang/String;", "getCity", "getCountry", "getDateCreated", "()Ljava/util/Date;", "getDateLastModified", "getLine1", "getLine2", "getLine3", "getPostalCode", "getPreferred", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getStateProvince", "getType", "component1", "component10", "component11", "component12", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/Date;Ljava/util/Date;)Lcom/disney/id/android/Address;", "equals", "other", "hashCode", "", "toString", "OneID_release"}, k = 1, mv = {1, p123z0.e.DOUBLE_FIELD_NUMBER, 1}, xi = 48)
+public final /* data */ class Address {
+    private final String addressGuid;
+    private final String city;
+    private final String country;
+    private final Date dateCreated;
+    private final Date dateLastModified;
+    private final String line1;
+    private final String line2;
+    private final String line3;
+    private final String postalCode;
+    private final Boolean preferred;
+    private final String stateProvince;
+    private final String type;
+
+    public Address(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, Boolean bool, Date date, Date date2) {
+        this.addressGuid = str;
+        this.type = str2;
+        this.line1 = str3;
+        this.line2 = str4;
+        this.line3 = str5;
+        this.city = str6;
+        this.stateProvince = str7;
+        this.postalCode = str8;
+        this.country = str9;
+        this.preferred = bool;
+        this.dateCreated = date;
+        this.dateLastModified = date2;
+    }
+
+    public static /* synthetic */ Address copy$default(Address address, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, Boolean bool, Date date, Date date2, int i5, Object obj) {
+        if ((i5 & 1) != 0) {
+            str = address.addressGuid;
+        }
+        if ((i5 & 2) != 0) {
+            str2 = address.type;
+        }
+        if ((i5 & 4) != 0) {
+            str3 = address.line1;
+        }
+        if ((i5 & 8) != 0) {
+            str4 = address.line2;
+        }
+        if ((i5 & 16) != 0) {
+            str5 = address.line3;
+        }
+        if ((i5 & 32) != 0) {
+            str6 = address.city;
+        }
+        if ((i5 & 64) != 0) {
+            str7 = address.stateProvince;
+        }
+        if ((i5 & 128) != 0) {
+            str8 = address.postalCode;
+        }
+        if ((i5 & 256) != 0) {
+            str9 = address.country;
+        }
+        if ((i5 & 512) != 0) {
+            bool = address.preferred;
+        }
+        if ((i5 & 1024) != 0) {
+            date = address.dateCreated;
+        }
+        if ((i5 & 2048) != 0) {
+            date2 = address.dateLastModified;
+        }
+        Date date3 = date;
+        Date date4 = date2;
+        String str10 = str9;
+        Boolean bool2 = bool;
+        String str11 = str7;
+        String str12 = str8;
+        String str13 = str5;
+        String str14 = str6;
+        return address.copy(str, str2, str3, str4, str13, str14, str11, str12, str10, bool2, date3, date4);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getAddressGuid() {
+        return this.addressGuid;
+    }
+
+    /* JADX INFO: renamed from: component10, reason: from getter */
+    public final Boolean getPreferred() {
+        return this.preferred;
+    }
+
+    /* JADX INFO: renamed from: component11, reason: from getter */
+    public final Date getDateCreated() {
+        return this.dateCreated;
+    }
+
+    /* JADX INFO: renamed from: component12, reason: from getter */
+    public final Date getDateLastModified() {
+        return this.dateLastModified;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final String getType() {
+        return this.type;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final String getLine1() {
+        return this.line1;
+    }
+
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final String getLine2() {
+        return this.line2;
+    }
+
+    /* JADX INFO: renamed from: component5, reason: from getter */
+    public final String getLine3() {
+        return this.line3;
+    }
+
+    /* JADX INFO: renamed from: component6, reason: from getter */
+    public final String getCity() {
+        return this.city;
+    }
+
+    /* JADX INFO: renamed from: component7, reason: from getter */
+    public final String getStateProvince() {
+        return this.stateProvince;
+    }
+
+    /* JADX INFO: renamed from: component8, reason: from getter */
+    public final String getPostalCode() {
+        return this.postalCode;
+    }
+
+    /* JADX INFO: renamed from: component9, reason: from getter */
+    public final String getCountry() {
+        return this.country;
+    }
+
+    public final Address copy(String addressGuid, String type, String line1, String line2, String line3, String city, String stateProvince, String postalCode, String country, Boolean preferred, Date dateCreated, Date dateLastModified) {
+        return new Address(addressGuid, type, line1, line2, line3, city, stateProvince, postalCode, country, preferred, dateCreated, dateLastModified);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Address)) {
+            return false;
+        }
+        Address address = (Address) other;
+        return kotlin.jvm.internal.t.a(this.addressGuid, address.addressGuid) && kotlin.jvm.internal.t.a(this.type, address.type) && kotlin.jvm.internal.t.a(this.line1, address.line1) && kotlin.jvm.internal.t.a(this.line2, address.line2) && kotlin.jvm.internal.t.a(this.line3, address.line3) && kotlin.jvm.internal.t.a(this.city, address.city) && kotlin.jvm.internal.t.a(this.stateProvince, address.stateProvince) && kotlin.jvm.internal.t.a(this.postalCode, address.postalCode) && kotlin.jvm.internal.t.a(this.country, address.country) && kotlin.jvm.internal.t.a(this.preferred, address.preferred) && kotlin.jvm.internal.t.a(this.dateCreated, address.dateCreated) && kotlin.jvm.internal.t.a(this.dateLastModified, address.dateLastModified);
+    }
+
+    public final String getAddressGuid() {
+        return this.addressGuid;
+    }
+
+    public final String getCity() {
+        return this.city;
+    }
+
+    public final String getCountry() {
+        return this.country;
+    }
+
+    public final Date getDateCreated() {
+        return this.dateCreated;
+    }
+
+    public final Date getDateLastModified() {
+        return this.dateLastModified;
+    }
+
+    public final String getLine1() {
+        return this.line1;
+    }
+
+    public final String getLine2() {
+        return this.line2;
+    }
+
+    public final String getLine3() {
+        return this.line3;
+    }
+
+    public final String getPostalCode() {
+        return this.postalCode;
+    }
+
+    public final Boolean getPreferred() {
+        return this.preferred;
+    }
+
+    public final String getStateProvince() {
+        return this.stateProvince;
+    }
+
+    public final String getType() {
+        return this.type;
+    }
+
+    public int hashCode() {
+        String str = this.addressGuid;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.type;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.line1;
+        int iHashCode3 = (iHashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.line2;
+        int iHashCode4 = (iHashCode3 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        String str5 = this.line3;
+        int iHashCode5 = (iHashCode4 + (str5 == null ? 0 : str5.hashCode())) * 31;
+        String str6 = this.city;
+        int iHashCode6 = (iHashCode5 + (str6 == null ? 0 : str6.hashCode())) * 31;
+        String str7 = this.stateProvince;
+        int iHashCode7 = (iHashCode6 + (str7 == null ? 0 : str7.hashCode())) * 31;
+        String str8 = this.postalCode;
+        int iHashCode8 = (iHashCode7 + (str8 == null ? 0 : str8.hashCode())) * 31;
+        String str9 = this.country;
+        int iHashCode9 = (iHashCode8 + (str9 == null ? 0 : str9.hashCode())) * 31;
+        Boolean bool = this.preferred;
+        int iHashCode10 = (iHashCode9 + (bool == null ? 0 : bool.hashCode())) * 31;
+        Date date = this.dateCreated;
+        int iHashCode11 = (iHashCode10 + (date == null ? 0 : date.hashCode())) * 31;
+        Date date2 = this.dateLastModified;
+        return iHashCode11 + (date2 != null ? date2.hashCode() : 0);
+    }
+
+    public String toString() {
+        return "Address(addressGuid=" + this.addressGuid + ", type=" + this.type + ", line1=" + this.line1 + ", line2=" + this.line2 + ", line3=" + this.line3 + ", city=" + this.city + ", stateProvince=" + this.stateProvince + ", postalCode=" + this.postalCode + ", country=" + this.country + ", preferred=" + this.preferred + ", dateCreated=" + this.dateCreated + ", dateLastModified=" + this.dateLastModified + ")";
+    }
+}

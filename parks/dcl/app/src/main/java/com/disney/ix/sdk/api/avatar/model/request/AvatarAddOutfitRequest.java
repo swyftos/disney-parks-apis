@@ -1,0 +1,68 @@
+package com.disney.ix.sdk.api.avatar.model.request;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.ix.sdk.api.avatar.model.definitions.Equipment;
+import com.disney.ix.sdk.api.avatar.model.definitions.Equipment$$serializer;
+import com.disney.ix.sdk.api.core.ApiRequestPayload;
+import kotlin.Deprecated;
+import kotlin.DeprecationLevel;
+import kotlin.Metadata;
+import kotlin.ReplaceWith;
+import kotlin.jvm.JvmStatic;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlinx.serialization.KSerializer;
+import kotlinx.serialization.Serializable;
+import kotlinx.serialization.descriptors.SerialDescriptor;
+import kotlinx.serialization.encoding.CompositeEncoder;
+import kotlinx.serialization.internal.PluginExceptionsKt;
+import kotlinx.serialization.internal.SerializationConstructorMarker;
+
+/* JADX INFO: compiled from: AvatarAddOutfitRequest.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\f\b\u0007\u0018\u0000 \u001b2\u00020\u0001:\u0002\u001c\u001bB/\b\u0011\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0004\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u0012\b\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\u0004\b\n\u0010\u000bJ(\u0010\u0014\u001a\u00020\u00112\u0006\u0010\f\u001a\u00020\u00002\u0006\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\u000fHÁ\u0001¢\u0006\u0004\b\u0012\u0010\u0013R\u0017\u0010\u0005\u001a\u00020\u00048\u0006¢\u0006\f\n\u0004\b\u0005\u0010\u0015\u001a\u0004\b\u0016\u0010\u0017R\u0017\u0010\u0007\u001a\u00020\u00068\u0006¢\u0006\f\n\u0004\b\u0007\u0010\u0018\u001a\u0004\b\u0019\u0010\u001a¨\u0006\u001d"}, d2 = {"Lcom/disney/ix/sdk/api/avatar/model/request/AvatarAddOutfitRequest;", "Lcom/disney/ix/sdk/api/core/ApiRequestPayload;", "", "seen1", "", "outfitId", "Lcom/disney/ix/sdk/api/avatar/model/definitions/Equipment;", "equipment", "Lkotlinx/serialization/internal/SerializationConstructorMarker;", "serializationConstructorMarker", "<init>", "(ILjava/lang/String;Lcom/disney/ix/sdk/api/avatar/model/definitions/Equipment;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V", "self", "Lkotlinx/serialization/encoding/CompositeEncoder;", "output", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "serialDesc", "", "write$Self$ix_container_sdk_release", "(Lcom/disney/ix/sdk/api/avatar/model/request/AvatarAddOutfitRequest;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V", "write$Self", "Ljava/lang/String;", "getOutfitId", "()Ljava/lang/String;", "Lcom/disney/ix/sdk/api/avatar/model/definitions/Equipment;", "getEquipment", "()Lcom/disney/ix/sdk/api/avatar/model/definitions/Equipment;", "Companion", "$serializer", "ix-container-sdk_release"}, k = 1, mv = {1, 9, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+@Serializable
+public final class AvatarAddOutfitRequest implements ApiRequestPayload {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private final Equipment equipment;
+    private final String outfitId;
+
+    /* JADX INFO: compiled from: AvatarAddOutfitRequest.kt */
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004HÆ\u0001¨\u0006\u0006"}, d2 = {"Lcom/disney/ix/sdk/api/avatar/model/request/AvatarAddOutfitRequest$Companion;", "", "()V", "serializer", "Lkotlinx/serialization/KSerializer;", "Lcom/disney/ix/sdk/api/avatar/model/request/AvatarAddOutfitRequest;", "ix-container-sdk_release"}, k = 1, mv = {1, 9, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final KSerializer<AvatarAddOutfitRequest> serializer() {
+            return AvatarAddOutfitRequest$$serializer.INSTANCE;
+        }
+    }
+
+    @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly", replaceWith = @ReplaceWith(expression = "", imports = {}))
+    public /* synthetic */ AvatarAddOutfitRequest(int i, String str, Equipment equipment, SerializationConstructorMarker serializationConstructorMarker) {
+        if (3 != (i & 3)) {
+            PluginExceptionsKt.throwMissingFieldException(i, 3, AvatarAddOutfitRequest$$serializer.INSTANCE.getDescriptor());
+        }
+        this.outfitId = str;
+        this.equipment = equipment;
+    }
+
+    @JvmStatic
+    public static final /* synthetic */ void write$Self$ix_container_sdk_release(AvatarAddOutfitRequest self, CompositeEncoder output, SerialDescriptor serialDesc) {
+        output.encodeStringElement(serialDesc, 0, self.outfitId);
+        output.encodeSerializableElement(serialDesc, 1, Equipment$$serializer.INSTANCE, self.equipment);
+    }
+
+    public final String getOutfitId() {
+        return this.outfitId;
+    }
+
+    public final Equipment getEquipment() {
+        return this.equipment;
+    }
+}

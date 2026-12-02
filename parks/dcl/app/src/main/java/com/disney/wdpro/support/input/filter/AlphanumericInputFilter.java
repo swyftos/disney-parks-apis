@@ -1,0 +1,30 @@
+package com.disney.wdpro.support.input.filter;
+
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public class AlphanumericInputFilter implements InputFilter {
+    @Override // android.text.InputFilter
+    public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+        if (source instanceof SpannableStringBuilder) {
+            SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) source;
+            for (int i = end - 1; i >= start; i--) {
+                if (!Character.isLetterOrDigit(source.charAt(i))) {
+                    spannableStringBuilder.delete(i, i + 1);
+                }
+            }
+            return source;
+        }
+        StringBuilder sb = new StringBuilder();
+        while (start < end) {
+            char cCharAt = source.charAt(start);
+            if (Character.isLetterOrDigit(source.charAt(start))) {
+                sb.append(cCharAt);
+            }
+            start++;
+        }
+        return sb.toString();
+    }
+}

@@ -1,0 +1,27 @@
+package com.disney.ix.asset.domain.usecase.fetch;
+
+import com.disney.ix.asset.domain.service.AssetDownloadService;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public final class AsyncFetchAssetUseCase_Factory implements Factory<AsyncFetchAssetUseCase> {
+    private final Provider<AssetDownloadService> assetDownloadServiceProvider;
+
+    private AsyncFetchAssetUseCase_Factory(Provider<AssetDownloadService> provider) {
+        this.assetDownloadServiceProvider = provider;
+    }
+
+    @Override // javax.inject.Provider
+    public AsyncFetchAssetUseCase get() {
+        return newInstance(this.assetDownloadServiceProvider.get());
+    }
+
+    public static AsyncFetchAssetUseCase_Factory create(Provider<AssetDownloadService> provider) {
+        return new AsyncFetchAssetUseCase_Factory(provider);
+    }
+
+    public static AsyncFetchAssetUseCase newInstance(AssetDownloadService assetDownloadService) {
+        return new AsyncFetchAssetUseCase(assetDownloadService);
+    }
+}

@@ -1,0 +1,9 @@
+package com.disney.wdpro.support.input.validation;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public class EmptyValidator extends AbstractValidator {
+    @Override // com.disney.wdpro.support.input.validation.Validator
+    public boolean validate(String input) {
+        return !input.isEmpty();
+    }
+}

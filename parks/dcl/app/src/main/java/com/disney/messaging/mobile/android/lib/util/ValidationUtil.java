@@ -1,0 +1,23 @@
+package com.disney.messaging.mobile.android.lib.util;
+
+import com.disney.messaging.mobile.android.lib.model.errors.UmIllegalArgumentException;
+import com.disney.messaging.mobile.android.lib.model.guest.Guest;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public class ValidationUtil {
+    public static void validateExternalId(String str) {
+        if (str == null) {
+            throw new UmIllegalArgumentException("Guest external Id must not be null");
+        }
+        if (str.trim().isEmpty()) {
+            throw new UmIllegalArgumentException("Guest external Id must not be empty");
+        }
+    }
+
+    public static void validateGuest(Guest guest) {
+        if (guest == null) {
+            throw new UmIllegalArgumentException("Guest must not be null");
+        }
+        validateExternalId(guest.getExternalId());
+    }
+}

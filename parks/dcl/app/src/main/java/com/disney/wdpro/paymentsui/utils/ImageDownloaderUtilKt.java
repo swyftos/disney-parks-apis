@@ -1,0 +1,21 @@
+package com.disney.wdpro.paymentsui.utils;
+
+import android.widget.ImageView;
+import com.squareup.picasso.Picasso;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
+
+/* JADX INFO: compiled from: ImageDownloaderUtil.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004¨\u0006\u0005"}, d2 = {"getIcon", "", "Landroid/widget/ImageView;", "url", "", "dpay-ui_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class ImageDownloaderUtilKt {
+    public static final void getIcon(ImageView imageView, String str) {
+        Intrinsics.checkNotNullParameter(imageView, "<this>");
+        imageView.setVisibility(0);
+        if (str == null || StringsKt.isBlank(str)) {
+            return;
+        }
+        Picasso.get().load(str).into(imageView);
+    }
+}

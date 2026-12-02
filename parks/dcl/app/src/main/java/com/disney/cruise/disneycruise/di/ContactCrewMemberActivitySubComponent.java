@@ -1,0 +1,14 @@
+package com.disney.cruise.disneycruise.di;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import com.disney.cruise.disneycruise.activities.ContactCrewMemberActivity;
+import dagger.Subcomponent;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: ContactCrewMemberActivitySubComponent.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Subcomponent(modules = {ContactCrewMemberModule.class})
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bg\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0006À\u0006\u0001"}, d2 = {"Lcom/disney/cruise/disneycruise/di/ContactCrewMemberActivitySubComponent;", "", "inject", "", "contactCrewMemberActivity", "Lcom/disney/cruise/disneycruise/activities/ContactCrewMemberActivity;", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public interface ContactCrewMemberActivitySubComponent {
+    void inject(ContactCrewMemberActivity contactCrewMemberActivity);
+}

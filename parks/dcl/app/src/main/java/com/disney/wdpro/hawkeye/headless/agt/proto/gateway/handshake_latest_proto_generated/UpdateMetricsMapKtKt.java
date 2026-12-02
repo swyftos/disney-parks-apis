@@ -1,0 +1,35 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.gateway.handshake_latest_proto_generated;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: UpdateMetricsMapKt.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"updateMetricsMap", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/Metrics$UpdateMetricsMap;", "block", "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/gateway/handshake_latest_proto_generated/UpdateMetricsMapKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializeupdateMetricsMap", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class UpdateMetricsMapKtKt {
+    @JvmName(name = "-initializeupdateMetricsMap")
+    /* JADX INFO: renamed from: -initializeupdateMetricsMap, reason: not valid java name */
+    public static final Metrics.UpdateMetricsMap m5920initializeupdateMetricsMap(Function1<? super UpdateMetricsMapKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        UpdateMetricsMapKt.Dsl.Companion companion = UpdateMetricsMapKt.Dsl.INSTANCE;
+        Metrics.UpdateMetricsMap.Builder builderNewBuilder = Metrics.UpdateMetricsMap.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        UpdateMetricsMapKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ Metrics.UpdateMetricsMap copy(Metrics.UpdateMetricsMap updateMetricsMap, Function1<? super UpdateMetricsMapKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(updateMetricsMap, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        UpdateMetricsMapKt.Dsl.Companion companion = UpdateMetricsMapKt.Dsl.INSTANCE;
+        Metrics.UpdateMetricsMap.Builder builderM4483toBuilder = updateMetricsMap.m4483toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderM4483toBuilder, "this.toBuilder()");
+        UpdateMetricsMapKt.Dsl dsl_create = companion._create(builderM4483toBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

@@ -1,0 +1,27 @@
+package com.disney.id.android.dagger;
+
+import com.disney.id.android.bundler.Bundler;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public final class OneIDModule_ProvideBundlerFactory implements Factory<Bundler> {
+    private final OneIDModule module;
+
+    public OneIDModule_ProvideBundlerFactory(OneIDModule oneIDModule) {
+        this.module = oneIDModule;
+    }
+
+    @Override // javax.inject.Provider
+    public Bundler get() {
+        return provideBundler(this.module);
+    }
+
+    public static OneIDModule_ProvideBundlerFactory create(OneIDModule oneIDModule) {
+        return new OneIDModule_ProvideBundlerFactory(oneIDModule);
+    }
+
+    public static Bundler provideBundler(OneIDModule oneIDModule) {
+        return (Bundler) Preconditions.checkNotNullFromProvides(oneIDModule.provideBundler());
+    }
+}

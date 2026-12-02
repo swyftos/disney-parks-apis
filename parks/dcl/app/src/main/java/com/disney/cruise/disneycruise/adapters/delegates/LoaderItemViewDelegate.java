@@ -1,0 +1,76 @@
+package com.disney.cruise.disneycruise.adapters.delegates;
+
+import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import com.disney.cruise.disneycruise.adapters.ViewType;
+import com.disney.wdpro.commons.adapter.DelegateAdapter;
+import com.disney.wdpro.commons.adapter.RecyclerViewType;
+import com.go.disney.disneycruise.R;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+public class LoaderItemViewDelegate implements DelegateAdapter<ViewHolder, Model> {
+    @Override // com.disney.wdpro.commons.adapter.DelegateAdapter
+    public ViewHolder onCreateViewHolder(ViewGroup parent) {
+        return new ViewHolder(parent);
+    }
+
+    @Override // com.disney.wdpro.commons.adapter.DelegateAdapter
+    public void onBindViewHolder(ViewHolder holder, Model model) {
+        holder.bind(model);
+    }
+
+    public class ViewHolder extends RecyclerView.ViewHolder {
+        private TextView titleView;
+
+        public ViewHolder(ViewGroup parent) {
+            super(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_screen_loader, parent, false));
+            ((RecyclerView.ViewHolder) this).itemView.findViewById(R.id.screen_loader_container).setBackgroundColor(((RecyclerView.ViewHolder) this).itemView.getResources().getColor(android.R.color.transparent));
+            this.titleView = (TextView) ((RecyclerView.ViewHolder) this).itemView.findViewById(R.id.screen_loader_message_textView);
+        }
+
+        public void bind(Model model) {
+            this.titleView.setVisibility(!TextUtils.isEmpty(model.getTitle()) ? 0 : 8);
+            this.titleView.setText(model.getTitle());
+            ((RecyclerView.ViewHolder) this).itemView.setLayoutParams(new RelativeLayout.LayoutParams(-1, model.getHighLoaderSize()));
+            if (TextUtils.isEmpty(model.getContentDescription())) {
+                return;
+            }
+            ((RecyclerView.ViewHolder) this).itemView.setContentDescription(model.getContentDescription());
+        }
+    }
+
+    public static class Model implements RecyclerViewType {
+        private String contentDescription;
+        private int highLoaderSize = -1;
+        private final String title;
+
+        public int getHighLoaderSize() {
+            return this.highLoaderSize;
+        }
+
+        public Model(String title) {
+            this.title = title;
+        }
+
+        public String getTitle() {
+            return this.title;
+        }
+
+        public String getContentDescription() {
+            return this.contentDescription;
+        }
+
+        public void setContentDescription(String contentDescription) {
+            this.contentDescription = contentDescription;
+        }
+
+        @Override // com.disney.wdpro.commons.adapter.RecyclerViewType
+        public int getViewType() {
+            return ViewType.LOADER_ITEM.ordinal();
+        }
+    }
+}

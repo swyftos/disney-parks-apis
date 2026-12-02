@@ -1,0 +1,42 @@
+package com.disney.id.android.version;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import kotlin.Metadata;
+import kotlin.UInt;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: SemanticVersion.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0002\u0018\u0002\n\u0002\b\b\bf\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001R\u001a\u0010\u0005\u001a\u00020\u00028&X¦\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0006\u001a\u0004\b\u0003\u0010\u0004R\u001a\u0010\u0007\u001a\u00020\u00028&X¦\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0004R\u001a\u0010\t\u001a\u00020\u00028&X¦\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0006\u001a\u0004\b\b\u0010\u0004\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\n"}, d2 = {"Lcom/disney/id/android/version/SemanticVersion;", "", "Lkotlin/UInt;", "getMajor-pVg5ArA", "()I", "major", "getMinor-pVg5ArA", "minor", "getPatch-pVg5ArA", "patch", "OneID_release"}, k = 1, mv = {1, 9, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public interface SemanticVersion extends Comparable<SemanticVersion> {
+    /* JADX INFO: renamed from: getMajor-pVg5ArA */
+    int mo989getMajorpVg5ArA();
+
+    /* JADX INFO: renamed from: getMinor-pVg5ArA */
+    int mo990getMinorpVg5ArA();
+
+    /* JADX INFO: renamed from: getPatch-pVg5ArA */
+    int mo991getPatchpVg5ArA();
+
+    /* JADX INFO: compiled from: SemanticVersion.kt */
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    public static final class DefaultImpls {
+        public static String getDescription(SemanticVersion semanticVersion) {
+            return UInt.m1505toStringimpl(semanticVersion.mo989getMajorpVg5ArA()) + "." + UInt.m1505toStringimpl(semanticVersion.mo990getMinorpVg5ArA()) + "." + UInt.m1505toStringimpl(semanticVersion.mo991getPatchpVg5ArA());
+        }
+
+        public static int compareTo(SemanticVersion semanticVersion, SemanticVersion semanticVersion2) {
+            Intrinsics.checkNotNullParameter(semanticVersion2, "other");
+            if (semanticVersion.mo989getMajorpVg5ArA() != semanticVersion2.mo989getMajorpVg5ArA()) {
+                return Integer.compareUnsigned(semanticVersion.mo989getMajorpVg5ArA(), semanticVersion2.mo989getMajorpVg5ArA()) > 0 ? 1 : -1;
+            }
+            if (semanticVersion.mo990getMinorpVg5ArA() != semanticVersion2.mo990getMinorpVg5ArA()) {
+                return Integer.compareUnsigned(semanticVersion.mo990getMinorpVg5ArA(), semanticVersion2.mo990getMinorpVg5ArA()) > 0 ? 1 : -1;
+            }
+            if (semanticVersion.mo991getPatchpVg5ArA() != semanticVersion2.mo991getPatchpVg5ArA()) {
+                return Integer.compareUnsigned(semanticVersion.mo991getPatchpVg5ArA(), semanticVersion2.mo991getPatchpVg5ArA()) > 0 ? 1 : -1;
+            }
+            return 0;
+        }
+    }
+}

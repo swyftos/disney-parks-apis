@@ -1,0 +1,35 @@
+package com.disney.wdpro.hawkeye.headless.agt.proto.disney;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.JvmName;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: AppIDEventPayloadKt.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0087\bø\u0001\u0000¢\u0006\u0002\b\u0007\u001a)\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\t"}, d2 = {"appIDEventPayload", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/Messages$AppIDEventPayload;", "block", "Lkotlin/Function1;", "Lcom/disney/wdpro/hawkeye/headless/agt/proto/disney/AppIDEventPayloadKt$Dsl;", "", "Lkotlin/ExtensionFunctionType;", "-initializeappIDEventPayload", "copy", "hawkeye-headless-agt_release"}, k = 2, mv = {1, 7, 1}, xi = 48)
+public final class AppIDEventPayloadKtKt {
+    @JvmName(name = "-initializeappIDEventPayload")
+    /* JADX INFO: renamed from: -initializeappIDEventPayload, reason: not valid java name */
+    public static final Messages.AppIDEventPayload m2initializeappIDEventPayload(Function1<? super AppIDEventPayloadKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        AppIDEventPayloadKt.Dsl.Companion companion = AppIDEventPayloadKt.Dsl.INSTANCE;
+        Messages.AppIDEventPayload.Builder builderNewBuilder = Messages.AppIDEventPayload.newBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder()");
+        AppIDEventPayloadKt.Dsl dsl_create = companion._create(builderNewBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+
+    public static final /* synthetic */ Messages.AppIDEventPayload copy(Messages.AppIDEventPayload appIDEventPayload, Function1<? super AppIDEventPayloadKt.Dsl, Unit> block) {
+        Intrinsics.checkNotNullParameter(appIDEventPayload, "<this>");
+        Intrinsics.checkNotNullParameter(block, "block");
+        AppIDEventPayloadKt.Dsl.Companion companion = AppIDEventPayloadKt.Dsl.INSTANCE;
+        Messages.AppIDEventPayload.Builder builderM133toBuilder = appIDEventPayload.m133toBuilder();
+        Intrinsics.checkNotNullExpressionValue(builderM133toBuilder, "this.toBuilder()");
+        AppIDEventPayloadKt.Dsl dsl_create = companion._create(builderM133toBuilder);
+        block.invoke(dsl_create);
+        return dsl_create._build();
+    }
+}

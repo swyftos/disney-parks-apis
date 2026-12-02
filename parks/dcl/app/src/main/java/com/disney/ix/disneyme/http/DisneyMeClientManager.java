@@ -1,0 +1,473 @@
+package com.disney.ix.disneyme.http;
+
+import com.braze.models.FeatureFlag;
+import com.couchbase.lite.internal.core.C4Constants;
+import com.couchbase.lite.internal.replicator.AbstractCBLWebSocket;
+import com.disney.ix.disneyme.core.domain.IxDisneyMeRepository;
+import com.disney.ix.disneyme.core.domain.IxDisneyMeService;
+import com.disney.ix.disneyme.core.models.dna.Dna;
+import com.disney.ix.disneyme.core.models.dna.Equipment;
+import com.disney.ix.disneyme.core.models.item.Item;
+import com.disney.ix.disneyme.core.models.outfits.Outfit;
+import com.disney.ix.disneyme.core.models.outfits.Outfits;
+import com.disney.ix.disneyme.http.repository.DisneyMeRepositoryImp;
+import com.disney.ix.disneyme.http.service.DisneyMeServiceConfiguration;
+import com.disney.ix.disneyme.http.service.DisneyMeServiceImp;
+import io.ktor.client.HttpClient;
+import io.ktor.client.HttpClientConfig;
+import io.ktor.client.HttpClientJvmKt;
+import io.ktor.client.plugins.DefaultRequest;
+import io.ktor.client.plugins.DefaultRequestKt;
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation;
+import io.ktor.client.plugins.logging.LogLevel;
+import io.ktor.client.plugins.logging.Logging;
+import io.ktor.client.request.UtilsKt;
+import io.ktor.serialization.kotlinx.json.JsonSupportKt;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.SafeContinuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.Boxing;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.DebugProbesKt;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
+import kotlinx.coroutines.Dispatchers;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.SupervisorKt;
+import kotlinx.serialization.json.Json;
+import kotlinx.serialization.json.JsonBuilder;
+import kotlinx.serialization.json.JsonKt;
+
+/* JADX INFO: compiled from: DisneyMeClientManager.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0012\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0087@¢\u0006\u0004\b\u0007\u0010\bJ\u0018\u0010\u000b\u001a\u00020\n2\u0006\u0010\t\u001a\u00020\u0006H\u0087@¢\u0006\u0004\b\u000b\u0010\fJ\u0016\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rH\u0087@¢\u0006\u0004\b\u000f\u0010\bJ\u0012\u0010\u0011\u001a\u0004\u0018\u00010\u0010H\u0087@¢\u0006\u0004\b\u0011\u0010\bJ \u0010\u0016\u001a\u00020\n2\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u0014H\u0087@¢\u0006\u0004\b\u0016\u0010\u0017J\u0018\u0010\u0018\u001a\u00020\n2\u0006\u0010\u0013\u001a\u00020\u0012H\u0087@¢\u0006\u0004\b\u0018\u0010\u0019J\u0018\u0010\u001a\u001a\u00020\n2\u0006\u0010\u0013\u001a\u00020\u0012H\u0087@¢\u0006\u0004\b\u001a\u0010\u0019R\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0003\u0010\u001bR\u001a\u0010\u001d\u001a\u00020\u001c8\u0002X\u0082\u0004¢\u0006\f\n\u0004\b\u001d\u0010\u001e\u0012\u0004\b\u001f\u0010 R \u0010\"\u001a\u00020!8\u0000X\u0080\u0004¢\u0006\u0012\n\u0004\b\"\u0010#\u0012\u0004\b&\u0010 \u001a\u0004\b$\u0010%R\u0014\u0010(\u001a\u00020'8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b(\u0010)R\u0014\u0010+\u001a\u00020*8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b+\u0010,R\u0018\u0010-\u001a\u0004\u0018\u00010\u00108\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b-\u0010.¨\u0006/"}, d2 = {"Lcom/disney/ix/disneyme/http/DisneyMeClientManager;", "", "Lcom/disney/ix/disneyme/http/service/DisneyMeServiceConfiguration;", "configuration", "<init>", "(Lcom/disney/ix/disneyme/http/service/DisneyMeServiceConfiguration;)V", "Lcom/disney/ix/disneyme/core/models/dna/Dna;", "getAvatarDNA", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "dna", "", "updateAvatarDNA", "(Lcom/disney/ix/disneyme/core/models/dna/Dna;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "Lcom/disney/ix/disneyme/core/models/item/Item;", "getAvatarInventory", "Lcom/disney/ix/disneyme/core/models/outfits/Outfits;", "getOutfits", "", FeatureFlag.ID, "Lcom/disney/ix/disneyme/core/models/dna/Equipment;", "equipment", "addOutfit", "(Ljava/lang/String;Lcom/disney/ix/disneyme/core/models/dna/Equipment;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "removeOutfit", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "markItemAsSeen", "Lcom/disney/ix/disneyme/http/service/DisneyMeServiceConfiguration;", "Lio/ktor/client/HttpClient;", "client", "Lio/ktor/client/HttpClient;", "getClient$annotations", "()V", "Lkotlinx/coroutines/CoroutineScope;", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "getCoroutineScope$ix_disneyme_http_release", "()Lkotlinx/coroutines/CoroutineScope;", "getCoroutineScope$ix_disneyme_http_release$annotations", "Lcom/disney/ix/disneyme/core/domain/IxDisneyMeService;", "service", "Lcom/disney/ix/disneyme/core/domain/IxDisneyMeService;", "Lcom/disney/ix/disneyme/core/domain/IxDisneyMeRepository;", "repository", "Lcom/disney/ix/disneyme/core/domain/IxDisneyMeRepository;", "outfits", "Lcom/disney/ix/disneyme/core/models/outfits/Outfits;", "ix-disneyme-http_release"}, k = 1, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+@SourceDebugExtension({"SMAP\nDisneyMeClientManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DisneyMeClientManager.kt\ncom/disney/ix/disneyme/http/DisneyMeClientManager\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,178:1\n1557#2:179\n1628#2,3:180\n1557#2:184\n1628#2,3:185\n1#3:183\n*S KotlinDebug\n*F\n+ 1 DisneyMeClientManager.kt\ncom/disney/ix/disneyme/http/DisneyMeClientManager\n*L\n139#1:179\n139#1:180,3\n155#1:184\n155#1:185,3\n*E\n"})
+public final class DisneyMeClientManager {
+    private final HttpClient client;
+    private final DisneyMeServiceConfiguration configuration;
+    private final CoroutineScope coroutineScope;
+    private Outfits outfits;
+    private final IxDisneyMeRepository repository;
+    private final IxDisneyMeService service;
+
+    public DisneyMeClientManager(DisneyMeServiceConfiguration disneyMeServiceConfiguration) {
+        Intrinsics.checkNotNullParameter(disneyMeServiceConfiguration, "configuration");
+        this.configuration = disneyMeServiceConfiguration;
+        HttpClient HttpClient = HttpClientJvmKt.HttpClient(new Function1() { // from class: com.disney.ix.disneyme.http.DisneyMeClientManager$$ExternalSyntheticLambda0
+            public final Object invoke(Object obj) {
+                return DisneyMeClientManager.client$lambda$4(this.f$0, (HttpClientConfig) obj);
+            }
+        });
+        this.client = HttpClient;
+        this.coroutineScope = CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null).plus(Dispatchers.getDefault()));
+        DisneyMeServiceImp disneyMeServiceImp = new DisneyMeServiceImp(HttpClient, disneyMeServiceConfiguration);
+        this.service = disneyMeServiceImp;
+        this.repository = new DisneyMeRepositoryImp(disneyMeServiceImp);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit client$lambda$4(final DisneyMeClientManager disneyMeClientManager, HttpClientConfig httpClientConfig) {
+        Intrinsics.checkNotNullParameter(httpClientConfig, "$this$HttpClient");
+        httpClientConfig.install(Logging.INSTANCE, new Function1() { // from class: com.disney.ix.disneyme.http.DisneyMeClientManager$$ExternalSyntheticLambda1
+            public final Object invoke(Object obj) {
+                return DisneyMeClientManager.client$lambda$4$lambda$0((Logging.Config) obj);
+            }
+        });
+        DefaultRequestKt.defaultRequest(httpClientConfig, new Function1() { // from class: com.disney.ix.disneyme.http.DisneyMeClientManager$$ExternalSyntheticLambda2
+            public final Object invoke(Object obj) {
+                return DisneyMeClientManager.client$lambda$4$lambda$1(this.f$0, (DefaultRequest.DefaultRequestBuilder) obj);
+            }
+        });
+        httpClientConfig.install(ContentNegotiation.INSTANCE, new Function1() { // from class: com.disney.ix.disneyme.http.DisneyMeClientManager$$ExternalSyntheticLambda3
+            public final Object invoke(Object obj) {
+                return DisneyMeClientManager.client$lambda$4$lambda$3((ContentNegotiation.Config) obj);
+            }
+        });
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit client$lambda$4$lambda$0(Logging.Config config) {
+        Intrinsics.checkNotNullParameter(config, "$this$install");
+        config.setLevel(LogLevel.ALL);
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit client$lambda$4$lambda$1(DisneyMeClientManager disneyMeClientManager, DefaultRequest.DefaultRequestBuilder defaultRequestBuilder) {
+        Intrinsics.checkNotNullParameter(defaultRequestBuilder, "$this$defaultRequest");
+        UtilsKt.header(defaultRequestBuilder, "Content-Type", "application/json");
+        UtilsKt.header(defaultRequestBuilder, AbstractCBLWebSocket.HEADER_AUTH, "Bearer " + disneyMeClientManager.configuration.getAuthToken());
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit client$lambda$4$lambda$3(ContentNegotiation.Config config) {
+        Intrinsics.checkNotNullParameter(config, "$this$install");
+        JsonSupportKt.json$default(config, JsonKt.Json$default((Json) null, new Function1() { // from class: com.disney.ix.disneyme.http.DisneyMeClientManager$$ExternalSyntheticLambda4
+            public final Object invoke(Object obj) {
+                return DisneyMeClientManager.client$lambda$4$lambda$3$lambda$2((JsonBuilder) obj);
+            }
+        }, 1, (Object) null), null, 2, null);
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit client$lambda$4$lambda$3$lambda$2(JsonBuilder jsonBuilder) {
+        Intrinsics.checkNotNullParameter(jsonBuilder, "$this$Json");
+        jsonBuilder.setExplicitNulls(false);
+        jsonBuilder.setPrettyPrint(true);
+        jsonBuilder.setLenient(true);
+        return Unit.INSTANCE;
+    }
+
+    public final Object getAvatarDNA(Continuation<? super Dna> continuation) {
+        SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(continuation));
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new DisneyMeClientManager$getAvatarDNA$2$1(this, safeContinuation, null), 3, (Object) null);
+        Object orThrow = safeContinuation.getOrThrow();
+        if (orThrow == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            DebugProbesKt.probeCoroutineSuspended(continuation);
+        }
+        return orThrow;
+    }
+
+    /* JADX INFO: renamed from: com.disney.ix.disneyme.http.DisneyMeClientManager$updateAvatarDNA$2, reason: invalid class name and case insensitive filesystem */
+    /* JADX INFO: compiled from: DisneyMeClientManager.kt */
+    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    @DebugMetadata(c = "com.disney.ix.disneyme.http.DisneyMeClientManager$updateAvatarDNA$2", f = "DisneyMeClientManager.kt", i = {}, l = {88}, m = "invokeSuspend", n = {}, s = {})
+    static final class C03172 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final /* synthetic */ Dna $dna;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C03172(Dna dna, Continuation<? super C03172> continuation) {
+            super(2, continuation);
+            this.$dna = dna;
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return DisneyMeClientManager.this.new C03172(this.$dna, continuation);
+        }
+
+        public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                IxDisneyMeRepository ixDisneyMeRepository = DisneyMeClientManager.this.repository;
+                Dna dna = this.$dna;
+                this.label = 1;
+                if (ixDisneyMeRepository.updateDna(dna, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    public final Object updateAvatarDNA(Dna dna, Continuation<? super Unit> continuation) {
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new C03172(dna, null), 3, (Object) null);
+        return Unit.INSTANCE;
+    }
+
+    public final Object getAvatarInventory(Continuation<? super List<Item>> continuation) {
+        SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(continuation));
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new DisneyMeClientManager$getAvatarInventory$2$1(this, safeContinuation, null), 3, (Object) null);
+        Object orThrow = safeContinuation.getOrThrow();
+        if (orThrow == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            DebugProbesKt.probeCoroutineSuspended(continuation);
+        }
+        return orThrow;
+    }
+
+    public final Object getOutfits(Continuation<? super Outfits> continuation) {
+        SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(continuation));
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new DisneyMeClientManager$getOutfits$2$1(this, safeContinuation, null), 3, (Object) null);
+        Object orThrow = safeContinuation.getOrThrow();
+        if (orThrow == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            DebugProbesKt.probeCoroutineSuspended(continuation);
+        }
+        return orThrow;
+    }
+
+    public final Object addOutfit(String str, Equipment equipment, Continuation<? super Unit> continuation) {
+        List mutableList;
+        List<Outfit> outfits;
+        Outfit outfit = new Outfit(str, equipment);
+        Outfits outfits2 = this.outfits;
+        if (outfits2 == null) {
+            List listListOf = CollectionsKt.listOf(outfit);
+            Outfits outfits3 = new Outfits(listListOf, (String) null, 2, (DefaultConstructorMarker) null);
+            this.outfits = new Outfits(listListOf, (String) null, 2, (DefaultConstructorMarker) null);
+            BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass2(outfits3, null), 3, (Object) null);
+        } else {
+            if (outfits2 == null || (outfits = outfits2.getOutfits()) == null) {
+                mutableList = null;
+            } else {
+                List<Outfit> list = outfits;
+                ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
+                Iterator<T> it = list.iterator();
+                while (it.hasNext()) {
+                    arrayList.add((Outfit) it.next());
+                }
+                mutableList = CollectionsKt.toMutableList(arrayList);
+            }
+            if (mutableList != null) {
+                Boxing.boxBoolean(mutableList.add(outfit));
+            }
+            Outfits outfits4 = mutableList != null ? new Outfits(mutableList, (String) null, 2, (DefaultConstructorMarker) null) : null;
+            this.outfits = outfits4;
+            BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass3(outfits4, this, null), 3, (Object) null);
+        }
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: renamed from: com.disney.ix.disneyme.http.DisneyMeClientManager$addOutfit$2, reason: invalid class name */
+    /* JADX INFO: compiled from: DisneyMeClientManager.kt */
+    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    @DebugMetadata(c = "com.disney.ix.disneyme.http.DisneyMeClientManager$addOutfit$2", f = "DisneyMeClientManager.kt", i = {}, l = {136}, m = "invokeSuspend", n = {}, s = {})
+    static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final /* synthetic */ Outfits $newOutfitList;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        AnonymousClass2(Outfits outfits, Continuation<? super AnonymousClass2> continuation) {
+            super(2, continuation);
+            this.$newOutfitList = outfits;
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return DisneyMeClientManager.this.new AnonymousClass2(this.$newOutfitList, continuation);
+        }
+
+        public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                IxDisneyMeRepository ixDisneyMeRepository = DisneyMeClientManager.this.repository;
+                Outfits outfits = this.$newOutfitList;
+                this.label = 1;
+                if (ixDisneyMeRepository.addOutfit(outfits, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.ix.disneyme.http.DisneyMeClientManager$addOutfit$3, reason: invalid class name */
+    /* JADX INFO: compiled from: DisneyMeClientManager.kt */
+    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    @DebugMetadata(c = "com.disney.ix.disneyme.http.DisneyMeClientManager$addOutfit$3", f = "DisneyMeClientManager.kt", i = {}, l = {147}, m = "invokeSuspend", n = {}, s = {})
+    static final class AnonymousClass3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final /* synthetic */ Outfits $newOutfits;
+        int label;
+        final /* synthetic */ DisneyMeClientManager this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        AnonymousClass3(Outfits outfits, DisneyMeClientManager disneyMeClientManager, Continuation<? super AnonymousClass3> continuation) {
+            super(2, continuation);
+            this.$newOutfits = outfits;
+            this.this$0 = disneyMeClientManager;
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return new AnonymousClass3(this.$newOutfits, this.this$0, continuation);
+        }
+
+        public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                if (this.$newOutfits != null) {
+                    IxDisneyMeRepository ixDisneyMeRepository = this.this$0.repository;
+                    Outfits outfits = this.$newOutfits;
+                    this.label = 1;
+                    if (ixDisneyMeRepository.addOutfit(outfits, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    public final Object removeOutfit(String str, Continuation<? super Unit> continuation) {
+        List mutableList;
+        Outfit outfit;
+        Object next;
+        List<Outfit> outfits;
+        Outfits outfits2 = this.outfits;
+        if (outfits2 == null || (outfits = outfits2.getOutfits()) == null) {
+            mutableList = null;
+        } else {
+            List<Outfit> list = outfits;
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
+            Iterator<T> it = list.iterator();
+            while (it.hasNext()) {
+                arrayList.add((Outfit) it.next());
+            }
+            mutableList = CollectionsKt.toMutableList(arrayList);
+        }
+        if (mutableList != null) {
+            Iterator it2 = mutableList.iterator();
+            do {
+                if (!it2.hasNext()) {
+                    next = null;
+                    break;
+                }
+                next = it2.next();
+            } while (!Intrinsics.areEqual(((Outfit) next).getOutfitId(), str));
+            outfit = (Outfit) next;
+        } else {
+            outfit = null;
+        }
+        if (outfit != null) {
+            mutableList.remove(outfit);
+        }
+        Outfits outfits3 = mutableList != null ? new Outfits(mutableList, (String) null, 2, (DefaultConstructorMarker) null) : null;
+        this.outfits = outfits3;
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new C03162(outfits3, this, null), 3, (Object) null);
+        return Unit.INSTANCE;
+    }
+
+    /* JADX INFO: renamed from: com.disney.ix.disneyme.http.DisneyMeClientManager$removeOutfit$2, reason: invalid class name and case insensitive filesystem */
+    /* JADX INFO: compiled from: DisneyMeClientManager.kt */
+    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    @DebugMetadata(c = "com.disney.ix.disneyme.http.DisneyMeClientManager$removeOutfit$2", f = "DisneyMeClientManager.kt", i = {}, l = {166}, m = "invokeSuspend", n = {}, s = {})
+    static final class C03162 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final /* synthetic */ Outfits $newOutfits;
+        int label;
+        final /* synthetic */ DisneyMeClientManager this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C03162(Outfits outfits, DisneyMeClientManager disneyMeClientManager, Continuation<? super C03162> continuation) {
+            super(2, continuation);
+            this.$newOutfits = outfits;
+            this.this$0 = disneyMeClientManager;
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return new C03162(this.$newOutfits, this.this$0, continuation);
+        }
+
+        public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                if (this.$newOutfits != null) {
+                    IxDisneyMeRepository ixDisneyMeRepository = this.this$0.repository;
+                    Outfits outfits = this.$newOutfits;
+                    this.label = 1;
+                    if (ixDisneyMeRepository.removeOutfit(outfits, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.disney.ix.disneyme.http.DisneyMeClientManager$markItemAsSeen$2, reason: invalid class name and case insensitive filesystem */
+    /* JADX INFO: compiled from: DisneyMeClientManager.kt */
+    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    @DebugMetadata(c = "com.disney.ix.disneyme.http.DisneyMeClientManager$markItemAsSeen$2", f = "DisneyMeClientManager.kt", i = {}, l = {174}, m = "invokeSuspend", n = {}, s = {})
+    static final class C03152 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final /* synthetic */ String $id;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C03152(String str, Continuation<? super C03152> continuation) {
+            super(2, continuation);
+            this.$id = str;
+        }
+
+        public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
+            return DisneyMeClientManager.this.new C03152(this.$id, continuation);
+        }
+
+        public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
+        }
+
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                IxDisneyMeRepository ixDisneyMeRepository = DisneyMeClientManager.this.repository;
+                String str = this.$id;
+                this.label = 1;
+                if (ixDisneyMeRepository.markItemAsSeen(str, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    public final Object markItemAsSeen(String str, Continuation<? super Unit> continuation) {
+        BuildersKt.launch$default(this.coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new C03152(str, null), 3, (Object) null);
+        return Unit.INSTANCE;
+    }
+}

@@ -1,0 +1,22 @@
+package com.disney.id.android;
+
+import kotlin.Metadata;
+
+/* JADX INFO: renamed from: com.disney.id.android.j, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: OneIDData.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0010\u000e\n\u0002\b\f\b\u0087\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005R\u0017\u0010\u0003\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0006\u0010\u0007\u001a\u0004\b\b\u0010\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\r¨\u0006\u000e"}, d2 = {"Lcom/disney/id/android/j;", "", "", "flow", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "a", "Ljava/lang/String;", "getFlow", "()Ljava/lang/String;", "b", "c", "d", "e", "OneID_release"}, k = 1, mv = {1, p123z0.e.DOUBLE_FIELD_NUMBER, 1}, xi = 48)
+public enum EnumC1125j {
+    LOGIN("LOGIN_FLOW"),
+    REGISTER("REGISTRATION_FLOW"),
+    RECOVERY("RECOVERY_FLOW"),
+    CONTACT_CSR("CONTACT_CSR_FLOW");
+
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name and from kotlin metadata */
+    private final String flow;
+
+    EnumC1125j(String str) {
+        this.flow = str;
+    }
+}

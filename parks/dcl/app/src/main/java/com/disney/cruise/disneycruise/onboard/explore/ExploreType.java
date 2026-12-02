@@ -1,0 +1,37 @@
+package com.disney.cruise.disneycruise.onboard.explore;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+
+/* JADX INFO: compiled from: ExploreNavigationFactory.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dcl-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType;", "", "<init>", "()V", "ExploreVenueDetail", "ExploreActivityDetail", "Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType$ExploreActivityDetail;", "Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType$ExploreVenueDetail;", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public abstract class ExploreType {
+    public /* synthetic */ ExploreType(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    /* JADX INFO: compiled from: ExploreNavigationFactory.kt */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType$ExploreVenueDetail;", "Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType;", "<init>", "()V", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    public static final class ExploreVenueDetail extends ExploreType {
+        public static final ExploreVenueDetail INSTANCE = new ExploreVenueDetail();
+
+        private ExploreVenueDetail() {
+            super(null);
+        }
+    }
+
+    private ExploreType() {
+    }
+
+    /* JADX INFO: compiled from: ExploreNavigationFactory.kt */
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType$ExploreActivityDetail;", "Lcom/disney/cruise/disneycruise/onboard/explore/ExploreType;", "<init>", "()V", "disney-dcl_release"}, k = 1, mv = {2, 1, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+    public static final class ExploreActivityDetail extends ExploreType {
+        public static final ExploreActivityDetail INSTANCE = new ExploreActivityDetail();
+
+        private ExploreActivityDetail() {
+            super(null);
+        }
+    }
+}
