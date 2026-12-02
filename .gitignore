@@ -37,3 +37,5 @@ apk/
 *.xapk
 # Local archives of decompiled source
 *.rar
+# Local session handoff (not for GitHub)
+PASSEMENT.md
