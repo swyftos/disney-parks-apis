@@ -1,6 +1,6 @@
 # État du reverse engineering du dépôt
 
-Rapport établi le 29 novembre 2026 pour les applications WDW, DLR, HKDL et Aulani. Le dépôt Disneyland Paris de référence est `C:\Users\elia\Documents\disneyland-paris-app`.
+Rapport établi le 29 novembre 2026 pour les applications WDW, DLR, HKDL et Aulani, complété le 2 décembre 2026 avec TDR et DCL. Le dépôt Disneyland Paris de référence est `C:\Users\elia\Documents\disneyland-paris-app`.
 
 ## Conclusion
 
@@ -19,6 +19,8 @@ Le mot « source » désigne ici du **code reconstruit par décompilation**. Il 
 | DLR 8.26.1 | 63 884 | 35 | 6 538 | [`parks/dlr/app/src/main/`](parks/dlr/app/src/main/) |
 | HKDL 8.26 | 37 730 | 18 | 5 703 | [`parks/hkdl/app/src/main/`](parks/hkdl/app/src/main/) |
 | Aulani 2.4.0 | 37 580 | 8 | 2 140 | [`parks/aulani/app/src/main/`](parks/aulani/app/src/main/) |
+| TDR 3.12.3 | 13 910 | 3 | 2 583 | [`parks/tdr/app/src/main/`](parks/tdr/app/src/main/) |
+| DCL 5.51.0 | 28 660 | 7 | 4 906 | [`parks/dcl/app/src/main/`](parks/dcl/app/src/main/) |
 
 Chaque application contient :
 
@@ -28,7 +30,9 @@ Chaque application contient :
 - des journaux par DEX et un `run_export.ps1` pour reproduire ou reprendre la décompilation ;
 - un [`app/README.md`](parks/wdw/app/README.md) expliquant la provenance et les limites.
 
-Les 98 DEX ont un journal JADX terminé. L'ensemble représente 226 151 fichiers et environ 3,42 Go. Aucun fichier individuel ne dépasse 100 Mio.
+Les 98 DEX de WDW, DLR, HKDL et Aulani ont un journal JADX terminé. Ces quatre exports représentent 226 151 fichiers et environ 3,42 Go. Aucun de leurs fichiers ne dépasse 100 Mio.
+
+TDR et DCL ont été ajoutés le 2 décembre 2026 avec la même méthode (JADX 1.5.6, DEX par DEX). Leurs 10 DEX ont un journal terminé, tous avec le code 3, qui signale des erreurs partielles. Les totaux de taille ci-dessus ne les incluent pas encore.
 
 ### Limites de la mise « en clair »
 
