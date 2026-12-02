@@ -10,7 +10,7 @@
 [![Method](https://img.shields.io/badge/méthode-statique_·_code--backed-green.svg)](#-méthode--provenance)
 [![APKs](https://img.shields.io/badge/APKs-GitHub_Releases-black.svg)](../../releases)
 
-Ce dépôt réunit, pour chaque application de parc Disney : la **source Java décompilée** (traitée comme donnée), une **spécification d'API** code-backed, un document **« internals » de niveau DLP** (architecture interne, flux, intercepteurs, stockage, règles métier, schémas DTO) et un **contrat OpenAPI** observé. Tout est dérivé **statiquement** de l'artefact livré — aucun endpoint protégé n'est appelé, aucune clé n'est publiée.
+Ce dépôt réunit, pour chaque application de parc Disney : la **source Java décompilée** (traitée comme donnée), une **spécification d'API** code-backed, un document **« internals » de niveau DLP** (architecture interne, flux, intercepteurs, stockage, règles métier, schémas DTO) et un **contrat OpenAPI** observé. Tout est dérivé **statiquement** de l'artefact livré
 
 ---
 
