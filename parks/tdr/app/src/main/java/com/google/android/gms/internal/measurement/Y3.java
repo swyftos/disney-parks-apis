@@ -1,0 +1,32 @@
+package com.google.android.gms.internal.measurement;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-measurement-base@@21.1.0 */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+final class Y3 extends AbstractC0861a4 {
+    /* synthetic */ Y3(X3 x3) {
+        super(null);
+    }
+
+    @Override // com.google.android.gms.internal.measurement.AbstractC0861a4
+    final void a(Object obj, long j) {
+        ((P3) Z4.k(obj, j)).zzb();
+    }
+
+    @Override // com.google.android.gms.internal.measurement.AbstractC0861a4
+    final void b(Object obj, Object obj2, long j) {
+        P3 p3F = (P3) Z4.k(obj, j);
+        P3 p3 = (P3) Z4.k(obj2, j);
+        int size = p3F.size();
+        int size2 = p3.size();
+        if (size > 0 && size2 > 0) {
+            if (!p3F.c()) {
+                p3F = p3F.f(size2 + size);
+            }
+            p3F.addAll(p3);
+        }
+        if (size > 0) {
+            p3 = p3F;
+        }
+        Z4.x(obj, j, p3);
+    }
+}

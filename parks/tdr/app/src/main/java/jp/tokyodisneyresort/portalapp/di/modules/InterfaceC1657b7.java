@@ -1,0 +1,14 @@
+package jp.tokyodisneyresort.portalapp.di.modules;
+
+import jp.tokyodisneyresort.portalapp.ui.premieraccess.PremierAccessActivity;
+
+/* JADX INFO: renamed from: jp.tokyodisneyresort.portalapp.di.modules.b7, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: ScreenBuilderModule_ContributePremierAccessActivity.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+public interface InterfaceC1657b7 extends dagger.android.a<PremierAccessActivity> {
+
+    /* JADX INFO: renamed from: jp.tokyodisneyresort.portalapp.di.modules.b7$a */
+    /* JADX INFO: compiled from: ScreenBuilderModule_ContributePremierAccessActivity.java */
+    public interface a extends dagger.android.a.InterfaceC0080a<PremierAccessActivity> {
+    }
+}

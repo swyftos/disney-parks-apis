@@ -1,0 +1,29 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: 9xxpUoASSews+P/LTFul0bM/v1Y=
+
+Name: lib/arm64-v8a/libDensoWaveDecode.so
+SHA1-Digest: 9/qjjB9uc84oLbHEtF1JFHziEgk=
+
+Name: lib/arm64-v8a/libbarhopper_v3.so
+SHA1-Digest: uHDsT9xT6obbMJTZT5usErweuv4=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: CV4WlQQMDBlkJLNYR0xKgZjKOsk=
+
+Name: lib/arm64-v8a/libimage_processing_util_jni.so
+SHA1-Digest: vUJZDlsVpdNx2vtRqx8qA3UafRw=
+
+Name: lib/arm64-v8a/libmicro_ecc.so
+SHA1-Digest: sVMYu8gbIEOrThPwSHLXQ07CQ40=
+
+Name: lib/arm64-v8a/librealm-jni.so
+SHA1-Digest: ko5fHPwCss0mp7Vz+s8WKHcwW+0=
+
+Name: lib/arm64-v8a/libsurface_util_jni.so
+SHA1-Digest: RuucNBozK+K0qZYKOrzqdSR1QCQ=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

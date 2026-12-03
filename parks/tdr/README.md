@@ -6,4 +6,5 @@
 - **Google Play** : https://play.google.com/store/apps/details?id=jp.tokyodisneyresort.portalapp
 - **Base APIs** : `https://api-portal.tokyodisneyresort.jp/` · `https://contents-portal.tokyodisneyresort.jp/` · `https://api3.veritrans.co.jp/`
 - **Spécification complète** : [`TDR_API_SPEC.md`](./TDR_API_SPEC.md)
+- **Code décompilé** : [`app/`](./app/) — export complet JADX 1.5.6 de la 3.12.3 (13 910 fichiers Java, 2 583 ressources des 20 APK du XAPK) ; voir [`app/README.md`](./app/README.md).
 - **Statut** : ✅ *Décompilé via `jadx 1.4.7` (9 100 classes), 58 services Retrofit documentés, bootstrap `deviceId` + `cid` + endpoints live vérifiés (`200 OK`).*

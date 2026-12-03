@@ -1,0 +1,67 @@
+package androidx.work.impl.background.systemalarm;
+
+import android.content.BroadcastReceiver;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import p019d2.l;
+import p024e2.i;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes.dex */
+public class ConstraintProxyUpdateReceiver extends BroadcastReceiver {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    static final String f12968a = l.f("ConstrntProxyUpdtRecvr");
+
+    class a implements Runnable {
+
+        /* JADX INFO: renamed from: a, reason: collision with root package name */
+        final /* synthetic */ Intent f12969a;
+
+        /* JADX INFO: renamed from: b, reason: collision with root package name */
+        final /* synthetic */ Context f12970b;
+
+        /* JADX INFO: renamed from: c, reason: collision with root package name */
+        final /* synthetic */ BroadcastReceiver.PendingResult f12971c;
+
+        a(Intent intent, Context context, BroadcastReceiver.PendingResult pendingResult) {
+            this.f12969a = intent;
+            this.f12970b = context;
+            this.f12971c = pendingResult;
+        }
+
+        @Override // java.lang.Runnable
+        public void run() {
+            try {
+                boolean booleanExtra = this.f12969a.getBooleanExtra("KEY_BATTERY_NOT_LOW_PROXY_ENABLED", false);
+                boolean booleanExtra2 = this.f12969a.getBooleanExtra("KEY_BATTERY_CHARGING_PROXY_ENABLED", false);
+                boolean booleanExtra3 = this.f12969a.getBooleanExtra("KEY_STORAGE_NOT_LOW_PROXY_ENABLED", false);
+                boolean booleanExtra4 = this.f12969a.getBooleanExtra("KEY_NETWORK_STATE_PROXY_ENABLED", false);
+                l.c().a(ConstraintProxyUpdateReceiver.f12968a, String.format("Updating proxies: BatteryNotLowProxy enabled (%s), BatteryChargingProxy enabled (%s), StorageNotLowProxy (%s), NetworkStateProxy enabled (%s)", Boolean.valueOf(booleanExtra), Boolean.valueOf(booleanExtra2), Boolean.valueOf(booleanExtra3), Boolean.valueOf(booleanExtra4)), new Throwable[0]);
+                p064m2.e.a(this.f12970b, ConstraintProxy.BatteryNotLowProxy.class, booleanExtra);
+                p064m2.e.a(this.f12970b, ConstraintProxy.BatteryChargingProxy.class, booleanExtra2);
+                p064m2.e.a(this.f12970b, ConstraintProxy.StorageNotLowProxy.class, booleanExtra3);
+                p064m2.e.a(this.f12970b, ConstraintProxy.NetworkStateProxy.class, booleanExtra4);
+            } finally {
+                this.f12971c.finish();
+            }
+        }
+    }
+
+    public static Intent a(Context context, boolean z4, boolean z5, boolean z6, boolean z7) {
+        Intent intent = new Intent("androidx.work.impl.background.systemalarm.UpdateProxies");
+        intent.setComponent(new ComponentName(context, (Class<?>) ConstraintProxyUpdateReceiver.class));
+        intent.putExtra("KEY_BATTERY_NOT_LOW_PROXY_ENABLED", z4).putExtra("KEY_BATTERY_CHARGING_PROXY_ENABLED", z5).putExtra("KEY_STORAGE_NOT_LOW_PROXY_ENABLED", z6).putExtra("KEY_NETWORK_STATE_PROXY_ENABLED", z7);
+        return intent;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public void onReceive(Context context, Intent intent) {
+        String action = intent != null ? intent.getAction() : null;
+        if ("androidx.work.impl.background.systemalarm.UpdateProxies".equals(action)) {
+            i.p(context).u().b(new a(intent, context, goAsync()));
+        } else {
+            l.c().a(f12968a, String.format("Ignoring unknown action %s", action), new Throwable[0]);
+        }
+    }
+}

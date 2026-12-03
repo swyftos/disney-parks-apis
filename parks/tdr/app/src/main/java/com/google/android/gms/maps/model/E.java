@@ -1,0 +1,34 @@
+package com.google.android.gms.maps.model;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-maps@@18.1.0 */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+public final class E implements Parcelable.Creator {
+    @Override // android.os.Parcelable.Creator
+    public final /* bridge */ /* synthetic */ Object createFromParcel(Parcel parcel) {
+        int iC = SafeParcelReader.C(parcel);
+        float fR = 0.0f;
+        float fR2 = 0.0f;
+        while (parcel.dataPosition() < iC) {
+            int iT = SafeParcelReader.t(parcel);
+            int iL = SafeParcelReader.l(iT);
+            if (iL == 2) {
+                fR = SafeParcelReader.r(parcel, iT);
+            } else if (iL != 3) {
+                SafeParcelReader.B(parcel, iT);
+            } else {
+                fR2 = SafeParcelReader.r(parcel, iT);
+            }
+        }
+        SafeParcelReader.k(parcel, iC);
+        return new m(fR, fR2);
+    }
+
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ Object[] newArray(int i) {
+        return new m[i];
+    }
+}

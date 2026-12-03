@@ -1,0 +1,93 @@
+package jp.tokyodisneyresort.portalapp.domain.data;
+
+import io.realm.AbstractC1490c0;
+import io.realm.InterfaceC1627x1;
+import io.realm.internal.o;
+import kotlin.Metadata;
+import kotlin.jvm.internal.k;
+import kotlin.jvm.internal.t;
+import p050r6.c;
+
+/* JADX INFO: compiled from: AttractionType.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u000e\b\u0096\b\u0018\u00002\u00020\u00012\u00020\u0002B\u001d\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\t\u001a\u00020\u0005HÖ\u0001¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010\f\u001a\u00020\u000bHÖ\u0001¢\u0006\u0004\b\f\u0010\rJ\u001a\u0010\u0010\u001a\u00020\u000f2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0002HÖ\u0003¢\u0006\u0004\b\u0010\u0010\u0011R\"\u0010\u0004\u001a\u00020\u00038\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b\u0012\u0010\u0013\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R$\u0010\u0006\u001a\u0004\u0018\u00010\u00058\u0016@\u0016X\u0097\u000e¢\u0006\u0012\n\u0004\b\u0018\u0010\u0019\u001a\u0004\b\u001a\u0010\n\"\u0004\b\u001b\u0010\u001c¨\u0006\u001d"}, d2 = {"Ljp/tokyodisneyresort/portalapp/domain/data/AttractionType;", "Lio/realm/c0;", "", "", "id", "", "name", "<init>", "(JLjava/lang/String;)V", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "other", "", "equals", "(Ljava/lang/Object;)Z", "a", "J", "getId", "()J", "setId", "(J)V", "b", "Ljava/lang/String;", "getName", "setName", "(Ljava/lang/String;)V", "portalapp_v3.12.3_20260917_prdRelease"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public /* data */ class AttractionType extends AbstractC1490c0 implements InterfaceC1627x1 {
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    @c("id")
+    private long id;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    @c("name")
+    private String name;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public AttractionType() {
+        this(0L, null, 3, null);
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+    }
+
+    /* JADX INFO: renamed from: a, reason: from getter */
+    public long getId() {
+        return this.id;
+    }
+
+    public void b(String str) {
+        this.name = str;
+    }
+
+    /* JADX INFO: renamed from: c, reason: from getter */
+    public String getName() {
+        return this.name;
+    }
+
+    public void d(long j) {
+        this.id = j;
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof AttractionType)) {
+            return false;
+        }
+        AttractionType attractionType = (AttractionType) other;
+        return getId() == attractionType.getId() && t.a(getName(), attractionType.getName());
+    }
+
+    public long getId() {
+        return getId();
+    }
+
+    public String getName() {
+        return getName();
+    }
+
+    public int hashCode() {
+        return (Long.hashCode(getId()) * 31) + (getName() == null ? 0 : getName().hashCode());
+    }
+
+    public String toString() {
+        return "AttractionType(id=" + getId() + ", name=" + getName() + ")";
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ AttractionType(long j, String str, int i, k kVar) {
+        this((i & 1) != 0 ? 0L : j, (i & 2) != 0 ? null : str);
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public AttractionType(long j, String str) {
+        if (this instanceof o) {
+            ((o) this).Ki();
+        }
+        d(j);
+        b(str);
+    }
+}
