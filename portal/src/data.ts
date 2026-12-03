@@ -112,7 +112,7 @@ export const parks: Park[] = [
       "Point d'entrée du corpus : seule application vérifiée en direct, avec deux clients Python de référence (OneID + réservation restaurant DRS).",
     evidence:
       "Observé en direct avec un compte propre : OneID (Device Trust, refresh 180 j) et créneaux DRS. Aucun secret publié.",
-    counts: { java: 0, dex: 0, endpoints: 8 },
+    counts: { java: 28232, dex: 0, endpoints: 8 },
     arch: {
       nodes: [
         { id: "app", label: "DLP App", kind: "client", detail: "fr.disneylandparis.android · React Native + Expo (Hermes)",
@@ -225,6 +225,7 @@ export const parks: Park[] = [
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlp/DISNEYLAND_PARIS_API_SPEC.md` },
       { label: "Clients Python", href: `${REPO}/tree/main/parks/dlp` },
+      { label: "Source décompilée (7.16)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
     ],
   },
 
@@ -245,12 +246,12 @@ export const parks: Park[] = [
     description:
       "Application exploitée par Oriental Land Co. (hors plateforme WDPR). Flux de démarrage (bootstrap) vérifié en direct.",
     evidence: "Pile Oriental Land / AWS indépendante (ni WDPRO ni OneID). 3 DEX, ~9 100 classes décompilées (jadx), 58 services d'API catalogués ; 10 endpoints confirmés en direct le 2026-11-27. Clés x-api-key embarquées non reproduites.",
-    counts: { java: 0, dex: 0, endpoints: 12 },
+    counts: { java: 13910, dex: 3, endpoints: 12 },
     arch: {
       nodes: [
         { id: "app", label: "TDR Portal", kind: "client", detail: "jp.tokyodisneyresort.portalapp — natif Kotlin/Java (OLC)",
           purpose: "Application du portail Tokyo Disney Resort, exploitée par Oriental Land Co. sur une pile AWS indépendante — elle n'utilise ni WDPRO ni OneID. Toute la donnée passe par une API REST versionnée (rest/vN/…).",
-          resources: ["3 DEX · ~9 100 classes (jadx)", "Base api-portal.tokyodisneyresort.jp", "58 services d'API catalogués"] },
+          resources: ["3 DEX · 13 910 fichiers Java (JADX 1.5.6)", "Base api-portal.tokyodisneyresort.jp", "58 services d'API catalogués"] },
         { id: "auth", label: "Auth 3 niveaux", kind: "platform", detail: "device → guest (cid) → user (token)",
           purpose: "Modèle d'authentification à 3 étages par en-têtes : enregistrement appareil (deviceId), identité invité (cid Cognito), puis session utilisateur. Pas de OneID ; un jeton disneyId existe pour certains appels.",
           resources: ["POST /rest/v1/devices → deviceId", "POST /rest/v1/guests → cid", "Headers X-PORTAL-DEVICE-ID · X-PORTAL-AUTH", "x-api-key embarquée (non reproduite)"] },
@@ -338,7 +339,14 @@ export const parks: Park[] = [
         purpose: "Tokenisation CB chez VeriTrans avant tout paiement — le PAN ne transite pas en clair par OLC.",
         how: "POST vers VeriTrans 4G (VeriTransService) — extrait du code, non testé." },
     ],
-    source: [],
+    source: [
+      { path: "jp/tokyodisneyresort/portalapp/domain", count: 300, role: "Domaine et API", detail: "56 interfaces Retrofit (domain/apis) vers api-portal.tokyodisneyresort.jp, modèles de données, cache Realm, photo en ligne et recommandations (restauration, boutiques)." },
+      { path: "jp/tokyodisneyresort/portalapp/ui", count: 379, role: "Écrans", detail: "Connexion, Disney Premier Access / Priority Pass, demande d'entrée, Mobile Order, check-in en ligne, carte bancaire, actualités et réception FCM." },
+      { path: "jp/tokyodisneyresort/portalapp/di", count: 468, role: "Injection de dépendances", detail: "Modules et composants générés qui assemblent clients HTTP, dépôts et écrans." },
+      { path: "jp/tokyodisneyresort/portalapp/flux", count: 81, role: "Stores Flux", detail: "État applicatif en architecture Flux (stores) partagé entre écrans." },
+      { path: "com/disney/id", count: 170, role: "SDK Disney ID embarqué", detail: "SDK com.disney.id.android présent dans l'APK ; la spec ne le rattache à aucun flux de connexion TDR, qui repose sur device → guest → user." },
+      { path: "com/braze", count: 752, role: "SDK Braze", detail: "Notifications push et messagerie in-app." },
+    ],
     commands: [
       { label: "Lire le catalogue des 58 services", command: "code parks/tdr/TDR_API_SPEC.md" },
     ],
@@ -356,7 +364,10 @@ export const parks: Park[] = [
       { name: "Google Play Billing", purpose: "Achats in-app (commandes photo).", usage: "Facturation Play Store côté app ; nécessite votre propre configuration Play Console.", keyless: true },
     ],
     apks: [{ version: "3.12.3", indexed: true, note: "Vérifié en direct (API min. 3.12.6) · 58 services catalogués" }],
-    docs: [{ label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` }],
+    docs: [
+      { label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` },
+      { label: "Source décompilée", href: `${REPO}/tree/main/parks/tdr/app/src/main/java` },
+    ],
   },
 
   // ───────────────────────────── WDW ─────────────────────────────
@@ -602,7 +613,7 @@ export const parks: Park[] = [
     apks: [{ version: "8.26.1", code: "v8.26.1", indexed: true, note: "Dernière version analysée · 37 DEX conservés" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/wdw/WDW_API_SPEC.md` },
-      { label: "Internals (DLP)", href: `${REPO}/pull/4` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/wdw/WDW_APP_INTERNALS.md` },
       { label: "Source décompilée", href: `${REPO}/tree/main/parks/wdw/app/src/main/java` },
     ],
   },
@@ -787,7 +798,7 @@ export const parks: Park[] = [
     apks: [{ version: "8.26.1", indexed: true, note: "Dernière version analysée · 35 DEX conservés" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlr/DLR_API_SPEC.md` },
-      { label: "Internals (DLP)", href: `${REPO}/pull/3` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlr/DLR_APP_INTERNALS.md` },
       { label: "Source décompilée", href: `${REPO}/tree/main/parks/dlr/app/src/main/java` },
     ],
   },
@@ -930,7 +941,7 @@ export const parks: Park[] = [
     apks: [{ version: "8.26", indexed: true, note: "Dernière version analysée · 18 DEX conservés" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/hkdl/HKDL_API_SPEC.md` },
-      { label: "Internals (DLP)", href: `${REPO}/pull/1` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/hkdl/HKDL_APP_INTERNALS.md` },
       { label: "Source décompilée", href: `${REPO}/tree/main/parks/hkdl/app/src/main/java` },
     ],
   },
@@ -1318,7 +1329,7 @@ export const parks: Park[] = [
     apks: [{ version: "2.4.0", indexed: true, note: "Côté Compose décompilé · snapshot Flutter AOT conservé" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/aulani/AULANI_API_SPEC.md` },
-      { label: "Internals (DLP)", href: `${REPO}/pull/2` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/aulani/AULANI_APP_INTERNALS.md` },
       { label: "Source décompilée", href: `${REPO}/tree/main/parks/aulani/app/src/main/java` },
     ],
   },
@@ -1547,7 +1558,7 @@ export const parks: Park[] = [
     apks: [{ version: "5.51.0", code: "141000", indexed: true, note: "versionCode 141000 · 27 158 classes reconstruites" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dcl/DCL_API_SPEC.md` },
-      { label: "Internals (DLP)", href: `${REPO}/pull/6` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dcl/DCL_APP_INTERNALS.md` },
       { label: "Dossier DCL", href: `${REPO}/tree/main/parks/dcl` },
     ],
   },

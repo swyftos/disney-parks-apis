@@ -8,6 +8,8 @@ et implémentation. Ton bleu ciel, tout en WebGL (Three.js).
 ## Expérience
 
 1. **Globe** — faites tourner la Terre, chaque destination est un marqueur par pays.
+   Le jour et la nuit sont calculés en temps réel à partir de l'heure (point subsolaire) : image satellite côté jour,
+   lumières des villes côté nuit, et chaque marqueur indique ☀ jour ou ☾ nuit.
 2. **Hub du parc** — la sphère de l'app au centre, reliée à 4 mondes à explorer.
    La version d'APK analysée et son état (vérifié en direct / indexé) sont toujours affichés.
 3. **Les 4 mondes 3D :**
@@ -43,6 +45,16 @@ GitHub Pages via `.github/workflows/portal-pages.yml` (build + deploy à chaque 
 sur `main` touchant `portal/`). Activer une fois : **Settings → Pages → Source =
 GitHub Actions**. `base` relatif, le site fonctionne en racine comme sous
 `/<repo>/`.
+
+## Langues
+
+Interface et contenus en **français, anglais et espagnol**. Le bouton FR/EN/ES du HUD change
+la langue ; le choix est gardé dans `localStorage` (`atlas-lang`).
+
+- Textes d'interface : `src/i18n.ts` (un dictionnaire par langue, mêmes clés).
+- Contenus des parcs : `src/data.ts` (français, référence), `src/data.en.ts` et `src/data.es.ts`
+  (traductions de la prose uniquement : ids, chemins, hôtes, méthodes et chiffres identiques).
+  Toute modification de `data.ts` doit être reportée dans les deux traductions.
 
 ## Données
 

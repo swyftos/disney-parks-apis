@@ -2,7 +2,7 @@ import * as THREE from "three";
 import ThreeGlobe from "three-globe";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
-import { parks as parksFr, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
+import { parks as parksFr, REPO, type Park, type ViewId, type GraphNode, type NodeKind } from "./data";
 import { parksEn } from "./data.en";
 import { parksEs } from "./data.es";
 import { UI, getLang, LANGS, type Lang } from "./i18n";
@@ -35,12 +35,12 @@ app.innerHTML = `
   <div id="stage"></div>
 
   <header class="hud-top">
-    <button class="brand" id="home" aria-label="Revenir au globe">
+    <button class="brand" id="home" aria-label="${T.ariaHome}">
       <span class="brand-mark" aria-hidden="true"></span>
       <span><strong>ATLAS</strong><small>${T.tagline}</small></span>
     </button>
     <div class="hud-top-right">
-      <span class="idx"><i></i> 8 ${T.destinations} · ~236 k ${T.classesWord}</span>
+      <span class="idx"><i></i> 8 ${T.destinations} · ~278 k ${T.classesWord}</span>
       <div class="langsw" id="langsw" role="group" aria-label="Language">
         ${LANGS.map((l) => `<button type="button" data-l="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}
       </div>
@@ -55,27 +55,27 @@ app.innerHTML = `
       <code id="ctx-pkg"></code>
     </div>
     <div class="ctx-version">
-      <button class="apk-badge" id="apk-badge" type="button" aria-label="Historique et comparaison des versions">
+      <button class="apk-badge" id="apk-badge" type="button" aria-label="${T.ariaVersions}">
         <span class="apk-line"><i id="apk-dot"></i><em id="apk-status"></em></span>
         <strong id="apk-ver"></strong>
         <small id="apk-note"></small>
       </button>
     </div>
-    <nav class="ctx-tabs" id="tabs" aria-label="Vues du parc"></nav>
+    <nav class="ctx-tabs" id="tabs" aria-label="${T.ariaViews}"></nav>
     <button class="ctx-back" id="to-hub" type="button" aria-hidden="true">${T.menu}</button>
   </section>
 
   <aside class="hud-detail" id="detail" aria-hidden="true">
-    <button class="detail-close" id="detail-close" aria-label="Fermer">×</button>
+    <button class="detail-close" id="detail-close" aria-label="${T.close}">×</button>
     <div id="detail-body"></div>
   </aside>
 
-  <p class="hud-hint" id="hint"><span aria-hidden="true">↔</span> Glissez pour orbiter · molette pour zoomer · cliquez un nœud</p>
+  <p class="hud-hint" id="hint"><span aria-hidden="true">↔</span> ${T.hintOrbit}</p>
 
   <aside class="compare" id="compare" aria-hidden="true">
     <div class="compare-head">
-      <div><p class="ctx-country">Historique APK</p><h2 id="compare-title">Versions</h2></div>
-      <button class="detail-close" id="compare-close" aria-label="Fermer">×</button>
+      <div><p class="ctx-country">${T.apkHistory}</p><h2 id="compare-title">${T.versions}</h2></div>
+      <button class="detail-close" id="compare-close" aria-label="${T.close}">×</button>
     </div>
     <div id="compare-body"></div>
   </aside>
@@ -390,7 +390,7 @@ detailBody.addEventListener("click", async (e) => {
   if (!b) return;
   e.stopPropagation();
   try { await navigator.clipboard.writeText(b.dataset.cmd ?? ""); } catch { /* clipboard blocked */ }
-  const old = b.textContent; b.textContent = "Copié ✓";
+  const old = b.textContent; b.textContent = T.copied;
   setTimeout(() => { b.textContent = old; }, 1200);
 });
 function closeDetail() {
@@ -410,7 +410,7 @@ function selectNode(id: string) {
       <h3>${n.label}</h3>
       <p class="d-text">${n.purpose ?? n.detail}</p>
       ${n.purpose ? `<p class="d-sub">${n.detail}</p>` : ""}
-      ${n.resources?.length ? `<div class="d-res"><span class="d-res-h">Ressources liées</span><ul>${n.resources.map((r) => `<li>${r}</li>`).join("")}</ul></div>` : ""}`);
+      ${n.resources?.length ? `<div class="d-res"><span class="d-res-h">${T.linkedResources}</span><ul>${n.resources.map((r) => `<li>${r}</li>`).join("")}</ul></div>` : ""}`);
   } else if (currentView === "apis") {
     const e = currentPark.endpoints[Number(id.split(":")[1])];
     if (e) openDetail(`
@@ -418,33 +418,33 @@ function selectNode(id: string) {
       <h3><code>${e.method}</code> ${e.path}</h3>
       <p class="d-host">${e.host}</p>
       ${e.purpose ? `<p class="d-text">${e.purpose}</p>` : ""}
-      ${e.how ? `<p class="d-field"><span class="d-field-h">Comment c'est appelé</span>${e.how}</p>` : ""}
-      <p class="d-field"><span class="d-field-h">Répond</span>${e.responds}</p>`);
+      ${e.how ? `<p class="d-field"><span class="d-field-h">${T.howCalled}</span>${e.how}</p>` : ""}
+      <p class="d-field"><span class="d-field-h">${T.responds}</span>${e.responds}</p>`);
   } else if (currentView === "source") {
     const p = currentPark.source[Number(id.split(":")[1])];
     if (p) openDetail(`
-      <p class="d-kind" style="--k:${currentPark.accent}">${p.count ? p.count.toLocaleString("fr-FR") + " classes" : "module natif"}</p>
+      <p class="d-kind" style="--k:${currentPark.accent}">${p.count ? p.count.toLocaleString(lang === "en" ? "en-US" : lang === "es" ? "es-ES" : "fr-FR") + " " + T.classes : T.nativeModule}</p>
       <h3><code>${p.path}</code></h3>
       <p class="d-text">${p.detail ?? p.role}</p>
       ${p.detail ? `<p class="d-sub">${p.role}</p>` : ""}
-      <a class="d-link" href="${currentPark.docs.find((d) => d.label.includes("ource"))?.href ?? currentPark.docs[0].href}" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a>`);
+      <a class="d-link" href="${currentPark.docs.find((d) => d.href.includes("/app/src/main/java"))?.href ?? `${REPO}/tree/main/parks/${currentPark.id}/app/src/main/java`}" target="_blank" rel="noopener">${T.openGithub}</a>`);
   } else if (currentView === "implementation") {
     if (id === "impl-core") { openImplCalls(currentPark); return; }
     if (id.startsWith("step:")) {
-      const steps = currentPark.implementation ?? currentPark.commands.map((c) => ({ title: c.label, body: "Commande à rejouer dans le dépôt.", command: c.command }));
+      const steps = currentPark.implementation ?? currentPark.commands.map((c) => ({ title: c.label, body: T.cmdReplay, command: c.command }));
       const s = steps[Number(id.split(":")[1])];
       if (s) openDetail(`
-        <p class="d-kind" style="--k:${currentPark.accent}">Étape ${Number(id.split(":")[1]) + 1}</p>
+        <p class="d-kind" style="--k:${currentPark.accent}">${T.step} ${Number(id.split(":")[1]) + 1}</p>
         <h3>${s.title}</h3>
         <p class="d-text">${s.body}</p>
-        ${s.command ? `<div class="d-cmd"><code>${esc(s.command)}</code><button type="button" class="copy-btn" data-cmd="${esc(s.command)}">Copier</button></div>` : ""}`);
+        ${s.command ? `<div class="d-cmd"><code>${esc(s.command)}</code><button type="button" class="copy-btn" data-cmd="${esc(s.command)}">${T.copy}</button></div>` : ""}`);
     } else if (id.startsWith("ext:") && currentPark.externalApis) {
       const x = currentPark.externalApis[Number(id.split(":")[1])];
       if (x) openDetail(`
-        <p class="d-kind" style="--k:${KIND_COLORS.sdk}">API externe${x.keyless === false ? " · clé requise" : ""}</p>
+        <p class="d-kind" style="--k:${KIND_COLORS.sdk}">${T.externalApi}${x.keyless === false ? " · " + T.keyRequired : ""}</p>
         <h3>${x.name}</h3>
         <p class="d-text">${x.purpose}</p>
-        <p class="d-field"><span class="d-field-h">Utilisation</span>${x.usage}</p>`);
+        <p class="d-field"><span class="d-field-h">${T.usage}</span>${x.usage}</p>`);
     }
   }
 }
@@ -462,16 +462,16 @@ function openImplCalls(park: Park) {
   const pub = park.endpoints.filter((e) => e.status === "verified");
   const list = (pub.length ? pub : park.endpoints).slice(0, 4);
   const intro = pub.length
-    ? `${pub.length} endpoint(s) répondent <strong>sans compte</strong>. Exemples d'appels à rejouer tels quels :`
-    : `Pas d'endpoint anonyme ici — ces appels exigent une session ou une signature du parc. Forme des requêtes :`;
+    ? T.callsIntroPublic.replace("{n}", String(pub.length))
+    : T.callsIntroNone;
   const body = list.map((e) => `
-    <div class="d-cmd"><span class="d-field-h">${e.method} · ${e.group}</span><code>${esc(exampleCall(e))}</code><button type="button" class="copy-btn" data-cmd="${esc(exampleCall(e))}">Copier</button></div>`).join("");
+    <div class="d-cmd"><span class="d-field-h">${e.method} · ${e.group}</span><code>${esc(exampleCall(e))}</code><button type="button" class="copy-btn" data-cmd="${esc(exampleCall(e))}">${T.copy}</button></div>`).join("");
   openDetail(`
-    <p class="d-kind" style="--k:${park.accent}">Faire les appels soi-même</p>
-    <h3>Appels de démarrage</h3>
+    <p class="d-kind" style="--k:${park.accent}">${T.runCallsTitle}</p>
+    <h3>${T.startCalls}</h3>
     <p class="d-text">${intro}</p>
     ${body}
-    <p class="d-sub">Les routes « protégées » exigent votre propre jeton OneID (ou la signature du parc) — aucun secret n'est fourni ici. Les étapes autour détaillent la marche à suivre.</p>`);
+    <p class="d-sub">${T.callsNote}</p>`);
 }
 
 /* ───────────────────────── builders ───────────────────────── */
@@ -562,7 +562,7 @@ function buildApis(park: Park) {
 function buildSource(park: Park) {
   clearWorld();
   if (!park.source.length) {
-    world.add(labelObj(`<strong>Source non publiée</strong><small>${park.shortName} est vérifié en direct — voir la spec et les clients</small>`, "empty-lbl"));
+    world.add(labelObj(`<strong>${T.sourceUnpublished}</strong><small>${T.sourceUnpublishedSub.replace("{short}", park.shortName)}</small>`, "empty-lbl"));
     return;
   }
   const core = nodeMesh(park.accent, 8);
@@ -570,7 +570,7 @@ function buildSource(park: Park) {
   core.position.set(35, 0, 0);
   world.add(core);
   pickables.push(core);
-  core.add(labelObj(`<strong>Code source</strong><small>${park.shortName}</small>`, "node-lbl", undefined, 12));
+  core.add(labelObj(`<strong>${views.find((v) => v.id === "source")?.label ?? "Code source"}</strong><small>${park.shortName}</small>`, "node-lbl", undefined, 12));
   nodesById.set("root", { mesh: core, node: null, pos: new THREE.Vector3(35, 0, 0), base: 0.5 });
 
   const max = Math.max(...park.source.map((s) => s.count));
@@ -595,19 +595,19 @@ function buildImpl(park: Park) {
   clearWorld();
   // Fall back to the old command list if a park has no rich guide yet.
   const steps: Array<{ title: string; body: string; command?: string }> =
-    park.implementation ?? park.commands.map((c) => ({ title: c.label, body: "Commande à rejouer dans le dépôt.", command: c.command }));
+    park.implementation ?? park.commands.map((c) => ({ title: c.label, body: T.cmdReplay, command: c.command }));
   const exts = park.externalApis ?? [];
 
   const core = nodeMesh(park.accent, 9);
   core.userData.id = "impl-core";
   world.add(core); pickables.push(core);
-  core.add(labelObj(`<strong>Implémentation</strong><small>${steps.length} étapes · ${exts.length} API externes</small>`, "node-lbl", undefined, 14));
+  core.add(labelObj(`<strong>${T.implementation}</strong><small>${T.implCoreSub.replace("{s}", String(steps.length)).replace("{e}", String(exts.length))}</small>`, "node-lbl", undefined, 14));
   nodesById.set("impl-core", { mesh: core, node: null, pos: new THREE.Vector3(), base: 0.5 });
 
   type Item = { id: string; color: string; html: string };
   const items: Item[] = [
     ...steps.map((s, i) => ({ id: "step:" + i, color: KIND_COLORS.service, html: `<span class="ep-m">${String(i + 1).padStart(2, "0")}</span><strong>${s.title}</strong>` })),
-    ...exts.map((x, i) => ({ id: "ext:" + i, color: KIND_COLORS.sdk, html: `<strong>${x.name}</strong><small>API externe</small>` })),
+    ...exts.map((x, i) => ({ id: "ext:" + i, color: KIND_COLORS.sdk, html: `<strong>${x.name}</strong><small>${T.externalApi}</small>` })),
   ];
   const n = items.length;
   items.forEach((it, i) => {
@@ -679,7 +679,7 @@ function updateContext() {
   (document.querySelector("#ctx-name") as HTMLElement).textContent = p.name;
   (document.querySelector("#ctx-pkg") as HTMLElement).textContent = p.packageId;
   (document.querySelector("#apk-ver") as HTMLElement).textContent = "v" + p.version;
-  (document.querySelector("#apk-status") as HTMLElement).textContent = p.status === "live" ? "Vérifié en direct" : "Version indexée";
+  (document.querySelector("#apk-status") as HTMLElement).textContent = p.status === "live" ? T.liveVerified : T.indexedVersion;
   (document.querySelector("#apk-note") as HTMLElement).textContent = p.apks[0]?.note ?? "";
   (document.querySelector("#apk-dot") as HTMLElement).style.background = p.status === "live" ? "#0a8f6f" : p.accent;
   ctx.style.setProperty("--accent", p.accent);
@@ -697,7 +697,7 @@ function selectPark(park: Park) {
   renderTabs();
   updateContext();
   closeDetail();
-  hint.innerHTML = `Choisissez une vue · 4 mondes 3D pour <strong>${park.name}</strong>`;
+  hint.innerHTML = T.chooseView.replace("{name}", `<strong>${park.name}</strong>`);
   flyTo(new THREE.Vector3(0, 0, 215), new THREE.Vector3(0, 0, 0));
   history.replaceState(null, "", `#${park.id}`);
 }
@@ -715,7 +715,7 @@ function enterSection(view: ViewId) {
   closeDetail();
   // Always leave documentation on screen when entering a world.
   if (view === "architecture" && p.howItWorks) {
-    openDetail(`<p class="d-kind" style="--k:${p.accent}">Vue d'ensemble</p><h3>${p.name}</h3><p class="d-text">${p.howItWorks}</p><p class="d-sub">Cliquez un nœud pour le détail de chaque service.</p>`);
+    openDetail(`<p class="d-kind" style="--k:${p.accent}">${T.overview}</p><h3>${p.name}</h3><p class="d-text">${p.howItWorks}</p><p class="d-sub">${T.clickNode}</p>`);
   }
   if (view === "implementation") openImplCalls(p);
   updateContext();
@@ -731,7 +731,7 @@ function backToHub() {
   buildHub(currentPark);
   updateContext();
   closeDetail();
-  hint.innerHTML = `Choisissez une vue · 4 mondes 3D pour <strong>${currentPark.name}</strong>`;
+  hint.innerHTML = T.chooseView.replace("{name}", `<strong>${currentPark.name}</strong>`);
   flyTo(new THREE.Vector3(0, 0, 215), new THREE.Vector3(0, 0, 0));
 }
 
@@ -744,7 +744,7 @@ function backToGlobe() {
   updateContext();
   detail.setAttribute("aria-hidden", "true");
   compare.setAttribute("aria-hidden", "true");
-  hint.innerHTML = `<span aria-hidden="true">↔</span> Faites tourner le globe · cliquez une destination`;
+  hint.innerHTML = `<span aria-hidden="true">↔</span> ${T.rotateGlobe}`;
   flyTo(new THREE.Vector3(0, 24, 300), new THREE.Vector3(0, 0, 0));
   history.replaceState(null, "", location.pathname);
 }
@@ -757,13 +757,13 @@ function openCompare() {
   (document.querySelector("#compare-body") as HTMLElement).innerHTML = `
     <div class="ver-track">
       <div class="ver indexed" style="--accent:${p.accent}">
-        <span>APK 1 · INDEXÉE</span><strong>v${p.version}</strong><small>${p.apks[0]?.note ?? ""}</small>
+        <span>${T.apk1}</span><strong>v${p.version}</strong><small>${p.apks[0]?.note ?? ""}</small>
       </div>
       <span class="ver-arrow">⇄</span>
-      <div class="ver future"><span>APK 2 · À IMPORTER</span><strong>—</strong><small>Déposez la prochaine version</small></div>
+      <div class="ver future"><span>${T.apk2}</span><strong>—</strong><small>${T.dropNext}</small></div>
     </div>
-    <button class="diff-btn" disabled>Charger le diff (classes · routes · contrats)</button>
-    <p class="compare-note">Une seule version est indexée pour l'instant. Dès qu'une nouvelle sera ajoutée, ce panneau affichera les différences de classes, d'endpoints et d'assets entre les deux APK.</p>`;
+    <button class="diff-btn" disabled>${T.loadDiff}</button>
+    <p class="compare-note">${T.compareNote}</p>`;
   compare.setAttribute("aria-hidden", "false");
 }
 

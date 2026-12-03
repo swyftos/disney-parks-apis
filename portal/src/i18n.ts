@@ -49,6 +49,11 @@ export type Dict = {
   dropNext: string;
   loadDiff: string;
   compareNote: string;
+  ariaHome: string;
+  ariaVersions: string;
+  ariaViews: string;
+  close: string;
+  cmdReplay: string;
   views: ViewDef[];
 };
 
@@ -79,7 +84,7 @@ export const UI: Record<Lang, Dict> = {
     statusExtracted: "Extrait",
     runCallsTitle: "Faire les appels soi-même",
     startCalls: "Appels de démarrage",
-    callsIntroPublic: "{n} endpoint(s) répondent sans compte. Exemples d'appels à rejouer tels quels :",
+    callsIntroPublic: "{n} endpoint(s) répondent <strong>sans compte</strong>. Exemples d'appels à rejouer tels quels :",
     callsIntroNone: "Pas d'endpoint anonyme ici — ces appels exigent une session ou une signature du parc. Forme des requêtes :",
     callsNote: "Les routes « protégées » exigent votre propre jeton OneID (ou la signature du parc) — aucun secret n'est fourni ici. Les étapes autour détaillent la marche à suivre.",
     overview: "Vue d'ensemble",
@@ -97,6 +102,11 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Déposez la prochaine version",
     loadDiff: "Charger le diff (classes · routes · contrats)",
     compareNote: "Une seule version est indexée pour l'instant. Dès qu'une nouvelle sera ajoutée, ce panneau affichera les différences de classes, d'endpoints et d'assets entre les deux APK.",
+    ariaHome: "Revenir au globe",
+    ariaVersions: "Historique et comparaison des versions",
+    ariaViews: "Vues du parc",
+    close: "Fermer",
+    cmdReplay: "Commande à rejouer dans le dépôt.",
     views: [
       { id: "architecture", label: "Fonctionnement", eyebrow: "01", blurb: "La carte vivante de l'app : chaque service relié aux autres." },
       { id: "apis", label: "API internes", eyebrow: "02", blurb: "Comment les endpoints communiquent et ce qu'ils répondent." },
@@ -130,7 +140,7 @@ export const UI: Record<Lang, Dict> = {
     statusExtracted: "Extracted",
     runCallsTitle: "Make the calls yourself",
     startCalls: "Starter calls",
-    callsIntroPublic: "{n} endpoint(s) respond without an account. Example calls to replay as-is:",
+    callsIntroPublic: "{n} endpoint(s) respond <strong>without an account</strong>. Example calls to replay as-is:",
     callsIntroNone: "No anonymous endpoint here — these calls need a session or the park's signature. Form requests:",
     callsNote: "The « protected » routes need your own OneID token (or the park's signature) — no secret is provided here. The surrounding steps spell out how to proceed.",
     overview: "Overview",
@@ -148,6 +158,11 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Drop the next version",
     loadDiff: "Load the diff (classes · routes · contracts)",
     compareNote: "Only one version is indexed for now. As soon as a new one is added, this panel will show the differences in classes, endpoints and assets between the two APKs.",
+    ariaHome: "Back to the globe",
+    ariaVersions: "Version history and comparison",
+    ariaViews: "Park views",
+    close: "Close",
+    cmdReplay: "Command to replay in the repository.",
     views: [
       { id: "architecture", label: "How it works", eyebrow: "01", blurb: "The app's living map: every service wired to the others." },
       { id: "apis", label: "Internal APIs", eyebrow: "02", blurb: "How the endpoints talk and what they respond." },
@@ -181,7 +196,7 @@ export const UI: Record<Lang, Dict> = {
     statusExtracted: "Extraído",
     runCallsTitle: "Haz las llamadas tú mismo",
     startCalls: "Llamadas de inicio",
-    callsIntroPublic: "{n} endpoint(s) responden sin cuenta. Ejemplos de llamadas para reproducir tal cual:",
+    callsIntroPublic: "{n} endpoint(s) responden <strong>sin cuenta</strong>. Ejemplos de llamadas para reproducir tal cual:",
     callsIntroNone: "Aquí no hay endpoint anónimo — estas llamadas requieren una sesión o la firma del parque. Forma peticiones:",
     callsNote: "Las rutas « protegidas » requieren tu propio token OneID (o la firma del parque) — aquí no se proporciona ningún secreto. Los pasos de alrededor detallan cómo proceder.",
     overview: "Visión general",
@@ -199,6 +214,11 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Suelta la próxima versión",
     loadDiff: "Cargar el diff (clases · rutas · contratos)",
     compareNote: "Por ahora solo hay una versión indexada. En cuanto se añada una nueva, este panel mostrará las diferencias de clases, endpoints y assets entre los dos APK.",
+    ariaHome: "Volver al globo",
+    ariaVersions: "Historial y comparación de versiones",
+    ariaViews: "Vistas del parque",
+    close: "Cerrar",
+    cmdReplay: "Comando para reproducir en el repositorio.",
     views: [
       { id: "architecture", label: "Funcionamiento", eyebrow: "01", blurb: "El mapa vivo de la app: cada servicio conectado a los demás." },
       { id: "apis", label: "API internas", eyebrow: "02", blurb: "Cómo se comunican los endpoints y qué responden." },
