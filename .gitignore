@@ -11,6 +11,8 @@ desktop.ini
 # Gradle & Build
 .gradle/
 build/
+# Les paquets Java décompilés peuvent s'appeler build (ex. org.apache.commons.io.build)
+!parks/*/app/src/main/java/**/build/
 *.hprof
 
 # Python
