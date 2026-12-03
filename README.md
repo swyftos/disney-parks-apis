@@ -6,7 +6,7 @@
 
 [![Parcs](https://img.shields.io/badge/destinations-8-blue.svg)](#-état-du-projet)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
-[![Decompiled](https://img.shields.io/badge/classes_décompilées-170k%2B-purple.svg)](#-profondeur-technique)
+[![Decompiled](https://img.shields.io/badge/fichiers_Java_décompilés-278k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
 [![Method](https://img.shields.io/badge/méthode-statique_·_code--backed-green.svg)](#-méthode--provenance)
 [![APKs](https://img.shields.io/badge/APKs-GitHub_Releases-black.svg)](../../releases)
 
@@ -18,8 +18,8 @@ Ce dépôt réunit, pour chaque application de parc Disney : la **source Java d�
 
 | Destination | Application · version | Pile / packer | Artefacts | État |
 | :--- | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | Natif WDPR | Spec + **clients Python CLI** (OneID, DRS) | ✅ **Vérifié en direct** |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Natif | Spec + bootstrap live | ✅ Vérifié |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | Natif WDPR | Spec + **clients Python CLI** (OneID, DRS) · source 7.16 ([PR #10](../../pull/10)) | ✅ **Vérifié en direct** |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Natif | Spec + bootstrap live · source ([PR #9](../../pull/9)) | ✅ Vérifié |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · 8.26.1 | Natif WDPR + Flutter/DPEP | Spec · **Internals DLP** · OpenAPI · source | 🧩 [PR #4](../../pull/4) |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · 8.26.1 | Natif WDPR | Spec · **Internals DLP** · OpenAPI · source | 🧩 [PR #3](../../pull/3) |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · **Internals DLP** · OpenAPI · source · *commerce public vérifié* | 🧩 [PR #1](../../pull/1) |
@@ -27,7 +27,8 @@ Ce dépôt réunit, pour chaque application de parc Disney : la **source Java d�
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | **Flutter** (Dart AOT) + natif | Spec · **Internals DLP** · OpenAPI · source · *10 GET publics vérifiés* | 🧩 [PR #2](../../pull/2) |
 | 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · 5.51.0 | **Multi-runtime** (Kotlin + Flutter + Unity) | Spec · **Internals DLP** · OpenAPI · source | 🧩 [PR #6](../../pull/6) |
 
-> 🧩 = export complet (source décompilée + internals DLP + OpenAPI) livré via la branche `reverse/<parc>-full-export`.
+> 🧩 = export complet (source décompilée + internals DLP + OpenAPI), fusionné via la PR indiquée.
+> 📋 Chiffres, règles de publication et limites de chaque export : [`REVERSE_ENGINEERING_STATUS.md`](./REVERSE_ENGINEERING_STATUS.md).
 > 📦 APKs analysés (`.apk`/`.xapk`) dans [**Releases**](../../releases), tag `<parc>-v<version>`.
 
 ---
@@ -91,7 +92,7 @@ Détails : [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PAR
 - **Statique & code-backed** : chaque affirmation est adossée à une classe/fichier décompilé. Marqueurs : 🧵 code · 📦 config · 🧾 ressources · 🔍 inféré.
 - **Aucun appel protégé** : seuls des endpoints **publics** (ou le calendrier Web, ou l'API DLP avec compte propre) ont été observés en direct ; tout le reste est inféré statiquement.
 - **Zéro secret** : clés tierces (Google, NewRelic, WeChat, Baidu…) systématiquement `REDACTED_*` ; `resources.arsc`/`strings.xml` non publiés.
-- **Décompilation** : `jadx` (reconstruction par-DEX, grand `-Xss` contre les débordements de pile, par-DEX contre l'OOM). Les méthodes obfusquées non reconstruites sont conservées en l'état, DEX d'origine inclus pour audit.
+- **Décompilation** : `jadx` (reconstruction par-DEX, grand `-Xss` contre les débordements de pile, par-DEX contre l'OOM). Les méthodes obfusquées non reconstruites sont conservées en l'état ; les DEX d'origine restent dans les exports locaux (non versionnés) et se régénèrent depuis les APK des Releases.
 
 ---
 

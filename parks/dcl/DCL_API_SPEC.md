@@ -41,7 +41,7 @@ graph TD
         R2[Retrofit2 + OkHttp3<br/>RetrofitHelper · NewRelic-instrumenté]
         WDPR[com.disney.wdpro.httpclient<br/>AuthenticationManager · BEARER]
         OK2[OkHttp2 legacy<br/>MegalodonClient]
-        CBL[Couchbase Lite<br/>synchro chat / offline]
+        XMPP[Smack XMPP / Openfire + Room<br/>chat temps réel]
     end
 
     subgraph Cloud [Infrastructure Disney]
@@ -55,7 +55,7 @@ graph TD
     Native --> R2
     Native --> WDPR
     Native --> OK2
-    Native --> CBL
+    Native --> XMPP
     Flutter --> Hybrid
     R2 --> Vendo
     R2 --> Guestdclm
@@ -76,7 +76,7 @@ graph TD
 
 ### 1.2 Composants natifs notables
 
-* **Couchbase Lite** — le nom d'en-tête `Authorization` est littéralement réutilisé depuis la constante `AbstractCBLWebSocket.HEADER_AUTH` ; le chat embarqué se synchronise via CBL.
+* **Couchbase Lite** — bibliothèque embarquée (341 classes) mais **non utilisée** : aucune instanciation de `Database` ni de `Replicator`. Le nom d'en-tête `Authorization` vient de la constante `AbstractCBLWebSocket.HEADER_AUTH`, par aliasing JADX. Le chat repose sur **Room + Smack/XMPP (Openfire)** ; voir [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4.
 * **Unity** — moteur AR *Quest Engine* (`com/go/disney/disneycruise/unity/api/onboard/questengine/…`, blobs `assets/bin/Data/`).
 * **ThreatMetrix** — `TrustDefenderHelper` : `orgId = s5ai0yv2`, `fpServer = fp.disney.go.com` (empreinte anti-fraude).
 * **NewRelic** — instrumente toutes les requêtes OkHttp (`OkHttp3Instrumentation.build`).

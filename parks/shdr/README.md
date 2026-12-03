@@ -5,7 +5,7 @@
 - **Architecture** : Android natif sur **plateforme Disney WDPR** (`com.disney.wdpro.*`) localisée Chine · **packé SecNeo/Bangcle** · **pas Flutter** (REA observé)
 - **Google Play** : https://play.google.com/store/search?q=Shanghai%20Disney%20Resort&c=apps
 - **APKPure** : https://apkpure.com/search?q=Shanghai+Disney+Resort
-- **Statut** : 📄 **Spec API extraite (statique, REA)** — ~17 services apigw / ~58 chemins REST + carte `environments.json` complète. ⚠️ App packée → bytecode chiffré ; voir [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) §0 et §8.
+- **Statut** : 📄 **Spec API + internals (statique)** — ~17 services apigw / ~58 chemins REST + carte `environments.json` complète. Le packer SecNeo est déballé statiquement (6 DEX, ~39 500 classes) ; [`app/`](./app/) contient les 4 485 classes `com.disney.*` décompilées, clés tierces masquées. Aucun appel live vérifié ; voir [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) §0 et §8.
 
 ## Points clés
 
@@ -41,5 +41,6 @@ Seuls les **corps requête/réponse JSON en direct** des endpoints **non typés*
 - [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) — spécification API (hosts, endpoints, auth, signature, inventaire code-backed).
 - [`SHDR_APP_INTERNALS.md`](./SHDR_APP_INTERNALS.md) — **niveau DLP** : architecture interne, écrans/ViewModels/navigation, flux de bout en bout, stockage/tâches de fond/notifications, schémas DTO des API protégées, headers dynamiques & intercepteurs, règles métier (Premier Access/DPA, restauration, portefeuille, files virtuelles), réponses négatives `401/403/429/503`.
 - [`openapi.yaml`](./openapi.yaml) — contrats OpenAPI observés (sous-ensemble représentatif).
+- [`app/src/main/java/`](./app/src/main/java/) — code `com.disney.*` décompilé après déballage SecNeo (4 485 classes ; bibliothèques tierces non versionnées).
 - [`tools/secneo_dex_unpack.py`](./tools/secneo_dex_unpack.py) — déballage statique SecNeo.
 - [`tools/shdr_reference_client.py`](./tools/shdr_reference_client.py) — client de référence (signature `SHDR_R`/`SHDR_V`/`x-disney-ctoken`, dry-run par défaut).
