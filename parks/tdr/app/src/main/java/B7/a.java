@@ -59,13 +59,13 @@ public final class a {
     public final String b() throws NoWhenBranchMatchedException {
         int i = C0001a.a[e.a.c().ordinal()];
         if (i == 1) {
-            return "818982cd6a62e7927700a4fbabcd4534a4657a422711a83c725433839b172371";
+            return "REDACTED_TDR_API_KEY";
         }
         if (i == 2) {
-            return "3075c89af695f92cd3973e2dd5b3f9c970e5efe736611a94cebf6deb256027fe";
+            return "REDACTED_TDR_API_KEY";
         }
         if (i == 3) {
-            return "a9ca1de9464d39d71894adec541be978237fc416db741637cdaadfef4afffbe8";
+            return "REDACTED_TDR_API_KEY";
         }
         throw new NoWhenBranchMatchedException();
     }
