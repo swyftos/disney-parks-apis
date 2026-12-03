@@ -2,7 +2,7 @@
 
 Cet arbre reprend l'organisation `app/src/main/` du dépôt de référence DLP. L'APK de base `jp.tokyodisneyresort.portalapp` (SHA-256 `9388a3d779f1f76419c767a24248028b31bdb337c7b0e4119d379bf8aaf0914b`) provient du XAPK local `Tokyo_Disney_Resort_3.12.3.xapk`.
 
-**Dans git** : `src/main/java/` (13 910 fichiers) et `src/main/resources/raw_apk/` (2 583 fichiers), avec ce README, `run_export.ps1` et `jadx-logs/`. Comme pour les autres parcs, les DEX restent en local ; on peut les régénérer depuis le XAPK. Les deux clés Google API présentes dans `raw_apk/jp.tokyodisneyresort.portalapp/resources.arsc` sont remplacées par `REDACTED_GOOGLE_API_KEY` complété à la même longueur, pour que le fichier binaire reste valide. Aucun autre motif de secret n'a été trouvé.
+**Dans git** : `src/main/java/` (13 910 fichiers) et `src/main/resources/raw_apk/` (2 564 fichiers, sans les 19 `resources.arsc`), avec ce README, `run_export.ps1` et `jadx-logs/`. Comme pour les autres parcs, les DEX restent en local ; on peut les régénérer depuis le XAPK. Comme dans les autres parcs, les `resources.arsc` ne sont pas publiés : celui de l'APK de base contient deux clés Google API. Aucun autre motif de secret n'a été trouvé dans les fichiers versionnés.
 
 - `src/main/java/` : décompilation des **3 DEX** (13 910 fichiers `.java`) avec JADX 1.5.6 sur JDK 21, DEX par DEX (`-Xmx1500m`, `--no-res --threads-count 1 --show-bad-code`) en raison de la mémoire disponible. `--show-bad-code` conserve les résultats partiels quand JADX rencontre une erreur.
 - `src/main/dex/` : les 3 DEX originaux de l'APK de base (`classes.dex`, `classes2.dex`, `classes3.dex`), pour reproduire et auditer les classes que JADX ne restitue pas correctement.
