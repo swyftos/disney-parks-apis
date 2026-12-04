@@ -1,0 +1,28 @@
+package jp.tokyodisneyresort.portalapp.di.modules;
+
+import jp.tokyodisneyresort.portalapp.flux.stores.NewsStoreWrapper;
+
+/* JADX INFO: renamed from: jp.tokyodisneyresort.portalapp.di.modules.h0, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: ApplicationModule_Companion_ProvideAsyncNewsDispatcherFactory.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+public final class C1704h0 implements p015f7.d<w8.q<D8.C>> {
+    private final p042o7.b<NewsStoreWrapper> a;
+
+    public C1704h0(p042o7.b<NewsStoreWrapper> bVar) {
+        this.a = bVar;
+    }
+
+    public static C1704h0 a(p042o7.b<NewsStoreWrapper> bVar) {
+        return new C1704h0(bVar);
+    }
+
+    public static w8.q<D8.C> c(NewsStoreWrapper newsStoreWrapper) {
+        return (w8.q) p015f7.g.e(C1677e0.INSTANCE.c(newsStoreWrapper));
+    }
+
+    @Override // p042o7.b
+    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
+    public w8.q<D8.C> get() {
+        return c(this.a.get());
+    }
+}

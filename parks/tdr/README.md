@@ -6,4 +6,7 @@
 - **Google Play** : https://play.google.com/store/apps/details?id=jp.tokyodisneyresort.portalapp
 - **Base APIs** : `https://api-portal.tokyodisneyresort.jp/` · `https://contents-portal.tokyodisneyresort.jp/` · `https://api3.veritrans.co.jp/`
 - **Spécification complète** : [`TDR_API_SPEC.md`](./TDR_API_SPEC.md)
+- **Internals** : [`TDR_APP_INTERNALS.md`](./TDR_APP_INTERNALS.md) — architecture (Dagger 2, 18 clients Retrofit, Flux), écrans, 13 parcours de bout en bout, stockage Realm chiffré, BLE, push, authentification `cid`/`ctoken`, 13 intercepteurs, erreurs, DTO protégés, 43 règles métier.
+- **OpenAPI** : [`openapi.yaml`](./openapi.yaml) — 154 opérations (publiques et protégées), 10 vérifiées en direct, 144 déduites du code.
+- **Code décompilé** : [`app/`](./app/) — export complet JADX 1.5.6 de la 3.12.3 (13 910 fichiers Java, 2 563 ressources des 20 APK du XAPK, hors `resources.arsc`) ; voir [`app/README.md`](./app/README.md).
 - **Statut** : ✅ *Décompilé via `jadx 1.4.7` (9 100 classes), 58 services Retrofit documentés, bootstrap `deviceId` + `cid` + endpoints live vérifiés (`200 OK`).*

@@ -1,0 +1,192 @@
+package p016fb;
+
+import Ca.i;
+import Ka.q;
+import Xa.InterfaceC0529c0;
+import Xa.InterfaceC0544k;
+import Xa.InterfaceC0546l;
+import Xa.Y0;
+import androidx.concurrent.futures.b;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import org.chromium.support_lib_boundary.WebSettingsBoundaryInterface;
+import p007cb.y;
+import p032kotlin.Metadata;
+import p032kotlin.collections.C1321q;
+import p032kotlin.jvm.internal.C1346t;
+import p079za.G;
+
+/* JADX INFO: compiled from: Select.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes3.dex */
+@Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0011\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\b\u0012\u0004\u0012\u00028\u00000\u00032\b\u0012\u0004\u0012\u00028\u00000\u0003:\u0001\u0010J!\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0004\u001a\u00020\u00032\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003H\u0002¢\u0006\u0004\b\u0007\u0010\bJ#\u0010\n\u001a\u000e\u0018\u00010\tR\b\u0012\u0004\u0012\u00028\u00000\u00002\u0006\u0010\u0004\u001a\u00020\u0003H\u0002¢\u0006\u0004\b\n\u0010\u000bJ#\u0010\u0010\u001a\u00020\u000f2\n\u0010\r\u001a\u0006\u0012\u0002\b\u00030\f2\u0006\u0010\u000e\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\u0010\u0010\u0011J\u0019\u0010\u0012\u001a\u00020\u000f2\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003H\u0016¢\u0006\u0004\b\u0012\u0010\u0013J!\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0004\u001a\u00020\u00032\b\u0010\u0014\u001a\u0004\u0018\u00010\u0003H\u0016¢\u0006\u0004\b\u0016\u0010\u0017J\u001f\u0010\u0019\u001a\u00020\u00182\u0006\u0010\u0004\u001a\u00020\u00032\b\u0010\u0014\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0019\u0010\u001aJ\u0019\u0010\u001d\u001a\u00020\u000f2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001bH\u0016¢\u0006\u0004\b\u001d\u0010\u001eR\u001a\u0010#\u001a\u00020\u001f8\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0010\u0010 \u001a\u0004\b!\u0010\"R(\u0010&\u001a\u0014\u0012\u000e\u0012\f0\tR\b\u0012\u0004\u0012\u00028\u00000\u0000\u0018\u00010$8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u001d\u0010%R\u0018\u0010(\u001a\u0004\u0018\u00010\u00038\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u0012\u0010'R\u0016\u0010*\u001a\u00020\u00068\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\u0016\u0010)R\u0018\u0010\u0005\u001a\u0004\u0018\u00010\u00038\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b\n\u0010'R\u0011\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00030+8\u0002X\u0082\u0004¨\u0006-"}, d2 = {"Lfb/a;", "R", "LXa/k;", "", "clauseObject", "internalResult", "", "h", "(Ljava/lang/Object;Ljava/lang/Object;)I", "Lfb/a$a;", "e", "(Ljava/lang/Object;)Lfb/a$a;", "Lcb/y;", "segment", "index", "Lza/G;", "a", "(Lcb/y;I)V", "c", "(Ljava/lang/Object;)V", "result", "", "d", "(Ljava/lang/Object;Ljava/lang/Object;)Z", "Lfb/d;", "g", "(Ljava/lang/Object;Ljava/lang/Object;)Lfb/d;", "", "cause", "b", "(Ljava/lang/Throwable;)V", "LCa/i;", "LCa/i;", "getContext", "()LCa/i;", "context", "", "Ljava/util/List;", "clauses", "Ljava/lang/Object;", "disposableHandleOrSegment", "I", "indexInSegment", "Lkotlinx/atomicfu/AtomicRef;", "state", "kotlinx-coroutines-core"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.PREFER_MEDIA_QUERY_OVER_FORCE_DARK, WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+public class a<R> implements InterfaceC0544k, b, Y0 {
+    private static final /* synthetic */ AtomicReferenceFieldUpdater f = AtomicReferenceFieldUpdater.newUpdater(a.class, Object.class, "state$volatile");
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final i context;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private List<a<R>.C0080a> clauses;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private Object disposableHandleOrSegment;
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    private int indexInSegment;
+
+    /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+    private Object internalResult;
+    private volatile /* synthetic */ Object state$volatile;
+
+    /* JADX INFO: renamed from: fb.a$a, reason: collision with other inner class name */
+    /* JADX INFO: compiled from: Select.kt */
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\b\u0080\u0004\u0018\u00002\u00020\u0001J\r\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0003\u0010\u0004J?\u0010\u000b\u001a\u001e\u0012\u0004\u0012\u00020\t\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\b2\n\u0010\u0006\u001a\u0006\u0012\u0002\b\u00030\u00052\b\u0010\u0007\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b\u000b\u0010\fR\u0014\u0010\u000e\u001a\u00020\u00018\u0006X\u0087\u0004¢\u0006\u0006\n\u0004\b\u000b\u0010\rR\u0016\u0010\u000f\u001a\u0004\u0018\u00010\u00018\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0003\u0010\rRV\u0010\u0013\u001aD\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\t\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00020\b\u0018\u00010\bj\u0004\u0018\u0001`\u00108\u0006X\u0087\u0004¢\u0006\u0006\n\u0004\b\u0011\u0010\u0012R\u0018\u0010\u0015\u001a\u0004\u0018\u00010\u00018\u0006@\u0006X\u0087\u000e¢\u0006\u0006\n\u0004\b\u0014\u0010\rR\u0016\u0010\u0019\u001a\u00020\u00168\u0006@\u0006X\u0087\u000e¢\u0006\u0006\n\u0004\b\u0017\u0010\u0018¨\u0006\u001a"}, d2 = {"Lfb/a$a;", "", "Lza/G;", "b", "()V", "Lfb/b;", "select", "internalResult", "Lkotlin/Function3;", "", "LCa/i;", "a", "(Lfb/b;Ljava/lang/Object;)LKa/q;", "Ljava/lang/Object;", "clauseObject", "param", "Lkotlinx/coroutines/selects/OnCancellationConstructor;", "c", "LKa/q;", "onCancellationConstructor", "d", "disposableHandleOrSegment", "", "e", "I", "indexInSegment", "kotlinx-coroutines-core"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.PREFER_MEDIA_QUERY_OVER_FORCE_DARK, WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+    public final class C0080a {
+
+        /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+        public final Object clauseObject;
+
+        /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+        private final Object param;
+
+        /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+        public final q<b<?>, Object, Object, q<Throwable, Object, i, G>> onCancellationConstructor;
+
+        /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+        public Object disposableHandleOrSegment;
+
+        /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+        public int indexInSegment;
+        final /* synthetic */ a<R> f;
+
+        public final q<Throwable, Object, i, G> a(b<?> select, Object internalResult) {
+            q<b<?>, Object, Object, q<Throwable, Object, i, G>> qVar = this.onCancellationConstructor;
+            if (qVar != null) {
+                return qVar.invoke(select, this.param, internalResult);
+            }
+            return null;
+        }
+
+        public final void b() {
+            Object obj = this.disposableHandleOrSegment;
+            a<R> aVar = this.f;
+            if (obj instanceof y) {
+                ((y) obj).s(this.indexInSegment, null, aVar.getContext());
+                return;
+            }
+            InterfaceC0529c0 interfaceC0529c0 = obj instanceof InterfaceC0529c0 ? (InterfaceC0529c0) obj : null;
+            if (interfaceC0529c0 != null) {
+                interfaceC0529c0.g();
+            }
+        }
+    }
+
+    private final a<R>.C0080a e(Object clauseObject) {
+        List<a<R>.C0080a> list = this.clauses;
+        Object obj = null;
+        if (list == null) {
+            return null;
+        }
+        for (Object obj2 : list) {
+            if (((C0080a) obj2).clauseObject == clauseObject) {
+                obj = obj2;
+                break;
+            }
+        }
+        a<R>.C0080a c0080a = (C0080a) obj;
+        if (c0080a != null) {
+            return c0080a;
+        }
+        throw new IllegalStateException(("Clause with object " + clauseObject + " is not found").toString());
+    }
+
+    private final int h(Object clauseObject, Object internalResult) {
+        while (true) {
+            Object obj = f.get(this);
+            if (obj instanceof InterfaceC0546l) {
+                a<R>.C0080a c0080aE = e(clauseObject);
+                if (c0080aE == null) {
+                    continue;
+                } else {
+                    q<Throwable, Object, i, G> qVarA = c0080aE.a(this, internalResult);
+                    if (b.a(f, this, obj, c0080aE)) {
+                        this.internalResult = internalResult;
+                        if (c.h((InterfaceC0546l) obj, qVarA)) {
+                            return 0;
+                        }
+                        this.internalResult = c.e;
+                        return 2;
+                    }
+                }
+            } else {
+                if (C1346t.a(obj, c.c) || (obj instanceof C0080a)) {
+                    return 3;
+                }
+                if (C1346t.a(obj, c.d)) {
+                    return 2;
+                }
+                if (C1346t.a(obj, c.b)) {
+                    if (b.a(f, this, obj, C1321q.e(clauseObject))) {
+                        return 1;
+                    }
+                } else {
+                    if (!(obj instanceof List)) {
+                        throw new IllegalStateException(("Unexpected state: " + obj).toString());
+                    }
+                    if (b.a(f, this, obj, C1321q.K0((Collection) obj, clauseObject))) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // Xa.Y0
+    public void a(y<?> segment, int index) {
+        this.disposableHandleOrSegment = segment;
+        this.indexInSegment = index;
+    }
+
+    @Override // Xa.InterfaceC0544k
+    public void b(Throwable cause) {
+        Object obj;
+        AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = f;
+        do {
+            obj = atomicReferenceFieldUpdater.get(this);
+            if (obj == c.c) {
+                return;
+            }
+        } while (!b.a(atomicReferenceFieldUpdater, this, obj, c.d));
+        List<a<R>.C0080a> list = this.clauses;
+        if (list == null) {
+            return;
+        }
+        Iterator<T> it = list.iterator();
+        while (it.hasNext()) {
+            ((C0080a) it.next()).b();
+        }
+        this.internalResult = c.e;
+        this.clauses = null;
+    }
+
+    @Override // p016fb.b
+    public void c(Object internalResult) {
+        this.internalResult = internalResult;
+    }
+
+    @Override // p016fb.b
+    public boolean d(Object clauseObject, Object result) {
+        return h(clauseObject, result) == 0;
+    }
+
+    public final d g(Object clauseObject, Object result) {
+        return c.a(h(clauseObject, result));
+    }
+
+    @Override // p016fb.b
+    public i getContext() {
+        return this.context;
+    }
+}

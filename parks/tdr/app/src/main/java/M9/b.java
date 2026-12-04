@@ -1,0 +1,60 @@
+package M9;
+
+import jp.tokyodisneyresort.portalapp.R;
+import org.chromium.support_lib_boundary.WebSettingsBoundaryInterface;
+import p032kotlin.Metadata;
+import p032kotlin.jvm.internal.C1338k;
+
+/* JADX INFO: compiled from: OnlineCheckInExplanationView.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0010\b\n\u0002\b\u0012\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B1\b\u0002\u0012\b\b\u0001\u0010\u0003\u001a\u00020\u0002\u0012\b\b\u0001\u0010\u0004\u001a\u00020\u0002\u0012\b\b\u0003\u0010\u0005\u001a\u00020\u0002\u0012\b\b\u0001\u0010\u0006\u001a\u00020\u0002¢\u0006\u0004\b\u0007\u0010\bR\u0017\u0010\u0003\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\t\u0010\n\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0004\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\r\u0010\n\u001a\u0004\b\u000e\u0010\fR\u0017\u0010\u0005\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u000f\u0010\n\u001a\u0004\b\u0010\u0010\fR\u0017\u0010\u0006\u001a\u00020\u00028\u0006¢\u0006\f\n\u0004\b\u0011\u0010\n\u001a\u0004\b\r\u0010\fj\u0002\b\u0012j\u0002\b\u0013j\u0002\b\u000e¨\u0006\u0014"}, d2 = {"LM9/b;", "", "", "titleResource", "messageResource", "noteFirstResource", "imageResource", "<init>", "(Ljava/lang/String;IIIII)V", "a", "I", "j", "()I", "b", "g", "c", "i", "d", "e", "f", "portalapp_v3.12.3_20260917_prdRelease"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.PREFER_MEDIA_QUERY_OVER_FORCE_DARK, WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+public enum b {
+    HOW_TO_SHARE(R.string.label_online_check_in_explanation_room_key_share_title, R.string.label_online_check_in_explanation_room_key_share_message, R.string.label_online_check_in_explanation_room_key_share_notes, R.drawable.img_online_check_in_how_to_share),
+    HOW_TO_CHECK_IN(R.string.label_online_check_in_explanation_check_in_title, R.string.label_online_check_in_explanation_check_in_message, R.string.label_online_check_in_explanation_check_in_notes, R.drawable.img_online_check_in_how_to_check_in),
+    HOW_TO_UNLOCK(R.string.label_online_check_in_explanation_unlock_title, R.string.label_online_check_in_explanation_unlock_message, 0, R.drawable.img_online_check_in_how_to_unlock, 4, null);
+
+    private static final /* synthetic */ Ea.a i = Ea.b.a(a());
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final int titleResource;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private final int messageResource;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private final int noteFirstResource;
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    private final int imageResource;
+
+    b(int i2, int i3, int i4, int i5) {
+        this.titleResource = i2;
+        this.messageResource = i3;
+        this.noteFirstResource = i4;
+        this.imageResource = i5;
+    }
+
+    /* JADX INFO: renamed from: b, reason: from getter */
+    public final int getImageResource() {
+        return this.imageResource;
+    }
+
+    /* JADX INFO: renamed from: g, reason: from getter */
+    public final int getMessageResource() {
+        return this.messageResource;
+    }
+
+    /* JADX INFO: renamed from: i, reason: from getter */
+    public final int getNoteFirstResource() {
+        return this.noteFirstResource;
+    }
+
+    /* JADX INFO: renamed from: j, reason: from getter */
+    public final int getTitleResource() {
+        return this.titleResource;
+    }
+
+    /* synthetic */ b(int i2, int i3, int i4, int i5, int i6, C1338k c1338k) {
+        this(i2, i3, (i6 & 4) != 0 ? 0 : i4, i5);
+    }
+}

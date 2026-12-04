@@ -1,0 +1,151 @@
+package io.realm;
+
+import java.util.Date;
+import jp.tokyodisneyresort.portalapp.domain.data.HotelRoom;
+import jp.tokyodisneyresort.portalapp.domain.data.HotelSpot;
+import jp.tokyodisneyresort.portalapp.domain.realm.primitives.RealmString;
+
+/* JADX INFO: renamed from: io.realm.v2, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: jp_tokyodisneyresort_portalapp_domain_data_HotelReservationV2RealmProxyInterface.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+public interface InterfaceC1618v2 {
+    /* JADX INFO: renamed from: A */
+    String getUrl();
+
+    /* JADX INFO: renamed from: A6 */
+    boolean getSmartCheckinFlag();
+
+    void B0(Date date);
+
+    /* JADX INFO: renamed from: C */
+    String getMapId();
+
+    void C1(Integer num);
+
+    /* JADX INFO: renamed from: D */
+    int getSelectedIconRes();
+
+    void E0(boolean z);
+
+    void F0(String str);
+
+    /* JADX INFO: renamed from: F1 */
+    Integer getChildNum();
+
+    /* JADX INFO: renamed from: G0 */
+    Date getChangeReceiptDatetime();
+
+    /* JADX INFO: renamed from: H1 */
+    Integer getAdultNum();
+
+    void I(boolean z);
+
+    /* JADX INFO: renamed from: L */
+    boolean getOwner();
+
+    void Li(Integer num);
+
+    void N(String str);
+
+    /* JADX INFO: renamed from: N5 */
+    HotelSpot getHotelSpot();
+
+    void O4(HotelSpot hotelSpot);
+
+    /* JADX INFO: renamed from: P0 */
+    String getReservationName();
+
+    /* JADX INFO: renamed from: P3 */
+    String getHotelCodeValue();
+
+    /* JADX INFO: renamed from: P5 */
+    String getHotelName();
+
+    void Q0(String str);
+
+    /* JADX INFO: renamed from: S4 */
+    HotelRoom getHotelRoom();
+
+    void V4(boolean z);
+
+    void X5(String str);
+
+    void Ye(HotelRoom hotelRoom);
+
+    /* JADX INFO: renamed from: a */
+    String getId();
+
+    void a0(Date date);
+
+    /* JADX INFO: renamed from: b1 */
+    W<RealmString> getChildDetails();
+
+    /* JADX INFO: renamed from: d0 */
+    W<RealmString> getDisplayDates();
+
+    void h0(String str);
+
+    void i(String str);
+
+    /* JADX INFO: renamed from: i0 */
+    Date getUseDate();
+
+    /* JADX INFO: renamed from: j */
+    String getTitle();
+
+    void k0(W<RealmString> w);
+
+    /* JADX INFO: renamed from: l0 */
+    String getReceiptNo();
+
+    /* JADX INFO: renamed from: m */
+    String getLatitude();
+
+    /* JADX INFO: renamed from: n */
+    String getLongitude();
+
+    void o(String str);
+
+    void o1(W<RealmString> w);
+
+    void p(String str);
+
+    void q(String str);
+
+    /* JADX INFO: renamed from: r */
+    String getAnalyticsName();
+
+    /* JADX INFO: renamed from: s */
+    boolean getInsideMap();
+
+    /* JADX INFO: renamed from: s0 */
+    boolean getAllInclusive();
+
+    void t(boolean z);
+
+    /* JADX INFO: renamed from: t0 */
+    String getReservationNo();
+
+    void u(String str);
+
+    /* JADX INFO: renamed from: v */
+    int getIconRes();
+
+    /* JADX INFO: renamed from: v0 */
+    Date getReceiptDatetime();
+
+    /* JADX INFO: renamed from: v5 */
+    Integer getStayDays();
+
+    void w0(Date date);
+
+    void x(int i);
+
+    void y(int i);
+
+    void z(String str);
+
+    void z1(Integer num);
+
+    void z3(String str);
+}

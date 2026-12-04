@@ -1,0 +1,22 @@
+package io.realm;
+
+/* JADX INFO: renamed from: io.realm.g4, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: jp_tokyodisneyresort_portalapp_domain_data_StandbyPassCategoryRealmProxyInterface.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+public interface InterfaceC1518g4 {
+    String D2();
+
+    void G(String str);
+
+    String J();
+
+    String U0();
+
+    void V0(String str);
+
+    void V2(String str);
+
+    void i(String str);
+
+    String j();
+}

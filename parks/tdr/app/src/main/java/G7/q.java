@@ -1,0 +1,67 @@
+package G7;
+
+import io.realm.W;
+import jp.tokyodisneyresort.portalapp.domain.data.ParkAreaCoordinateV2;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: ParkAreaCoordinateResponseV2.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007¢\u0006\u0004\b\u0003\u0010\u0004¨\u0006\u0005"}, d2 = {"LG7/q;", "Lio/realm/W;", "Ljp/tokyodisneyresort/portalapp/domain/data/ParkAreaCoordinateV2;", "<init>", "()V", "portalapp_v3.12.3_20260917_prdRelease"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class q extends W<ParkAreaCoordinateV2> {
+    public /* bridge */ int C(ParkAreaCoordinateV2 parkAreaCoordinateV2) {
+        return super.indexOf(parkAreaCoordinateV2);
+    }
+
+    public /* bridge */ int D(ParkAreaCoordinateV2 parkAreaCoordinateV2) {
+        return super.lastIndexOf(parkAreaCoordinateV2);
+    }
+
+    public /* bridge */ boolean E(ParkAreaCoordinateV2 parkAreaCoordinateV2) {
+        return super.remove(parkAreaCoordinateV2);
+    }
+
+    @Override // io.realm.W, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ boolean contains(Object obj) {
+        if (obj == null ? true : obj instanceof ParkAreaCoordinateV2) {
+            return y((ParkAreaCoordinateV2) obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ int indexOf(Object obj) {
+        if (obj == null ? true : obj instanceof ParkAreaCoordinateV2) {
+            return C((ParkAreaCoordinateV2) obj);
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ int lastIndexOf(Object obj) {
+        if (obj == null ? true : obj instanceof ParkAreaCoordinateV2) {
+            return D((ParkAreaCoordinateV2) obj);
+        }
+        return -1;
+    }
+
+    @Override // io.realm.W, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ boolean remove(Object obj) {
+        if (obj == null ? true : obj instanceof ParkAreaCoordinateV2) {
+            return E((ParkAreaCoordinateV2) obj);
+        }
+        return false;
+    }
+
+    @Override // io.realm.W, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ int size() {
+        return z();
+    }
+
+    public /* bridge */ boolean y(ParkAreaCoordinateV2 parkAreaCoordinateV2) {
+        return super.contains(parkAreaCoordinateV2);
+    }
+
+    public /* bridge */ int z() {
+        return super.size();
+    }
+}

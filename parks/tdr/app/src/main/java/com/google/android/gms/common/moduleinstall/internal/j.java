@@ -1,0 +1,19 @@
+package com.google.android.gms.common.moduleinstall.internal;
+
+import android.content.Context;
+import android.os.Looper;
+import com.google.android.gms.common.api.internal.InterfaceC0785d;
+import com.google.android.gms.common.api.internal.InterfaceC0792k;
+import com.google.android.gms.common.internal.C0810d;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-base@@18.4.0 */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes2.dex */
+final class j extends com.google.android.gms.common.api.a.AbstractC0051a {
+    j() {
+    }
+
+    @Override // com.google.android.gms.common.api.a.AbstractC0051a
+    public final /* synthetic */ com.google.android.gms.common.api.a.f b(Context context, Looper looper, C0810d c0810d, Object obj, InterfaceC0785d interfaceC0785d, InterfaceC0792k interfaceC0792k) {
+        return new l(context, looper, c0810d, interfaceC0785d, interfaceC0792k);
+    }
+}

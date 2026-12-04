@@ -1,0 +1,68 @@
+package p032kotlin.reflect.jvm.internal.impl.types;
+
+import p032kotlin.jvm.internal.C1346t;
+import p032kotlin.reflect.jvm.internal.impl.types.model.FlexibleTypeMarker;
+import p032kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
+import p032kotlin.reflect.jvm.internal.impl.types.model.RigidTypeMarker;
+import p032kotlin.reflect.jvm.internal.impl.types.model.TypeArgumentMarker;
+import p032kotlin.reflect.jvm.internal.impl.types.model.TypeSystemContext;
+
+/* JADX INFO: compiled from: AbstractStrictEqualityTypeChecker.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes3.dex */
+public final class AbstractStrictEqualityTypeChecker {
+    public static final AbstractStrictEqualityTypeChecker INSTANCE = new AbstractStrictEqualityTypeChecker();
+
+    private AbstractStrictEqualityTypeChecker() {
+    }
+
+    private final boolean strictEqualRigidTypes(TypeSystemContext typeSystemContext, RigidTypeMarker rigidTypeMarker, RigidTypeMarker rigidTypeMarker2) {
+        if (typeSystemContext.argumentsCount(rigidTypeMarker) != typeSystemContext.argumentsCount(rigidTypeMarker2) || typeSystemContext.isMarkedNullable(rigidTypeMarker) != typeSystemContext.isMarkedNullable(rigidTypeMarker2) || typeSystemContext.isDefinitelyNotNullType(rigidTypeMarker) != typeSystemContext.isDefinitelyNotNullType(rigidTypeMarker2) || !typeSystemContext.areEqualTypeConstructors(typeSystemContext.typeConstructor(rigidTypeMarker), typeSystemContext.typeConstructor(rigidTypeMarker2))) {
+            return false;
+        }
+        if (typeSystemContext.identicalArguments(rigidTypeMarker, rigidTypeMarker2)) {
+            return true;
+        }
+        int iArgumentsCount = typeSystemContext.argumentsCount(rigidTypeMarker);
+        for (int i = 0; i < iArgumentsCount; i++) {
+            TypeArgumentMarker argument = typeSystemContext.getArgument(rigidTypeMarker, i);
+            TypeArgumentMarker argument2 = typeSystemContext.getArgument(rigidTypeMarker2, i);
+            if (typeSystemContext.isStarProjection(argument) != typeSystemContext.isStarProjection(argument2)) {
+                return false;
+            }
+            if (!typeSystemContext.isStarProjection(argument)) {
+                if (typeSystemContext.getVariance(argument) != typeSystemContext.getVariance(argument2)) {
+                    return false;
+                }
+                KotlinTypeMarker type = typeSystemContext.getType(argument);
+                C1346t.c(type);
+                KotlinTypeMarker type2 = typeSystemContext.getType(argument2);
+                C1346t.c(type2);
+                if (!strictEqualTypesInternal(typeSystemContext, type, type2)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private final boolean strictEqualTypesInternal(TypeSystemContext typeSystemContext, KotlinTypeMarker kotlinTypeMarker, KotlinTypeMarker kotlinTypeMarker2) {
+        if (kotlinTypeMarker == kotlinTypeMarker2) {
+            return true;
+        }
+        RigidTypeMarker rigidTypeMarkerAsRigidType = typeSystemContext.asRigidType(kotlinTypeMarker);
+        RigidTypeMarker rigidTypeMarkerAsRigidType2 = typeSystemContext.asRigidType(kotlinTypeMarker2);
+        if (rigidTypeMarkerAsRigidType != null && rigidTypeMarkerAsRigidType2 != null) {
+            return strictEqualRigidTypes(typeSystemContext, rigidTypeMarkerAsRigidType, rigidTypeMarkerAsRigidType2);
+        }
+        FlexibleTypeMarker flexibleTypeMarkerAsFlexibleType = typeSystemContext.asFlexibleType(kotlinTypeMarker);
+        FlexibleTypeMarker flexibleTypeMarkerAsFlexibleType2 = typeSystemContext.asFlexibleType(kotlinTypeMarker2);
+        return flexibleTypeMarkerAsFlexibleType != null && flexibleTypeMarkerAsFlexibleType2 != null && strictEqualRigidTypes(typeSystemContext, typeSystemContext.lowerBound(flexibleTypeMarkerAsFlexibleType), typeSystemContext.lowerBound(flexibleTypeMarkerAsFlexibleType2)) && strictEqualRigidTypes(typeSystemContext, typeSystemContext.upperBound(flexibleTypeMarkerAsFlexibleType), typeSystemContext.upperBound(flexibleTypeMarkerAsFlexibleType2));
+    }
+
+    public final boolean strictEqualTypes(TypeSystemContext context, KotlinTypeMarker a, KotlinTypeMarker b) {
+        C1346t.f(context, "context");
+        C1346t.f(a, "a");
+        C1346t.f(b, "b");
+        return strictEqualTypesInternal(context, a, b);
+    }
+}

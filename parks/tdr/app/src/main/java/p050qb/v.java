@@ -1,0 +1,1106 @@
+package p050qb;
+
+import Eb.C0325d;
+import Pa.c;
+import Pa.f;
+import Ua.p;
+import Ua.s;
+import java.io.EOFException;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import org.chromium.support_lib_boundary.WebSettingsBoundaryInterface;
+import p032kotlin.Metadata;
+import p032kotlin.collections.C1321q;
+import p032kotlin.jvm.internal.C1338k;
+import p032kotlin.jvm.internal.C1346t;
+import p053rb.d;
+
+/* JADX INFO: compiled from: HttpUrl.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\tdr-dex\classes3.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\"\u0018\u0000 \u001c2\u00020\u0001:\u0002'*Bc\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0002\u0012\u0006\u0010\u0006\u001a\u00020\u0002\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00020\t\u0012\u0010\u0010\u000b\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\t\u0012\b\u0010\f\u001a\u0004\u0018\u00010\u0002\u0012\u0006\u0010\r\u001a\u00020\u0002¢\u0006\u0004\b\u000e\u0010\u000fJ\u000f\u0010\u0011\u001a\u00020\u0010H\u0007¢\u0006\u0004\b\u0011\u0010\u0012J\u000f\u0010\u0014\u001a\u00020\u0013H\u0007¢\u0006\u0004\b\u0014\u0010\u0015J\r\u0010\u0016\u001a\u00020\u0002¢\u0006\u0004\b\u0016\u0010\u0017J\u0017\u0010\u0019\u001a\u0004\u0018\u00010\u00002\u0006\u0010\u0018\u001a\u00020\u0002¢\u0006\u0004\b\u0019\u0010\u001aJ\r\u0010\u001c\u001a\u00020\u001b¢\u0006\u0004\b\u001c\u0010\u001dJ\u0017\u0010\u001e\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u0018\u001a\u00020\u0002¢\u0006\u0004\b\u001e\u0010\u001fJ\u001a\u0010\"\u001a\u00020!2\b\u0010 \u001a\u0004\u0018\u00010\u0001H\u0096\u0002¢\u0006\u0004\b\"\u0010#J\u000f\u0010$\u001a\u00020\u0007H\u0016¢\u0006\u0004\b$\u0010%J\u000f\u0010&\u001a\u00020\u0002H\u0016¢\u0006\u0004\b&\u0010\u0017R\u0017\u0010\u0003\u001a\u00020\u00028\u0007¢\u0006\f\n\u0004\b'\u0010(\u001a\u0004\b)\u0010\u0017R\u0017\u0010\u0004\u001a\u00020\u00028\u0007¢\u0006\f\n\u0004\b*\u0010(\u001a\u0004\b\u0004\u0010\u0017R\u0017\u0010\u0005\u001a\u00020\u00028\u0007¢\u0006\f\n\u0004\b+\u0010(\u001a\u0004\b\u0005\u0010\u0017R\u0017\u0010\u0006\u001a\u00020\u00028\u0007¢\u0006\f\n\u0004\b,\u0010(\u001a\u0004\b-\u0010\u0017R\u0017\u0010\b\u001a\u00020\u00078\u0007¢\u0006\f\n\u0004\b.\u0010/\u001a\u0004\b0\u0010%R\u001d\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00020\t8\u0007¢\u0006\f\n\u0004\b1\u00102\u001a\u0004\b3\u00104R\u001e\u0010\u000b\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\t8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b5\u00102R\u0019\u0010\f\u001a\u0004\u0018\u00010\u00028\u0007¢\u0006\f\n\u0004\b6\u0010(\u001a\u0004\b\f\u0010\u0017R\u0014\u0010\r\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b-\u0010(R\u0017\u0010:\u001a\u00020!8\u0006¢\u0006\f\n\u0004\b7\u00108\u001a\u0004\b7\u00109R\u0011\u0010;\u001a\u00020\u00028G¢\u0006\u0006\u001a\u0004\b5\u0010\u0017R\u0011\u0010<\u001a\u00020\u00028G¢\u0006\u0006\u001a\u0004\b+\u0010\u0017R\u0011\u0010=\u001a\u00020\u00028G¢\u0006\u0006\u001a\u0004\b,\u0010\u0017R\u0017\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00020\t8G¢\u0006\u0006\u001a\u0004\b.\u00104R\u0013\u0010?\u001a\u0004\u0018\u00010\u00028G¢\u0006\u0006\u001a\u0004\b1\u0010\u0017R\u0013\u0010A\u001a\u0004\u0018\u00010\u00028G¢\u0006\u0006\u001a\u0004\b@\u0010\u0017R\u0013\u0010B\u001a\u0004\u0018\u00010\u00028G¢\u0006\u0006\u001a\u0004\b*\u0010\u0017¨\u0006C"}, d2 = {"Lqb/v;", "", "", "scheme", "username", "password", "host", "", "port", "", "pathSegments", "queryNamesAndValues", "fragment", "url", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V", "Ljava/net/URL;", "t", "()Ljava/net/URL;", "Ljava/net/URI;", "s", "()Ljava/net/URI;", "p", "()Ljava/lang/String;", "link", "q", "(Ljava/lang/String;)Lqb/v;", "Lqb/v$a;", "k", "()Lqb/v$a;", "l", "(Ljava/lang/String;)Lqb/v$a;", "other", "", "equals", "(Ljava/lang/Object;)Z", "hashCode", "()I", "toString", "a", "Ljava/lang/String;", "r", "b", "c", "d", "i", "e", "I", "n", "f", "Ljava/util/List;", "m", "()Ljava/util/List;", "g", "h", "j", "Z", "()Z", "isHttps", "encodedUsername", "encodedPassword", "encodedPath", "encodedPathSegments", "encodedQuery", "o", "query", "encodedFragment", "okhttp"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, 6, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+public final class v {
+
+    /* JADX INFO: renamed from: k, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private static final char[] l = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+
+    /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+    private final String scheme;
+
+    /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+    private final String username;
+
+    /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+    private final String password;
+
+    /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+    private final String host;
+
+    /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+    private final int port;
+
+    /* JADX INFO: renamed from: f, reason: from kotlin metadata */
+    private final List<String> pathSegments;
+
+    /* JADX INFO: renamed from: g, reason: from kotlin metadata */
+    private final List<String> queryNamesAndValues;
+
+    /* JADX INFO: renamed from: h, reason: from kotlin metadata */
+    private final String fragment;
+
+    /* JADX INFO: renamed from: i, reason: from kotlin metadata */
+    private final String url;
+
+    /* JADX INFO: renamed from: j, reason: from kotlin metadata */
+    private final boolean isHttps;
+
+    /* JADX INFO: compiled from: HttpUrl.kt */
+    @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u001f\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0010!\n\u0002\b\f\u0018\u0000 M2\u00020\u0001:\u0001,B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000f\u0010\u0005\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0005\u0010\u0006J'\u0010\f\u001a\u00020\u000b2\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\f\u0010\rJ7\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u000fH\u0002¢\u0006\u0004\b\u0012\u0010\u0013J\u0017\u0010\u0014\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\u0007H\u0002¢\u0006\u0004\b\u0014\u0010\u0015J\u0017\u0010\u0016\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\u0007H\u0002¢\u0006\u0004\b\u0016\u0010\u0015J\u000f\u0010\u0017\u001a\u00020\u000bH\u0002¢\u0006\u0004\b\u0017\u0010\u0003J\u0015\u0010\u0019\u001a\u00020\u00002\u0006\u0010\u0018\u001a\u00020\u0007¢\u0006\u0004\b\u0019\u0010\u001aJ\u0015\u0010\u001c\u001a\u00020\u00002\u0006\u0010\u001b\u001a\u00020\u0007¢\u0006\u0004\b\u001c\u0010\u001aJ\u0015\u0010\u001e\u001a\u00020\u00002\u0006\u0010\u001d\u001a\u00020\u0007¢\u0006\u0004\b\u001e\u0010\u001aJ\u0015\u0010 \u001a\u00020\u00002\u0006\u0010\u001f\u001a\u00020\u0007¢\u0006\u0004\b \u0010\u001aJ\u0015\u0010\"\u001a\u00020\u00002\u0006\u0010!\u001a\u00020\u0004¢\u0006\u0004\b\"\u0010#J\u0017\u0010%\u001a\u00020\u00002\b\u0010$\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b%\u0010\u001aJ\u001f\u0010(\u001a\u00020\u00002\u0006\u0010&\u001a\u00020\u00072\b\u0010'\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b(\u0010)J\u001f\u0010,\u001a\u00020\u00002\u0006\u0010*\u001a\u00020\u00072\b\u0010+\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b,\u0010)J\u000f\u0010-\u001a\u00020\u0000H\u0000¢\u0006\u0004\b-\u0010.J\r\u00100\u001a\u00020/¢\u0006\u0004\b0\u00101J\u000f\u00102\u001a\u00020\u0007H\u0016¢\u0006\u0004\b2\u00103J!\u00105\u001a\u00020\u00002\b\u00104\u001a\u0004\u0018\u00010/2\u0006\u0010\b\u001a\u00020\u0007H\u0000¢\u0006\u0004\b5\u00106R$\u0010\u0018\u001a\u0004\u0018\u00010\u00078\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b,\u00107\u001a\u0004\b8\u00103\"\u0004\b9\u0010:R\"\u0010=\u001a\u00020\u00078\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b(\u00107\u001a\u0004\b;\u00103\"\u0004\b<\u0010:R\"\u0010@\u001a\u00020\u00078\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b0\u00107\u001a\u0004\b>\u00103\"\u0004\b?\u0010:R$\u0010\u001f\u001a\u0004\u0018\u00010\u00078\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u0005\u00107\u001a\u0004\bA\u00103\"\u0004\bB\u0010:R\"\u0010!\u001a\u00020\u00048\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b%\u0010C\u001a\u0004\bD\u0010\u0006\"\u0004\bE\u0010FR \u0010L\u001a\b\u0012\u0004\u0012\u00020\u00070G8\u0000X\u0080\u0004¢\u0006\f\n\u0004\bH\u0010I\u001a\u0004\bJ\u0010KR,\u0010P\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0007\u0018\u00010G8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b>\u0010I\u001a\u0004\bM\u0010K\"\u0004\bN\u0010OR$\u0010R\u001a\u0004\u0018\u00010\u00078\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\bJ\u00107\u001a\u0004\bH\u00103\"\u0004\bQ\u0010:¨\u0006S"}, d2 = {"Lqb/v$a;", "", "<init>", "()V", "", "d", "()I", "", "input", "startPos", "limit", "Lza/G;", "w", "(Ljava/lang/String;II)V", "pos", "", "addTrailingSlash", "alreadyEncoded", "u", "(Ljava/lang/String;IIZZ)V", "o", "(Ljava/lang/String;)Z", "p", "s", "scheme", "x", "(Ljava/lang/String;)Lqb/v$a;", "username", "F", "password", "r", "host", "n", "port", "t", "(I)Lqb/v$a;", "encodedQuery", "e", "name", "value", "b", "(Ljava/lang/String;Ljava/lang/String;)Lqb/v$a;", "encodedName", "encodedValue", "a", "v", "()Lqb/v$a;", "Lqb/v;", "c", "()Lqb/v;", "toString", "()Ljava/lang/String;", "base", "q", "(Lqb/v;Ljava/lang/String;)Lqb/v$a;", "Ljava/lang/String;", "m", "E", "(Ljava/lang/String;)V", "j", "B", "encodedUsername", "g", "z", "encodedPassword", "k", "C", "I", "l", "D", "(I)V", "", "f", "Ljava/util/List;", "h", "()Ljava/util/List;", "encodedPathSegments", "i", "A", "(Ljava/util/List;)V", "encodedQueryNamesAndValues", "y", "encodedFragment", "okhttp"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, 6, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+    public static final class a {
+
+        /* JADX INFO: renamed from: i, reason: from kotlin metadata */
+        public static final Companion INSTANCE = new Companion(null);
+
+        /* JADX INFO: renamed from: a, reason: from kotlin metadata */
+        private String scheme;
+
+        /* JADX INFO: renamed from: d, reason: from kotlin metadata */
+        private String host;
+
+        /* JADX INFO: renamed from: f, reason: from kotlin metadata */
+        private final List<String> encodedPathSegments;
+
+        /* JADX INFO: renamed from: g, reason: from kotlin metadata */
+        private List<String> encodedQueryNamesAndValues;
+
+        /* JADX INFO: renamed from: h, reason: from kotlin metadata */
+        private String encodedFragment;
+
+        /* JADX INFO: renamed from: b, reason: from kotlin metadata */
+        private String encodedUsername = "";
+
+        /* JADX INFO: renamed from: c, reason: from kotlin metadata */
+        private String encodedPassword = "";
+
+        /* JADX INFO: renamed from: e, reason: from kotlin metadata */
+        private int port = -1;
+
+        /* JADX INFO: renamed from: qb.v$a$a, reason: collision with other inner class name and from kotlin metadata */
+        /* JADX INFO: compiled from: HttpUrl.kt */
+        @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\n\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\t\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\t\u0010\nJ#\u0010\u000b\u001a\u00020\u0006*\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u000b\u0010\nJ'\u0010\f\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\f\u0010\nJ'\u0010\r\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\r\u0010\nR\u0014\u0010\u000e\u001a\u00020\u00048\u0000X\u0080T¢\u0006\u0006\n\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"Lqb/v$a$a;", "", "<init>", "()V", "", "input", "", "pos", "limit", "g", "(Ljava/lang/String;II)I", "h", "f", "e", "INVALID_HOST", "Ljava/lang/String;", "okhttp"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, 6, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+        public static final class Companion {
+            public /* synthetic */ Companion(C1338k c1338k) {
+                this();
+            }
+
+            /* JADX INFO: Access modifiers changed from: private */
+            public final int e(String input, int pos, int limit) {
+                try {
+                    int i = Integer.parseInt(Companion.b(v.INSTANCE, input, pos, limit, "", false, false, false, false, null, 248, null));
+                    if (1 > i || i >= 65536) {
+                        return -1;
+                    }
+                    return i;
+                } catch (NumberFormatException unused) {
+                }
+            }
+
+            /* JADX INFO: Access modifiers changed from: private */
+            public final int f(String input, int pos, int limit) {
+                while (pos < limit) {
+                    char cCharAt = input.charAt(pos);
+                    if (cCharAt == '[') {
+                        do {
+                            pos++;
+                            if (pos >= limit) {
+                                break;
+                            }
+                        } while (input.charAt(pos) != ']');
+                    } else if (cCharAt == ':') {
+                        return pos;
+                    }
+                    pos++;
+                }
+                return limit;
+            }
+
+            /* JADX INFO: Access modifiers changed from: private */
+            public final int g(String input, int pos, int limit) {
+                if (limit - pos < 2) {
+                    return -1;
+                }
+                char cCharAt = input.charAt(pos);
+                if ((C1346t.h(cCharAt, 97) >= 0 && C1346t.h(cCharAt, 122) <= 0) || (C1346t.h(cCharAt, 65) >= 0 && C1346t.h(cCharAt, 90) <= 0)) {
+                    int i = pos + 1;
+                    while (i < limit) {
+                        int i2 = i + 1;
+                        char cCharAt2 = input.charAt(i);
+                        if (('a' <= cCharAt2 && cCharAt2 < '{') || (('A' <= cCharAt2 && cCharAt2 < '[') || (('0' <= cCharAt2 && cCharAt2 < ':') || cCharAt2 == '+' || cCharAt2 == '-' || cCharAt2 == '.'))) {
+                            i = i2;
+                        } else if (cCharAt2 == ':') {
+                            return i;
+                        }
+                    }
+                }
+                return -1;
+            }
+
+            /* JADX INFO: Access modifiers changed from: private */
+            public final int h(String str, int i, int i2) {
+                int i3 = 0;
+                while (i < i2) {
+                    int i4 = i + 1;
+                    char cCharAt = str.charAt(i);
+                    if (cCharAt != '\\' && cCharAt != '/') {
+                        break;
+                    }
+                    i3++;
+                    i = i4;
+                }
+                return i3;
+            }
+
+            private Companion() {
+            }
+        }
+
+        public a() {
+            ArrayList arrayList = new ArrayList();
+            this.encodedPathSegments = arrayList;
+            arrayList.add("");
+        }
+
+        private final int d() {
+            int i = this.port;
+            if (i != -1) {
+                return i;
+            }
+            Companion companion = v.INSTANCE;
+            String str = this.scheme;
+            C1346t.c(str);
+            return companion.c(str);
+        }
+
+        private final boolean o(String input) {
+            return C1346t.a(input, ".") || s.z(input, "%2e", true);
+        }
+
+        private final boolean p(String input) {
+            return C1346t.a(input, "..") || s.z(input, "%2e.", true) || s.z(input, ".%2e", true) || s.z(input, "%2e%2e", true);
+        }
+
+        private final void s() {
+            List<String> list = this.encodedPathSegments;
+            if (list.remove(list.size() - 1).length() != 0 || this.encodedPathSegments.isEmpty()) {
+                this.encodedPathSegments.add("");
+            } else {
+                List<String> list2 = this.encodedPathSegments;
+                list2.set(list2.size() - 1, "");
+            }
+        }
+
+        private final void u(String input, int pos, int limit, boolean addTrailingSlash, boolean alreadyEncoded) {
+            String strB = Companion.b(v.INSTANCE, input, pos, limit, " \"<>^`{}|/\\?#", alreadyEncoded, false, false, false, null, 240, null);
+            if (o(strB)) {
+                return;
+            }
+            if (p(strB)) {
+                s();
+                return;
+            }
+            List<String> list = this.encodedPathSegments;
+            if (list.get(list.size() - 1).length() == 0) {
+                List<String> list2 = this.encodedPathSegments;
+                list2.set(list2.size() - 1, strB);
+            } else {
+                this.encodedPathSegments.add(strB);
+            }
+            if (addTrailingSlash) {
+                this.encodedPathSegments.add("");
+            }
+        }
+
+        private final void w(String input, int startPos, int limit) {
+            if (startPos == limit) {
+                return;
+            }
+            char cCharAt = input.charAt(startPos);
+            if (cCharAt == '/' || cCharAt == '\\') {
+                this.encodedPathSegments.clear();
+                this.encodedPathSegments.add("");
+                startPos++;
+            } else {
+                List<String> list = this.encodedPathSegments;
+                list.set(list.size() - 1, "");
+            }
+            int i = startPos;
+            while (i < limit) {
+                int iQ = d.q(input, "/\\", i, limit);
+                boolean z = iQ < limit;
+                this = this;
+                input = input;
+                this.u(input, i, iQ, z, true);
+                i = z ? iQ + 1 : iQ;
+            }
+        }
+
+        public final void A(List<String> list) {
+            this.encodedQueryNamesAndValues = list;
+        }
+
+        public final void B(String str) {
+            C1346t.f(str, "<set-?>");
+            this.encodedUsername = str;
+        }
+
+        public final void C(String str) {
+            this.host = str;
+        }
+
+        public final void D(int i) {
+            this.port = i;
+        }
+
+        public final void E(String str) {
+            this.scheme = str;
+        }
+
+        public final a F(String username) {
+            C1346t.f(username, "username");
+            B(Companion.b(v.INSTANCE, username, 0, 0, " \"':;<=>@[]^`{}|/\\?#", false, false, false, false, null, 251, null));
+            return this;
+        }
+
+        public final a a(String encodedName, String encodedValue) {
+            C1346t.f(encodedName, "encodedName");
+            if (i() == null) {
+                A(new ArrayList());
+            }
+            List<String> listI = i();
+            C1346t.c(listI);
+            Companion companion = v.INSTANCE;
+            listI.add(Companion.b(companion, encodedName, 0, 0, " \"'<>#&=", true, false, true, false, null, 211, null));
+            List<String> listI2 = i();
+            C1346t.c(listI2);
+            listI2.add(encodedValue == null ? null : Companion.b(companion, encodedValue, 0, 0, " \"'<>#&=", true, false, true, false, null, 211, null));
+            return this;
+        }
+
+        public final a b(String name, String value) {
+            C1346t.f(name, "name");
+            if (i() == null) {
+                A(new ArrayList());
+            }
+            List<String> listI = i();
+            C1346t.c(listI);
+            Companion companion = v.INSTANCE;
+            listI.add(Companion.b(companion, name, 0, 0, " !\"#$&'(),/:;<=>?@[]\\^`{|}~", false, false, true, false, null, 219, null));
+            List<String> listI2 = i();
+            C1346t.c(listI2);
+            listI2.add(value == null ? null : Companion.b(companion, value, 0, 0, " !\"#$&'(),/:;<=>?@[]\\^`{|}~", false, false, true, false, null, 219, null));
+            return this;
+        }
+
+        public final v c() {
+            ArrayList arrayList;
+            String str = this.scheme;
+            if (str == null) {
+                throw new IllegalStateException("scheme == null");
+            }
+            Companion companion = v.INSTANCE;
+            String strG = Companion.g(companion, this.encodedUsername, 0, 0, false, 7, null);
+            String strG2 = Companion.g(companion, this.encodedPassword, 0, 0, false, 7, null);
+            String str2 = this.host;
+            if (str2 == null) {
+                throw new IllegalStateException("host == null");
+            }
+            int iD = d();
+            List<String> list = this.encodedPathSegments;
+            ArrayList arrayList2 = new ArrayList(C1321q.v(list, 10));
+            Iterator<T> it = list.iterator();
+            while (it.hasNext()) {
+                arrayList2.add(Companion.g(v.INSTANCE, (String) it.next(), 0, 0, false, 7, null));
+            }
+            List<String> list2 = this.encodedQueryNamesAndValues;
+            if (list2 == null) {
+                arrayList = null;
+            } else {
+                ArrayList arrayList3 = new ArrayList(C1321q.v(list2, 10));
+                for (String str3 : list2) {
+                    arrayList3.add(str3 == null ? null : Companion.g(v.INSTANCE, str3, 0, 0, true, 3, null));
+                }
+                arrayList = arrayList3;
+            }
+            String str4 = this.encodedFragment;
+            return new v(str, strG, strG2, str2, iD, arrayList2, arrayList, str4 != null ? Companion.g(v.INSTANCE, str4, 0, 0, false, 7, null) : null, toString());
+        }
+
+        public final a e(String encodedQuery) {
+            Companion companion;
+            String strB;
+            List<String> listI = null;
+            if (encodedQuery != null && (strB = Companion.b((companion = v.INSTANCE), encodedQuery, 0, 0, " \"'<>#", true, false, true, false, null, 211, null)) != null) {
+                listI = companion.i(strB);
+            }
+            A(listI);
+            return this;
+        }
+
+        /* JADX INFO: renamed from: f, reason: from getter */
+        public final String getEncodedFragment() {
+            return this.encodedFragment;
+        }
+
+        /* JADX INFO: renamed from: g, reason: from getter */
+        public final String getEncodedPassword() {
+            return this.encodedPassword;
+        }
+
+        public final List<String> h() {
+            return this.encodedPathSegments;
+        }
+
+        public final List<String> i() {
+            return this.encodedQueryNamesAndValues;
+        }
+
+        /* JADX INFO: renamed from: j, reason: from getter */
+        public final String getEncodedUsername() {
+            return this.encodedUsername;
+        }
+
+        /* JADX INFO: renamed from: k, reason: from getter */
+        public final String getHost() {
+            return this.host;
+        }
+
+        /* JADX INFO: renamed from: l, reason: from getter */
+        public final int getPort() {
+            return this.port;
+        }
+
+        /* JADX INFO: renamed from: m, reason: from getter */
+        public final String getScheme() {
+            return this.scheme;
+        }
+
+        public final a n(String host) {
+            C1346t.f(host, "host");
+            String strE = p053rb.a.e(Companion.g(v.INSTANCE, host, 0, 0, false, 7, null));
+            if (strE == null) {
+                throw new IllegalArgumentException(C1346t.n("unexpected host: ", host));
+            }
+            C(strE);
+            return this;
+        }
+
+        public final a q(v base, String input) {
+            int iQ;
+            int i;
+            boolean z;
+            int i2;
+            int i3;
+            char c;
+            int i4;
+            String input2 = input;
+            C1346t.f(input2, "input");
+            int iA = d.A(input2, 0, 0, 3, null);
+            int iC = d.C(input2, iA, 0, 2, null);
+            Companion companion = INSTANCE;
+            int iG = companion.g(input2, iA, iC);
+            boolean z2 = true;
+            byte b = -1;
+            if (iG != -1) {
+                if (s.K(input2, "https:", iA, true)) {
+                    this.scheme = "https";
+                    iA += 6;
+                } else {
+                    if (!s.K(input2, "http:", iA, true)) {
+                        StringBuilder sb2 = new StringBuilder();
+                        sb2.append("Expected URL scheme 'http' or 'https' but was '");
+                        String strSubstring = input2.substring(0, iG);
+                        C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+                        sb2.append(strSubstring);
+                        sb2.append('\'');
+                        throw new IllegalArgumentException(sb2.toString());
+                    }
+                    this.scheme = "http";
+                    iA += 5;
+                }
+            } else {
+                if (base == null) {
+                    throw new IllegalArgumentException(C1346t.n("Expected URL scheme 'http' or 'https' but no scheme was found for ", input2.length() > 6 ? C1346t.n(s.h1(input2, 6), "...") : input2));
+                }
+                this.scheme = base.getScheme();
+            }
+            int iH = companion.h(input2, iA, iC);
+            byte b2 = 63;
+            byte b3 = 35;
+            if (iH >= 2 || base == null || !C1346t.a(base.getScheme(), this.scheme)) {
+                int i5 = iA + iH;
+                boolean z3 = false;
+                boolean z4 = false;
+                while (true) {
+                    iQ = d.q(input2, "@/\\?#", i5, iC);
+                    byte bCharAt = iQ != iC ? input2.charAt(iQ) : b;
+                    if (bCharAt == b || bCharAt == b3 || bCharAt == 47 || bCharAt == 92 || bCharAt == b2) {
+                        break;
+                    }
+                    if (bCharAt == 64) {
+                        if (z3) {
+                            z = z2;
+                            StringBuilder sb3 = new StringBuilder();
+                            sb3.append(this.encodedPassword);
+                            sb3.append("%40");
+                            input2 = input;
+                            i2 = iQ;
+                            sb3.append(Companion.b(v.INSTANCE, input2, i5, iQ, " \"':;<=>@[]^`{}|/\\?#", true, false, false, false, null, 240, null));
+                            this.encodedPassword = sb3.toString();
+                        } else {
+                            int iP = d.p(input2, ':', i5, iQ);
+                            Companion companion2 = v.INSTANCE;
+                            z = z2;
+                            String strB = Companion.b(companion2, input2, i5, iP, " \"':;<=>@[]^`{}|/\\?#", true, false, false, false, null, 240, null);
+                            if (z4) {
+                                strB = this.encodedUsername + "%40" + strB;
+                            }
+                            this.encodedUsername = strB;
+                            if (iP != iQ) {
+                                i3 = iQ;
+                                this.encodedPassword = Companion.b(companion2, input, iP + 1, i3, " \"':;<=>@[]^`{}|/\\?#", true, false, false, false, null, 240, null);
+                                z3 = z;
+                            } else {
+                                i3 = iQ;
+                            }
+                            input2 = input;
+                            i2 = i3;
+                            z4 = z;
+                        }
+                        i5 = i2 + 1;
+                        iC = iC;
+                        z2 = z;
+                        b2 = 63;
+                        b = -1;
+                        b3 = 35;
+                    }
+                }
+                i = iC;
+                Companion companion3 = INSTANCE;
+                int iF = companion3.f(input2, i5, iQ);
+                int i6 = iF + 1;
+                if (i6 < iQ) {
+                    this.host = p053rb.a.e(Companion.g(v.INSTANCE, input2, i5, iF, false, 4, null));
+                    int iE = companion3.e(input2, i6, iQ);
+                    this.port = iE;
+                    if (iE == -1) {
+                        StringBuilder sb4 = new StringBuilder();
+                        sb4.append("Invalid URL port: \"");
+                        String strSubstring2 = input2.substring(i6, iQ);
+                        C1346t.e(strSubstring2, "this as java.lang.String…ing(startIndex, endIndex)");
+                        sb4.append(strSubstring2);
+                        sb4.append('\"');
+                        throw new IllegalArgumentException(sb4.toString().toString());
+                    }
+                } else {
+                    Companion companion4 = v.INSTANCE;
+                    this.host = p053rb.a.e(Companion.g(companion4, input2, i5, iF, false, 4, null));
+                    String str = this.scheme;
+                    C1346t.c(str);
+                    this.port = companion4.c(str);
+                }
+                if (this.host == null) {
+                    StringBuilder sb5 = new StringBuilder();
+                    sb5.append("Invalid URL host: \"");
+                    String strSubstring3 = input2.substring(i5, iF);
+                    C1346t.e(strSubstring3, "this as java.lang.String…ing(startIndex, endIndex)");
+                    sb5.append(strSubstring3);
+                    sb5.append('\"');
+                    throw new IllegalArgumentException(sb5.toString().toString());
+                }
+                iA = iQ;
+            } else {
+                this.encodedUsername = base.g();
+                this.encodedPassword = base.c();
+                this.host = base.getHost();
+                this.port = base.getPort();
+                this.encodedPathSegments.clear();
+                this.encodedPathSegments.addAll(base.e());
+                if (iA == iC || input2.charAt(iA) == '#') {
+                    e(base.f());
+                }
+                i = iC;
+            }
+            int i7 = i;
+            int iQ2 = d.q(input2, "?#", iA, i7);
+            w(input2, iA, iQ2);
+            if (iQ2 >= i7 || input2.charAt(iQ2) != '?') {
+                c = '#';
+                i4 = iQ2;
+            } else {
+                c = '#';
+                int iP2 = d.p(input2, '#', iQ2, i7);
+                Companion companion5 = v.INSTANCE;
+                this.encodedQueryNamesAndValues = companion5.i(Companion.b(companion5, input2, iQ2 + 1, iP2, " \"'<>#", true, false, true, false, null, 208, null));
+                i4 = iP2;
+            }
+            if (i4 < i7 && input2.charAt(i4) == c) {
+                this.encodedFragment = Companion.b(v.INSTANCE, input2, i4 + 1, i7, "", true, false, false, true, null, 176, null);
+            }
+            return this;
+        }
+
+        public final a r(String password) {
+            C1346t.f(password, "password");
+            z(Companion.b(v.INSTANCE, password, 0, 0, " \"':;<=>@[]^`{}|/\\?#", false, false, false, false, null, 251, null));
+            return this;
+        }
+
+        public final a t(int port) {
+            if (1 > port || port >= 65536) {
+                throw new IllegalArgumentException(C1346t.n("unexpected port: ", Integer.valueOf(port)).toString());
+            }
+            D(port);
+            return this;
+        }
+
+        /* JADX WARN: Code duplicated, block: B:29:0x00a9  */
+        public String toString() {
+            StringBuilder sb2 = new StringBuilder();
+            if (getScheme() != null) {
+                sb2.append(getScheme());
+                sb2.append("://");
+            } else {
+                sb2.append("//");
+            }
+            if (getEncodedUsername().length() > 0 || getEncodedPassword().length() > 0) {
+                sb2.append(getEncodedUsername());
+                if (getEncodedPassword().length() > 0) {
+                    sb2.append(':');
+                    sb2.append(getEncodedPassword());
+                }
+                sb2.append('@');
+            }
+            if (getHost() != null) {
+                String host = getHost();
+                C1346t.c(host);
+                if (s.S(host, ':', false, 2, null)) {
+                    sb2.append('[');
+                    sb2.append(getHost());
+                    sb2.append(']');
+                } else {
+                    sb2.append(getHost());
+                }
+            }
+            if (getPort() != -1 || getScheme() != null) {
+                int iD = d();
+                if (getScheme() != null) {
+                    Companion companion = v.INSTANCE;
+                    String scheme = getScheme();
+                    C1346t.c(scheme);
+                    if (iD != companion.c(scheme)) {
+                        sb2.append(':');
+                        sb2.append(iD);
+                    }
+                } else {
+                    sb2.append(':');
+                    sb2.append(iD);
+                }
+            }
+            Companion companion2 = v.INSTANCE;
+            companion2.h(h(), sb2);
+            if (i() != null) {
+                sb2.append('?');
+                List<String> listI = i();
+                C1346t.c(listI);
+                companion2.j(listI, sb2);
+            }
+            if (getEncodedFragment() != null) {
+                sb2.append('#');
+                sb2.append(getEncodedFragment());
+            }
+            String string = sb2.toString();
+            C1346t.e(string, "StringBuilder().apply(builderAction).toString()");
+            return string;
+        }
+
+        public final a v() {
+            String host = getHost();
+            C(host == null ? null : new p("[\"<>^`{|}]").k(host, ""));
+            int size = h().size();
+            int i = 0;
+            for (int i2 = 0; i2 < size; i2++) {
+                h().set(i2, Companion.b(v.INSTANCE, h().get(i2), 0, 0, "[]", true, true, false, false, null, 227, null));
+            }
+            List<String> listI = i();
+            if (listI != null) {
+                int size2 = listI.size();
+                while (i < size2) {
+                    int i3 = i + 1;
+                    String str = listI.get(i);
+                    listI.set(i, str == null ? null : Companion.b(v.INSTANCE, str, 0, 0, "\\^`{|}", true, true, true, false, null, 195, null));
+                    i = i3;
+                }
+            }
+            String encodedFragment = getEncodedFragment();
+            y(encodedFragment != null ? Companion.b(v.INSTANCE, encodedFragment, 0, 0, " \"#<>\\^`{|}", true, true, false, true, null, 163, null) : null);
+            return this;
+        }
+
+        public final a x(String scheme) {
+            C1346t.f(scheme, "scheme");
+            if (s.z(scheme, "http", true)) {
+                E("http");
+                return this;
+            }
+            if (!s.z(scheme, "https", true)) {
+                throw new IllegalArgumentException(C1346t.n("unexpected scheme: ", scheme));
+            }
+            E("https");
+            return this;
+        }
+
+        public final void y(String str) {
+            this.encodedFragment = str;
+        }
+
+        public final void z(String str) {
+            C1346t.f(str, "<set-?>");
+            this.encodedPassword = str;
+        }
+    }
+
+    /* JADX INFO: renamed from: qb.v$b, reason: from kotlin metadata */
+    /* JADX INFO: compiled from: HttpUrl.kt */
+    @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0019\n\u0002\b\u000b\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J3\u0010\r\u001a\u00020\f*\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\r\u0010\u000eJ#\u0010\u000f\u001a\u00020\n*\u00020\u00052\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0007H\u0002¢\u0006\u0004\b\u000f\u0010\u0010J]\u0010\u0018\u001a\u00020\f*\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\u0012\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\n2\u0006\u0010\u0014\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0015\u001a\u00020\n2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0016H\u0002¢\u0006\u0004\b\u0018\u0010\u0019J\u0017\u0010\u001b\u001a\u00020\u00072\u0006\u0010\u001a\u001a\u00020\u0005H\u0007¢\u0006\u0004\b\u001b\u0010\u001cJ%\u0010!\u001a\u00020\f*\b\u0012\u0004\u0012\u00020\u00050\u001d2\n\u0010 \u001a\u00060\u001ej\u0002`\u001fH\u0000¢\u0006\u0004\b!\u0010\"J'\u0010#\u001a\u00020\f*\n\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u001d2\n\u0010 \u001a\u00060\u001ej\u0002`\u001fH\u0000¢\u0006\u0004\b#\u0010\"J\u001b\u0010%\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00050$*\u00020\u0005H\u0000¢\u0006\u0004\b%\u0010&J\u0013\u0010(\u001a\u00020'*\u00020\u0005H\u0007¢\u0006\u0004\b(\u0010)J1\u0010*\u001a\u00020\u0005*\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\u00072\b\b\u0002\u0010\u000b\u001a\u00020\nH\u0000¢\u0006\u0004\b*\u0010+Jc\u0010,\u001a\u00020\u0005*\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\u00072\u0006\u0010\u0012\u001a\u00020\u00052\b\b\u0002\u0010\u0013\u001a\u00020\n2\b\b\u0002\u0010\u0014\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\n2\b\b\u0002\u0010\u0015\u001a\u00020\n2\n\b\u0002\u0010\u0017\u001a\u0004\u0018\u00010\u0016H\u0000¢\u0006\u0004\b,\u0010-R\u0014\u0010.\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b.\u0010/R\u0014\u00100\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b0\u0010/R\u0014\u00101\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b1\u0010/R\u0014\u00103\u001a\u0002028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b3\u00104R\u0014\u00105\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b5\u0010/R\u0014\u00106\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b6\u0010/R\u0014\u00107\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b7\u0010/R\u0014\u00108\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b8\u0010/R\u0014\u00109\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b9\u0010/R\u0014\u0010:\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b:\u0010/R\u0014\u0010;\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b;\u0010/R\u0014\u0010<\u001a\u00020\u00058\u0000X\u0080T¢\u0006\u0006\n\u0004\b<\u0010/¨\u0006="}, d2 = {"Lqb/v$b;", "", "<init>", "()V", "LEb/d;", "", "encoded", "", "pos", "limit", "", "plusIsSpace", "Lza/G;", "l", "(LEb/d;Ljava/lang/String;IIZ)V", "e", "(Ljava/lang/String;II)Z", "input", "encodeSet", "alreadyEncoded", "strict", "unicodeAllowed", "Ljava/nio/charset/Charset;", "charset", "k", "(LEb/d;Ljava/lang/String;IILjava/lang/String;ZZZZLjava/nio/charset/Charset;)V", "scheme", "c", "(Ljava/lang/String;)I", "", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "out", "h", "(Ljava/util/List;Ljava/lang/StringBuilder;)V", "j", "", "i", "(Ljava/lang/String;)Ljava/util/List;", "Lqb/v;", "d", "(Ljava/lang/String;)Lqb/v;", "f", "(Ljava/lang/String;IIZ)Ljava/lang/String;", "a", "(Ljava/lang/String;IILjava/lang/String;ZZZZLjava/nio/charset/Charset;)Ljava/lang/String;", "FORM_ENCODE_SET", "Ljava/lang/String;", "FRAGMENT_ENCODE_SET", "FRAGMENT_ENCODE_SET_URI", "", "HEX_DIGITS", "[C", "PASSWORD_ENCODE_SET", "PATH_SEGMENT_ENCODE_SET", "PATH_SEGMENT_ENCODE_SET_URI", "QUERY_COMPONENT_ENCODE_SET", "QUERY_COMPONENT_ENCODE_SET_URI", "QUERY_COMPONENT_REENCODE_SET", "QUERY_ENCODE_SET", "USERNAME_ENCODE_SET", "okhttp"}, k = WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, mv = {WebSettingsBoundaryInterface.ForceDarkBehavior.MEDIA_QUERY_ONLY, 6, WebSettingsBoundaryInterface.ForceDarkBehavior.FORCE_DARK_ONLY}, xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(C1338k c1338k) {
+            this();
+        }
+
+        public static /* synthetic */ String b(Companion companion, String str, int i, int i2, String str2, boolean z, boolean z2, boolean z3, boolean z4, Charset charset, int i3, Object obj) {
+            if ((i3 & 1) != 0) {
+                i = 0;
+            }
+            if ((i3 & 2) != 0) {
+                i2 = str.length();
+            }
+            if ((i3 & 8) != 0) {
+                z = false;
+            }
+            if ((i3 & 16) != 0) {
+                z2 = false;
+            }
+            if ((i3 & 32) != 0) {
+                z3 = false;
+            }
+            if ((i3 & 64) != 0) {
+                z4 = false;
+            }
+            if ((i3 & 128) != 0) {
+                charset = null;
+            }
+            return companion.a(str, i, i2, str2, z, z2, z3, z4, charset);
+        }
+
+        private final boolean e(String str, int i, int i2) {
+            int i3 = i + 2;
+            return i3 < i2 && str.charAt(i) == '%' && d.H(str.charAt(i + 1)) != -1 && d.H(str.charAt(i3)) != -1;
+        }
+
+        public static /* synthetic */ String g(Companion companion, String str, int i, int i2, boolean z, int i3, Object obj) {
+            if ((i3 & 1) != 0) {
+                i = 0;
+            }
+            if ((i3 & 2) != 0) {
+                i2 = str.length();
+            }
+            if ((i3 & 4) != 0) {
+                z = false;
+            }
+            return companion.f(str, i, i2, z);
+        }
+
+        private final void k(C0325d c0325d, String str, int i, int i2, String str2, boolean z, boolean z2, boolean z3, boolean z4, Charset charset) throws EOFException {
+            int iCharCount = i;
+            C0325d c0325d2 = null;
+            while (iCharCount < i2) {
+                int iCodePointAt = str.codePointAt(iCharCount);
+                if (!z || (iCodePointAt != 9 && iCodePointAt != 10 && iCodePointAt != 12 && iCodePointAt != 13)) {
+                    if (iCodePointAt == 43 && z3) {
+                        c0325d.I(z ? "+" : "%2B");
+                    } else {
+                        if (iCodePointAt >= 32 && iCodePointAt != 127 && (iCodePointAt < 128 || z4)) {
+                            if (!s.S(str2, (char) iCodePointAt, false, 2, null) && (iCodePointAt != 37 || (z && (!z2 || e(str, iCharCount, i2))))) {
+                                c0325d.s1(iCodePointAt);
+                            }
+                        }
+                        if (c0325d2 == null) {
+                            c0325d2 = new C0325d();
+                        }
+                        if (charset == null || C1346t.a(charset, StandardCharsets.UTF_8)) {
+                            c0325d2.s1(iCodePointAt);
+                        } else {
+                            c0325d2.o1(str, iCharCount, Character.charCount(iCodePointAt) + iCharCount, charset);
+                        }
+                        while (!c0325d2.r0()) {
+                            byte b = c0325d2.readByte();
+                            c0325d.s0(37);
+                            c0325d.s0(v.l[((b & 255) >> 4) & 15]);
+                            c0325d.s0(v.l[b & 15]);
+                        }
+                    }
+                }
+                iCharCount += Character.charCount(iCodePointAt);
+            }
+        }
+
+        private final void l(C0325d c0325d, String str, int i, int i2, boolean z) {
+            int i3;
+            while (i < i2) {
+                int iCodePointAt = str.codePointAt(i);
+                if (iCodePointAt == 37 && (i3 = i + 2) < i2) {
+                    int iH = d.H(str.charAt(i + 1));
+                    int iH2 = d.H(str.charAt(i3));
+                    if (iH == -1 || iH2 == -1) {
+                        c0325d.s1(iCodePointAt);
+                        i += Character.charCount(iCodePointAt);
+                    } else {
+                        c0325d.s0((iH << 4) + iH2);
+                        i = i3 + Character.charCount(iCodePointAt);
+                    }
+                } else if (iCodePointAt == 43 && z) {
+                    c0325d.s0(32);
+                    i++;
+                } else {
+                    c0325d.s1(iCodePointAt);
+                    i += Character.charCount(iCodePointAt);
+                }
+            }
+        }
+
+        public final String a(String str, int i, int i2, String encodeSet, boolean z, boolean z2, boolean z3, boolean z4, Charset charset) throws EOFException {
+            C1346t.f(str, "<this>");
+            C1346t.f(encodeSet, "encodeSet");
+            int iCharCount = i;
+            while (iCharCount < i2) {
+                int iCodePointAt = str.codePointAt(iCharCount);
+                if (iCodePointAt < 32 || iCodePointAt == 127 || ((iCodePointAt >= 128 && !z4) || s.S(encodeSet, (char) iCodePointAt, false, 2, null) || ((iCodePointAt == 37 && (!z || (z2 && !e(str, iCharCount, i2)))) || (iCodePointAt == 43 && z3)))) {
+                    C0325d c0325d = new C0325d();
+                    c0325d.M(str, i, iCharCount);
+                    k(c0325d, str, iCharCount, i2, encodeSet, z, z2, z3, z4, charset);
+                    return c0325d.X0();
+                }
+                iCharCount += Character.charCount(iCodePointAt);
+            }
+            String strSubstring = str.substring(i, i2);
+            C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+            return strSubstring;
+        }
+
+        public final int c(String scheme) {
+            C1346t.f(scheme, "scheme");
+            if (C1346t.a(scheme, "http")) {
+                return 80;
+            }
+            return C1346t.a(scheme, "https") ? 443 : -1;
+        }
+
+        public final v d(String str) {
+            C1346t.f(str, "<this>");
+            return new a().q(null, str).c();
+        }
+
+        public final String f(String str, int i, int i2, boolean z) {
+            C1346t.f(str, "<this>");
+            int i3 = i;
+            while (i3 < i2) {
+                int i4 = i3 + 1;
+                char cCharAt = str.charAt(i3);
+                if (cCharAt == '%' || (cCharAt == '+' && z)) {
+                    C0325d c0325d = new C0325d();
+                    c0325d.M(str, i, i3);
+                    l(c0325d, str, i3, i2, z);
+                    return c0325d.X0();
+                }
+                i3 = i4;
+            }
+            String strSubstring = str.substring(i, i2);
+            C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+            return strSubstring;
+        }
+
+        public final void h(List<String> list, StringBuilder out) {
+            C1346t.f(list, "<this>");
+            C1346t.f(out, "out");
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                out.append('/');
+                out.append(list.get(i));
+            }
+        }
+
+        public final List<String> i(String str) {
+            C1346t.f(str, "<this>");
+            ArrayList arrayList = new ArrayList();
+            int i = 0;
+            while (i <= str.length()) {
+                String str2 = str;
+                int iF0 = s.f0(str2, '&', i, false, 4, null);
+                if (iF0 == -1) {
+                    iF0 = str2.length();
+                }
+                int iF1 = s.f0(str2, '=', i, false, 4, null);
+                if (iF1 == -1 || iF1 > iF0) {
+                    String strSubstring = str2.substring(i, iF0);
+                    C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+                    arrayList.add(strSubstring);
+                    arrayList.add(null);
+                } else {
+                    String strSubstring2 = str2.substring(i, iF1);
+                    C1346t.e(strSubstring2, "this as java.lang.String…ing(startIndex, endIndex)");
+                    arrayList.add(strSubstring2);
+                    String strSubstring3 = str2.substring(iF1 + 1, iF0);
+                    C1346t.e(strSubstring3, "this as java.lang.String…ing(startIndex, endIndex)");
+                    arrayList.add(strSubstring3);
+                }
+                i = iF0 + 1;
+                str = str2;
+            }
+            return arrayList;
+        }
+
+        public final void j(List<String> list, StringBuilder out) {
+            C1346t.f(list, "<this>");
+            C1346t.f(out, "out");
+            c cVarJ = f.j(f.k(0, list.size()), 2);
+            int first = cVarJ.getFirst();
+            int last = cVarJ.getLast();
+            int step = cVarJ.getStep();
+            if ((step <= 0 || first > last) && (step >= 0 || last > first)) {
+                return;
+            }
+            while (true) {
+                int i = first + step;
+                String str = list.get(first);
+                String str2 = list.get(first + 1);
+                if (first > 0) {
+                    out.append('&');
+                }
+                out.append(str);
+                if (str2 != null) {
+                    out.append('=');
+                    out.append(str2);
+                }
+                if (first == last) {
+                    return;
+                } else {
+                    first = i;
+                }
+            }
+        }
+
+        private Companion() {
+        }
+    }
+
+    public v(String scheme, String username, String password, String host, int i, List<String> pathSegments, List<String> list, String str, String url) {
+        C1346t.f(scheme, "scheme");
+        C1346t.f(username, "username");
+        C1346t.f(password, "password");
+        C1346t.f(host, "host");
+        C1346t.f(pathSegments, "pathSegments");
+        C1346t.f(url, "url");
+        this.scheme = scheme;
+        this.username = username;
+        this.password = password;
+        this.host = host;
+        this.port = i;
+        this.pathSegments = pathSegments;
+        this.queryNamesAndValues = list;
+        this.fragment = str;
+        this.url = url;
+        this.isHttps = C1346t.a(scheme, "https");
+    }
+
+    public static final v h(String str) {
+        return INSTANCE.d(str);
+    }
+
+    public final String b() {
+        if (this.fragment == null) {
+            return null;
+        }
+        String strSubstring = this.url.substring(s.f0(this.url, '#', 0, false, 6, null) + 1);
+        C1346t.e(strSubstring, "this as java.lang.String).substring(startIndex)");
+        return strSubstring;
+    }
+
+    public final String c() {
+        if (this.password.length() == 0) {
+            return "";
+        }
+        String strSubstring = this.url.substring(s.f0(this.url, ':', this.scheme.length() + 3, false, 4, null) + 1, s.f0(this.url, '@', 0, false, 6, null));
+        C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+        return strSubstring;
+    }
+
+    public final String d() {
+        int iF0 = s.f0(this.url, '/', this.scheme.length() + 3, false, 4, null);
+        String str = this.url;
+        String strSubstring = this.url.substring(iF0, d.q(str, "?#", iF0, str.length()));
+        C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+        return strSubstring;
+    }
+
+    public final List<String> e() {
+        int iF0 = s.f0(this.url, '/', this.scheme.length() + 3, false, 4, null);
+        String str = this.url;
+        int iQ = d.q(str, "?#", iF0, str.length());
+        ArrayList arrayList = new ArrayList();
+        while (iF0 < iQ) {
+            int i = iF0 + 1;
+            int iP = d.p(this.url, '/', i, iQ);
+            String strSubstring = this.url.substring(i, iP);
+            C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+            arrayList.add(strSubstring);
+            iF0 = iP;
+        }
+        return arrayList;
+    }
+
+    public boolean equals(Object other) {
+        return (other instanceof v) && C1346t.a(((v) other).url, this.url);
+    }
+
+    public final String f() {
+        if (this.queryNamesAndValues == null) {
+            return null;
+        }
+        int iF0 = s.f0(this.url, '?', 0, false, 6, null) + 1;
+        String str = this.url;
+        String strSubstring = this.url.substring(iF0, d.p(str, '#', iF0, str.length()));
+        C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+        return strSubstring;
+    }
+
+    public final String g() {
+        if (this.username.length() == 0) {
+            return "";
+        }
+        int length = this.scheme.length() + 3;
+        String str = this.url;
+        String strSubstring = this.url.substring(length, d.q(str, ":@", length, str.length()));
+        C1346t.e(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+        return strSubstring;
+    }
+
+    public int hashCode() {
+        return this.url.hashCode();
+    }
+
+    /* JADX INFO: renamed from: i, reason: from getter */
+    public final String getHost() {
+        return this.host;
+    }
+
+    /* JADX INFO: renamed from: j, reason: from getter */
+    public final boolean getIsHttps() {
+        return this.isHttps;
+    }
+
+    public final a k() {
+        a aVar = new a();
+        aVar.E(this.scheme);
+        aVar.B(g());
+        aVar.z(c());
+        aVar.C(this.host);
+        aVar.D(this.port != INSTANCE.c(this.scheme) ? this.port : -1);
+        aVar.h().clear();
+        aVar.h().addAll(e());
+        aVar.e(f());
+        aVar.y(b());
+        return aVar;
+    }
+
+    public final a l(String link) {
+        C1346t.f(link, "link");
+        try {
+            return new a().q(this, link);
+        } catch (IllegalArgumentException unused) {
+            return null;
+        }
+    }
+
+    public final List<String> m() {
+        return this.pathSegments;
+    }
+
+    /* JADX INFO: renamed from: n, reason: from getter */
+    public final int getPort() {
+        return this.port;
+    }
+
+    public final String o() {
+        if (this.queryNamesAndValues == null) {
+            return null;
+        }
+        StringBuilder sb2 = new StringBuilder();
+        INSTANCE.j(this.queryNamesAndValues, sb2);
+        return sb2.toString();
+    }
+
+    public final String p() {
+        a aVarL = l("/...");
+        C1346t.c(aVarL);
+        return aVarL.F("").r("").c().getUrl();
+    }
+
+    public final v q(String link) {
+        C1346t.f(link, "link");
+        a aVarL = l(link);
+        if (aVarL == null) {
+            return null;
+        }
+        return aVarL.c();
+    }
+
+    /* JADX INFO: renamed from: r, reason: from getter */
+    public final String getScheme() {
+        return this.scheme;
+    }
+
+    public final URI s() {
+        String string = k().v().toString();
+        try {
+            return new URI(string);
+        } catch (URISyntaxException e) {
+            try {
+                URI uriCreate = URI.create(new p("[\\u0000-\\u001F\\u007F-\\u009F\\p{javaWhitespace}]").k(string, ""));
+                C1346t.e(uriCreate, "{\n      // Unlikely edge…Unexpected!\n      }\n    }");
+                return uriCreate;
+            } catch (Exception unused) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public final URL t() {
+        try {
+            return new URL(this.url);
+        } catch (MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /* JADX INFO: renamed from: toString, reason: from getter */
+    public String getUrl() {
+        return this.url;
+    }
+}

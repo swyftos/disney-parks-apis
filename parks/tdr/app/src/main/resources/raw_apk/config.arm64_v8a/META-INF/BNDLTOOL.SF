@@ -1,0 +1,32 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: GvZ5CjRe/tOBoRxmwBqC2ClQmA4=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: 7Gho4RZsFO/h4+Tx9fn2OT7S9mU=
+
+Name: lib/arm64-v8a/libDensoWaveDecode.so
+SHA1-Digest: gDvSZwD8X8bl1b7YSLqJOvsQNOk=
+
+Name: lib/arm64-v8a/libbarhopper_v3.so
+SHA1-Digest: gAoLm5xUQ6Blz4GSY+HtOCLqobI=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: 2QroeYLrBWw5bbYB9vLjZMnYZKg=
+
+Name: lib/arm64-v8a/libimage_processing_util_jni.so
+SHA1-Digest: bY/Kgy5V846MW2SSgGRYyfvYwls=
+
+Name: lib/arm64-v8a/libmicro_ecc.so
+SHA1-Digest: 0vjmjlmR7Jvt/uOu66nGSVOM3Og=
+
+Name: lib/arm64-v8a/librealm-jni.so
+SHA1-Digest: apETYrY8djJcZioaC/ZD2ZpHqlk=
+
+Name: lib/arm64-v8a/libsurface_util_jni.so
+SHA1-Digest: 6EMAtNAjZUtxGFvk9x6kMYc8Y68=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+
