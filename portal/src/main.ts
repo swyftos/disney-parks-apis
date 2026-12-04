@@ -40,7 +40,7 @@ app.innerHTML = `
       <span><strong>ATLAS</strong><small>${T.tagline}</small></span>
     </button>
     <div class="hud-top-right">
-      <span class="idx"><i></i> 8 ${T.destinations} · ~278 k ${T.classesWord}</span>
+      <span class="idx"><i></i> 8 ${T.destinations} · ~280 k ${T.classesWord}</span>
       <div class="langsw" id="langsw" role="group" aria-label="Language">
         ${LANGS.map((l) => `<button type="button" data-l="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}
       </div>

@@ -112,7 +112,7 @@ export const parks: Park[] = [
       "Point d'entrée du corpus : seule application vérifiée en direct, avec deux clients Python de référence (OneID + réservation restaurant DRS).",
     evidence:
       "Observé en direct avec un compte propre : OneID (Device Trust, refresh 180 j) et créneaux DRS. Aucun secret publié.",
-    counts: { java: 28232, dex: 0, endpoints: 8 },
+    counts: { java: 29783, dex: 6, endpoints: 8 },
     arch: {
       nodes: [
         { id: "app", label: "DLP App", kind: "client", detail: "fr.disneylandparis.android · React Native + Expo (Hermes)",
@@ -224,8 +224,10 @@ export const parks: Park[] = [
     apks: [{ version: "7.17.2", indexed: true, note: "Vérifié en direct — client de référence fonctionnel" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlp/DISNEYLAND_PARIS_API_SPEC.md` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlp/DLP_APP_INTERNALS.md` },
+      { label: "OpenAPI", href: `${REPO}/blob/main/parks/dlp/openapi.yaml` },
       { label: "Clients Python", href: `${REPO}/tree/main/parks/dlp` },
-      { label: "Source décompilée (7.16)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
+      { label: "Source décompilée (7.17.2)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
     ],
   },
 
@@ -366,6 +368,8 @@ export const parks: Park[] = [
     apks: [{ version: "3.12.3", indexed: true, note: "Vérifié en direct (API min. 3.12.6) · 58 services catalogués" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` },
+      { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/tdr/TDR_APP_INTERNALS.md` },
+      { label: "OpenAPI", href: `${REPO}/blob/main/parks/tdr/openapi.yaml` },
       { label: "Source décompilée", href: `${REPO}/tree/main/parks/tdr/app/src/main/java` },
     ],
   },
