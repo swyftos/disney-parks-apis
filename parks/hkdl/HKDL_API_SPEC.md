@@ -4,6 +4,8 @@
 > **Version analysée :** `8.26` (`versionCode 82603`, `minSdkVersion 29` / Android 10+)  
 > **Architecture :** Native Android (18 DEX, 38 451 classes chargées par REA/JADX, Retrofit + Kotlin + Unity AR) — socle Disney Parks `8.26` + SDK Commerce HKDL (`hkdlcommercelib`).
 
+> Voir aussi [`HKDL_APP_INTERNALS.md`](./HKDL_APP_INTERNALS.md) pour l'architecture interne issue du code décompilé ([`app/`](./app/)).
+
 **Périmètre de preuve.** APK de base `hkdl.apk`, SHA-256 `d0c958f8f45bc13c3d5999aad49dfe1adff489739bdc1634648ca3d186f86621`. REA/JADX headless `0.7.1` a chargé 38 451 classes et 5 264 ressources, sans exécuter l'application (preuve `ev_44e4e8747855f6a0fc314fd81a0803b67c4d4ad35c3d89000e38b01169f5de61`). Le décompte précédent de 26 088 classes était incomplet; les 18 DEX sont confirmés directement dans l'archive. Ce document distingue **extrait de l'APK**, **vérifié par requête HTTP**, et **non confirmé**.
 
 ---

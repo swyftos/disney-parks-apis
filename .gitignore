@@ -28,4 +28,13 @@ scratch/
 .disney_browser_profile/
 *.profile/
 *code*.txt
+.playwright-cli/
 
+# Binaires APK volumineux (gardés en local ou dans les Releases)
+apk/
+*.apk
+*.xapk
+# Archives locales de sources décompilées
+*.rar
+# Passation de session locale (pas pour GitHub)
+PASSEMENT.md

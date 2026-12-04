@@ -4,6 +4,8 @@
 > **Version analysée :** `2.4.0` (`minSdkVersion 31` / Android 12+)  
 > **Architecture :** Native Android (37 648 classes chargées par REA/JADX, OneID + Assa Abloy BLE Mobile Key) + Flutter (`libapp.so`)
 
+> **Voir aussi :** [`AULANI_APP_INTERNALS.md`](./AULANI_APP_INTERNALS.md) (architecture, flux, intercepteurs, DTO) et l'export complet dans [`app/`](./app/README.md). La logique métier est du Flutter AOT (`libapp.so`) : non décompilable en source fiable, seules les chaînes du snapshot sont exploitées.
+
 ---
 
 ## 1. Domaines & Infrastructure de Production
