@@ -1,0 +1,13 @@
+{
+  "_comment": "Version analysée dans le dépôt pour chaque app. Après avoir décompilé une nouvelle version, mettre à jour known_version ici.",
+  "apps": [
+    { "park": "dlp", "name": "Disneyland Paris", "package": "fr.disneylandparis.android", "country": "fr", "known_version": "7.17.2" },
+    { "park": "tdr", "name": "Tokyo Disney Resort", "package": "jp.tokyodisneyresort.portalapp", "country": "jp", "known_version": "3.12.3" },
+    { "park": "wdw", "name": "Walt Disney World (My Disney Experience)", "package": "com.disney.wdw.android", "country": "us", "known_version": "8.26.1" },
+    { "park": "dlr", "name": "Disneyland Resort", "package": "com.disney.wdpro.dlr", "country": "us", "known_version": "8.26.1" },
+    { "park": "hkdl", "name": "Hong Kong Disneyland", "package": "com.disney.hongkongdisneyland_goo", "country": "hk", "known_version": "8.26" },
+    { "park": "shdr", "name": "Shanghai Disney Resort", "package": "com.disney.shanghaidisneyland_goo", "country": "hk", "known_version": "14.1" },
+    { "park": "aulani", "name": "Aulani Resort", "package": "com.disney.myaulanimobile_goo", "country": "us", "known_version": "2.4.0" },
+    { "park": "dcl", "name": "Disney Cruise Line Navigator", "package": "com.disney.cruise.sept_goo", "country": "us", "known_version": "5.51.0" }
+  ]
+}

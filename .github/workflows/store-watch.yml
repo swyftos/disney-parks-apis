@@ -1,0 +1,34 @@
+name: Store watch (nouvelles versions des apps)
+
+# Vérifie chaque jour la version Google Play des 8 apps et ouvre une issue
+# « Mise à jour : … » quand une version plus récente que celle du dépôt est publiée.
+# Versions de référence : tools/store_watch.json.
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # tous les jours vers 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: store-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "google-play-scraper==1.2.7"
+      - run: python tools/store_watch.py --issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
