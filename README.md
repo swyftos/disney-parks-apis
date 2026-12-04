@@ -6,7 +6,7 @@
 
 [![Parcs](https://img.shields.io/badge/destinations-8-blue.svg)](#-état-du-projet)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
-[![Decompiled](https://img.shields.io/badge/fichiers_Java_décompilés-278k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
+[![Decompiled](https://img.shields.io/badge/fichiers_Java_décompilés-280k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
 [![Method](https://img.shields.io/badge/méthode-statique_·_code--backed-green.svg)](#-méthode--provenance)
 [![APKs](https://img.shields.io/badge/APKs-GitHub_Releases-black.svg)](../../releases)
 
@@ -18,8 +18,8 @@ Ce dépôt réunit, pour chaque application de parc Disney : la **source Java d�
 
 | Destination | Application · version | Pile / packer | Artefacts | État |
 | :--- | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | Natif WDPR | Spec + **clients Python CLI** (OneID, DRS) · source 7.16 ([PR #10](../../pull/10)) | ✅ **Vérifié en direct** |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Natif | Spec + bootstrap live · source ([PR #9](../../pull/9)) | ✅ Vérifié |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | React Native + Expo (Hermes) | Spec + **clients Python CLI** (OneID, DRS) · source 7.17.2 · internals · OpenAPI ([PR #10](../../pull/10)) | ✅ **Vérifié en direct** |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Natif | Spec · internals · OpenAPI · source + bootstrap live ([PR #9](../../pull/9)) | ✅ Vérifié |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · 8.26.1 | Natif WDPR + Flutter/DPEP | Spec · **Internals DLP** · OpenAPI · source | 🧩 [PR #4](../../pull/4) |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · 8.26.1 | Natif WDPR | Spec · **Internals DLP** · OpenAPI · source | 🧩 [PR #3](../../pull/3) |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · **Internals DLP** · OpenAPI · source · *commerce public vérifié* | 🧩 [PR #1](../../pull/1) |

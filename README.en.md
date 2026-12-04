@@ -6,7 +6,7 @@
 
 [![Parks](https://img.shields.io/badge/destinations-8-blue.svg)](#-project-status)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
-[![Decompiled](https://img.shields.io/badge/decompiled_Java_files-278k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
+[![Decompiled](https://img.shields.io/badge/decompiled_Java_files-280k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
 [![Method](https://img.shields.io/badge/method-static_·_code--backed-green.svg)](#-method--provenance)
 [![APKs](https://img.shields.io/badge/APKs-GitHub_Releases-black.svg)](../../releases)
 
@@ -18,8 +18,8 @@ This repository brings together, for each Disney park application: the **decompi
 
 | Destination | Application · version | Stack / packer | Artifacts | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | Native WDPR | Spec + **Python CLI clients** (OneID, DRS) · source 7.16 ([PR #10](../../pull/10)) | ✅ **Verified live** |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Native | Spec + live bootstrap · source ([PR #9](../../pull/9)) | ✅ Verified |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | React Native + Expo (Hermes) | Spec + **Python CLI clients** (OneID, DRS) · source 7.17.2 · internals · OpenAPI ([PR #10](../../pull/10)) | ✅ **Verified live** |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Native | Spec · internals · OpenAPI · source + live bootstrap ([PR #9](../../pull/9)) | ✅ Verified |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · 8.26.1 | Native WDPR + Flutter/DPEP | Spec · **DLP Internals** · OpenAPI · source | 🧩 [PR #4](../../pull/4) |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · 8.26.1 | Native WDPR | Spec · **DLP Internals** · OpenAPI · source | 🧩 [PR #3](../../pull/3) |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + Commerce SDK + Unity AR | Spec · **DLP Internals** · OpenAPI · source · *public commerce verified* | 🧩 [PR #1](../../pull/1) |

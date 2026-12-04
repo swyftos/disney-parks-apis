@@ -6,7 +6,7 @@
 
 [![Parcs](https://img.shields.io/badge/destinos-8-blue.svg)](#-estado-del-proyecto)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
-[![Decompiled](https://img.shields.io/badge/archivos_Java_decompilados-278k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
+[![Decompiled](https://img.shields.io/badge/archivos_Java_decompilados-280k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
 [![Method](https://img.shields.io/badge/método-estático_·_respaldado_por_código-green.svg)](#-método-y-procedencia)
 [![APKs](https://img.shields.io/badge/APKs-GitHub_Releases-black.svg)](../../releases)
 
@@ -18,8 +18,8 @@ Este repositorio reúne, para cada aplicación de parque Disney: el **código fu
 
 | Destino | Aplicación · versión | Pila / packer | Artefactos | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | Nativo WDPR | Spec + **clientes Python CLI** (OneID, DRS) · fuente 7.16 ([PR #10](../../pull/10)) | ✅ **Verificado en vivo** |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Nativo | Spec + bootstrap en vivo · fuente ([PR #9](../../pull/9)) | ✅ Verificado |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · 7.17.2 | React Native + Expo (Hermes) | Spec + **clientes Python CLI** (OneID, DRS) · fuente 7.17.2 · internals · OpenAPI ([PR #10](../../pull/10)) | ✅ **Verificado en vivo** |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · 3.12.3 | Nativo | Spec · internals · OpenAPI · fuente + bootstrap en vivo ([PR #9](../../pull/9)) | ✅ Verificado |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · 8.26.1 | Nativo WDPR + Flutter/DPEP | Spec · **Internals DLP** · OpenAPI · fuente | 🧩 [PR #4](../../pull/4) |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · 8.26.1 | Nativo WDPR | Spec · **Internals DLP** · OpenAPI · fuente | 🧩 [PR #3](../../pull/3) |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · **Internals DLP** · OpenAPI · fuente · *commerce público verificado* | 🧩 [PR #1](../../pull/1) |
