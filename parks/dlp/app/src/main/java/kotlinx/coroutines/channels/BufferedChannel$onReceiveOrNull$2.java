@@ -1,0 +1,17 @@
+package kotlinx.coroutines.channels;
+
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+/* synthetic */ class BufferedChannel$onReceiveOrNull$2 extends FunctionReferenceImpl implements Function3 {
+    public static final BufferedChannel$onReceiveOrNull$2 INSTANCE = new BufferedChannel$onReceiveOrNull$2();
+
+    BufferedChannel$onReceiveOrNull$2() {
+        super(3, BufferedChannel.class, "processResultSelectReceiveOrNull", "processResultSelectReceiveOrNull(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+    }
+
+    public final Object invoke(BufferedChannel bufferedChannel, Object obj, Object obj2) {
+        return bufferedChannel.processResultSelectReceiveOrNull(obj, obj2);
+    }
+}

@@ -77,7 +77,7 @@ class DisneylandAuthManager:
     JGC_REFRESH_URL = "https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/guest/refresh-auth"
     JGC_LOGIN_URL = "https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/guest/login"
     ONEID_LOGIN_PAGE = "https://www.disneylandparis.com/fr-fr/my-disneyland/login"
-    API_KEY_DRS = "AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY"
+    API_KEY_DRS = os.getenv("DLP_DRS_API_KEY", "")  # clé embarquée dans l\'app : à fournir via .env, non publiée
 
     def __init__(
         self,

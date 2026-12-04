@@ -1,0 +1,8 @@
+package com.fasterxml.jackson.databind.jsonFormatVisitors;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+public interface JsonStringFormatVisitor extends JsonValueFormatVisitor {
+
+    public static class Base extends JsonValueFormatVisitor.Base implements JsonStringFormatVisitor {
+    }
+}

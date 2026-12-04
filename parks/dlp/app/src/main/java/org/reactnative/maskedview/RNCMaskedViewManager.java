@@ -1,0 +1,27 @@
+package org.reactnative.maskedview;
+
+import androidx.annotation.Nullable;
+import com.facebook.react.uimanager.ThemedReactContext;
+import com.facebook.react.uimanager.ViewGroupManager;
+import com.facebook.react.uimanager.annotations.ReactProp;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+public class RNCMaskedViewManager extends ViewGroupManager<RNCMaskedView> {
+    private static final String REACT_CLASS = "RNCMaskedView";
+
+    public String getName() {
+        return REACT_CLASS;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public RNCMaskedView createViewInstance(ThemedReactContext themedReactContext) {
+        return new RNCMaskedView(themedReactContext);
+    }
+
+    @ReactProp(name = "androidRenderingMode")
+    public void setAndroidRenderingMode(RNCMaskedView rNCMaskedView, @Nullable String str) {
+        if (str != null) {
+            rNCMaskedView.setRenderingMode(str);
+        }
+    }
+}

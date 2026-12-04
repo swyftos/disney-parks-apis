@@ -1,0 +1,47 @@
+package kotlinx.p000serialization.internal;
+
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.jvm.internal.Intrinsics;
+import kotlinx.p000serialization.KSerializer;
+import kotlinx.p000serialization.descriptors.PrimitiveKind;
+import kotlinx.p000serialization.descriptors.SerialDescriptor;
+import kotlinx.p000serialization.encoding.Decoder;
+import kotlinx.p000serialization.encoding.Encoder;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bÁ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0003J\u0015\u0010\b\u001a\u00020\u00022\u0006\u0010\t\u001a\u00020\nH\u0016¢\u0006\u0002\u0010\u000bJ\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0002H\u0016R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lkotlinx/serialization/internal/LongSerializer;", "Lkotlinx/serialization/KSerializer;", "", "()V", "descriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "getDescriptor", "()Lkotlinx/serialization/descriptors/SerialDescriptor;", "deserialize", "decoder", "Lkotlinx/serialization/encoding/Decoder;", "(Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Long;", "serialize", "", "encoder", "Lkotlinx/serialization/encoding/Encoder;", "value", "kotlinx-serialization-core"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@PublishedApi
+public final class LongSerializer implements KSerializer<Long> {
+
+    @NotNull
+    public static final LongSerializer INSTANCE = new LongSerializer();
+    private static final SerialDescriptor descriptor = new PrimitiveDescriptor("kotlin.Long", PrimitiveKind.LONG.INSTANCE);
+
+    private LongSerializer() {
+    }
+
+    @Override // kotlinx.p000serialization.SerializationStrategy
+    public /* bridge */ /* synthetic */ void serialize(Encoder encoder, Object obj) {
+        serialize(encoder, ((Number) obj).longValue());
+    }
+
+    @Override // kotlinx.p000serialization.KSerializer, kotlinx.p000serialization.SerializationStrategy, kotlinx.p000serialization.DeserializationStrategy
+    @NotNull
+    public SerialDescriptor getDescriptor() {
+        return descriptor;
+    }
+
+    public void serialize(@NotNull Encoder encoder, long value) {
+        Intrinsics.checkNotNullParameter(encoder, "encoder");
+        encoder.encodeLong(value);
+    }
+
+    @Override // kotlinx.p000serialization.DeserializationStrategy
+    @NotNull
+    public Long deserialize(@NotNull Decoder decoder) {
+        Intrinsics.checkNotNullParameter(decoder, "decoder");
+        return Long.valueOf(decoder.decodeLong());
+    }
+}

@@ -1,0 +1,394 @@
+package com.urbanairship.android.layout.info;
+
+import com.google.firebase.messaging.Constants;
+import com.urbanairship.android.layout.environment.ThomasStateTrigger;
+import com.urbanairship.android.layout.property.Border;
+import com.urbanairship.android.layout.property.Color;
+import com.urbanairship.android.layout.property.EnableBehaviorType;
+import com.urbanairship.android.layout.property.EventHandler;
+import com.urbanairship.android.layout.property.StoryIndicatorSource;
+import com.urbanairship.android.layout.property.StoryIndicatorStyle;
+import com.urbanairship.android.layout.property.ViewType;
+import com.urbanairship.json.JsonException;
+import com.urbanairship.json.JsonExtensionsKt;
+import com.urbanairship.json.JsonList;
+import com.urbanairship.json.JsonMap;
+import com.urbanairship.json.JsonValue;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.UInt;
+import kotlin.ULong;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Reflection;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.reflect.KClass;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005R\u0019\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0096\u0005¢\u0006\u0006\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0014\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0017\u001a\n\u0012\u0004\u0012\u00020\u0018\u0018\u00010\u0007X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u0019\u0010\nR\u001a\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u0007X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u001c\u0010\nR\u0011\u0010\u001d\u001a\u00020\u001e¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u001a\u0010!\u001a\n\u0012\u0004\u0012\u00020\"\u0018\u00010\u0007X\u0096\u0005¢\u0006\u0006\u001a\u0004\b#\u0010\nR\u0011\u0010$\u001a\u00020%¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0012\u0010(\u001a\u00020)X\u0096\u0005¢\u0006\u0006\u001a\u0004\b*\u0010+R\u0014\u0010,\u001a\u0004\u0018\u00010-X\u0096\u0005¢\u0006\u0006\u001a\u0004\b.\u0010/¨\u00060"}, d2 = {"Lcom/urbanairship/android/layout/info/StoryIndicatorInfo;", "Lcom/urbanairship/android/layout/info/ViewInfo;", "Lcom/urbanairship/android/layout/info/View;", "json", "Lcom/urbanairship/json/JsonMap;", "(Lcom/urbanairship/json/JsonMap;)V", "automatedAccessibilityActions", "", "Lcom/urbanairship/android/layout/info/AutomatedAccessibilityAction;", "getAutomatedAccessibilityActions", "()Ljava/util/List;", "backgroundColor", "Lcom/urbanairship/android/layout/property/Color;", "getBackgroundColor", "()Lcom/urbanairship/android/layout/property/Color;", "border", "Lcom/urbanairship/android/layout/property/Border;", "getBorder", "()Lcom/urbanairship/android/layout/property/Border;", "commonViewOverrides", "Lcom/urbanairship/android/layout/info/CommonViewOverrides;", "getCommonViewOverrides", "()Lcom/urbanairship/android/layout/info/CommonViewOverrides;", "enableBehaviors", "Lcom/urbanairship/android/layout/property/EnableBehaviorType;", "getEnableBehaviors", "eventHandlers", "Lcom/urbanairship/android/layout/property/EventHandler;", "getEventHandlers", Constants.ScionAnalytics.PARAM_SOURCE, "Lcom/urbanairship/android/layout/property/StoryIndicatorSource;", "getSource", "()Lcom/urbanairship/android/layout/property/StoryIndicatorSource;", "stateTriggers", "Lcom/urbanairship/android/layout/environment/ThomasStateTrigger;", "getStateTriggers", "style", "Lcom/urbanairship/android/layout/property/StoryIndicatorStyle;", "getStyle", "()Lcom/urbanairship/android/layout/property/StoryIndicatorStyle;", "type", "Lcom/urbanairship/android/layout/property/ViewType;", "getType", "()Lcom/urbanairship/android/layout/property/ViewType;", "visibility", "Lcom/urbanairship/android/layout/info/VisibilityInfo;", "getVisibility", "()Lcom/urbanairship/android/layout/info/VisibilityInfo;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nViewInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/StoryIndicatorInfo\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,944:1\n44#2,15:945\n44#2,15:960\n44#2,15:976\n1#3:975\n*S KotlinDebug\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/StoryIndicatorInfo\n*L\n845#1:945,15\n846#1:960,15\n848#1:976,15\n*E\n"})
+public final class StoryIndicatorInfo extends ViewInfo implements View {
+    private final /* synthetic */ View $$delegate_0;
+    private final List automatedAccessibilityActions;
+    private final StoryIndicatorSource source;
+    private final StoryIndicatorStyle style;
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public Color getBackgroundColor() {
+        return this.$$delegate_0.getBackgroundColor();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public Border getBorder() {
+        return this.$$delegate_0.getBorder();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public CommonViewOverrides getCommonViewOverrides() {
+        return this.$$delegate_0.getCommonViewOverrides();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public List<EnableBehaviorType> getEnableBehaviors() {
+        return this.$$delegate_0.getEnableBehaviors();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public List<EventHandler> getEventHandlers() {
+        return this.$$delegate_0.getEventHandlers();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public List<ThomasStateTrigger> getStateTriggers() {
+        return this.$$delegate_0.getStateTriggers();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @NotNull
+    public ViewType getType() {
+        return this.$$delegate_0.getType();
+    }
+
+    @Override // com.urbanairship.android.layout.info.View
+    @Nullable
+    public VisibilityInfo getVisibility() {
+        return this.$$delegate_0.getVisibility();
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Code duplicated, block: B:116:0x02ab  */
+    /* JADX WARN: Code duplicated, block: B:118:0x02b9  */
+    /* JADX WARN: Code duplicated, block: B:120:0x02bf  */
+    /* JADX WARN: Code duplicated, block: B:121:0x02c3  */
+    /* JADX WARN: Code duplicated, block: B:123:0x02c9  */
+    /* JADX WARN: Code duplicated, block: B:125:0x02d3  */
+    /* JADX WARN: Code duplicated, block: B:127:0x02d9  */
+    /* JADX WARN: Code duplicated, block: B:128:0x02dd  */
+    /* JADX WARN: Code duplicated, block: B:130:0x02e3  */
+    /* JADX WARN: Code duplicated, block: B:132:0x02ef  */
+    /* JADX WARN: Code duplicated, block: B:133:0x02fc  */
+    /* JADX WARN: Code duplicated, block: B:135:0x0308  */
+    /* JADX WARN: Code duplicated, block: B:136:0x0316  */
+    /* JADX WARN: Code duplicated, block: B:138:0x0322  */
+    /* JADX WARN: Code duplicated, block: B:139:0x0332  */
+    /* JADX WARN: Code duplicated, block: B:141:0x033e  */
+    /* JADX WARN: Code duplicated, block: B:142:0x034c  */
+    /* JADX WARN: Code duplicated, block: B:144:0x0358  */
+    /* JADX WARN: Code duplicated, block: B:145:0x0365  */
+    /* JADX WARN: Code duplicated, block: B:147:0x036f  */
+    /* JADX WARN: Code duplicated, block: B:148:0x037b  */
+    /* JADX WARN: Code duplicated, block: B:150:0x0386  */
+    /* JADX WARN: Code duplicated, block: B:151:0x0395  */
+    /* JADX WARN: Code duplicated, block: B:153:0x039f  */
+    /* JADX WARN: Code duplicated, block: B:155:0x03a5  */
+    /* JADX WARN: Code duplicated, block: B:156:0x03a8  */
+    /* JADX WARN: Code duplicated, block: B:158:0x03ae  */
+    /* JADX WARN: Code duplicated, block: B:160:0x03b8  */
+    /* JADX WARN: Code duplicated, block: B:163:0x03bf  */
+    /* JADX WARN: Code duplicated, block: B:165:0x03c5  */
+    /* JADX WARN: Code duplicated, block: B:167:0x03cf  */
+    /* JADX WARN: Code duplicated, block: B:169:0x03d5  */
+    /* JADX WARN: Code duplicated, block: B:172:0x03e5  */
+    /* JADX WARN: Code duplicated, block: B:173:0x03ec  */
+    /* JADX WARN: Code duplicated, block: B:176:0x03f0  */
+    /* JADX WARN: Code duplicated, block: B:178:0x03f6  */
+    /* JADX WARN: Code duplicated, block: B:180:0x041a  */
+    /* JADX WARN: Instruction removed from duplicated block: B:178:0x03f6, please report this as an issue */
+    /* JADX WARN: Instruction removed from duplicated block: B:180:0x041a, please report this as an issue */
+    public StoryIndicatorInfo(@NotNull JsonMap jsonMap) throws JsonException {
+        JsonMap jsonMapOptMap;
+        String str;
+        String strOptString;
+        StoryIndicatorStyle.Companion companion;
+        JsonValue jsonValue;
+        KClass orCreateKotlinClass;
+        JsonValue jsonValue2;
+        JsonMap jsonMapOptMap2;
+        JsonList jsonListOptList;
+        String strOptString2;
+        JsonList jsonListOptionalList;
+        List<AutomatedAccessibilityAction> listFromList;
+        String strOptString3;
+        super(null);
+        Intrinsics.checkNotNullParameter(jsonMap, "json");
+        this.$$delegate_0 = ViewInfoKt.view(jsonMap);
+        JsonValue jsonValue3 = jsonMap.get(Constants.ScionAnalytics.PARAM_SOURCE);
+        if (jsonValue3 == null) {
+            throw new JsonException("Missing required field: '" + Constants.ScionAnalytics.PARAM_SOURCE + '\'');
+        }
+        KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonMap.class);
+        if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
+            String strOptString4 = jsonValue3.optString();
+            if (strOptString4 == null) {
+                throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
+            }
+            jsonMapOptMap = (JsonMap) strOptString4;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
+            String strOptString5 = jsonValue3.optString();
+            if (strOptString5 == null) {
+                throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
+            }
+            jsonMapOptMap = (JsonMap) strOptString5;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
+            jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue3.getBoolean(false));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
+            jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue3.getLong(0L));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
+            jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
+            jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue3.getDouble(0.0d));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
+            jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue3.getFloat(0.0f));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
+            jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue3.getInt(0));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
+            jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
+            JsonList jsonListOptList2 = jsonValue3.optList();
+            if (jsonListOptList2 == null) {
+                throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
+            }
+            jsonMapOptMap = (JsonMap) jsonListOptList2;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
+            jsonMapOptMap = jsonValue3.optMap();
+            if (jsonMapOptMap == null) {
+                throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
+            }
+        } else {
+            if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
+                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field '" + Constants.ScionAnalytics.PARAM_SOURCE + '\'');
+            }
+            JsonMap jsonValue4 = jsonValue3.toJsonValue();
+            if (jsonValue4 == null) {
+                throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
+            }
+            jsonMapOptMap = jsonValue4;
+        }
+        JsonValue jsonValue5 = jsonMapOptMap.get("type");
+        if (jsonValue5 == null) {
+            throw new JsonException("Missing required field: 'type'");
+        }
+        KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
+        if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
+            strOptString = jsonValue5.optString();
+            if (strOptString == null) {
+                throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
+            }
+        } else {
+            if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
+                if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
+                    strOptString = (String) Boolean.valueOf(jsonValue5.getBoolean(false));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
+                    str = "null cannot be cast to non-null type com.urbanairship.json.JsonMap";
+                    strOptString = (String) Long.valueOf(jsonValue5.getLong(0L));
+                } else {
+                    str = "null cannot be cast to non-null type com.urbanairship.json.JsonMap";
+                    if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
+                        strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue5.getLong(0L)));
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
+                        strOptString = (String) Double.valueOf(jsonValue5.getDouble(0.0d));
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
+                        strOptString = (String) Float.valueOf(jsonValue5.getFloat(0.0f));
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
+                        strOptString = (String) Integer.valueOf(jsonValue5.getInt(0));
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
+                        strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue5.getInt(0)));
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
+                        JsonList jsonListOptList3 = jsonValue5.optList();
+                        if (jsonListOptList3 == null) {
+                            throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
+                        }
+                        strOptString = (String) jsonListOptList3;
+                    } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
+                        JsonMap jsonMapOptMap3 = jsonValue5.optMap();
+                        if (jsonMapOptMap3 == null) {
+                            throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
+                        }
+                        strOptString = (String) jsonMapOptMap3;
+                    } else {
+                        if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
+                        }
+                        String jsonValue6 = jsonValue5.toJsonValue();
+                        if (jsonValue6 == null) {
+                            throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
+                        }
+                        strOptString = jsonValue6;
+                    }
+                }
+                this.source = StoryIndicatorSource.INSTANCE.from(strOptString);
+                companion = StoryIndicatorStyle.INSTANCE;
+                jsonValue = jsonMap.get("style");
+                if (jsonValue != null) {
+                    throw new JsonException("Missing required field: 'style'");
+                }
+                orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
+                if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
+                    strOptString3 = jsonValue.optString();
+                    if (strOptString3 != null) {
+                        throw new NullPointerException(str);
+                    }
+                    jsonMapOptMap2 = (JsonMap) strOptString3;
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
+                    strOptString2 = jsonValue.optString();
+                    if (strOptString2 != null) {
+                        throw new NullPointerException(str);
+                    }
+                    jsonMapOptMap2 = (JsonMap) strOptString2;
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
+                    jsonMapOptMap2 = (JsonMap) Boolean.valueOf(jsonValue.getBoolean(false));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
+                    jsonMapOptMap2 = (JsonMap) Long.valueOf(jsonValue.getLong(0L));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
+                    jsonMapOptMap2 = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
+                    jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue.getDouble(0.0d));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
+                    jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue.getFloat(0.0f));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
+                    jsonMapOptMap2 = (JsonMap) Integer.valueOf(jsonValue.getInt(0));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
+                    jsonMapOptMap2 = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
+                    jsonListOptList = jsonValue.optList();
+                    if (jsonListOptList != null) {
+                        throw new NullPointerException(str);
+                    }
+                    jsonMapOptMap2 = (JsonMap) jsonListOptList;
+                } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
+                    jsonMapOptMap2 = jsonValue.optMap();
+                    if (jsonMapOptMap2 == null) {
+                        throw new NullPointerException(str);
+                    }
+                } else {
+                    if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
+                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'style'");
+                    }
+                    jsonValue2 = jsonValue.toJsonValue();
+                    if (jsonValue2 != null) {
+                        throw new NullPointerException(str);
+                    }
+                    jsonMapOptMap2 = (JsonMap) jsonValue2;
+                }
+                this.style = companion.from(jsonMapOptMap2);
+                jsonListOptionalList = JsonExtensionsKt.optionalList(jsonMap, "automated_accessibility_actions");
+                if (jsonListOptionalList != null) {
+                    listFromList = AutomatedAccessibilityAction.INSTANCE.fromList(jsonListOptionalList);
+                } else {
+                    listFromList = null;
+                }
+                this.automatedAccessibilityActions = listFromList;
+            }
+            strOptString = jsonValue5.optString();
+            if (strOptString == null) {
+                throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
+            }
+        }
+        str = "null cannot be cast to non-null type com.urbanairship.json.JsonMap";
+        this.source = StoryIndicatorSource.INSTANCE.from(strOptString);
+        companion = StoryIndicatorStyle.INSTANCE;
+        jsonValue = jsonMap.get("style");
+        if (jsonValue != null) {
+            throw new JsonException("Missing required field: 'style'");
+        }
+        orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
+        if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
+            strOptString3 = jsonValue.optString();
+            if (strOptString3 != null) {
+                throw new NullPointerException(str);
+            }
+            jsonMapOptMap2 = (JsonMap) strOptString3;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
+            strOptString2 = jsonValue.optString();
+            if (strOptString2 != null) {
+                throw new NullPointerException(str);
+            }
+            jsonMapOptMap2 = (JsonMap) strOptString2;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
+            jsonMapOptMap2 = (JsonMap) Boolean.valueOf(jsonValue.getBoolean(false));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
+            jsonMapOptMap2 = (JsonMap) Long.valueOf(jsonValue.getLong(0L));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
+            jsonMapOptMap2 = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
+            jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue.getDouble(0.0d));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
+            jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue.getFloat(0.0f));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
+            jsonMapOptMap2 = (JsonMap) Integer.valueOf(jsonValue.getInt(0));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
+            jsonMapOptMap2 = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
+            jsonListOptList = jsonValue.optList();
+            if (jsonListOptList != null) {
+                throw new NullPointerException(str);
+            }
+            jsonMapOptMap2 = (JsonMap) jsonListOptList;
+        } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
+            jsonMapOptMap2 = jsonValue.optMap();
+            if (jsonMapOptMap2 == null) {
+                throw new NullPointerException(str);
+            }
+        } else {
+            if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
+                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'style'");
+            }
+            jsonValue2 = jsonValue.toJsonValue();
+            if (jsonValue2 != null) {
+                throw new NullPointerException(str);
+            }
+            jsonMapOptMap2 = (JsonMap) jsonValue2;
+        }
+        this.style = companion.from(jsonMapOptMap2);
+        jsonListOptionalList = JsonExtensionsKt.optionalList(jsonMap, "automated_accessibility_actions");
+        if (jsonListOptionalList != null) {
+            listFromList = AutomatedAccessibilityAction.INSTANCE.fromList(jsonListOptionalList);
+        } else {
+            listFromList = null;
+        }
+        this.automatedAccessibilityActions = listFromList;
+    }
+
+    @NotNull
+    public final StoryIndicatorSource getSource() {
+        return this.source;
+    }
+
+    @NotNull
+    public final StoryIndicatorStyle getStyle() {
+        return this.style;
+    }
+
+    @Nullable
+    public final List<AutomatedAccessibilityAction> getAutomatedAccessibilityActions() {
+        return this.automatedAccessibilityActions;
+    }
+}

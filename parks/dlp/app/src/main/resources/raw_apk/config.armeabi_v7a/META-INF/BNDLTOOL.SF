@@ -1,0 +1,98 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: suDqaqHfIQXffoMS/kju22uu/KI=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: sHG1gxlJqhwzGcCgctTkv6aeZIc=
+
+Name: lib/armeabi-v7a/libVisionCamera.so
+SHA1-Digest: jlNL+fk8s2YCEUaTFzRYuBJGHag=
+
+Name: lib/armeabi-v7a/libanimation-decoder-gif.so
+SHA1-Digest: 7H1/0uCzChLLRQVcmHLF0o/jBpg=
+
+Name: lib/armeabi-v7a/libappmodules.so
+SHA1-Digest: 3WZRl2+TZL6vqZ2gW2a0JfI8UmY=
+
+Name: lib/armeabi-v7a/libavif_android.so
+SHA1-Digest: gDUUOaBjAVy4mApzdi+O/Es8cQw=
+
+Name: lib/armeabi-v7a/libbarhopper_v3.so
+SHA1-Digest: nMHg6mvqpTVfnonUvWP7Afpm3oQ=
+
+Name: lib/armeabi-v7a/libc++_shared.so
+SHA1-Digest: zRzIkLSo0y9fv0rHZ0Kv+V0h5b0=
+
+Name: lib/armeabi-v7a/libexpo-modules-core.so
+SHA1-Digest: DZWEaL0CSfgJr6pXzRVyevYQ3Hc=
+
+Name: lib/armeabi-v7a/libfbjni.so
+SHA1-Digest: ye8KH1iz3FLqqkxF7PJRuvroQ3M=
+
+Name: lib/armeabi-v7a/libgesturehandler.so
+SHA1-Digest: LNSTMTaojhX/a+FxAxSXPUeBOIw=
+
+Name: lib/armeabi-v7a/libglide-webp.so
+SHA1-Digest: pcVu16J4wg5Upcu9nmnqtq1zWlw=
+
+Name: lib/armeabi-v7a/libhermes.so
+SHA1-Digest: 6SBUDNhsjx7tUT9eReuGSQ9NqYY=
+
+Name: lib/armeabi-v7a/libhermestooling.so
+SHA1-Digest: 5D1JSITz4+vHbSS9hLyaQHY9Z6k=
+
+Name: lib/armeabi-v7a/libimage_processing_util_jni.so
+SHA1-Digest: hgLUgB5V8iK4XjRQW7OOdUw/N7w=
+
+Name: lib/armeabi-v7a/libimagepipeline.so
+SHA1-Digest: Co1sqtE1hKdDfnybVPtt0rqYuAM=
+
+Name: lib/armeabi-v7a/libjsi.so
+SHA1-Digest: jCJ1L743QjnmRDpiwZO12PcYTWk=
+
+Name: lib/armeabi-v7a/libnative-filters.so
+SHA1-Digest: 1RZoxceHTld5N9ILQNolkxZunno=
+
+Name: lib/armeabi-v7a/libnative-imagetranscoder.so
+SHA1-Digest: /v1WBySoLI8ko/jbssr2wlSGG/g=
+
+Name: lib/armeabi-v7a/libpdfium.so
+SHA1-Digest: fog0BYZtkXucOw8jsSKs8MTDWMI=
+
+Name: lib/armeabi-v7a/libpdfiumandroid.so
+SHA1-Digest: 21OuIqyvBVe3WojJaYJan/EgUSk=
+
+Name: lib/armeabi-v7a/libreact_codegen_RNCSlider.so
+SHA1-Digest: IOo9CZd4uoSP51bNo1OAM+YBtUU=
+
+Name: lib/armeabi-v7a/libreact_codegen_rnscreens.so
+SHA1-Digest: fTl1mUZP/12DihDejbs9UydrCfw=
+
+Name: lib/armeabi-v7a/libreact_codegen_rnsvg.so
+SHA1-Digest: GUI1mMJO3hdEWISXPa4UnqmjFGU=
+
+Name: lib/armeabi-v7a/libreact_codegen_safeareacontext.so
+SHA1-Digest: tvpEnRhkwbspqYgaPMhzM81uHiU=
+
+Name: lib/armeabi-v7a/libreactnative.so
+SHA1-Digest: P8Ga4PU0ZQf5bDgaVDmVyoGg9iM=
+
+Name: lib/armeabi-v7a/libreanimated.so
+SHA1-Digest: xnMG8yN1uVShN+6P/3/07Y7tUl8=
+
+Name: lib/armeabi-v7a/librnscreens.so
+SHA1-Digest: NUEUB6mAC3LnCdZoNyAQ4TgOYjs=
+
+Name: lib/armeabi-v7a/librnworklets.so
+SHA1-Digest: gJyUdMxLyrnJm+MpSJDvXCoejvw=
+
+Name: lib/armeabi-v7a/libsqlcipher.so
+SHA1-Digest: mbEuPzbItyWQd0pKd94GKaGVC44=
+
+Name: lib/armeabi-v7a/libworklets.so
+SHA1-Digest: GY1xX2sgX9SDuLbKKGL/Vh3EqVI=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

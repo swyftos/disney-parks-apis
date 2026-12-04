@@ -106,7 +106,7 @@ Toutes les données officielles proviennent de deux infrastructures distinctes :
 ```http
 GET /prod/v1/waitTimes HTTP/2
 Host: dlp-wt.wdprapps.disney.com
-x-api-key: 3jPT5qMimN3kR2kxqd1ez9iF1C68CrBf7zw5ICo4
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 User-Agent: okhttp/4.12.0
 Accept: application/json, text/plain, */*
 Accept-Encoding: gzip
@@ -368,7 +368,7 @@ query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatus
 Pour vérifier la disponibilité de créneaux de table et réserver, Disneyland Paris utilise le microservice officiel AWS WDPRApps :
 
 * **Base URL de Production** : `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod`
-* **API Key Requise** : `AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY`
+* **API Key Requise** : `<valeur embarquée dans l'app, non reproduite>`
 * **Niveau d'Autorisation Requis** : `Authorization: Bearer <access_token>` avec portée **High-Trust** (`AUTHZ_GUEST_SECURED_SESSION`). Une session non sécurisée (`AUTHZ_GUEST_UNSECURED_SESSION`) renvoie une erreur `FORBIDDEN_SCOPE`.
 
 ###### 1. Endpoint Calendrier des Dates Disponibles (`availableDates`)
@@ -386,7 +386,7 @@ Pour vérifier la disponibilité de créneaux de table et réserver, Disneyland 
   ```http
   POST /prod/v4/book-dine/availabilities/fr-fr?scope=Restaurant HTTP/2
   Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-  x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+  x-api-key: <valeur embarquée dans l'app, non reproduite>
   Authorization: Bearer <access_token_high_trust>
   Content-Type: application/json
   User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
@@ -941,7 +941,7 @@ class DisneylandParisDirectClient:
     WAIT_TIMES_URL = "https://dlp-wt.wdprapps.disney.com/prod/v1/waitTimes"
     GRAPHQL_URL = "https://api.disneylandparis.com/query"
     
-    WAIT_TIMES_API_KEY = "3jPT5qMimN3kR2kxqd1ez9iF1C68CrBf7zw5ICo4"
+    WAIT_TIMES_API_KEY = os.getenv("DLP_WAITTIMES_API_KEY", "")
 
     def __init__(self):
         self._cached_wait_times = None
@@ -1144,7 +1144,7 @@ if __name__ == "__main__":
 Le système de réservation de restaurants de Disneyland Paris (accessible sur l'application mobile et sur `bookrestaurants.disneylandparis.com`) s'appuie sur le microservice AWS DRS hébergé sur le domaine privé **`dlp-is-sales-drs-book-dine.wdprapps.disney.com`**.
 
 * **Base URL** : `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine`
-* **Clé API Requise** : `x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY`
+* **Clé API Requise** : `x-api-key: <valeur embarquée dans l'app, non reproduite>`
 * **Authentification** : Requiert un jeton Bearer OneID en état **High-Trust** (`AUTHZ_GUEST_SECURED_SESSION`). Un jeton non sécurisé ou expiré renvoie `403 FORBIDDEN_SCOPE`.
 
 ### Endpoints DRS Testés & Vérifiés
@@ -1154,7 +1154,7 @@ Renvoie la liste exacte des dates ouvertes à la réservation pour un restaurant
 ```http
 GET /prod/v4/book-dine/availableDates/{market}?restaurantId={restaurantId}&sourceSite=web&scope=Restaurant HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 ```
 *Exemple de Réponse :*
@@ -1176,7 +1176,7 @@ Interroge la disponibilité en temps réel de chaque quart d'heure pour le déje
 ```http
 POST /prod/v4/book-dine/availabilities/{market}?scope=Restaurant HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 
@@ -1216,7 +1216,7 @@ Récupère les réservations de table actives associées au compte Disney connec
 ```http
 POST /prod/v4/book-dine/retrieve/{market} HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 
@@ -1228,7 +1228,7 @@ Liste les restaurants soumis à une restriction stricte (réservés uniquement a
 ```http
 GET /prod/v4/book-dine/restrictedHotelRestaurants HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 ```
 *Réponse constatée en production :*
 ```json
@@ -1245,7 +1245,7 @@ x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
 ```http
 POST /prod/v4/book-dine/book/{market} HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY
+x-api-key: <valeur embarquée dans l'app, non reproduite>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 

@@ -1,0 +1,107 @@
+package kotlin.reflect.jvm.internal.impl.descriptors.runtime.components;
+
+import java.lang.reflect.InvocationTargetException;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectClassUtilKt;
+import kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass;
+import kotlin.reflect.jvm.internal.impl.load.kotlin.header.KotlinClassHeader;
+import kotlin.reflect.jvm.internal.impl.load.kotlin.header.ReadKotlinClassHeaderAnnotationVisitor;
+import kotlin.reflect.jvm.internal.impl.name.ClassId;
+import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+public final class ReflectKotlinClass implements KotlinJvmBinaryClass {
+
+    @NotNull
+    public static final Factory Factory = new Factory(null);
+    private final KotlinClassHeader classHeader;
+    private final Class klass;
+
+    public /* synthetic */ ReflectKotlinClass(Class cls, KotlinClassHeader kotlinClassHeader, DefaultConstructorMarker defaultConstructorMarker) {
+        this(cls, kotlinClassHeader);
+    }
+
+    private ReflectKotlinClass(Class cls, KotlinClassHeader kotlinClassHeader) {
+        this.klass = cls;
+        this.classHeader = kotlinClassHeader;
+    }
+
+    @NotNull
+    public final Class<?> getKlass() {
+        return this.klass;
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
+    @NotNull
+    public KotlinClassHeader getClassHeader() {
+        return this.classHeader;
+    }
+
+    public static final class Factory {
+        public /* synthetic */ Factory(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Factory() {
+        }
+
+        @Nullable
+        public final ReflectKotlinClass create(@NotNull Class<?> cls) throws InvocationTargetException {
+            Intrinsics.checkNotNullParameter(cls, "klass");
+            ReadKotlinClassHeaderAnnotationVisitor readKotlinClassHeaderAnnotationVisitor = new ReadKotlinClassHeaderAnnotationVisitor();
+            ReflectClassStructure.INSTANCE.loadClassAnnotations(cls, readKotlinClassHeaderAnnotationVisitor);
+            KotlinClassHeader kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion = readKotlinClassHeaderAnnotationVisitor.createHeaderWithDefaultMetadataVersion();
+            DefaultConstructorMarker defaultConstructorMarker = null;
+            if (kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion == null) {
+                return null;
+            }
+            return new ReflectKotlinClass(cls, kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion, defaultConstructorMarker);
+        }
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
+    @NotNull
+    public String getLocation() {
+        StringBuilder sb = new StringBuilder();
+        String name = this.klass.getName();
+        Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
+        sb.append(StringsKt.replace$default(name, '.', IOUtils.DIR_SEPARATOR_UNIX, false, 4, (Object) null));
+        sb.append(".class");
+        return sb.toString();
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
+    @NotNull
+    public ClassId getClassId() {
+        return ReflectClassUtilKt.getClassId(this.klass);
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
+    public void loadClassAnnotations(@NotNull KotlinJvmBinaryClass.AnnotationVisitor annotationVisitor, @Nullable byte[] bArr) throws InvocationTargetException {
+        Intrinsics.checkNotNullParameter(annotationVisitor, "visitor");
+        ReflectClassStructure.INSTANCE.loadClassAnnotations(this.klass, annotationVisitor);
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
+    public void visitMembers(@NotNull KotlinJvmBinaryClass.MemberVisitor memberVisitor, @Nullable byte[] bArr) throws InvocationTargetException {
+        Intrinsics.checkNotNullParameter(memberVisitor, "visitor");
+        ReflectClassStructure.INSTANCE.visitMembers(this.klass, memberVisitor);
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        return (obj instanceof ReflectKotlinClass) && Intrinsics.areEqual(this.klass, ((ReflectKotlinClass) obj).klass);
+    }
+
+    public int hashCode() {
+        return this.klass.hashCode();
+    }
+
+    @NotNull
+    public String toString() {
+        return ReflectKotlinClass.class.getName() + ": " + this.klass;
+    }
+}

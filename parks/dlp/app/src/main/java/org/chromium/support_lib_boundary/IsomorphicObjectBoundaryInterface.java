@@ -1,0 +1,8 @@
+package org.chromium.support_lib_boundary;
+
+import java.util.concurrent.Callable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+public interface IsomorphicObjectBoundaryInterface {
+    Object getOrCreatePeer(Callable<Object> callable);
+}

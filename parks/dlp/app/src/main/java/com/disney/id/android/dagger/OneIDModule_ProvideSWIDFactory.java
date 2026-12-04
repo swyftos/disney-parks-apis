@@ -1,0 +1,33 @@
+package com.disney.id.android.dagger;
+
+import com.disney.id.android.SWID;
+import dagger.internal.DaggerGenerated;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import dagger.internal.QualifierMetadata;
+import dagger.internal.ScopeMetadata;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@ScopeMetadata("javax.inject.Singleton")
+@DaggerGenerated
+@QualifierMetadata
+public final class OneIDModule_ProvideSWIDFactory implements Factory<SWID> {
+    private final OneIDModule module;
+
+    public OneIDModule_ProvideSWIDFactory(OneIDModule oneIDModule) {
+        this.module = oneIDModule;
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public SWID m1139get() {
+        return provideSWID(this.module);
+    }
+
+    public static OneIDModule_ProvideSWIDFactory create(OneIDModule oneIDModule) {
+        return new OneIDModule_ProvideSWIDFactory(oneIDModule);
+    }
+
+    public static SWID provideSWID(OneIDModule oneIDModule) {
+        return (SWID) Preconditions.checkNotNullFromProvides(oneIDModule.provideSWID());
+    }
+}

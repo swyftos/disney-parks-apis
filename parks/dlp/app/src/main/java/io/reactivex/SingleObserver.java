@@ -1,0 +1,13 @@
+package io.reactivex;
+
+import io.reactivex.annotations.NonNull;
+import io.reactivex.disposables.Disposable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+public interface SingleObserver<T> {
+    void onError(@NonNull Throwable th);
+
+    void onSubscribe(@NonNull Disposable disposable);
+
+    void onSuccess(@NonNull T t);
+}

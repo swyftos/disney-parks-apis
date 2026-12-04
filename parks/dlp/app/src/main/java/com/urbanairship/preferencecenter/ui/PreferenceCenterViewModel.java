@@ -1,0 +1,4520 @@
+package com.urbanairship.preferencecenter.ui;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import androidx.lifecycle.SavedStateHandle;
+import androidx.lifecycle.SavedStateHandleSupport;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelKt;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.viewmodel.CreationExtras;
+import androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder;
+import com.urbanairship.UALog;
+import com.urbanairship.UAirship;
+import com.urbanairship.actions.ActionRunRequestExtender;
+import com.urbanairship.actions.ActionRunner;
+import com.urbanairship.actions.ActionRunnerKt;
+import com.urbanairship.actions.DefaultActionRunner;
+import com.urbanairship.annotation.OpenForTesting;
+import com.urbanairship.channel.AirshipChannel;
+import com.urbanairship.contacts.Contact;
+import com.urbanairship.contacts.ContactChannel;
+import com.urbanairship.contacts.EmailRegistrationOptions;
+import com.urbanairship.contacts.Scope;
+import com.urbanairship.contacts.SmsRegistrationOptions;
+import com.urbanairship.inputvalidation.AirshipInputValidation;
+import com.urbanairship.json.JsonException;
+import com.urbanairship.json.JsonValue;
+import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.urbanairship.messagecenter.MessageCenter;
+import com.urbanairship.preferencecenter.ConditionStateMonitor;
+import com.urbanairship.preferencecenter.PreferenceCenter;
+import com.urbanairship.preferencecenter.data.CommonDisplay;
+import com.urbanairship.preferencecenter.data.Condition;
+import com.urbanairship.preferencecenter.data.Item;
+import com.urbanairship.preferencecenter.data.Options;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfigParceler;
+import com.urbanairship.preferencecenter.ui.item.PrefCenterItem;
+import com.urbanairship.preferencecenter.util.FlowExtensionsKt;
+import com.urbanairship.preferencecenter.widget.ContactChannelDialogInputView;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import kotlin.Function;
+import kotlin.KotlinNothingValueException;
+import kotlin.KotlinVersion;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.TuplesKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.MapsKt;
+import kotlin.collections.SetsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.JvmOverloads;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.functions.Function4;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.FunctionAdapter;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Reflection;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.ranges.RangesKt;
+import kotlin.time.Duration;
+import kotlin.time.DurationKt;
+import kotlin.time.DurationUnit;
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.CoroutineDispatcher;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
+import kotlinx.coroutines.DelayKt;
+import kotlinx.coroutines.Dispatchers;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.channels.BufferOverflow;
+import kotlinx.coroutines.channels.Channel;
+import kotlinx.coroutines.channels.ChannelKt;
+import kotlinx.coroutines.flow.Flow;
+import kotlinx.coroutines.flow.FlowCollector;
+import kotlinx.coroutines.flow.FlowKt;
+import kotlinx.coroutines.flow.MutableSharedFlow;
+import kotlinx.coroutines.flow.MutableStateFlow;
+import kotlinx.coroutines.flow.SharedFlowKt;
+import kotlinx.coroutines.flow.StateFlow;
+import kotlinx.coroutines.flow.StateFlowKt;
+import kotlinx.parcelize.Parcelize;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@OpenForTesting
+@Metadata(d1 = {"\u0000Ú\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\b\u0011\u0018\u0000 ]2\u00020\u0001:\u0006[\\]^_`B]\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\r\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0011\u0012\b\b\u0002\u0010\u0012\u001a\u00020\r¢\u0006\u0002\u0010\u0013J\u0010\u0010,\u001a\u00020-2\u0006\u0010\b\u001a\u00020 H\u0016J\u0010\u0010.\u001a\u00020-2\u0006\u0010\b\u001a\u00020 H\u0016J\u0010\u0010/\u001a\u00020-2\u0006\u0010\b\u001a\u00020 H\u0016J\u001c\u00100\u001a\b\u0012\u0004\u0012\u0002010\u00182\u0006\u00102\u001a\u00020\u0016H\u0092@¢\u0006\u0002\u00103J\u001c\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\u0006\u00102\u001a\u00020\u0016H\u0092@¢\u0006\u0002\u00103J\u000e\u00104\u001a\b\u0012\u0004\u0012\u0002050\u0018H\u0012J\u0014\u00106\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020 070\u0018H\u0012J\u001a\u00108\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000307090\u0018H\u0012J'\u0010:\u001a\b\u0012\u0004\u0012\u00020\u0003072\u0012\u0010;\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030709H\u0012¢\u0006\u0002\u0010<J\u0016\u0010=\u001a\b\u0012\u0004\u0012\u00020>0\u00182\u0006\u0010\u0002\u001a\u00020\u0003H\u0012J&\u0010?\u001a \u0012\u001c\u0012\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020A070@090\u0018H\u0012J?\u0010B\u001a\u0014\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020A070@2\u001e\u0010;\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020A070@09H\u0012¢\u0006\u0002\u0010CJ\u0010\u0010D\u001a\u00020-2\u0006\u00102\u001a\u00020\u0016H\u0016JB\u0010E\u001a\u0014\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020A070@2\f\u0010F\u001a\b\u0012\u0004\u0012\u00020\u0003072\u0018\u0010G\u001a\u0014\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020A070@H\u0012J\u000e\u0010H\u001a\b\u0012\u0004\u0012\u0002010\u0018H\u0012J\u001a\u0010I\u001a\u00020-2\u0006\u0010\b\u001a\u00020 2\b\b\u0002\u0010J\u001a\u00020KH\u0016J$\u0010(\u001a\b\u0012\u0004\u0012\u00020'0\u00182\u0006\u0010L\u001a\u00020'2\u0006\u0010M\u001a\u000201H\u0092@¢\u0006\u0002\u0010NJ.\u0010O\u001a\b\u0012\u0004\u0012\u0002010\u00182\u0006\u0010P\u001a\u00020Q2\u000e\b\u0002\u0010R\u001a\b\u0012\u0004\u0012\u00020A072\u0006\u0010S\u001a\u00020KH\u0012J\u0016\u0010T\u001a\u00020U2\u0006\u00102\u001a\u00020VH\u0092@¢\u0006\u0002\u0010WJ\u0016\u0010X\u001a\u00020U2\u0006\u00102\u001a\u00020YH\u0092@¢\u0006\u0002\u0010ZR\u000e\u0010\u000e\u001a\u00020\u000fX\u0092\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\rX\u0092\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00190\u001dX\u0092\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020 \u0012\u0004\u0012\u00020!0\u001fX\u0092\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0092\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0092\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0092\u0004¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020 \u0012\u0004\u0012\u00020!0\u001fX\u0092\u000e¢\u0006\u0002\n\u0000R\u0014\u0010%\u001a\b\u0012\u0004\u0012\u00020'0&X\u0092\u0004¢\u0006\u0002\n\u0000R\u001a\u0010(\u001a\b\u0012\u0004\u0012\u00020'0)X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+¨\u0006a"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel;", "Landroidx/lifecycle/ViewModel;", "preferenceCenterId", "", "savedStateHandle", "Landroidx/lifecycle/SavedStateHandle;", "preferenceCenter", "Lcom/urbanairship/preferencecenter/PreferenceCenter;", "channel", "Lcom/urbanairship/channel/AirshipChannel;", "contact", "Lcom/urbanairship/contacts/Contact;", "ioDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "actionRunner", "Lcom/urbanairship/actions/ActionRunner;", "conditionMonitor", "Lcom/urbanairship/preferencecenter/ConditionStateMonitor;", "dispatcher", "(Ljava/lang/String;Landroidx/lifecycle/SavedStateHandle;Lcom/urbanairship/preferencecenter/PreferenceCenter;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/contacts/Contact;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/urbanairship/actions/ActionRunner;Lcom/urbanairship/preferencecenter/ConditionStateMonitor;Lkotlinx/coroutines/CoroutineDispatcher;)V", "actions", "Lkotlinx/coroutines/flow/MutableSharedFlow;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "effects", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "getEffects", "()Lkotlinx/coroutines/flow/Flow;", "effectsChannel", "Lkotlinx/coroutines/channels/Channel;", "hidePendingLabelJobs", "", "Lcom/urbanairship/contacts/ContactChannel;", "Lkotlinx/coroutines/Job;", "restoredState", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;", "showResendButtonJobs", "stateFlow", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;", "states", "Lkotlinx/coroutines/flow/StateFlow;", "getStates", "()Lkotlinx/coroutines/flow/StateFlow;", "cancelPendingResendVisibilityChanges", "", "cancelPendingVisibilityChanges", "cancelResendVisibilityChanges", "changes", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "action", "(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "enrichedConfig", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$EnrichedConfig;", "getAssociatedChannels", "", "getChannelSubscriptions", "Lkotlin/Result;", "getChannelSubscriptionsAsSet", "subscriptionsResult", "(Ljava/lang/Object;)Ljava/util/Set;", "getConfig", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "getContactSubscriptions", "", "Lcom/urbanairship/contacts/Scope;", "getContactSubscriptionsAsMap", "(Ljava/lang/Object;)Ljava/util/Map;", "handle", "mergeSubscriptions", "channelSubscriptions", "contactSubscriptions", "refresh", "schedulePendingResendVisibilityChanges", "onlyHide", "", "state", "change", "(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "updatePreference", "item", "Lcom/urbanairship/preferencecenter/data/Item;", "scopes", "isEnabled", "validateEmailAction", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateEmailChannel;", "(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateEmailChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "validateSmsAction", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateSmsChannel;", "(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateSmsChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Action", "Change", "Companion", "Effect", "EnrichedConfig", "State", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nPreferenceCenterViewModel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt\n+ 4 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt\n+ 5 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 6 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 7 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,806:1\n49#2:807\n51#2:811\n49#2:819\n51#2:823\n56#2:824\n59#2:828\n46#3:808\n51#3:810\n46#3:820\n51#3:822\n46#3:825\n51#3:827\n105#4:809\n105#4:821\n105#4:826\n125#5:812\n152#5,3:813\n1#6:816\n1855#7,2:817\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel\n*L\n152#1:807\n152#1:811\n527#1:819\n527#1:823\n565#1:824\n565#1:828\n152#1:808\n152#1:810\n527#1:820\n527#1:822\n565#1:825\n565#1:827\n152#1:809\n527#1:821\n565#1:826\n383#1:812\n383#1:813,3\n436#1:817,2\n*E\n"})
+public class PreferenceCenterViewModel extends ViewModel {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    @NotNull
+    public static final Companion INSTANCE = new Companion(null);
+    private static final long defaultPendingLabelHideDelay;
+    private static final long defaultResendLabelHideDelay;
+    private final ActionRunner actionRunner;
+    private final MutableSharedFlow actions;
+    private final AirshipChannel channel;
+    private final ConditionStateMonitor conditionMonitor;
+    private final Contact contact;
+    private final CoroutineDispatcher dispatcher;
+    private final Flow effects;
+    private final Channel effectsChannel;
+    private Map hidePendingLabelJobs;
+    private final CoroutineDispatcher ioDispatcher;
+    private final PreferenceCenter preferenceCenter;
+    private final String preferenceCenterId;
+    private final State.Content restoredState;
+    private final SavedStateHandle savedStateHandle;
+    private Map showResendButtonJobs;
+    private final MutableStateFlow stateFlow;
+    private final StateFlow states;
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$effects$2, reason: invalid class name and case insensitive filesystem */
+    static final class C06232 extends ContinuationImpl {
+        Object L$0;
+        Object L$1;
+        int label;
+        /* synthetic */ Object result;
+
+        C06232(Continuation continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= IntCompanionObject.MIN_VALUE;
+            return PreferenceCenterViewModel.this.effects(null, this);
+        }
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle) {
+        this(preferenceCenterId, savedStateHandle, null, null, null, null, null, null, null, 508, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, null, null, null, null, null, null, 504, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, channel, null, null, null, null, null, 496, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel, @NotNull Contact contact) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, channel, contact, null, null, null, null, 480, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Intrinsics.checkNotNullParameter(contact, "contact");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel, @NotNull Contact contact, @NotNull CoroutineDispatcher ioDispatcher) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, channel, contact, ioDispatcher, null, null, null, 448, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Intrinsics.checkNotNullParameter(contact, "contact");
+        Intrinsics.checkNotNullParameter(ioDispatcher, "ioDispatcher");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel, @NotNull Contact contact, @NotNull CoroutineDispatcher ioDispatcher, @NotNull ActionRunner actionRunner) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, channel, contact, ioDispatcher, actionRunner, null, null, 384, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Intrinsics.checkNotNullParameter(contact, "contact");
+        Intrinsics.checkNotNullParameter(ioDispatcher, "ioDispatcher");
+        Intrinsics.checkNotNullParameter(actionRunner, "actionRunner");
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel, @NotNull Contact contact, @NotNull CoroutineDispatcher ioDispatcher, @NotNull ActionRunner actionRunner, @NotNull ConditionStateMonitor conditionMonitor) {
+        this(preferenceCenterId, savedStateHandle, preferenceCenter, channel, contact, ioDispatcher, actionRunner, conditionMonitor, null, 256, null);
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Intrinsics.checkNotNullParameter(contact, "contact");
+        Intrinsics.checkNotNullParameter(ioDispatcher, "ioDispatcher");
+        Intrinsics.checkNotNullParameter(actionRunner, "actionRunner");
+        Intrinsics.checkNotNullParameter(conditionMonitor, "conditionMonitor");
+    }
+
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0000¢\u0006\u0002\b\u000bR\u0016\u0010\u0003\u001a\u00020\u0004X\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0005R\u0016\u0010\u0006\u001a\u00020\u0004X\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0005\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\f"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Companion;", "", "()V", "defaultPendingLabelHideDelay", "Lkotlin/time/Duration;", "J", "defaultResendLabelHideDelay", "factory", "Landroidx/lifecycle/ViewModelProvider$Factory;", "preferenceCenterId", "", "factory$urbanairship_preference_center_release", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    @SourceDebugExtension({"SMAP\nPreferenceCenterViewModel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Companion\n+ 2 InitializerViewModelFactory.kt\nandroidx/lifecycle/viewmodel/InitializerViewModelFactoryKt\n*L\n1#1,806:1\n35#2:807\n77#2,2:808\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Companion\n*L\n99#1:807\n100#1:808,2\n*E\n"})
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @NotNull
+        public final ViewModelProvider.Factory factory$urbanairship_preference_center_release(@NotNull final String preferenceCenterId) {
+            Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+            InitializerViewModelFactoryBuilder initializerViewModelFactoryBuilder = new InitializerViewModelFactoryBuilder();
+            initializerViewModelFactoryBuilder.addInitializer(Reflection.getOrCreateKotlinClass(PreferenceCenterViewModel.class), new Function1() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$Companion$factory$1$1
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                {
+                    super(1);
+                }
+
+                @Override // kotlin.jvm.functions.Function1
+                public final PreferenceCenterViewModel invoke(CreationExtras initializer) {
+                    Intrinsics.checkNotNullParameter(initializer, "$this$initializer");
+                    return new PreferenceCenterViewModel(preferenceCenterId, SavedStateHandleSupport.createSavedStateHandle(initializer), null, null, null, null, null, null, null, 508, null);
+                }
+            });
+            return initializerViewModelFactoryBuilder.build();
+        }
+
+        private Companion() {
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ PreferenceCenterViewModel(String str, SavedStateHandle savedStateHandle, PreferenceCenter preferenceCenter, AirshipChannel airshipChannel, Contact contact, CoroutineDispatcher coroutineDispatcher, ActionRunner actionRunner, ConditionStateMonitor conditionStateMonitor, CoroutineDispatcher coroutineDispatcher2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        AirshipChannel airshipChannel2;
+        Contact contact2;
+        ConditionStateMonitor conditionStateMonitor2;
+        PreferenceCenter preferenceCenterShared = (i & 4) != 0 ? PreferenceCenter.INSTANCE.shared() : preferenceCenter;
+        if ((i & 8) != 0) {
+            AirshipChannel channel = UAirship.shared().getChannel();
+            Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
+            airshipChannel2 = channel;
+        } else {
+            airshipChannel2 = airshipChannel;
+        }
+        if ((i & 16) != 0) {
+            Contact contact3 = UAirship.shared().getContact();
+            Intrinsics.checkNotNullExpressionValue(contact3, "getContact(...)");
+            contact2 = contact3;
+        } else {
+            contact2 = contact;
+        }
+        CoroutineDispatcher io2 = (i & 32) != 0 ? Dispatchers.getIO() : coroutineDispatcher;
+        ActionRunner actionRunner2 = (i & 64) != 0 ? DefaultActionRunner.INSTANCE : actionRunner;
+        if ((i & 128) != 0) {
+            conditionStateMonitor2 = new ConditionStateMonitor(null, 1, 0 == true ? 1 : 0);
+        } else {
+            conditionStateMonitor2 = conditionStateMonitor;
+        }
+        this(str, savedStateHandle, preferenceCenterShared, airshipChannel2, contact2, io2, actionRunner2, conditionStateMonitor2, (i & 256) != 0 ? Dispatchers.getMain().getImmediate() : coroutineDispatcher2);
+    }
+
+    @JvmOverloads
+    public PreferenceCenterViewModel(@NotNull String preferenceCenterId, @NotNull SavedStateHandle savedStateHandle, @NotNull PreferenceCenter preferenceCenter, @NotNull AirshipChannel channel, @NotNull Contact contact, @NotNull CoroutineDispatcher ioDispatcher, @NotNull ActionRunner actionRunner, @NotNull ConditionStateMonitor conditionMonitor, @NotNull CoroutineDispatcher dispatcher) {
+        Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
+        Intrinsics.checkNotNullParameter(savedStateHandle, "savedStateHandle");
+        Intrinsics.checkNotNullParameter(preferenceCenter, "preferenceCenter");
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Intrinsics.checkNotNullParameter(contact, "contact");
+        Intrinsics.checkNotNullParameter(ioDispatcher, "ioDispatcher");
+        Intrinsics.checkNotNullParameter(actionRunner, "actionRunner");
+        Intrinsics.checkNotNullParameter(conditionMonitor, "conditionMonitor");
+        Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
+        this.preferenceCenterId = preferenceCenterId;
+        this.savedStateHandle = savedStateHandle;
+        this.preferenceCenter = preferenceCenter;
+        this.channel = channel;
+        this.contact = contact;
+        this.ioDispatcher = ioDispatcher;
+        this.actionRunner = actionRunner;
+        this.conditionMonitor = conditionMonitor;
+        this.dispatcher = dispatcher;
+        State.Content content = (State.Content) savedStateHandle.get("state");
+        this.restoredState = content;
+        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(content == null ? State.Loading.INSTANCE : content);
+        this.stateFlow = MutableStateFlow;
+        this.actions = SharedFlowKt.MutableSharedFlow$default(0, 0, (BufferOverflow) null, 7, (Object) null);
+        Channel channelChannel$default = ChannelKt.Channel$default(0, (BufferOverflow) null, (Function1) null, 7, (Object) null);
+        this.effectsChannel = channelChannel$default;
+        this.states = FlowKt.asStateFlow(MutableStateFlow);
+        this.effects = FlowKt.onEach(FlowKt.receiveAsFlow(channelChannel$default), new C06221(null));
+        BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), dispatcher, (CoroutineStart) null, new AnonymousClass1(null), 2, (Object) null);
+        BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), dispatcher, (CoroutineStart) null, new AnonymousClass2(null), 2, (Object) null);
+        BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), dispatcher, (CoroutineStart) null, new AnonymousClass3(null), 2, (Object) null);
+        final Flow<Condition.State> states = conditionMonitor.getStates();
+        FlowKt.launchIn(FlowKt.flowOn(FlowKt.onEach(new Flow<Action.ConditionStateChanged>() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$special$$inlined$map$1
+
+            /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$special$$inlined$map$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
+            @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel\n*L\n1#1,218:1\n50#2:219\n152#3:220\n*E\n"})
+            public static final class AnonymousClass2<T> implements FlowCollector {
+                final /* synthetic */ FlowCollector $this_unsafeFlow;
+
+                /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$special$$inlined$map$1$2$1, reason: invalid class name */
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$special$$inlined$map$1$2", f = "PreferenceCenterViewModel.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
+                @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
+                public static final class AnonymousClass1 extends ContinuationImpl {
+                    int label;
+                    /* synthetic */ Object result;
+
+                    public AnonymousClass1(Continuation continuation) {
+                        super(continuation);
+                    }
+
+                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Nullable
+                    public final Object invokeSuspend(@NotNull Object obj) {
+                        this.result = obj;
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
+                    }
+                }
+
+                public AnonymousClass2(FlowCollector flowCollector) {
+                    this.$this_unsafeFlow = flowCollector;
+                }
+
+                /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+                @Nullable
+                public final Object emit(Object obj, @NotNull Continuation continuation) {
+                    AnonymousClass1 anonymousClass1;
+                    if (continuation instanceof AnonymousClass1) {
+                        anonymousClass1 = (AnonymousClass1) continuation;
+                        int i = anonymousClass1.label;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
+                        } else {
+                            anonymousClass1 = new AnonymousClass1(continuation);
+                        }
+                    } else {
+                        anonymousClass1 = new AnonymousClass1(continuation);
+                    }
+                    Object obj2 = anonymousClass1.result;
+                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                    int i2 = anonymousClass1.label;
+                    if (i2 == 0) {
+                        ResultKt.throwOnFailure(obj2);
+                        FlowCollector flowCollector = this.$this_unsafeFlow;
+                        PreferenceCenterViewModel.Action.ConditionStateChanged conditionStateChanged = new PreferenceCenterViewModel.Action.ConditionStateChanged((Condition.State) obj);
+                        anonymousClass1.label = 1;
+                        if (flowCollector.emit(conditionStateChanged, anonymousClass1) == coroutine_suspended) {
+                            return coroutine_suspended;
+                        }
+                    } else {
+                        if (i2 != 1) {
+                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                        }
+                        ResultKt.throwOnFailure(obj2);
+                    }
+                    return Unit.INSTANCE;
+                }
+            }
+
+            @Nullable
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = states.collect(new AnonymousClass2(flowCollector), continuation);
+                return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
+            }
+        }, new AnonymousClass5(null)), dispatcher), ViewModelKt.getViewModelScope(this));
+        this.showResendButtonJobs = new LinkedHashMap();
+        this.hidePendingLabelJobs = new LinkedHashMap();
+    }
+
+    static {
+        Duration.Companion companion = Duration.Companion;
+        DurationUnit durationUnit = DurationUnit.SECONDS;
+        defaultPendingLabelHideDelay = DurationKt.toDuration(30, durationUnit);
+        defaultResendLabelHideDelay = DurationKt.toDuration(15, durationUnit);
+    }
+
+    @NotNull
+    public StateFlow<State> getStates() {
+        return this.states;
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$effects$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06221 extends SuspendLambda implements Function2 {
+        /* synthetic */ Object L$0;
+        int label;
+
+        C06221(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            C06221 c06221 = new C06221(continuation);
+            c06221.L$0 = obj;
+            return c06221;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Effect effect, Continuation continuation) {
+            return ((C06221) create(effect, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            if (this.label != 0) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+            UALog.v("! " + ((Effect) this.L$0), new Object[0]);
+            return Unit.INSTANCE;
+        }
+    }
+
+    @NotNull
+    public Flow<Effect> getEffects() {
+        return this.effects;
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function2 {
+        private /* synthetic */ Object L$0;
+        int label;
+
+        AnonymousClass1(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            AnonymousClass1 anonymousClass1 = PreferenceCenterViewModel.this.new AnonymousClass1(continuation);
+            anonymousClass1.L$0 = obj;
+            return anonymousClass1;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                final CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
+                MutableSharedFlow mutableSharedFlow = PreferenceCenterViewModel.this.actions;
+                final PreferenceCenterViewModel preferenceCenterViewModel = PreferenceCenterViewModel.this;
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.1.1
+                    public final Object emit(Action action, Continuation continuation) {
+                        UALog.v("< " + action, new Object[0]);
+                        BuildersKt.launch$default(coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new C00131(preferenceCenterViewModel, action, null), 3, (Object) null);
+                        BuildersKt.launch$default(coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass2(preferenceCenterViewModel, action, null), 3, (Object) null);
+                        return Unit.INSTANCE;
+                    }
+
+                    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$1$1$1, reason: invalid class name and collision with other inner class name */
+                    static final class C00131 extends SuspendLambda implements Function2 {
+                        final /* synthetic */ Action $action;
+                        int label;
+                        final /* synthetic */ PreferenceCenterViewModel this$0;
+
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                        C00131(PreferenceCenterViewModel preferenceCenterViewModel, Action action, Continuation continuation) {
+                            super(2, continuation);
+                            this.this$0 = preferenceCenterViewModel;
+                            this.$action = action;
+                        }
+
+                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        public final Continuation create(Object obj, Continuation continuation) {
+                            return new C00131(this.this$0, this.$action, continuation);
+                        }
+
+                        @Override // kotlin.jvm.functions.Function2
+                        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+                            return ((C00131) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+                        }
+
+                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        public final Object invokeSuspend(Object obj) {
+                            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                            int i = this.label;
+                            if (i == 0) {
+                                ResultKt.throwOnFailure(obj);
+                                PreferenceCenterViewModel preferenceCenterViewModel = this.this$0;
+                                Action action = this.$action;
+                                this.label = 1;
+                                obj = preferenceCenterViewModel.changes(action, this);
+                                if (obj == coroutine_suspended) {
+                                    return coroutine_suspended;
+                                }
+                            } else {
+                                if (i == 1) {
+                                    ResultKt.throwOnFailure(obj);
+                                } else {
+                                    if (i != 2) {
+                                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                                    }
+                                    ResultKt.throwOnFailure(obj);
+                                }
+                                return Unit.INSTANCE;
+                            }
+                            Flow flowScanConcat = FlowExtensionsKt.scanConcat((Flow) obj, this.this$0.getStates().getValue(), new C00141(this.this$0));
+                            final PreferenceCenterViewModel preferenceCenterViewModel2 = this.this$0;
+                            FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.1.1.1.2
+                                public final Object emit(State state, Continuation continuation) {
+                                    State.Content content = state instanceof State.Content ? (State.Content) state : null;
+                                    if (content != null) {
+                                        preferenceCenterViewModel2.savedStateHandle.set("state", content);
+                                    }
+                                    preferenceCenterViewModel2.stateFlow.setValue(state);
+                                    return Unit.INSTANCE;
+                                }
+                            };
+                            this.label = 2;
+                            if (flowScanConcat.collect(flowCollector, this) == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                            return Unit.INSTANCE;
+                        }
+
+                        /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$1$1$1$1, reason: invalid class name and collision with other inner class name */
+                        /* synthetic */ class C00141 extends FunctionReferenceImpl implements Function3, SuspendFunction {
+                            C00141(Object obj) {
+                                super(3, obj, PreferenceCenterViewModel.class, "states", "states(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+                            }
+
+                            @Override // kotlin.jvm.functions.Function3
+                            public final Object invoke(State state, Change change, Continuation continuation) {
+                                return ((PreferenceCenterViewModel) this.receiver).states(state, change, continuation);
+                            }
+                        }
+                    }
+
+                    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$1$1$2, reason: invalid class name */
+                    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
+                        final /* synthetic */ Action $action;
+                        int label;
+                        final /* synthetic */ PreferenceCenterViewModel this$0;
+
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                        AnonymousClass2(PreferenceCenterViewModel preferenceCenterViewModel, Action action, Continuation continuation) {
+                            super(2, continuation);
+                            this.this$0 = preferenceCenterViewModel;
+                            this.$action = action;
+                        }
+
+                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        public final Continuation create(Object obj, Continuation continuation) {
+                            return new AnonymousClass2(this.this$0, this.$action, continuation);
+                        }
+
+                        @Override // kotlin.jvm.functions.Function2
+                        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+                            return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+                        }
+
+                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        public final Object invokeSuspend(Object obj) {
+                            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                            int i = this.label;
+                            if (i == 0) {
+                                ResultKt.throwOnFailure(obj);
+                                PreferenceCenterViewModel preferenceCenterViewModel = this.this$0;
+                                Action action = this.$action;
+                                this.label = 1;
+                                obj = preferenceCenterViewModel.effects(action, this);
+                                if (obj == coroutine_suspended) {
+                                    return coroutine_suspended;
+                                }
+                            } else {
+                                if (i == 1) {
+                                    ResultKt.throwOnFailure(obj);
+                                } else {
+                                    if (i != 2) {
+                                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                                    }
+                                    ResultKt.throwOnFailure(obj);
+                                }
+                                return Unit.INSTANCE;
+                            }
+                            C00151 c00151 = new C00151(this.this$0.effectsChannel);
+                            this.label = 2;
+                            if (((Flow) obj).collect(c00151, this) == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                            return Unit.INSTANCE;
+                        }
+
+                        /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$1$1$2$1, reason: invalid class name and collision with other inner class name */
+                        /* synthetic */ class C00151 implements FlowCollector, FunctionAdapter {
+                            final /* synthetic */ Channel $tmp0;
+
+                            C00151(Channel channel) {
+                                this.$tmp0 = channel;
+                            }
+
+                            public final boolean equals(Object obj) {
+                                if ((obj instanceof FlowCollector) && (obj instanceof FunctionAdapter)) {
+                                    return Intrinsics.areEqual(getFunctionDelegate(), ((FunctionAdapter) obj).getFunctionDelegate());
+                                }
+                                return false;
+                            }
+
+                            @Override // kotlin.jvm.internal.FunctionAdapter
+                            public final Function getFunctionDelegate() {
+                                return new FunctionReferenceImpl(2, this.$tmp0, Channel.class, "send", "send(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+                            }
+
+                            public final int hashCode() {
+                                return getFunctionDelegate().hashCode();
+                            }
+
+                            public final Object emit(Effect effect, Continuation continuation) {
+                                Object objSend = this.$tmp0.send(effect, continuation);
+                                return objSend == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objSend : Unit.INSTANCE;
+                            }
+                        }
+                    }
+                };
+                this.label = 1;
+                if (mutableSharedFlow.collect(flowCollector, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            throw new KotlinNothingValueException();
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
+        int label;
+
+        AnonymousClass2(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new AnonymousClass2(continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                Flow flowDrop = FlowKt.drop(PreferenceCenterViewModel.this.contact.getNamedUserIdFlow(), 1);
+                final PreferenceCenterViewModel preferenceCenterViewModel = PreferenceCenterViewModel.this;
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.2.1
+                    public final Object emit(String str, Continuation continuation) {
+                        Object objEmit = preferenceCenterViewModel.actions.emit(Action.Refresh.INSTANCE, continuation);
+                        return objEmit == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objEmit : Unit.INSTANCE;
+                    }
+                };
+                this.label = 1;
+                if (flowDrop.collect(flowCollector, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
+        int label;
+
+        AnonymousClass3(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new AnonymousClass3(continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((AnonymousClass3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                StateFlow<State> states = PreferenceCenterViewModel.this.getStates();
+                AnonymousClass1 anonymousClass1 = new FlowCollector() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.3.1
+                    public final Object emit(State state, Continuation continuation) {
+                        UALog.v("> " + state, new Object[0]);
+                        return Unit.INSTANCE;
+                    }
+                };
+                this.label = 1;
+                if (states.collect(anonymousClass1, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            throw new KotlinNothingValueException();
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$5, reason: invalid class name */
+    static final class AnonymousClass5 extends SuspendLambda implements Function2 {
+        /* synthetic */ Object L$0;
+        int label;
+
+        AnonymousClass5(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            AnonymousClass5 anonymousClass5 = PreferenceCenterViewModel.this.new AnonymousClass5(continuation);
+            anonymousClass5.L$0 = obj;
+            return anonymousClass5;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Action.ConditionStateChanged conditionStateChanged, Continuation continuation) {
+            return ((AnonymousClass5) create(conditionStateChanged, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                Action.ConditionStateChanged conditionStateChanged = (Action.ConditionStateChanged) this.L$0;
+                MutableSharedFlow mutableSharedFlow = PreferenceCenterViewModel.this.actions;
+                this.label = 1;
+                if (mutableSharedFlow.emit(conditionStateChanged, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$handle$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06261 extends SuspendLambda implements Function2 {
+        final /* synthetic */ Action $action;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C06261(Action action, Continuation continuation) {
+            super(2, continuation);
+            this.$action = action;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new C06261(this.$action, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((C06261) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                MutableSharedFlow mutableSharedFlow = PreferenceCenterViewModel.this.actions;
+                Action action = this.$action;
+                this.label = 1;
+                if (mutableSharedFlow.emit(action, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    public void handle(@NotNull Action action) {
+        Intrinsics.checkNotNullParameter(action, "action");
+        BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), this.dispatcher, (CoroutineStart) null, new C06261(action, null), 2, (Object) null);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Object changes(Action action, Continuation continuation) {
+        if (action instanceof Action.Refresh) {
+            return refresh();
+        }
+        if (action instanceof Action.PreferenceItemChanged) {
+            Action.PreferenceItemChanged preferenceItemChanged = (Action.PreferenceItemChanged) action;
+            return updatePreference$default(this, preferenceItemChanged.getItem(), null, preferenceItemChanged.isEnabled(), 2, null);
+        }
+        if (action instanceof Action.ScopedPreferenceItemChanged) {
+            Action.ScopedPreferenceItemChanged scopedPreferenceItemChanged = (Action.ScopedPreferenceItemChanged) action;
+            return updatePreference(scopedPreferenceItemChanged.getItem(), scopedPreferenceItemChanged.getScopes(), scopedPreferenceItemChanged.isEnabled());
+        }
+        if (action instanceof Action.ConditionStateChanged) {
+            return FlowKt.flowOf(new Change.UpdateConditionState(((Action.ConditionStateChanged) action).getState()));
+        }
+        if (action instanceof Action.UpdateContactChannel) {
+            Action.UpdateContactChannel updateContactChannel = (Action.UpdateContactChannel) action;
+            return FlowKt.flowOf(new Change.UpdateContactChannel(updateContactChannel.getChannel(), updateContactChannel.getChannelState()));
+        }
+        return FlowKt.emptyFlow();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:29:0x0096  */
+    /* JADX WARN: Code duplicated, block: B:30:0x00ad  */
+    /* JADX WARN: Code duplicated, block: B:32:0x00b5  */
+    /* JADX WARN: Code duplicated, block: B:34:0x00d2  */
+    /* JADX WARN: Code duplicated, block: B:43:0x00f2  */
+    /* JADX WARN: Code duplicated, block: B:44:0x010d  */
+    /* JADX WARN: Code duplicated, block: B:46:0x0115  */
+    /* JADX WARN: Code duplicated, block: B:48:0x0132  */
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    public Object effects(Action action, Continuation continuation) {
+        C06232 c06232;
+        Flow flowFlowOf;
+        Item.ContactManagement.RegistrationOptions.Email registrationOptions;
+        Flow flowFlowOf2;
+        AirshipInputValidation.Result result;
+        Object showContactManagementAddDialogError;
+        AirshipInputValidation.Result result2;
+        Object showContactManagementAddDialogError2;
+        if (continuation instanceof C06232) {
+            c06232 = (C06232) continuation;
+            int i = c06232.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c06232.label = i - IntCompanionObject.MIN_VALUE;
+            } else {
+                c06232 = new C06232(continuation);
+            }
+        } else {
+            c06232 = new C06232(continuation);
+        }
+        Object objValidateSmsAction = c06232.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i2 = c06232.label;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                action = (Action) c06232.L$1;
+                this = (PreferenceCenterViewModel) c06232.L$0;
+                ResultKt.throwOnFailure(objValidateSmsAction);
+                result = (AirshipInputValidation.Result) objValidateSmsAction;
+                if (result instanceof AirshipInputValidation.Result.Valid) {
+                    showContactManagementAddDialogError = Effect.DismissContactManagementAddDialog.INSTANCE;
+                    this.handle(new Action.RegisterChannel.Email(((Action.ValidateEmailChannel) action).getItem(), ((AirshipInputValidation.Result.Valid) result).getAddress()));
+                } else if (Intrinsics.areEqual(result, AirshipInputValidation.Result.Invalid.INSTANCE)) {
+                    showContactManagementAddDialogError = new Effect.ShowContactManagementAddDialogError(((Action.ValidateEmailChannel) action).getItem().getPlatform().getErrorMessages$urbanairship_preference_center_release().getInvalidMessage());
+                } else {
+                    throw new NoWhenBranchMatchedException();
+                }
+                return FlowKt.flowOf(showContactManagementAddDialogError);
+            }
+            if (i2 != 2) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            action = (Action) c06232.L$1;
+            this = (PreferenceCenterViewModel) c06232.L$0;
+            ResultKt.throwOnFailure(objValidateSmsAction);
+            result2 = (AirshipInputValidation.Result) objValidateSmsAction;
+            if (result2 instanceof AirshipInputValidation.Result.Valid) {
+                showContactManagementAddDialogError2 = Effect.DismissContactManagementAddDialog.INSTANCE;
+                Action.ValidateSmsChannel validateSmsChannel = (Action.ValidateSmsChannel) action;
+                this.handle(new Action.RegisterChannel.Sms(validateSmsChannel.getItem(), ((AirshipInputValidation.Result.Valid) result2).getAddress(), validateSmsChannel.getSenderId()));
+            } else if (Intrinsics.areEqual(result2, AirshipInputValidation.Result.Invalid.INSTANCE)) {
+                showContactManagementAddDialogError2 = new Effect.ShowContactManagementAddDialogError(((Action.ValidateSmsChannel) action).getItem().getPlatform().getErrorMessages$urbanairship_preference_center_release().getInvalidMessage());
+            } else {
+                throw new NoWhenBranchMatchedException();
+            }
+            return FlowKt.flowOf(showContactManagementAddDialogError2);
+        }
+        ResultKt.throwOnFailure(objValidateSmsAction);
+        if (action instanceof Action.ButtonActions) {
+            Flow flowEmptyFlow = FlowKt.emptyFlow();
+            ActionRunnerKt.run$default(this.actionRunner, ((Action.ButtonActions) action).getActions(), (Integer) null, (ActionRunRequestExtender) null, 6, (Object) null);
+            return flowEmptyFlow;
+        }
+        if (action instanceof Action.RequestAddChannel) {
+            return FlowKt.flowOf(new Effect.ShowContactManagementAddDialog(((Action.RequestAddChannel) action).getItem()));
+        }
+        if (action instanceof Action.ValidateEmailChannel) {
+            c06232.L$0 = this;
+            c06232.L$1 = action;
+            c06232.label = 1;
+            objValidateSmsAction = validateEmailAction((Action.ValidateEmailChannel) action, c06232);
+            if (objValidateSmsAction == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            result = (AirshipInputValidation.Result) objValidateSmsAction;
+            if (result instanceof AirshipInputValidation.Result.Valid) {
+                showContactManagementAddDialogError = Effect.DismissContactManagementAddDialog.INSTANCE;
+                this.handle(new Action.RegisterChannel.Email(((Action.ValidateEmailChannel) action).getItem(), ((AirshipInputValidation.Result.Valid) result).getAddress()));
+            } else if (Intrinsics.areEqual(result, AirshipInputValidation.Result.Invalid.INSTANCE)) {
+                showContactManagementAddDialogError = new Effect.ShowContactManagementAddDialogError(((Action.ValidateEmailChannel) action).getItem().getPlatform().getErrorMessages$urbanairship_preference_center_release().getInvalidMessage());
+            } else {
+                throw new NoWhenBranchMatchedException();
+            }
+            return FlowKt.flowOf(showContactManagementAddDialogError);
+        }
+        if (action instanceof Action.ValidateSmsChannel) {
+            c06232.L$0 = this;
+            c06232.L$1 = action;
+            c06232.label = 2;
+            objValidateSmsAction = validateSmsAction((Action.ValidateSmsChannel) action, c06232);
+            if (objValidateSmsAction == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            result2 = (AirshipInputValidation.Result) objValidateSmsAction;
+            if (result2 instanceof AirshipInputValidation.Result.Valid) {
+                showContactManagementAddDialogError2 = Effect.DismissContactManagementAddDialog.INSTANCE;
+                Action.ValidateSmsChannel validateSmsChannel2 = (Action.ValidateSmsChannel) action;
+                this.handle(new Action.RegisterChannel.Sms(validateSmsChannel2.getItem(), ((AirshipInputValidation.Result.Valid) result2).getAddress(), validateSmsChannel2.getSenderId()));
+            } else if (Intrinsics.areEqual(result2, AirshipInputValidation.Result.Invalid.INSTANCE)) {
+                showContactManagementAddDialogError2 = new Effect.ShowContactManagementAddDialogError(((Action.ValidateSmsChannel) action).getItem().getPlatform().getErrorMessages$urbanairship_preference_center_release().getInvalidMessage());
+            } else {
+                throw new NoWhenBranchMatchedException();
+            }
+            return FlowKt.flowOf(showContactManagementAddDialogError2);
+        }
+        if (action instanceof Action.ConfirmAddChannel) {
+            return FlowKt.flowOf(new Effect.ShowContactManagementAddConfirmDialog(((Action.ConfirmAddChannel) action).getItem()));
+        }
+        if (action instanceof Action.RequestRemoveChannel) {
+            Action.RequestRemoveChannel requestRemoveChannel = (Action.RequestRemoveChannel) action;
+            return FlowKt.flowOf(new Effect.ShowContactManagementRemoveDialog(requestRemoveChannel.getItem(), requestRemoveChannel.getChannel()));
+        }
+        if (action instanceof Action.RegisterChannel.Sms) {
+            Action.RegisterChannel.Sms sms = (Action.RegisterChannel.Sms) action;
+            this.contact.registerSms(sms.getAddress(), SmsRegistrationOptions.INSTANCE.options(sms.getSenderId()));
+            return (sms.getItem().getAddPrompt().getPrompt().getOnSubmit() == null || (flowFlowOf2 = FlowKt.flowOf(new Effect.ShowContactManagementAddConfirmDialog(sms.getItem()))) == null) ? FlowKt.emptyFlow() : flowFlowOf2;
+        }
+        if (action instanceof Action.RegisterChannel.Email) {
+            Action.RegisterChannel.Email email = (Action.RegisterChannel.Email) action;
+            Item.ContactManagement.Platform platform = email.getItem().getPlatform();
+            Item.ContactManagement.Platform.Email email2 = platform instanceof Item.ContactManagement.Platform.Email ? (Item.ContactManagement.Platform.Email) platform : null;
+            this.contact.registerEmail(email.getAddress(), EmailRegistrationOptions.INSTANCE.options(null, (email2 == null || (registrationOptions = email2.getRegistrationOptions()) == null) ? null : registrationOptions.getProperties(), true));
+            return (email.getItem().getAddPrompt().getPrompt().getOnSubmit() == null || (flowFlowOf = FlowKt.flowOf(new Effect.ShowContactManagementAddConfirmDialog(email.getItem()))) == null) ? FlowKt.emptyFlow() : flowFlowOf;
+        }
+        if (action instanceof Action.UnregisterChannel) {
+            Flow flowEmptyFlow2 = FlowKt.emptyFlow();
+            Contact.disassociateChannel$default(this.contact, ((Action.UnregisterChannel) action).getChannel(), false, 2, null);
+            return flowEmptyFlow2;
+        }
+        if (action instanceof Action.ResendChannelVerification) {
+            BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), this.dispatcher, (CoroutineStart) null, new AnonymousClass9(action, null), 2, (Object) null);
+            Action.ResendChannelVerification resendChannelVerification = (Action.ResendChannelVerification) action;
+            this.contact.resendDoubleOptIn(resendChannelVerification.getChannel());
+            return FlowKt.flowOf(new Effect.ShowChannelVerificationResentDialog(resendChannelVerification.getItem()));
+        }
+        return FlowKt.emptyFlow();
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$effects$9, reason: invalid class name */
+    static final class AnonymousClass9 extends SuspendLambda implements Function2 {
+        final /* synthetic */ Action $action;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        AnonymousClass9(Action action, Continuation continuation) {
+            super(2, continuation);
+            this.$action = action;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new AnonymousClass9(this.$action, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((AnonymousClass9) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                PreferenceCenterViewModel.this.handle(new Action.UpdateContactChannel(((Action.ResendChannelVerification) this.$action).getChannel(), new State.Content.ContactChannelState(false, true)));
+                Duration.Companion companion = Duration.Companion;
+                long j = RangesKt.coerceAtLeast(Duration.box-impl(DurationKt.toDuration(((Action.ResendChannelVerification) this.$action).getItem().getPlatform().getResendOptions$urbanairship_preference_center_release().getInterval(), DurationUnit.SECONDS)), Duration.box-impl(PreferenceCenterViewModel.defaultResendLabelHideDelay)).unbox-impl();
+                this.label = 1;
+                if (DelayKt.delay-VtjQ1oo(j, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            PreferenceCenterViewModel.this.handle(new Action.UpdateContactChannel(((Action.ResendChannelVerification) this.$action).getChannel(), new State.Content.ContactChannelState(true, true)));
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Object validateEmailAction(Action.ValidateEmailChannel validateEmailChannel, Continuation continuation) {
+        return this.preferenceCenter.getInputValidator().validate(new AirshipInputValidation.Request.ValidateEmail(new AirshipInputValidation.Request.Email(validateEmailChannel.getAddress())), continuation);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Object validateSmsAction(Action.ValidateSmsChannel validateSmsChannel, Continuation continuation) {
+        return this.preferenceCenter.getInputValidator().validate(new AirshipInputValidation.Request.ValidateSms(new AirshipInputValidation.Request.Sms(validateSmsChannel.getAddress(), new AirshipInputValidation.Request.Sms.ValidationOptions.Sender(validateSmsChannel.getSenderId(), validateSmsChannel.getPrefix()), null, 4, null)), continuation);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    public Object states(State state, Change change, Continuation continuation) {
+        Set setMinus;
+        Set setMinus2;
+        State.Content state2;
+        if (change instanceof Change.ShowLoading) {
+            state = State.Loading.INSTANCE;
+        } else if (change instanceof Change.ShowContent) {
+            if (state instanceof State.Content) {
+                state2 = ((State.Content) state).merge(((Change.ShowContent) change).getState(), new Function1() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.states.2
+                    {
+                        super(1);
+                    }
+
+                    @Override // kotlin.jvm.functions.Function1
+                    public final State.Content.ContactChannelState invoke(ContactChannel channel) {
+                        Intrinsics.checkNotNullParameter(channel, "channel");
+                        boolean zIsOptedIn = PreferenceCenterViewModelKt.isOptedIn(channel);
+                        boolean z = !zIsOptedIn;
+                        if (!zIsOptedIn) {
+                            PreferenceCenterViewModel.schedulePendingResendVisibilityChanges$default(PreferenceCenterViewModel.this, channel, false, 2, null);
+                        } else {
+                            PreferenceCenterViewModel.this.cancelPendingResendVisibilityChanges(channel);
+                        }
+                        return new State.Content.ContactChannelState(false, z);
+                    }
+                }, new Function2() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.states.3
+                    {
+                        super(2);
+                    }
+
+                    @Override // kotlin.jvm.functions.Function2
+                    public final State.Content.ContactChannelState invoke(ContactChannel channel, State.Content.ContactChannelState channelState) {
+                        Intrinsics.checkNotNullParameter(channel, "channel");
+                        Intrinsics.checkNotNullParameter(channelState, "channelState");
+                        if (!PreferenceCenterViewModelKt.isOptedIn(channel)) {
+                            PreferenceCenterViewModel.this.schedulePendingResendVisibilityChanges(channel, true);
+                        } else {
+                            PreferenceCenterViewModel.this.cancelPendingResendVisibilityChanges(channel);
+                        }
+                        return channelState;
+                    }
+                });
+            } else {
+                state2 = ((Change.ShowContent) change).getState();
+            }
+            state = state2;
+        } else if (change instanceof Change.ShowError) {
+            state = new State.Error(null, ((Change.ShowError) change).getError(), 1, 0 == true ? 1 : 0);
+        } else if (change instanceof Change.UpdateSubscriptions) {
+            if (state instanceof State.Content) {
+                Change.UpdateSubscriptions updateSubscriptions = (Change.UpdateSubscriptions) change;
+                if (updateSubscriptions.isSubscribed()) {
+                    setMinus2 = SetsKt.plus(((State.Content) state).getChannelSubscriptions(), updateSubscriptions.getSubscriptionId());
+                } else {
+                    setMinus2 = SetsKt.minus(((State.Content) state).getChannelSubscriptions(), updateSubscriptions.getSubscriptionId());
+                }
+                state = State.Content.copy$default((State.Content) state, null, null, null, null, null, setMinus2, null, null, null, 479, null);
+            }
+        } else if (change instanceof Change.UpdateScopedSubscriptions) {
+            if (state instanceof State.Content) {
+                State.Content content = (State.Content) state;
+                Change.UpdateScopedSubscriptions updateScopedSubscriptions = (Change.UpdateScopedSubscriptions) change;
+                Set<Scope> setEmptySet = content.getContactSubscriptions().get(updateScopedSubscriptions.getSubscriptionId());
+                if (setEmptySet == null) {
+                    setEmptySet = SetsKt.emptySet();
+                }
+                if (updateScopedSubscriptions.isSubscribed()) {
+                    setMinus = SetsKt.plus((Set) setEmptySet, (Iterable) updateScopedSubscriptions.getScopes());
+                } else {
+                    setMinus = SetsKt.minus((Set) setEmptySet, (Iterable) updateScopedSubscriptions.getScopes());
+                }
+                Map mutableMap = MapsKt.toMutableMap(content.getContactSubscriptions());
+                mutableMap.put(updateScopedSubscriptions.getSubscriptionId(), setMinus);
+                state = State.Content.copy$default(content, null, null, null, null, null, null, mutableMap, null, null, 447, null);
+            }
+        } else if (change instanceof Change.UpdateConditionState) {
+            if (state instanceof State.Content) {
+                Condition.State state3 = ((Change.UpdateConditionState) change).getState();
+                State.Content content2 = (State.Content) state;
+                state = State.Content.copy$default(content2, null, state3, PreferenceCenterViewModelKt.asPrefCenterItems(PreferenceCenterViewModelKt.filterByConditions(content2.getConfig(), state3)), null, null, null, null, null, null, 505, null);
+            }
+        } else if (change instanceof Change.UpdateContactChannel) {
+            if (state instanceof State.Content) {
+                State.Content content3 = (State.Content) state;
+                Map<ContactChannel, State.Content.ContactChannelState> contactChannelState = content3.getContactChannelState();
+                ArrayList arrayList = new ArrayList(contactChannelState.size());
+                for (Map.Entry<ContactChannel, State.Content.ContactChannelState> entry : contactChannelState.entrySet()) {
+                    ContactChannel key = entry.getKey();
+                    State.Content.ContactChannelState value = entry.getValue();
+                    Change.UpdateContactChannel updateContactChannel = (Change.UpdateContactChannel) change;
+                    State.Content.ContactChannelState state4 = updateContactChannel.getState();
+                    if (Intrinsics.areEqual(key, updateContactChannel.getChannel())) {
+                        value = value.copy(state4.getShowResendButton(), state4.getShowPendingButton());
+                    }
+                    arrayList.add(TuplesKt.to(key, value));
+                }
+                state = State.Content.copy$default(content3, null, null, null, null, null, null, null, null, MapsKt.toMap(arrayList), KotlinVersion.MAX_COMPONENT_VALUE, null);
+            }
+        } else {
+            throw new NoWhenBranchMatchedException();
+        }
+        return FlowKt.flowOf(state);
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06271 extends SuspendLambda implements Function2 {
+        private /* synthetic */ Object L$0;
+        int label;
+
+        C06271(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            C06271 c06271 = PreferenceCenterViewModel.this.new C06271(continuation);
+            c06271.L$0 = obj;
+            return c06271;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
+            return ((C06271) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            FlowCollector flowCollector;
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                flowCollector = (FlowCollector) this.L$0;
+                Change.ShowLoading showLoading = Change.ShowLoading.INSTANCE;
+                this.L$0 = flowCollector;
+                this.label = 1;
+                if (flowCollector.emit(showLoading, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i == 1) {
+                    flowCollector = (FlowCollector) this.L$0;
+                    ResultKt.throwOnFailure(obj);
+                } else {
+                    if (i != 2) {
+                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                    }
+                    ResultKt.throwOnFailure(obj);
+                }
+                return Unit.INSTANCE;
+            }
+            final Flow flowEnrichedConfig = PreferenceCenterViewModel.this.enrichedConfig();
+            final PreferenceCenterViewModel preferenceCenterViewModel = PreferenceCenterViewModel.this;
+            Flow flowFlowOn = FlowKt.flowOn(FlowKt.catch(new Flow<Change.ShowContent>() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1$invokeSuspend$$inlined$map$1
+
+                /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1$invokeSuspend$$inlined$map$1$2, reason: invalid class name */
+                @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
+                @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$refresh$1\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,218:1\n50#2:219\n405#3,14:220\n419#3,3:238\n424#3:242\n1271#4,2:234\n1285#4,2:236\n1288#4:241\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$refresh$1\n*L\n418#1:234,2\n418#1:236,2\n418#1:241\n*E\n"})
+                public static final class AnonymousClass2<T> implements FlowCollector {
+                    final /* synthetic */ FlowCollector $this_unsafeFlow;
+                    final /* synthetic */ PreferenceCenterViewModel this$0;
+
+                    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1$invokeSuspend$$inlined$map$1$2$1, reason: invalid class name */
+                    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                    @DebugMetadata(c = "com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1$invokeSuspend$$inlined$map$1$2", f = "PreferenceCenterViewModel.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
+                    @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
+                    public static final class AnonymousClass1 extends ContinuationImpl {
+                        int label;
+                        /* synthetic */ Object result;
+
+                        public AnonymousClass1(Continuation continuation) {
+                            super(continuation);
+                        }
+
+                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        @Nullable
+                        public final Object invokeSuspend(@NotNull Object obj) {
+                            this.result = obj;
+                            this.label |= IntCompanionObject.MIN_VALUE;
+                            return AnonymousClass2.this.emit(null, this);
+                        }
+                    }
+
+                    public AnonymousClass2(FlowCollector flowCollector, PreferenceCenterViewModel preferenceCenterViewModel) {
+                        this.$this_unsafeFlow = flowCollector;
+                        this.this$0 = preferenceCenterViewModel;
+                    }
+
+                    /* JADX WARN: Code duplicated, block: B:7:0x0017  */
+                    @Nullable
+                    public final Object emit(Object obj, @NotNull Continuation continuation) {
+                        AnonymousClass1 anonymousClass1;
+                        if (continuation instanceof AnonymousClass1) {
+                            anonymousClass1 = (AnonymousClass1) continuation;
+                            int i = anonymousClass1.label;
+                            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                                anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
+                            } else {
+                                anonymousClass1 = new AnonymousClass1(continuation);
+                            }
+                        } else {
+                            anonymousClass1 = new AnonymousClass1(continuation);
+                        }
+                        Object obj2 = anonymousClass1.result;
+                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                        int i2 = anonymousClass1.label;
+                        if (i2 == 0) {
+                            ResultKt.throwOnFailure(obj2);
+                            FlowCollector flowCollector = this.$this_unsafeFlow;
+                            PreferenceCenterViewModel.EnrichedConfig enrichedConfig = (PreferenceCenterViewModel.EnrichedConfig) obj;
+                            PreferenceCenterConfig preferenceCenterConfigComponent1 = enrichedConfig.component1();
+                            Set setComponent2 = enrichedConfig.component2();
+                            Map mapComponent3 = enrichedConfig.component3();
+                            Set setComponent4 = enrichedConfig.component4();
+                            Condition.State currentState = this.this$0.conditionMonitor.getCurrentState();
+                            List<PrefCenterItem> listAsPrefCenterItems = PreferenceCenterViewModelKt.asPrefCenterItems(PreferenceCenterViewModelKt.filterByConditions(preferenceCenterConfigComponent1, currentState));
+                            CommonDisplay display = preferenceCenterConfigComponent1.getDisplay();
+                            String name = display.getName();
+                            String description = display.getDescription();
+                            LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(setComponent4, 10)), 16));
+                            for (Iterator<T> it = setComponent4.iterator(); it.hasNext(); it = it) {
+                                T next = it.next();
+                                ContactChannel contactChannel = (ContactChannel) next;
+                                linkedHashMap.put(next, new PreferenceCenterViewModel.State.Content.ContactChannelState(!PreferenceCenterViewModelKt.isOptedIn(contactChannel), !PreferenceCenterViewModelKt.isOptedIn(contactChannel)));
+                            }
+                            PreferenceCenterViewModel.Change.ShowContent showContent = new PreferenceCenterViewModel.Change.ShowContent(new PreferenceCenterViewModel.State.Content(preferenceCenterConfigComponent1, currentState, listAsPrefCenterItems, name, description, setComponent2, mapComponent3, setComponent4, linkedHashMap));
+                            anonymousClass1.label = 1;
+                            if (flowCollector.emit(showContent, anonymousClass1) == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                        } else {
+                            if (i2 != 1) {
+                                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                            }
+                            ResultKt.throwOnFailure(obj2);
+                        }
+                        return Unit.INSTANCE;
+                    }
+                }
+
+                @Nullable
+                public Object collect(@NotNull FlowCollector flowCollector2, @NotNull Continuation continuation) {
+                    Object objCollect = flowEnrichedConfig.collect(new AnonymousClass2(flowCollector2, preferenceCenterViewModel), continuation);
+                    return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
+                }
+            }, new AnonymousClass2(null)), PreferenceCenterViewModel.this.ioDispatcher);
+            this.L$0 = null;
+            this.label = 2;
+            if (FlowKt.emitAll(flowCollector, flowFlowOn, this) == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            return Unit.INSTANCE;
+        }
+
+        /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$refresh$1$2, reason: invalid class name */
+        static final class AnonymousClass2 extends SuspendLambda implements Function3 {
+            private /* synthetic */ Object L$0;
+            /* synthetic */ Object L$1;
+            int label;
+
+            AnonymousClass2(Continuation continuation) {
+                super(3, continuation);
+            }
+
+            @Override // kotlin.jvm.functions.Function3
+            public final Object invoke(FlowCollector flowCollector, Throwable th, Continuation continuation) {
+                AnonymousClass2 anonymousClass2 = new AnonymousClass2(continuation);
+                anonymousClass2.L$0 = flowCollector;
+                anonymousClass2.L$1 = th;
+                return anonymousClass2.invokeSuspend(Unit.INSTANCE);
+            }
+
+            /* JADX WARN: Multi-variable type inference failed */
+            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            public final Object invokeSuspend(Object obj) {
+                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                int i = this.label;
+                int i2 = 1;
+                if (i == 0) {
+                    ResultKt.throwOnFailure(obj);
+                    FlowCollector flowCollector = (FlowCollector) this.L$0;
+                    Throwable th = (Throwable) this.L$1;
+                    UALog.e(th, "Failed to fetch preference center data!", new Object[0]);
+                    Change.ShowError showError = new Change.ShowError(null, th, i2, 0 == true ? 1 : 0);
+                    this.L$0 = null;
+                    this.label = 1;
+                    if (flowCollector.emit(showError, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                } else {
+                    if (i != 1) {
+                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                    }
+                    ResultKt.throwOnFailure(obj);
+                }
+                return Unit.INSTANCE;
+            }
+        }
+    }
+
+    private Flow refresh() {
+        return FlowKt.flow(new C06271(null));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Map mergeSubscriptions(Set channelSubscriptions, Map contactSubscriptions) {
+        Set of;
+        Map mutableMap = MapsKt.toMutableMap(contactSubscriptions);
+        Iterator it = channelSubscriptions.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Set set = (Set) mutableMap.get(str);
+            if (set != null && (of = CollectionsKt.toMutableSet(set)) != null) {
+                of.add(Scope.APP);
+            } else {
+                of = SetsKt.setOf(Scope.APP);
+            }
+            mutableMap.put(str, of);
+        }
+        return MapsKt.toMap(mutableMap);
+    }
+
+    static /* synthetic */ Flow updatePreference$default(PreferenceCenterViewModel preferenceCenterViewModel, Item item, Set set, boolean z, int i, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: updatePreference");
+        }
+        if ((i & 2) != 0) {
+            set = SetsKt.emptySet();
+        }
+        return preferenceCenterViewModel.updatePreference(item, set, z);
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$updatePreference$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06321 extends SuspendLambda implements Function2 {
+        final /* synthetic */ boolean $isEnabled;
+        final /* synthetic */ Item $item;
+        final /* synthetic */ Set $scopes;
+        private /* synthetic */ Object L$0;
+        int label;
+        final /* synthetic */ PreferenceCenterViewModel this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C06321(Item item, Set set, boolean z, PreferenceCenterViewModel preferenceCenterViewModel, Continuation continuation) {
+            super(2, continuation);
+            this.$item = item;
+            this.$scopes = set;
+            this.$isEnabled = z;
+            this.this$0 = preferenceCenterViewModel;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            C06321 c06321 = new C06321(this.$item, this.$scopes, this.$isEnabled, this.this$0, continuation);
+            c06321.L$0 = obj;
+            return c06321;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
+            return ((C06321) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                FlowCollector flowCollector = (FlowCollector) this.L$0;
+                UALog.v("Updating preference item: id = " + this.$item.getId() + ", title = " + this.$item.getDisplay().getName() + ", scopes = " + this.$scopes + ", state = " + this.$isEnabled, new Object[0]);
+                Item item = this.$item;
+                if (item instanceof Item.ChannelSubscription) {
+                    PreferenceCenterViewModel preferenceCenterViewModel = this.this$0;
+                    boolean z = this.$isEnabled;
+                    Item.ChannelSubscription channelSubscription = (Item.ChannelSubscription) item;
+                    preferenceCenterViewModel.channel.editSubscriptionLists().mutate(channelSubscription.getSubscriptionId(), z).apply();
+                    Change.UpdateSubscriptions updateSubscriptions = new Change.UpdateSubscriptions(channelSubscription.getSubscriptionId(), z);
+                    this.label = 1;
+                    if (flowCollector.emit(updateSubscriptions, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                } else if (item instanceof Item.ContactSubscription) {
+                    PreferenceCenterViewModel preferenceCenterViewModel2 = this.this$0;
+                    Set<Scope> set = this.$scopes;
+                    boolean z2 = this.$isEnabled;
+                    Item.ContactSubscription contactSubscription = (Item.ContactSubscription) item;
+                    preferenceCenterViewModel2.contact.editSubscriptionLists().mutate(contactSubscription.getSubscriptionId(), set, z2).apply();
+                    Change.UpdateScopedSubscriptions updateScopedSubscriptions = new Change.UpdateScopedSubscriptions(contactSubscription.getSubscriptionId(), set, z2);
+                    this.label = 2;
+                    if (flowCollector.emit(updateScopedSubscriptions, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                } else if (item instanceof Item.ContactSubscriptionGroup) {
+                    PreferenceCenterViewModel preferenceCenterViewModel3 = this.this$0;
+                    Set<Scope> set2 = this.$scopes;
+                    boolean z3 = this.$isEnabled;
+                    Item.ContactSubscriptionGroup contactSubscriptionGroup = (Item.ContactSubscriptionGroup) item;
+                    preferenceCenterViewModel3.contact.editSubscriptionLists().mutate(contactSubscriptionGroup.getSubscriptionId(), set2, z3).apply();
+                    Change.UpdateScopedSubscriptions updateScopedSubscriptions2 = new Change.UpdateScopedSubscriptions(contactSubscriptionGroup.getSubscriptionId(), set2, z3);
+                    this.label = 3;
+                    if (flowCollector.emit(updateScopedSubscriptions2, this) == coroutine_suspended) {
+                        return coroutine_suspended;
+                    }
+                }
+            } else {
+                if (i != 1 && i != 2 && i != 3) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    private Flow updatePreference(Item item, Set scopes, boolean isEnabled) {
+        return FlowKt.flow(new C06321(item, scopes, isEnabled, this, null));
+    }
+
+    public void cancelPendingResendVisibilityChanges(@NotNull ContactChannel channel) {
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        cancelPendingVisibilityChanges(channel);
+        cancelResendVisibilityChanges(channel);
+    }
+
+    public void cancelPendingVisibilityChanges(@NotNull ContactChannel channel) {
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Job job = (Job) this.hidePendingLabelJobs.get(channel);
+        if (job != null) {
+            Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
+        }
+        this.hidePendingLabelJobs.remove(channel);
+    }
+
+    public void cancelResendVisibilityChanges(@NotNull ContactChannel channel) {
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        Job job = (Job) this.showResendButtonJobs.get(channel);
+        if (job != null) {
+            Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
+        }
+        this.showResendButtonJobs.remove(channel);
+    }
+
+    public static /* synthetic */ void schedulePendingResendVisibilityChanges$default(PreferenceCenterViewModel preferenceCenterViewModel, ContactChannel contactChannel, boolean z, int i, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: schedulePendingResendVisibilityChanges");
+        }
+        if ((i & 2) != 0) {
+            z = false;
+        }
+        preferenceCenterViewModel.schedulePendingResendVisibilityChanges(contactChannel, z);
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$schedulePendingResendVisibilityChanges$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06281 extends SuspendLambda implements Function2 {
+        final /* synthetic */ ContactChannel $channel;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C06281(ContactChannel contactChannel, Continuation continuation) {
+            super(2, continuation);
+            this.$channel = contactChannel;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new C06281(this.$channel, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((C06281) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                long j = PreferenceCenterViewModel.defaultResendLabelHideDelay;
+                this.label = 1;
+                if (DelayKt.delay-VtjQ1oo(j, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            PreferenceCenterViewModel.this.handle(new Action.UpdateContactChannel(this.$channel, new State.Content.ContactChannelState(true, true)));
+            return Unit.INSTANCE;
+        }
+    }
+
+    public void schedulePendingResendVisibilityChanges(@NotNull ContactChannel channel, boolean onlyHide) {
+        Intrinsics.checkNotNullParameter(channel, "channel");
+        if (!onlyHide) {
+            cancelResendVisibilityChanges(channel);
+            this.showResendButtonJobs.put(channel, BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), this.dispatcher, (CoroutineStart) null, new C06281(channel, null), 2, (Object) null));
+        }
+        cancelPendingVisibilityChanges(channel);
+        this.hidePendingLabelJobs.put(channel, BuildersKt.launch$default(ViewModelKt.getViewModelScope(this), this.dispatcher, (CoroutineStart) null, new C06292(channel, null), 2, (Object) null));
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$schedulePendingResendVisibilityChanges$2, reason: invalid class name and case insensitive filesystem */
+    static final class C06292 extends SuspendLambda implements Function2 {
+        final /* synthetic */ ContactChannel $channel;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C06292(ContactChannel contactChannel, Continuation continuation) {
+            super(2, continuation);
+            this.$channel = contactChannel;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return PreferenceCenterViewModel.this.new C06292(this.$channel, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
+            return ((C06292) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                long j = PreferenceCenterViewModel.defaultPendingLabelHideDelay;
+                this.label = 1;
+                if (DelayKt.delay-VtjQ1oo(j, this) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            PreferenceCenterViewModel.this.handle(new Action.UpdateContactChannel(this.$channel, new State.Content.ContactChannelState(false, false)));
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    static final class EnrichedConfig {
+        private final Set channelSubscriptions;
+        private final PreferenceCenterConfig config;
+        private final Set contactChannels;
+        private final Map contactSubscriptions;
+
+        public static /* synthetic */ EnrichedConfig copy$default(EnrichedConfig enrichedConfig, PreferenceCenterConfig preferenceCenterConfig, Set set, Map map, Set set2, int i, Object obj) {
+            if ((i & 1) != 0) {
+                preferenceCenterConfig = enrichedConfig.config;
+            }
+            if ((i & 2) != 0) {
+                set = enrichedConfig.channelSubscriptions;
+            }
+            if ((i & 4) != 0) {
+                map = enrichedConfig.contactSubscriptions;
+            }
+            if ((i & 8) != 0) {
+                set2 = enrichedConfig.contactChannels;
+            }
+            return enrichedConfig.copy(preferenceCenterConfig, set, map, set2);
+        }
+
+        public final PreferenceCenterConfig component1() {
+            return this.config;
+        }
+
+        public final Set component2() {
+            return this.channelSubscriptions;
+        }
+
+        public final Map component3() {
+            return this.contactSubscriptions;
+        }
+
+        public final Set component4() {
+            return this.contactChannels;
+        }
+
+        public final EnrichedConfig copy(PreferenceCenterConfig config, Set channelSubscriptions, Map contactSubscriptions, Set contactChannels) {
+            Intrinsics.checkNotNullParameter(config, "config");
+            Intrinsics.checkNotNullParameter(channelSubscriptions, "channelSubscriptions");
+            Intrinsics.checkNotNullParameter(contactSubscriptions, "contactSubscriptions");
+            Intrinsics.checkNotNullParameter(contactChannels, "contactChannels");
+            return new EnrichedConfig(config, channelSubscriptions, contactSubscriptions, contactChannels);
+        }
+
+        public boolean equals(Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (!(obj instanceof EnrichedConfig)) {
+                return false;
+            }
+            EnrichedConfig enrichedConfig = (EnrichedConfig) obj;
+            return Intrinsics.areEqual(this.config, enrichedConfig.config) && Intrinsics.areEqual(this.channelSubscriptions, enrichedConfig.channelSubscriptions) && Intrinsics.areEqual(this.contactSubscriptions, enrichedConfig.contactSubscriptions) && Intrinsics.areEqual(this.contactChannels, enrichedConfig.contactChannels);
+        }
+
+        public int hashCode() {
+            return (((((this.config.hashCode() * 31) + this.channelSubscriptions.hashCode()) * 31) + this.contactSubscriptions.hashCode()) * 31) + this.contactChannels.hashCode();
+        }
+
+        public String toString() {
+            return "EnrichedConfig(config=" + this.config + ", channelSubscriptions=" + this.channelSubscriptions + ", contactSubscriptions=" + this.contactSubscriptions + ", contactChannels=" + this.contactChannels + ')';
+        }
+
+        public EnrichedConfig(PreferenceCenterConfig config, Set channelSubscriptions, Map contactSubscriptions, Set contactChannels) {
+            Intrinsics.checkNotNullParameter(config, "config");
+            Intrinsics.checkNotNullParameter(channelSubscriptions, "channelSubscriptions");
+            Intrinsics.checkNotNullParameter(contactSubscriptions, "contactSubscriptions");
+            Intrinsics.checkNotNullParameter(contactChannels, "contactChannels");
+            this.config = config;
+            this.channelSubscriptions = channelSubscriptions;
+            this.contactSubscriptions = contactSubscriptions;
+            this.contactChannels = contactChannels;
+        }
+
+        public final PreferenceCenterConfig getConfig() {
+            return this.config;
+        }
+
+        public /* synthetic */ EnrichedConfig(PreferenceCenterConfig preferenceCenterConfig, Set set, Map map, Set set2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this(preferenceCenterConfig, (i & 2) != 0 ? SetsKt.emptySet() : set, (i & 4) != 0 ? MapsKt.emptyMap() : map, (i & 8) != 0 ? SetsKt.emptySet() : set2);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Flow enrichedConfig() {
+        final Flow config = getConfig(this.preferenceCenterId);
+        return FlowKt.distinctUntilChanged(FlowKt.flatMapConcat(new Flow<EnrichedConfig>() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$$inlined$map$1
+
+            /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$$inlined$map$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
+            @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel\n*L\n1#1,218:1\n50#2:219\n527#3:220\n*E\n"})
+            public static final class AnonymousClass2<T> implements FlowCollector {
+                final /* synthetic */ FlowCollector $this_unsafeFlow;
+
+                /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$$inlined$map$1$2$1, reason: invalid class name */
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$$inlined$map$1$2", f = "PreferenceCenterViewModel.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
+                @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
+                public static final class AnonymousClass1 extends ContinuationImpl {
+                    int label;
+                    /* synthetic */ Object result;
+
+                    public AnonymousClass1(Continuation continuation) {
+                        super(continuation);
+                    }
+
+                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Nullable
+                    public final Object invokeSuspend(@NotNull Object obj) {
+                        this.result = obj;
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
+                    }
+                }
+
+                public AnonymousClass2(FlowCollector flowCollector) {
+                    this.$this_unsafeFlow = flowCollector;
+                }
+
+                /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+                @Nullable
+                public final Object emit(Object obj, @NotNull Continuation continuation) {
+                    AnonymousClass1 anonymousClass1;
+                    if (continuation instanceof AnonymousClass1) {
+                        anonymousClass1 = (AnonymousClass1) continuation;
+                        int i = anonymousClass1.label;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
+                        } else {
+                            anonymousClass1 = new AnonymousClass1(continuation);
+                        }
+                    } else {
+                        anonymousClass1 = new AnonymousClass1(continuation);
+                    }
+                    Object obj2 = anonymousClass1.result;
+                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                    int i2 = anonymousClass1.label;
+                    if (i2 == 0) {
+                        ResultKt.throwOnFailure(obj2);
+                        FlowCollector flowCollector = this.$this_unsafeFlow;
+                        PreferenceCenterViewModel.EnrichedConfig enrichedConfig = new PreferenceCenterViewModel.EnrichedConfig((PreferenceCenterConfig) obj, null, null, null, 14, null);
+                        anonymousClass1.label = 1;
+                        if (flowCollector.emit(enrichedConfig, anonymousClass1) == coroutine_suspended) {
+                            return coroutine_suspended;
+                        }
+                    } else {
+                        if (i2 != 1) {
+                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                        }
+                        ResultKt.throwOnFailure(obj2);
+                    }
+                    return Unit.INSTANCE;
+                }
+            }
+
+            @Nullable
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = config.collect(new AnonymousClass2(flowCollector), continuation);
+                return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
+            }
+        }, new C06243(null)));
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$3, reason: invalid class name and case insensitive filesystem */
+    static final class C06243 extends SuspendLambda implements Function2 {
+        /* synthetic */ Object L$0;
+        int label;
+
+        C06243(Continuation continuation) {
+            super(2, continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            C06243 c06243 = PreferenceCenterViewModel.this.new C06243(continuation);
+            c06243.L$0 = obj;
+            return c06243;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(EnrichedConfig enrichedConfig, Continuation continuation) {
+            return ((C06243) create(enrichedConfig, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            Flow flowFlowOf;
+            Flow flowFlowOf2;
+            IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            if (this.label != 0) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+            EnrichedConfig enrichedConfig = (EnrichedConfig) this.L$0;
+            PreferenceCenterConfig config = enrichedConfig.getConfig();
+            Options options = config.getOptions();
+            boolean mergeChannelDataToContact = options != null ? options.getMergeChannelDataToContact() : false;
+            boolean z = config.getHasChannelSubscriptions() || mergeChannelDataToContact;
+            boolean hasContactSubscriptions = config.getHasContactSubscriptions();
+            boolean hasContactManagement = config.getHasContactManagement();
+            if (z) {
+                flowFlowOf = PreferenceCenterViewModel.this.getChannelSubscriptions();
+            } else {
+                Result.Companion companion = Result.INSTANCE;
+                flowFlowOf = FlowKt.flowOf(Result.m215boximpl(Result.m216constructorimpl(SetsKt.emptySet())));
+            }
+            if (hasContactSubscriptions) {
+                flowFlowOf2 = PreferenceCenterViewModel.this.getContactSubscriptions();
+            } else {
+                Result.Companion companion2 = Result.INSTANCE;
+                flowFlowOf2 = FlowKt.flowOf(Result.m215boximpl(Result.m216constructorimpl(MapsKt.emptyMap())));
+            }
+            return FlowKt.combine(flowFlowOf, flowFlowOf2, hasContactManagement ? PreferenceCenterViewModel.this.getAssociatedChannels() : FlowKt.flowOf(SetsKt.emptySet()), new AnonymousClass1(enrichedConfig, PreferenceCenterViewModel.this, mergeChannelDataToContact, null));
+        }
+
+        /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$enrichedConfig$3$1, reason: invalid class name */
+        static final class AnonymousClass1 extends SuspendLambda implements Function4 {
+            final /* synthetic */ EnrichedConfig $enrichedConfig;
+            final /* synthetic */ boolean $mergeChannelDataToContact;
+            /* synthetic */ Object L$0;
+            /* synthetic */ Object L$1;
+            /* synthetic */ Object L$2;
+            int label;
+            final /* synthetic */ PreferenceCenterViewModel this$0;
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            AnonymousClass1(EnrichedConfig enrichedConfig, PreferenceCenterViewModel preferenceCenterViewModel, boolean z, Continuation continuation) {
+                super(4, continuation);
+                this.$enrichedConfig = enrichedConfig;
+                this.this$0 = preferenceCenterViewModel;
+                this.$mergeChannelDataToContact = z;
+            }
+
+            @Override // kotlin.jvm.functions.Function4
+            public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3, Object obj4) {
+                return invoke(((Result) obj).getValue(), ((Result) obj2).getValue(), (Set) obj3, (Continuation) obj4);
+            }
+
+            public final Object invoke(Object obj, Object obj2, Set set, Continuation continuation) {
+                AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$enrichedConfig, this.this$0, this.$mergeChannelDataToContact, continuation);
+                anonymousClass1.L$0 = Result.m215boximpl(obj);
+                anonymousClass1.L$1 = Result.m215boximpl(obj2);
+                anonymousClass1.L$2 = set;
+                return anonymousClass1.invokeSuspend(Unit.INSTANCE);
+            }
+
+            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            public final Object invokeSuspend(Object obj) {
+                Map contactSubscriptionsAsMap;
+                IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                if (this.label != 0) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+                Object value = ((Result) this.L$0).getValue();
+                Object value2 = ((Result) this.L$1).getValue();
+                Set set = (Set) this.L$2;
+                EnrichedConfig enrichedConfig = this.$enrichedConfig;
+                Set channelSubscriptionsAsSet = this.this$0.getChannelSubscriptionsAsSet(value);
+                if (this.$mergeChannelDataToContact) {
+                    PreferenceCenterViewModel preferenceCenterViewModel = this.this$0;
+                    contactSubscriptionsAsMap = preferenceCenterViewModel.mergeSubscriptions(preferenceCenterViewModel.getChannelSubscriptionsAsSet(value), this.this$0.getContactSubscriptionsAsMap(value2));
+                } else {
+                    contactSubscriptionsAsMap = this.this$0.getContactSubscriptionsAsMap(value2);
+                }
+                return EnrichedConfig.copy$default(enrichedConfig, null, channelSubscriptionsAsSet, contactSubscriptionsAsMap, CollectionsKt.toSet(set), 1, null);
+            }
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$getConfig$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06251 extends SuspendLambda implements Function2 {
+        final /* synthetic */ String $preferenceCenterId;
+        private /* synthetic */ Object L$0;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        C06251(String str, Continuation continuation) {
+            super(2, continuation);
+            this.$preferenceCenterId = str;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            C06251 c06251 = PreferenceCenterViewModel.this.new C06251(this.$preferenceCenterId, continuation);
+            c06251.L$0 = obj;
+            return c06251;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
+            return ((C06251) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            FlowCollector flowCollector;
+            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            int i = this.label;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                flowCollector = (FlowCollector) this.L$0;
+                PreferenceCenter preferenceCenter = PreferenceCenterViewModel.this.preferenceCenter;
+                String str = this.$preferenceCenterId;
+                this.L$0 = flowCollector;
+                this.label = 1;
+                obj = preferenceCenter.getConfig(str, this);
+                if (obj == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            } else {
+                if (i == 1) {
+                    flowCollector = (FlowCollector) this.L$0;
+                    ResultKt.throwOnFailure(obj);
+                } else {
+                    if (i != 2) {
+                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                    }
+                    ResultKt.throwOnFailure(obj);
+                }
+                return Unit.INSTANCE;
+            }
+            PreferenceCenterConfig preferenceCenterConfig = (PreferenceCenterConfig) obj;
+            if (preferenceCenterConfig == null) {
+                throw new IllegalStateException("Null preference center for id: " + this.$preferenceCenterId);
+            }
+            this.L$0 = null;
+            this.label = 2;
+            if (flowCollector.emit(preferenceCenterConfig, this) == coroutine_suspended) {
+                return coroutine_suspended;
+            }
+            return Unit.INSTANCE;
+        }
+    }
+
+    private Flow getConfig(String preferenceCenterId) {
+        return FlowKt.flow(new C06251(preferenceCenterId, null));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Flow getChannelSubscriptions() {
+        return this.channel.getSubscriptions();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Set getChannelSubscriptionsAsSet(Object subscriptionsResult) {
+        if (Result.m221isFailureimpl(subscriptionsResult)) {
+            subscriptionsResult = null;
+        }
+        Set set = (Set) subscriptionsResult;
+        return set != null ? set : SetsKt.emptySet();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Flow getContactSubscriptions() {
+        return this.contact.getSubscriptions();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Map getContactSubscriptionsAsMap(Object subscriptionsResult) {
+        if (Result.m221isFailureimpl(subscriptionsResult)) {
+            subscriptionsResult = null;
+        }
+        Map map = (Map) subscriptionsResult;
+        return map != null ? map : MapsKt.emptyMap();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Flow getAssociatedChannels() {
+        final Flow<Result<List<ContactChannel>>> channelContacts = this.contact.getChannelContacts();
+        return new Flow<Set<? extends ContactChannel>>() { // from class: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$getAssociatedChannels$$inlined$mapNotNull$1
+
+            /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$getAssociatedChannels$$inlined$mapNotNull$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
+            @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel\n*L\n1#1,218:1\n57#2:219\n58#2:221\n566#3:220\n*E\n"})
+            public static final class AnonymousClass2<T> implements FlowCollector {
+                final /* synthetic */ FlowCollector $this_unsafeFlow;
+
+                /* JADX INFO: renamed from: com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$getAssociatedChannels$$inlined$mapNotNull$1$2$1, reason: invalid class name */
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel$getAssociatedChannels$$inlined$mapNotNull$1$2", f = "PreferenceCenterViewModel.kt", i = {}, l = {221}, m = "emit", n = {}, s = {})
+                @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
+                public static final class AnonymousClass1 extends ContinuationImpl {
+                    int label;
+                    /* synthetic */ Object result;
+
+                    public AnonymousClass1(Continuation continuation) {
+                        super(continuation);
+                    }
+
+                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Nullable
+                    public final Object invokeSuspend(@NotNull Object obj) {
+                        this.result = obj;
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
+                    }
+                }
+
+                public AnonymousClass2(FlowCollector flowCollector) {
+                    this.$this_unsafeFlow = flowCollector;
+                }
+
+                /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+                @Nullable
+                public final Object emit(Object obj, @NotNull Continuation continuation) {
+                    AnonymousClass1 anonymousClass1;
+                    if (continuation instanceof AnonymousClass1) {
+                        anonymousClass1 = (AnonymousClass1) continuation;
+                        int i = anonymousClass1.label;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
+                        } else {
+                            anonymousClass1 = new AnonymousClass1(continuation);
+                        }
+                    } else {
+                        anonymousClass1 = new AnonymousClass1(continuation);
+                    }
+                    Object obj2 = anonymousClass1.result;
+                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                    int i2 = anonymousClass1.label;
+                    if (i2 == 0) {
+                        ResultKt.throwOnFailure(obj2);
+                        FlowCollector flowCollector = this.$this_unsafeFlow;
+                        Object value = ((Result) obj).getValue();
+                        ResultKt.throwOnFailure(value);
+                        Set set = CollectionsKt.toSet((Iterable) value);
+                        if (set != null) {
+                            anonymousClass1.label = 1;
+                            if (flowCollector.emit(set, anonymousClass1) == coroutine_suspended) {
+                                return coroutine_suspended;
+                            }
+                        }
+                    } else {
+                        if (i2 != 1) {
+                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                        }
+                        ResultKt.throwOnFailure(obj2);
+                    }
+                    return Unit.INSTANCE;
+                }
+            }
+
+            @Nullable
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = channelContacts.collect(new AnonymousClass2(flowCollector), continuation);
+                return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
+            }
+        };
+    }
+
+    @Parcelize
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:\u0003\u0003\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0003\u0006\u0007\b¨\u0006\t"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;", "Landroid/os/Parcelable;", "()V", "Content", "Error", "Loading", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Error;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Loading;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    public static abstract class State implements Parcelable {
+        public /* synthetic */ State(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private State() {
+        }
+
+        @Parcelize
+        @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bÇ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\t\u0010\u0003\u001a\u00020\u0004HÖ\u0001J\u0013\u0010\u0005\u001a\u00020\u00062\b\u0010\u0007\u001a\u0004\u0018\u00010\bHÖ\u0003J\t\u0010\t\u001a\u00020\u0004HÖ\u0001J\t\u0010\n\u001a\u00020\u000bHÖ\u0001J\u0019\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0004HÖ\u0001¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Loading;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;", "()V", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "toString", "", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class Loading extends State {
+
+            @NotNull
+            public static final Loading INSTANCE = new Loading();
+
+            @NotNull
+            public static final Parcelable.Creator<Loading> CREATOR = new Creator();
+
+            @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+            public static final class Creator implements Parcelable.Creator<Loading> {
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Loading createFromParcel(@NotNull Parcel parcel) {
+                    Intrinsics.checkNotNullParameter(parcel, "parcel");
+                    parcel.readInt();
+                    return Loading.INSTANCE;
+                }
+
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Loading[] newArray(int i) {
+                    return new Loading[i];
+                }
+            }
+
+            @Override // android.os.Parcelable
+            public int describeContents() {
+                return 0;
+            }
+
+            public boolean equals(@Nullable Object other) {
+                return this == other || (other instanceof Loading);
+            }
+
+            public int hashCode() {
+                return 1618719644;
+            }
+
+            @NotNull
+            public String toString() {
+                return "Loading";
+            }
+
+            @Override // android.os.Parcelable
+            public void writeToParcel(@NotNull Parcel parcel, int flags) {
+                Intrinsics.checkNotNullParameter(parcel, "out");
+                parcel.writeInt(1);
+            }
+
+            private Loading() {
+                super(null);
+            }
+        }
+
+        @Parcelize
+        @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0003\n\u0002\b\t\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\u001d\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\r\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\u0013\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013HÖ\u0003J\t\u0010\u0014\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0015\u001a\u00020\u0003HÖ\u0001J\u0019\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u000fHÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Error;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;", MessageCenter.MESSAGE_DATA_SCHEME, "", "error", "", "(Ljava/lang/String;Ljava/lang/Throwable;)V", "getError", "()Ljava/lang/Throwable;", "getMessage", "()Ljava/lang/String;", "component1", "component2", "copy", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "toString", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class Error extends State {
+
+            @NotNull
+            public static final Parcelable.Creator<Error> CREATOR = new Creator();
+            private final Throwable error;
+            private final String message;
+
+            @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+            public static final class Creator implements Parcelable.Creator<Error> {
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Error createFromParcel(@NotNull Parcel parcel) {
+                    Intrinsics.checkNotNullParameter(parcel, "parcel");
+                    return new Error(parcel.readString(), (Throwable) parcel.readSerializable());
+                }
+
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Error[] newArray(int i) {
+                    return new Error[i];
+                }
+            }
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public Error() {
+                this(null, 0 == true ? 1 : 0, 3, 0 == true ? 1 : 0);
+            }
+
+            public static /* synthetic */ Error copy$default(Error error, String str, Throwable th, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = error.message;
+                }
+                if ((i & 2) != 0) {
+                    th = error.error;
+                }
+                return error.copy(str, th);
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getMessage() {
+                return this.message;
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final Throwable getError() {
+                return this.error;
+            }
+
+            @NotNull
+            public final Error copy(@Nullable String message, @Nullable Throwable error) {
+                return new Error(message, error);
+            }
+
+            @Override // android.os.Parcelable
+            public int describeContents() {
+                return 0;
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof Error)) {
+                    return false;
+                }
+                Error error = (Error) other;
+                return Intrinsics.areEqual(this.message, error.message) && Intrinsics.areEqual(this.error, error.error);
+            }
+
+            public int hashCode() {
+                String str = this.message;
+                int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+                Throwable th = this.error;
+                return iHashCode + (th != null ? th.hashCode() : 0);
+            }
+
+            @NotNull
+            public String toString() {
+                return "Error(message=" + this.message + ", error=" + this.error + ')';
+            }
+
+            @Override // android.os.Parcelable
+            public void writeToParcel(@NotNull Parcel parcel, int flags) {
+                Intrinsics.checkNotNullParameter(parcel, "out");
+                parcel.writeString(this.message);
+                parcel.writeSerializable(this.error);
+            }
+
+            public Error(@Nullable String str, @Nullable Throwable th) {
+                super(null);
+                this.message = str;
+                this.error = th;
+            }
+
+            public /* synthetic */ Error(String str, Throwable th, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : th);
+            }
+
+            @Nullable
+            public final Throwable getError() {
+                return this.error;
+            }
+
+            @Nullable
+            public final String getMessage() {
+                return this.message;
+            }
+        }
+
+        @Parcelize
+        @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\"\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0087\b\u0018\u00002\u00020\u0001:\u0001EB\u0088\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012\b\u0010\t\u001a\u0004\u0018\u00010\n\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\n\u0012\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\n0\r\u0012\u0018\u0010\u000e\u001a\u0014\u0012\u0004\u0012\u00020\n\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\r0\u000f\u0012\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00120\r\u0012\u0017\u0010\u0013\u001a\u0013\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00140\u000f¢\u0006\u0002\b\u0015¢\u0006\u0002\u0010\u0016J\t\u0010(\u001a\u00020\u0003HÆ\u0003J\t\u0010)\u001a\u00020\u0005HÆ\u0003J\u000f\u0010*\u001a\b\u0012\u0004\u0012\u00020\b0\u0007HÆ\u0003J\u000b\u0010+\u001a\u0004\u0018\u00010\nHÆ\u0003J\u000b\u0010,\u001a\u0004\u0018\u00010\nHÆ\u0003J\u000f\u0010-\u001a\b\u0012\u0004\u0012\u00020\n0\rHÆ\u0003J\u001b\u0010.\u001a\u0014\u0012\u0004\u0012\u00020\n\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\r0\u000fHÆ\u0003J\u000f\u0010/\u001a\b\u0012\u0004\u0012\u00020\u00120\rHÆ\u0003J\u001a\u00100\u001a\u0013\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00140\u000f¢\u0006\u0002\b\u0015HÆ\u0003J\u009c\u0001\u00101\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\n2\u000e\b\u0002\u0010\f\u001a\b\u0012\u0004\u0012\u00020\n0\r2\u001a\b\u0002\u0010\u000e\u001a\u0014\u0012\u0004\u0012\u00020\n\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\r0\u000f2\u000e\b\u0002\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00120\r2\u0019\b\u0002\u0010\u0013\u001a\u0013\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00140\u000f¢\u0006\u0002\b\u0015HÆ\u0001J\t\u00102\u001a\u000203HÖ\u0001J\u0013\u00104\u001a\u0002052\b\u00106\u001a\u0004\u0018\u000107HÖ\u0003J\t\u00108\u001a\u000203HÖ\u0001J<\u00109\u001a\u00020\u00002\u0006\u0010:\u001a\u00020\u00002\u0012\u0010;\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00140<2\u0018\u0010=\u001a\u0014\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00140>J\t\u0010?\u001a\u00020\nHÖ\u0001J\u0019\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020C2\u0006\u0010D\u001a\u000203HÖ\u0001R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00020\n0\r¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\"\u0010\u0013\u001a\u0013\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00140\u000f¢\u0006\u0002\b\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00120\r¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0018R#\u0010\u000e\u001a\u0014\u0012\u0004\u0012\u00020\n\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\r0\u000f¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001eR\u001d\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\u000e\n\u0000\u0012\u0004\b!\u0010\"\u001a\u0004\b#\u0010$R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0013\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b'\u0010&¨\u0006F"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State;", "config", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "conditionState", "Lcom/urbanairship/preferencecenter/data/Condition$State;", "listItems", "", "Lcom/urbanairship/preferencecenter/ui/item/PrefCenterItem;", "title", "", "subtitle", "channelSubscriptions", "", "contactSubscriptions", "", "Lcom/urbanairship/contacts/Scope;", "contactChannels", "Lcom/urbanairship/contacts/ContactChannel;", "contactChannelState", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "Lkotlinx/parcelize/RawValue;", "(Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;Lcom/urbanairship/preferencecenter/data/Condition$State;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;)V", "getChannelSubscriptions", "()Ljava/util/Set;", "getConditionState", "()Lcom/urbanairship/preferencecenter/data/Condition$State;", "getConfig", "()Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "getContactChannelState", "()Ljava/util/Map;", "getContactChannels", "getContactSubscriptions", "getListItems$annotations", "()V", "getListItems", "()Ljava/util/List;", "getSubtitle", "()Ljava/lang/String;", "getTitle", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "merge", "update", "onNewChannel", "Lkotlin/Function1;", "onExistingChannel", "Lkotlin/Function2;", "toString", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "ContactChannelState", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        @SourceDebugExtension({"SMAP\nPreferenceCenterViewModel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content\n+ 2 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,806:1\n526#2:807\n511#2,6:808\n453#2:814\n403#2:815\n526#2:820\n511#2,6:821\n1238#3,4:816\n125#4:827\n152#4,3:828\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterViewModel.kt\ncom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content\n*L\n606#1:807\n606#1:808,6\n609#1:814\n609#1:815\n612#1:820\n612#1:821,6\n609#1:816,4\n615#1:827\n615#1:828,3\n*E\n"})
+        public static final /* data */ class Content extends State {
+
+            @NotNull
+            public static final Parcelable.Creator<Content> CREATOR = new Creator();
+            private final Set channelSubscriptions;
+            private final Condition.State conditionState;
+            private final PreferenceCenterConfig config;
+            private final Map contactChannelState;
+            private final Set contactChannels;
+            private final Map contactSubscriptions;
+            private final List listItems;
+            private final String subtitle;
+            private final String title;
+
+            @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+            public static final class Creator implements Parcelable.Creator<Content> {
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Content createFromParcel(@NotNull Parcel parcel) throws JsonException {
+                    Intrinsics.checkNotNullParameter(parcel, "parcel");
+                    PreferenceCenterConfig preferenceCenterConfigM105create = PreferenceCenterConfigParceler.INSTANCE.m105create(parcel);
+                    Condition.State stateCreateFromParcel = Condition.State.CREATOR.createFromParcel(parcel);
+                    String string = parcel.readString();
+                    String string2 = parcel.readString();
+                    int i = parcel.readInt();
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(i);
+                    for (int i2 = 0; i2 != i; i2++) {
+                        linkedHashSet.add(parcel.readString());
+                    }
+                    int i3 = parcel.readInt();
+                    LinkedHashMap linkedHashMap = new LinkedHashMap(i3);
+                    for (int i4 = 0; i4 != i3; i4++) {
+                        String string3 = parcel.readString();
+                        int i5 = parcel.readInt();
+                        LinkedHashSet linkedHashSet2 = new LinkedHashSet(i5);
+                        for (int i6 = 0; i6 != i5; i6++) {
+                            linkedHashSet2.add(Scope.valueOf(parcel.readString()));
+                        }
+                        linkedHashMap.put(string3, linkedHashSet2);
+                    }
+                    int i7 = parcel.readInt();
+                    LinkedHashSet linkedHashSet3 = new LinkedHashSet(i7);
+                    for (int i8 = 0; i8 != i7; i8++) {
+                        linkedHashSet3.add(ContactChannelParceler.INSTANCE.m107create(parcel));
+                    }
+                    int i9 = parcel.readInt();
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(i9);
+                    for (int i10 = 0; i10 != i9; i10++) {
+                        linkedHashMap2.put(ContactChannelParceler.INSTANCE.m107create(parcel), ContactChannelState.CREATOR.createFromParcel(parcel));
+                    }
+                    return new Content(preferenceCenterConfigM105create, stateCreateFromParcel, null, string, string2, linkedHashSet, linkedHashMap, linkedHashSet3, linkedHashMap2, 4, null);
+                }
+
+                /* JADX WARN: Can't rename method to resolve collision */
+                @Override // android.os.Parcelable.Creator
+                @NotNull
+                public final Content[] newArray(int i) {
+                    return new Content[i];
+                }
+            }
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public static /* synthetic */ Content copy$default(Content content, PreferenceCenterConfig preferenceCenterConfig, Condition.State state, List list, String str, String str2, Set set, Map map, Set set2, Map map2, int i, Object obj) {
+                return content.copy((i & 1) != 0 ? content.config : preferenceCenterConfig, (i & 2) != 0 ? content.conditionState : state, (i & 4) != 0 ? content.listItems : list, (i & 8) != 0 ? content.title : str, (i & 16) != 0 ? content.subtitle : str2, (i & 32) != 0 ? content.channelSubscriptions : set, (i & 64) != 0 ? content.contactSubscriptions : map, (i & 128) != 0 ? content.contactChannels : set2, (i & 256) != 0 ? content.contactChannelState : map2);
+            }
+
+            public static /* synthetic */ void getListItems$annotations() {
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final PreferenceCenterConfig getConfig() {
+                return this.config;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final Condition.State getConditionState() {
+                return this.conditionState;
+            }
+
+            @NotNull
+            public final List<PrefCenterItem> component3() {
+                return this.listItems;
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component4, reason: from getter */
+            public final String getTitle() {
+                return this.title;
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component5, reason: from getter */
+            public final String getSubtitle() {
+                return this.subtitle;
+            }
+
+            @NotNull
+            public final Set<String> component6() {
+                return this.channelSubscriptions;
+            }
+
+            @NotNull
+            public final Map<String, Set<Scope>> component7() {
+                return this.contactSubscriptions;
+            }
+
+            @NotNull
+            public final Set<ContactChannel> component8() {
+                return this.contactChannels;
+            }
+
+            @NotNull
+            public final Map<ContactChannel, ContactChannelState> component9() {
+                return this.contactChannelState;
+            }
+
+            @NotNull
+            public final Content copy(@NotNull PreferenceCenterConfig config, @NotNull Condition.State conditionState, @NotNull List<? extends PrefCenterItem> listItems, @Nullable String title, @Nullable String subtitle, @NotNull Set<String> channelSubscriptions, @NotNull Map<String, ? extends Set<? extends Scope>> contactSubscriptions, @NotNull Set<? extends ContactChannel> contactChannels, @NotNull Map<ContactChannel, ContactChannelState> contactChannelState) {
+                Intrinsics.checkNotNullParameter(config, "config");
+                Intrinsics.checkNotNullParameter(conditionState, "conditionState");
+                Intrinsics.checkNotNullParameter(listItems, "listItems");
+                Intrinsics.checkNotNullParameter(channelSubscriptions, "channelSubscriptions");
+                Intrinsics.checkNotNullParameter(contactSubscriptions, "contactSubscriptions");
+                Intrinsics.checkNotNullParameter(contactChannels, "contactChannels");
+                Intrinsics.checkNotNullParameter(contactChannelState, "contactChannelState");
+                return new Content(config, conditionState, listItems, title, subtitle, channelSubscriptions, contactSubscriptions, contactChannels, contactChannelState);
+            }
+
+            @Override // android.os.Parcelable
+            public int describeContents() {
+                return 0;
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof Content)) {
+                    return false;
+                }
+                Content content = (Content) other;
+                return Intrinsics.areEqual(this.config, content.config) && Intrinsics.areEqual(this.conditionState, content.conditionState) && Intrinsics.areEqual(this.listItems, content.listItems) && Intrinsics.areEqual(this.title, content.title) && Intrinsics.areEqual(this.subtitle, content.subtitle) && Intrinsics.areEqual(this.channelSubscriptions, content.channelSubscriptions) && Intrinsics.areEqual(this.contactSubscriptions, content.contactSubscriptions) && Intrinsics.areEqual(this.contactChannels, content.contactChannels) && Intrinsics.areEqual(this.contactChannelState, content.contactChannelState);
+            }
+
+            public int hashCode() {
+                int iHashCode = ((((this.config.hashCode() * 31) + this.conditionState.hashCode()) * 31) + this.listItems.hashCode()) * 31;
+                String str = this.title;
+                int iHashCode2 = (iHashCode + (str == null ? 0 : str.hashCode())) * 31;
+                String str2 = this.subtitle;
+                return ((((((((iHashCode2 + (str2 != null ? str2.hashCode() : 0)) * 31) + this.channelSubscriptions.hashCode()) * 31) + this.contactSubscriptions.hashCode()) * 31) + this.contactChannels.hashCode()) * 31) + this.contactChannelState.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "Content(config=" + this.config + ", conditionState=" + this.conditionState + ", listItems=" + this.listItems + ", title=" + this.title + ", subtitle=" + this.subtitle + ", channelSubscriptions=" + this.channelSubscriptions + ", contactSubscriptions=" + this.contactSubscriptions + ", contactChannels=" + this.contactChannels + ", contactChannelState=" + this.contactChannelState + ')';
+            }
+
+            @Override // android.os.Parcelable
+            public void writeToParcel(@NotNull Parcel parcel, int flags) throws JsonException {
+                Intrinsics.checkNotNullParameter(parcel, "out");
+                PreferenceCenterConfigParceler.INSTANCE.write(this.config, parcel, flags);
+                this.conditionState.writeToParcel(parcel, flags);
+                parcel.writeString(this.title);
+                parcel.writeString(this.subtitle);
+                Set set = this.channelSubscriptions;
+                parcel.writeInt(set.size());
+                Iterator it = set.iterator();
+                while (it.hasNext()) {
+                    parcel.writeString((String) it.next());
+                }
+                Map map = this.contactSubscriptions;
+                parcel.writeInt(map.size());
+                for (Map.Entry entry : map.entrySet()) {
+                    parcel.writeString((String) entry.getKey());
+                    Set set2 = (Set) entry.getValue();
+                    parcel.writeInt(set2.size());
+                    Iterator it2 = set2.iterator();
+                    while (it2.hasNext()) {
+                        parcel.writeString(((Scope) it2.next()).name());
+                    }
+                }
+                Set set3 = this.contactChannels;
+                parcel.writeInt(set3.size());
+                Iterator it3 = set3.iterator();
+                while (it3.hasNext()) {
+                    ContactChannelParceler.INSTANCE.write((ContactChannel) it3.next(), parcel, flags);
+                }
+                Map map2 = this.contactChannelState;
+                parcel.writeInt(map2.size());
+                for (Map.Entry entry2 : map2.entrySet()) {
+                    ContactChannelParceler.INSTANCE.write((ContactChannel) entry2.getKey(), parcel, flags);
+                    ((ContactChannelState) entry2.getValue()).writeToParcel(parcel, flags);
+                }
+            }
+
+            @NotNull
+            public final PreferenceCenterConfig getConfig() {
+                return this.config;
+            }
+
+            @NotNull
+            public final Condition.State getConditionState() {
+                return this.conditionState;
+            }
+
+            public /* synthetic */ Content(PreferenceCenterConfig preferenceCenterConfig, Condition.State state, List list, String str, String str2, Set set, Map map, Set set2, Map map2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this(preferenceCenterConfig, state, (i & 4) != 0 ? PreferenceCenterViewModelKt.asPrefCenterItems(PreferenceCenterViewModelKt.filterByConditions(preferenceCenterConfig, state)) : list, str, str2, set, map, set2, map2);
+            }
+
+            @NotNull
+            public final List<PrefCenterItem> getListItems() {
+                return this.listItems;
+            }
+
+            @Nullable
+            public final String getTitle() {
+                return this.title;
+            }
+
+            @Nullable
+            public final String getSubtitle() {
+                return this.subtitle;
+            }
+
+            @NotNull
+            public final Set<String> getChannelSubscriptions() {
+                return this.channelSubscriptions;
+            }
+
+            @NotNull
+            public final Map<String, Set<Scope>> getContactSubscriptions() {
+                return this.contactSubscriptions;
+            }
+
+            @NotNull
+            public final Set<ContactChannel> getContactChannels() {
+                return this.contactChannels;
+            }
+
+            @NotNull
+            public final Map<ContactChannel, ContactChannelState> getContactChannelState() {
+                return this.contactChannelState;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public Content(@NotNull PreferenceCenterConfig config, @NotNull Condition.State conditionState, @NotNull List<? extends PrefCenterItem> listItems, @Nullable String str, @Nullable String str2, @NotNull Set<String> channelSubscriptions, @NotNull Map<String, ? extends Set<? extends Scope>> contactSubscriptions, @NotNull Set<? extends ContactChannel> contactChannels, @NotNull Map<ContactChannel, ContactChannelState> contactChannelState) {
+                super(null);
+                Intrinsics.checkNotNullParameter(config, "config");
+                Intrinsics.checkNotNullParameter(conditionState, "conditionState");
+                Intrinsics.checkNotNullParameter(listItems, "listItems");
+                Intrinsics.checkNotNullParameter(channelSubscriptions, "channelSubscriptions");
+                Intrinsics.checkNotNullParameter(contactSubscriptions, "contactSubscriptions");
+                Intrinsics.checkNotNullParameter(contactChannels, "contactChannels");
+                Intrinsics.checkNotNullParameter(contactChannelState, "contactChannelState");
+                this.config = config;
+                this.conditionState = conditionState;
+                this.listItems = listItems;
+                this.title = str;
+                this.subtitle = str2;
+                this.channelSubscriptions = channelSubscriptions;
+                this.contactSubscriptions = contactSubscriptions;
+                this.contactChannels = contactChannels;
+                this.contactChannelState = contactChannelState;
+            }
+
+            @NotNull
+            public final Content merge(@NotNull Content update, @NotNull Function1<? super ContactChannel, ContactChannelState> onNewChannel, @NotNull Function2<? super ContactChannel, ? super ContactChannelState, ContactChannelState> onExistingChannel) {
+                Intrinsics.checkNotNullParameter(update, "update");
+                Intrinsics.checkNotNullParameter(onNewChannel, "onNewChannel");
+                Intrinsics.checkNotNullParameter(onExistingChannel, "onExistingChannel");
+                PreferenceCenterConfig preferenceCenterConfig = update.config;
+                List list = update.listItems;
+                String str = update.title;
+                String str2 = update.subtitle;
+                Set set = update.channelSubscriptions;
+                Map map = update.contactSubscriptions;
+                Set set2 = update.contactChannels;
+                Map map2 = this.contactChannelState;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                for (Map.Entry entry : map2.entrySet()) {
+                    if (update.contactChannels.contains(entry.getKey())) {
+                        linkedHashMap.put(entry.getKey(), entry.getValue());
+                    }
+                }
+                LinkedHashMap linkedHashMap2 = new LinkedHashMap(MapsKt.mapCapacity(linkedHashMap.size()));
+                for (Map.Entry entry2 : linkedHashMap.entrySet()) {
+                    linkedHashMap2.put(entry2.getKey(), onExistingChannel.invoke(entry2.getKey(), entry2.getValue()));
+                }
+                Map map3 = update.contactChannelState;
+                LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+                for (Map.Entry entry3 : map3.entrySet()) {
+                    if (!this.contactChannelState.containsKey(entry3.getKey())) {
+                        linkedHashMap3.put(entry3.getKey(), entry3.getValue());
+                    }
+                }
+                ArrayList arrayList = new ArrayList(linkedHashMap3.size());
+                for (Map.Entry entry4 : linkedHashMap3.entrySet()) {
+                    arrayList.add(TuplesKt.to(entry4.getKey(), onNewChannel.invoke(entry4.getKey())));
+                }
+                return copy$default(this, preferenceCenterConfig, null, list, str, str2, set, map, set2, MapsKt.plus(linkedHashMap2, arrayList), 2, null);
+            }
+
+            @Parcelize
+            @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\u0019\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\t\u0010\f\u001a\u00020\rHÖ\u0001J\u0013\u0010\u000e\u001a\u00020\u00032\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\rHÖ\u0001J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\u0019\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\rHÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "Landroid/os/Parcelable;", "showResendButton", "", "showPendingButton", "(ZZ)V", "getShowPendingButton", "()Z", "getShowResendButton", "component1", "component2", "copy", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "toString", "", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+            public static final /* data */ class ContactChannelState implements Parcelable {
+
+                @NotNull
+                public static final Parcelable.Creator<ContactChannelState> CREATOR = new Creator();
+                private final boolean showPendingButton;
+                private final boolean showResendButton;
+
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                public static final class Creator implements Parcelable.Creator<ContactChannelState> {
+                    /* JADX WARN: Can't rename method to resolve collision */
+                    @Override // android.os.Parcelable.Creator
+                    @NotNull
+                    public final ContactChannelState createFromParcel(@NotNull Parcel parcel) {
+                        Intrinsics.checkNotNullParameter(parcel, "parcel");
+                        return new ContactChannelState(parcel.readInt() != 0, parcel.readInt() != 0);
+                    }
+
+                    /* JADX WARN: Can't rename method to resolve collision */
+                    @Override // android.os.Parcelable.Creator
+                    @NotNull
+                    public final ContactChannelState[] newArray(int i) {
+                        return new ContactChannelState[i];
+                    }
+                }
+
+                /* JADX WARN: Illegal instructions before constructor call */
+                public ContactChannelState() {
+                    boolean z = false;
+                    this(z, z, 3, null);
+                }
+
+                public static /* synthetic */ ContactChannelState copy$default(ContactChannelState contactChannelState, boolean z, boolean z2, int i, Object obj) {
+                    if ((i & 1) != 0) {
+                        z = contactChannelState.showResendButton;
+                    }
+                    if ((i & 2) != 0) {
+                        z2 = contactChannelState.showPendingButton;
+                    }
+                    return contactChannelState.copy(z, z2);
+                }
+
+                /* JADX INFO: renamed from: component1, reason: from getter */
+                public final boolean getShowResendButton() {
+                    return this.showResendButton;
+                }
+
+                /* JADX INFO: renamed from: component2, reason: from getter */
+                public final boolean getShowPendingButton() {
+                    return this.showPendingButton;
+                }
+
+                @NotNull
+                public final ContactChannelState copy(boolean showResendButton, boolean showPendingButton) {
+                    return new ContactChannelState(showResendButton, showPendingButton);
+                }
+
+                @Override // android.os.Parcelable
+                public int describeContents() {
+                    return 0;
+                }
+
+                public boolean equals(@Nullable Object other) {
+                    if (this == other) {
+                        return true;
+                    }
+                    if (!(other instanceof ContactChannelState)) {
+                        return false;
+                    }
+                    ContactChannelState contactChannelState = (ContactChannelState) other;
+                    return this.showResendButton == contactChannelState.showResendButton && this.showPendingButton == contactChannelState.showPendingButton;
+                }
+
+                public int hashCode() {
+                    return (Boolean.hashCode(this.showResendButton) * 31) + Boolean.hashCode(this.showPendingButton);
+                }
+
+                @NotNull
+                public String toString() {
+                    return "ContactChannelState(showResendButton=" + this.showResendButton + ", showPendingButton=" + this.showPendingButton + ')';
+                }
+
+                @Override // android.os.Parcelable
+                public void writeToParcel(@NotNull Parcel parcel, int flags) {
+                    Intrinsics.checkNotNullParameter(parcel, "out");
+                    parcel.writeInt(this.showResendButton ? 1 : 0);
+                    parcel.writeInt(this.showPendingButton ? 1 : 0);
+                }
+
+                public ContactChannelState(boolean z, boolean z2) {
+                    this.showResendButton = z;
+                    this.showPendingButton = z2;
+                }
+
+                public /* synthetic */ ContactChannelState(boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                    this((i & 1) != 0 ? false : z, (i & 2) != 0 ? false : z2);
+                }
+
+                public final boolean getShowResendButton() {
+                    return this.showResendButton;
+                }
+
+                public final boolean getShowPendingButton() {
+                    return this.showPendingButton;
+                }
+            }
+        }
+    }
+
+    @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u000e\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u000e\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e¨\u0006\u001f"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "", "()V", "ButtonActions", "ConditionStateChanged", "ConfirmAddChannel", "PreferenceItemChanged", "Refresh", "RegisterChannel", "RequestAddChannel", "RequestRemoveChannel", "ResendChannelVerification", "ScopedPreferenceItemChanged", "UnregisterChannel", "UpdateContactChannel", "ValidateEmailChannel", "ValidateSmsChannel", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ButtonActions;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ConditionStateChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ConfirmAddChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$PreferenceItemChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$Refresh;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RequestAddChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RequestRemoveChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ResendChannelVerification;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ScopedPreferenceItemChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$UnregisterChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$UpdateContactChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateEmailChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateSmsChannel;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    public static abstract class Action {
+        public /* synthetic */ Action(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$Refresh;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class Refresh extends Action {
+
+            @NotNull
+            public static final Refresh INSTANCE = new Refresh();
+
+            public boolean equals(@Nullable Object other) {
+                return this == other || (other instanceof Refresh);
+            }
+
+            public int hashCode() {
+                return -1686079546;
+            }
+
+            @NotNull
+            public String toString() {
+                return "Refresh";
+            }
+
+            private Refresh() {
+                super(null);
+            }
+        }
+
+        private Action() {
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\r\u001a\u00020\u00052\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\u0014"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$PreferenceItemChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item;", "isEnabled", "", "(Lcom/urbanairship/preferencecenter/data/Item;Z)V", "()Z", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class PreferenceItemChanged extends Action {
+            private final boolean isEnabled;
+            private final Item item;
+
+            public static /* synthetic */ PreferenceItemChanged copy$default(PreferenceItemChanged preferenceItemChanged, Item item, boolean z, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    item = preferenceItemChanged.item;
+                }
+                if ((i & 2) != 0) {
+                    z = preferenceItemChanged.isEnabled;
+                }
+                return preferenceItemChanged.copy(item, z);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item getItem() {
+                return this.item;
+            }
+
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final boolean getIsEnabled() {
+                return this.isEnabled;
+            }
+
+            @NotNull
+            public final PreferenceItemChanged copy(@NotNull Item item, boolean isEnabled) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                return new PreferenceItemChanged(item, isEnabled);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof PreferenceItemChanged)) {
+                    return false;
+                }
+                PreferenceItemChanged preferenceItemChanged = (PreferenceItemChanged) other;
+                return Intrinsics.areEqual(this.item, preferenceItemChanged.item) && this.isEnabled == preferenceItemChanged.isEnabled;
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + Boolean.hashCode(this.isEnabled);
+            }
+
+            @NotNull
+            public String toString() {
+                return "PreferenceItemChanged(item=" + this.item + ", isEnabled=" + this.isEnabled + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public PreferenceItemChanged(@NotNull Item item, boolean z) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                this.item = item;
+                this.isEnabled = z;
+            }
+
+            @NotNull
+            public final Item getItem() {
+                return this.item;
+            }
+
+            public final boolean isEnabled() {
+                return this.isEnabled;
+            }
+        }
+
+        @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\bHÆ\u0003J-\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0013\u001a\u00020\b2\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001a"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ScopedPreferenceItemChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item;", "scopes", "", "Lcom/urbanairship/contacts/Scope;", "isEnabled", "", "(Lcom/urbanairship/preferencecenter/data/Item;Ljava/util/Set;Z)V", "()Z", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item;", "getScopes", "()Ljava/util/Set;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ScopedPreferenceItemChanged extends Action {
+            private final boolean isEnabled;
+            private final Item item;
+            private final Set scopes;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public static /* synthetic */ ScopedPreferenceItemChanged copy$default(ScopedPreferenceItemChanged scopedPreferenceItemChanged, Item item, Set set, boolean z, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    item = scopedPreferenceItemChanged.item;
+                }
+                if ((i & 2) != 0) {
+                    set = scopedPreferenceItemChanged.scopes;
+                }
+                if ((i & 4) != 0) {
+                    z = scopedPreferenceItemChanged.isEnabled;
+                }
+                return scopedPreferenceItemChanged.copy(item, set, z);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final Set<Scope> component2() {
+                return this.scopes;
+            }
+
+            /* JADX INFO: renamed from: component3, reason: from getter */
+            public final boolean getIsEnabled() {
+                return this.isEnabled;
+            }
+
+            @NotNull
+            public final ScopedPreferenceItemChanged copy(@NotNull Item item, @NotNull Set<? extends Scope> scopes, boolean isEnabled) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(scopes, "scopes");
+                return new ScopedPreferenceItemChanged(item, scopes, isEnabled);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ScopedPreferenceItemChanged)) {
+                    return false;
+                }
+                ScopedPreferenceItemChanged scopedPreferenceItemChanged = (ScopedPreferenceItemChanged) other;
+                return Intrinsics.areEqual(this.item, scopedPreferenceItemChanged.item) && Intrinsics.areEqual(this.scopes, scopedPreferenceItemChanged.scopes) && this.isEnabled == scopedPreferenceItemChanged.isEnabled;
+            }
+
+            public int hashCode() {
+                return (((this.item.hashCode() * 31) + this.scopes.hashCode()) * 31) + Boolean.hashCode(this.isEnabled);
+            }
+
+            @NotNull
+            public String toString() {
+                return "ScopedPreferenceItemChanged(item=" + this.item + ", scopes=" + this.scopes + ", isEnabled=" + this.isEnabled + ')';
+            }
+
+            @NotNull
+            public final Item getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final Set<Scope> getScopes() {
+                return this.scopes;
+            }
+
+            public final boolean isEnabled() {
+                return this.isEnabled;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ScopedPreferenceItemChanged(@NotNull Item item, @NotNull Set<? extends Scope> scopes, boolean z) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(scopes, "scopes");
+                this.item = item;
+                this.scopes = scopes;
+                this.isEnabled = z;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\u0010\u0006J\u0015\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003HÆ\u0003J\u001f\u0010\n\u001a\u00020\u00002\u0014\b\u0002\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003HÆ\u0001J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eHÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0004HÖ\u0001R\u001d\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ButtonActions;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "actions", "", "", "Lcom/urbanairship/json/JsonValue;", "(Ljava/util/Map;)V", "getActions", "()Ljava/util/Map;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ButtonActions extends Action {
+            private final Map actions;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public static /* synthetic */ ButtonActions copy$default(ButtonActions buttonActions, Map map, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    map = buttonActions.actions;
+                }
+                return buttonActions.copy(map);
+            }
+
+            @NotNull
+            public final Map<String, JsonValue> component1() {
+                return this.actions;
+            }
+
+            @NotNull
+            public final ButtonActions copy(@NotNull Map<String, ? extends JsonValue> actions) {
+                Intrinsics.checkNotNullParameter(actions, "actions");
+                return new ButtonActions(actions);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ButtonActions) && Intrinsics.areEqual(this.actions, ((ButtonActions) other).actions);
+            }
+
+            public int hashCode() {
+                return this.actions.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ButtonActions(actions=" + this.actions + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ButtonActions(@NotNull Map<String, ? extends JsonValue> actions) {
+                super(null);
+                Intrinsics.checkNotNullParameter(actions, "actions");
+                this.actions = actions;
+            }
+
+            @NotNull
+            public final Map<String, JsonValue> getActions() {
+                return this.actions;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ConditionStateChanged;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "state", "Lcom/urbanairship/preferencecenter/data/Condition$State;", "(Lcom/urbanairship/preferencecenter/data/Condition$State;)V", "getState", "()Lcom/urbanairship/preferencecenter/data/Condition$State;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ConditionStateChanged extends Action {
+            private final Condition.State state;
+
+            public static /* synthetic */ ConditionStateChanged copy$default(ConditionStateChanged conditionStateChanged, Condition.State state, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    state = conditionStateChanged.state;
+                }
+                return conditionStateChanged.copy(state);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Condition.State getState() {
+                return this.state;
+            }
+
+            @NotNull
+            public final ConditionStateChanged copy(@NotNull Condition.State state) {
+                Intrinsics.checkNotNullParameter(state, "state");
+                return new ConditionStateChanged(state);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ConditionStateChanged) && Intrinsics.areEqual(this.state, ((ConditionStateChanged) other).state);
+            }
+
+            public int hashCode() {
+                return this.state.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ConditionStateChanged(state=" + this.state + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ConditionStateChanged(@NotNull Condition.State state) {
+                super(null);
+                Intrinsics.checkNotNullParameter(state, "state");
+                this.state = state;
+            }
+
+            @NotNull
+            public final Condition.State getState() {
+                return this.state;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RequestAddChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;)V", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class RequestAddChannel extends Action {
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ RequestAddChannel copy$default(RequestAddChannel requestAddChannel, Item.ContactManagement contactManagement, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = requestAddChannel.item;
+                }
+                return requestAddChannel.copy(contactManagement);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final RequestAddChannel copy(@NotNull Item.ContactManagement item) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                return new RequestAddChannel(item);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof RequestAddChannel) && Intrinsics.areEqual(this.item, ((RequestAddChannel) other).item);
+            }
+
+            public int hashCode() {
+                return this.item.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "RequestAddChannel(item=" + this.item + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public RequestAddChannel(@NotNull Item.ContactManagement item) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                this.item = item;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RequestRemoveChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Lcom/urbanairship/contacts/ContactChannel;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class RequestRemoveChannel extends Action {
+            private final ContactChannel channel;
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ RequestRemoveChannel copy$default(RequestRemoveChannel requestRemoveChannel, Item.ContactManagement contactManagement, ContactChannel contactChannel, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = requestRemoveChannel.item;
+                }
+                if ((i & 2) != 0) {
+                    contactChannel = requestRemoveChannel.channel;
+                }
+                return requestRemoveChannel.copy(contactManagement, contactChannel);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final RequestRemoveChannel copy(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                return new RequestRemoveChannel(item, channel);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof RequestRemoveChannel)) {
+                    return false;
+                }
+                RequestRemoveChannel requestRemoveChannel = (RequestRemoveChannel) other;
+                return Intrinsics.areEqual(this.item, requestRemoveChannel.item) && Intrinsics.areEqual(this.channel, requestRemoveChannel.channel);
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + this.channel.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "RequestRemoveChannel(item=" + this.item + ", channel=" + this.channel + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public RequestRemoveChannel(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                this.item = item;
+                this.channel = channel;
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ConfirmAddChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "result", "Lcom/urbanairship/preferencecenter/widget/ContactChannelDialogInputView$DialogResult;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Lcom/urbanairship/preferencecenter/widget/ContactChannelDialogInputView$DialogResult;)V", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "getResult", "()Lcom/urbanairship/preferencecenter/widget/ContactChannelDialogInputView$DialogResult;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ConfirmAddChannel extends Action {
+            private final Item.ContactManagement item;
+            private final ContactChannelDialogInputView.DialogResult result;
+
+            public static /* synthetic */ ConfirmAddChannel copy$default(ConfirmAddChannel confirmAddChannel, Item.ContactManagement contactManagement, ContactChannelDialogInputView.DialogResult dialogResult, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = confirmAddChannel.item;
+                }
+                if ((i & 2) != 0) {
+                    dialogResult = confirmAddChannel.result;
+                }
+                return confirmAddChannel.copy(contactManagement, dialogResult);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final ContactChannelDialogInputView.DialogResult getResult() {
+                return this.result;
+            }
+
+            @NotNull
+            public final ConfirmAddChannel copy(@NotNull Item.ContactManagement item, @NotNull ContactChannelDialogInputView.DialogResult result) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(result, "result");
+                return new ConfirmAddChannel(item, result);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ConfirmAddChannel)) {
+                    return false;
+                }
+                ConfirmAddChannel confirmAddChannel = (ConfirmAddChannel) other;
+                return Intrinsics.areEqual(this.item, confirmAddChannel.item) && Intrinsics.areEqual(this.result, confirmAddChannel.result);
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + this.result.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ConfirmAddChannel(item=" + this.item + ", result=" + this.result + ')';
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final ContactChannelDialogInputView.DialogResult getResult() {
+                return this.result;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ConfirmAddChannel(@NotNull Item.ContactManagement item, @NotNull ContactChannelDialogInputView.DialogResult result) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(result, "result");
+                this.item = item;
+                this.result = result;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u000b\fB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006R\u0012\u0010\u0007\u001a\u00020\bX¦\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\n\u0082\u0001\u0002\r\u000e¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "()V", "address", "", "getAddress", "()Ljava/lang/String;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "Email", "Sms", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel$Email;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel$Sms;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static abstract class RegisterChannel extends Action {
+            public /* synthetic */ RegisterChannel(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            @NotNull
+            public abstract String getAddress();
+
+            @NotNull
+            public abstract Item.ContactManagement getItem();
+
+            private RegisterChannel() {
+                super(null);
+            }
+
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0005HÖ\u0001R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel$Email;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "address", "", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+            public static final /* data */ class Email extends RegisterChannel {
+                private final String address;
+                private final Item.ContactManagement item;
+
+                public static /* synthetic */ Email copy$default(Email email, Item.ContactManagement contactManagement, String str, int i, Object obj) {
+                    if ((i & 1) != 0) {
+                        contactManagement = email.item;
+                    }
+                    if ((i & 2) != 0) {
+                        str = email.address;
+                    }
+                    return email.copy(contactManagement, str);
+                }
+
+                @NotNull
+                /* JADX INFO: renamed from: component1, reason: from getter */
+                public final Item.ContactManagement getItem() {
+                    return this.item;
+                }
+
+                @NotNull
+                /* JADX INFO: renamed from: component2, reason: from getter */
+                public final String getAddress() {
+                    return this.address;
+                }
+
+                @NotNull
+                public final Email copy(@NotNull Item.ContactManagement item, @NotNull String address) {
+                    Intrinsics.checkNotNullParameter(item, "item");
+                    Intrinsics.checkNotNullParameter(address, "address");
+                    return new Email(item, address);
+                }
+
+                public boolean equals(@Nullable Object other) {
+                    if (this == other) {
+                        return true;
+                    }
+                    if (!(other instanceof Email)) {
+                        return false;
+                    }
+                    Email email = (Email) other;
+                    return Intrinsics.areEqual(this.item, email.item) && Intrinsics.areEqual(this.address, email.address);
+                }
+
+                public int hashCode() {
+                    return (this.item.hashCode() * 31) + this.address.hashCode();
+                }
+
+                @NotNull
+                public String toString() {
+                    return "Email(item=" + this.item + ", address=" + this.address + ')';
+                }
+
+                @Override // com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.Action.RegisterChannel
+                @NotNull
+                public Item.ContactManagement getItem() {
+                    return this.item;
+                }
+
+                @Override // com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.Action.RegisterChannel
+                @NotNull
+                public String getAddress() {
+                    return this.address;
+                }
+
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                public Email(@NotNull Item.ContactManagement item, @NotNull String address) {
+                    super(null);
+                    Intrinsics.checkNotNullParameter(item, "item");
+                    Intrinsics.checkNotNullParameter(address, "address");
+                    this.item = item;
+                    this.address = address;
+                }
+            }
+
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0005HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0005HÆ\u0003J'\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0003J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0005HÖ\u0001R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\t¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel$Sms;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$RegisterChannel;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "address", "", "senderId", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Ljava/lang/String;Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "getSenderId", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+            public static final /* data */ class Sms extends RegisterChannel {
+                private final String address;
+                private final Item.ContactManagement item;
+                private final String senderId;
+
+                public static /* synthetic */ Sms copy$default(Sms sms, Item.ContactManagement contactManagement, String str, String str2, int i, Object obj) {
+                    if ((i & 1) != 0) {
+                        contactManagement = sms.item;
+                    }
+                    if ((i & 2) != 0) {
+                        str = sms.address;
+                    }
+                    if ((i & 4) != 0) {
+                        str2 = sms.senderId;
+                    }
+                    return sms.copy(contactManagement, str, str2);
+                }
+
+                @NotNull
+                /* JADX INFO: renamed from: component1, reason: from getter */
+                public final Item.ContactManagement getItem() {
+                    return this.item;
+                }
+
+                @NotNull
+                /* JADX INFO: renamed from: component2, reason: from getter */
+                public final String getAddress() {
+                    return this.address;
+                }
+
+                @NotNull
+                /* JADX INFO: renamed from: component3, reason: from getter */
+                public final String getSenderId() {
+                    return this.senderId;
+                }
+
+                @NotNull
+                public final Sms copy(@NotNull Item.ContactManagement item, @NotNull String address, @NotNull String senderId) {
+                    Intrinsics.checkNotNullParameter(item, "item");
+                    Intrinsics.checkNotNullParameter(address, "address");
+                    Intrinsics.checkNotNullParameter(senderId, "senderId");
+                    return new Sms(item, address, senderId);
+                }
+
+                public boolean equals(@Nullable Object other) {
+                    if (this == other) {
+                        return true;
+                    }
+                    if (!(other instanceof Sms)) {
+                        return false;
+                    }
+                    Sms sms = (Sms) other;
+                    return Intrinsics.areEqual(this.item, sms.item) && Intrinsics.areEqual(this.address, sms.address) && Intrinsics.areEqual(this.senderId, sms.senderId);
+                }
+
+                public int hashCode() {
+                    return (((this.item.hashCode() * 31) + this.address.hashCode()) * 31) + this.senderId.hashCode();
+                }
+
+                @NotNull
+                public String toString() {
+                    return "Sms(item=" + this.item + ", address=" + this.address + ", senderId=" + this.senderId + ')';
+                }
+
+                @Override // com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.Action.RegisterChannel
+                @NotNull
+                public Item.ContactManagement getItem() {
+                    return this.item;
+                }
+
+                @Override // com.urbanairship.preferencecenter.ui.PreferenceCenterViewModel.Action.RegisterChannel
+                @NotNull
+                public String getAddress() {
+                    return this.address;
+                }
+
+                @NotNull
+                public final String getSenderId() {
+                    return this.senderId;
+                }
+
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                public Sms(@NotNull Item.ContactManagement item, @NotNull String address, @NotNull String senderId) {
+                    super(null);
+                    Intrinsics.checkNotNullParameter(item, "item");
+                    Intrinsics.checkNotNullParameter(address, "address");
+                    Intrinsics.checkNotNullParameter(senderId, "senderId");
+                    this.item = item;
+                    this.address = address;
+                    this.senderId = senderId;
+                }
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$UnregisterChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "(Lcom/urbanairship/contacts/ContactChannel;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UnregisterChannel extends Action {
+            private final ContactChannel channel;
+
+            public static /* synthetic */ UnregisterChannel copy$default(UnregisterChannel unregisterChannel, ContactChannel contactChannel, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactChannel = unregisterChannel.channel;
+                }
+                return unregisterChannel.copy(contactChannel);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final UnregisterChannel copy(@NotNull ContactChannel channel) {
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                return new UnregisterChannel(channel);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof UnregisterChannel) && Intrinsics.areEqual(this.channel, ((UnregisterChannel) other).channel);
+            }
+
+            public int hashCode() {
+                return this.channel.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "UnregisterChannel(channel=" + this.channel + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UnregisterChannel(@NotNull ContactChannel channel) {
+                super(null);
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                this.channel = channel;
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ResendChannelVerification;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Lcom/urbanairship/contacts/ContactChannel;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ResendChannelVerification extends Action {
+            private final ContactChannel channel;
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ResendChannelVerification copy$default(ResendChannelVerification resendChannelVerification, Item.ContactManagement contactManagement, ContactChannel contactChannel, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = resendChannelVerification.item;
+                }
+                if ((i & 2) != 0) {
+                    contactChannel = resendChannelVerification.channel;
+                }
+                return resendChannelVerification.copy(contactManagement, contactChannel);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final ResendChannelVerification copy(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                return new ResendChannelVerification(item, channel);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ResendChannelVerification)) {
+                    return false;
+                }
+                ResendChannelVerification resendChannelVerification = (ResendChannelVerification) other;
+                return Intrinsics.areEqual(this.item, resendChannelVerification.item) && Intrinsics.areEqual(this.channel, resendChannelVerification.channel);
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + this.channel.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ResendChannelVerification(item=" + this.item + ", channel=" + this.channel + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ResendChannelVerification(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                this.item = item;
+                this.channel = channel;
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0012\u001a\u0004\u0018\u00010\u0005HÆ\u0003J3\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\n¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateSmsChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "address", "", "senderId", "prefix", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "getPrefix", "getSenderId", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ValidateSmsChannel extends Action {
+            private final String address;
+            private final Item.ContactManagement item;
+            private final String prefix;
+            private final String senderId;
+
+            public static /* synthetic */ ValidateSmsChannel copy$default(ValidateSmsChannel validateSmsChannel, Item.ContactManagement contactManagement, String str, String str2, String str3, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = validateSmsChannel.item;
+                }
+                if ((i & 2) != 0) {
+                    str = validateSmsChannel.address;
+                }
+                if ((i & 4) != 0) {
+                    str2 = validateSmsChannel.senderId;
+                }
+                if ((i & 8) != 0) {
+                    str3 = validateSmsChannel.prefix;
+                }
+                return validateSmsChannel.copy(contactManagement, str, str2, str3);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final String getAddress() {
+                return this.address;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component3, reason: from getter */
+            public final String getSenderId() {
+                return this.senderId;
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component4, reason: from getter */
+            public final String getPrefix() {
+                return this.prefix;
+            }
+
+            @NotNull
+            public final ValidateSmsChannel copy(@NotNull Item.ContactManagement item, @NotNull String address, @NotNull String senderId, @Nullable String prefix) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(address, "address");
+                Intrinsics.checkNotNullParameter(senderId, "senderId");
+                return new ValidateSmsChannel(item, address, senderId, prefix);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ValidateSmsChannel)) {
+                    return false;
+                }
+                ValidateSmsChannel validateSmsChannel = (ValidateSmsChannel) other;
+                return Intrinsics.areEqual(this.item, validateSmsChannel.item) && Intrinsics.areEqual(this.address, validateSmsChannel.address) && Intrinsics.areEqual(this.senderId, validateSmsChannel.senderId) && Intrinsics.areEqual(this.prefix, validateSmsChannel.prefix);
+            }
+
+            public int hashCode() {
+                int iHashCode = ((((this.item.hashCode() * 31) + this.address.hashCode()) * 31) + this.senderId.hashCode()) * 31;
+                String str = this.prefix;
+                return iHashCode + (str == null ? 0 : str.hashCode());
+            }
+
+            @NotNull
+            public String toString() {
+                return "ValidateSmsChannel(item=" + this.item + ", address=" + this.address + ", senderId=" + this.senderId + ", prefix=" + this.prefix + ')';
+            }
+
+            public /* synthetic */ ValidateSmsChannel(Item.ContactManagement contactManagement, String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this(contactManagement, str, str2, (i & 8) != 0 ? null : str3);
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final String getAddress() {
+                return this.address;
+            }
+
+            @NotNull
+            public final String getSenderId() {
+                return this.senderId;
+            }
+
+            @Nullable
+            public final String getPrefix() {
+                return this.prefix;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ValidateSmsChannel(@NotNull Item.ContactManagement item, @NotNull String address, @NotNull String senderId, @Nullable String str) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(address, "address");
+                Intrinsics.checkNotNullParameter(senderId, "senderId");
+                this.item = item;
+                this.address = address;
+                this.senderId = senderId;
+                this.prefix = str;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$ValidateEmailChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "address", "", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ValidateEmailChannel extends Action {
+            private final String address;
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ValidateEmailChannel copy$default(ValidateEmailChannel validateEmailChannel, Item.ContactManagement contactManagement, String str, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = validateEmailChannel.item;
+                }
+                if ((i & 2) != 0) {
+                    str = validateEmailChannel.address;
+                }
+                return validateEmailChannel.copy(contactManagement, str);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final String getAddress() {
+                return this.address;
+            }
+
+            @NotNull
+            public final ValidateEmailChannel copy(@NotNull Item.ContactManagement item, @NotNull String address) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(address, "address");
+                return new ValidateEmailChannel(item, address);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ValidateEmailChannel)) {
+                    return false;
+                }
+                ValidateEmailChannel validateEmailChannel = (ValidateEmailChannel) other;
+                return Intrinsics.areEqual(this.item, validateEmailChannel.item) && Intrinsics.areEqual(this.address, validateEmailChannel.address);
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + this.address.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ValidateEmailChannel(item=" + this.item + ", address=" + this.address + ')';
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final String getAddress() {
+                return this.address;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ValidateEmailChannel(@NotNull Item.ContactManagement item, @NotNull String address) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(address, "address");
+                this.item = item;
+                this.address = address;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action$UpdateContactChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Action;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "channelState", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "(Lcom/urbanairship/contacts/ContactChannel;Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "getChannelState", "()Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UpdateContactChannel extends Action {
+            private final ContactChannel channel;
+            private final State.Content.ContactChannelState channelState;
+
+            public static /* synthetic */ UpdateContactChannel copy$default(UpdateContactChannel updateContactChannel, ContactChannel contactChannel, State.Content.ContactChannelState contactChannelState, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactChannel = updateContactChannel.channel;
+                }
+                if ((i & 2) != 0) {
+                    contactChannelState = updateContactChannel.channelState;
+                }
+                return updateContactChannel.copy(contactChannel, contactChannelState);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final State.Content.ContactChannelState getChannelState() {
+                return this.channelState;
+            }
+
+            @NotNull
+            public final UpdateContactChannel copy(@NotNull ContactChannel channel, @NotNull State.Content.ContactChannelState channelState) {
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                Intrinsics.checkNotNullParameter(channelState, "channelState");
+                return new UpdateContactChannel(channel, channelState);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof UpdateContactChannel)) {
+                    return false;
+                }
+                UpdateContactChannel updateContactChannel = (UpdateContactChannel) other;
+                return Intrinsics.areEqual(this.channel, updateContactChannel.channel) && Intrinsics.areEqual(this.channelState, updateContactChannel.channelState);
+            }
+
+            public int hashCode() {
+                return (this.channel.hashCode() * 31) + this.channelState.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "UpdateContactChannel(channel=" + this.channel + ", channelState=" + this.channelState + ')';
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final State.Content.ContactChannelState getChannelState() {
+                return this.channelState;
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UpdateContactChannel(@NotNull ContactChannel channel, @NotNull State.Content.ContactChannelState channelState) {
+                super(null);
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                Intrinsics.checkNotNullParameter(channelState, "channelState");
+                this.channel = channel;
+                this.channelState = channelState;
+            }
+        }
+    }
+
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0007\u0003\u0004\u0005\u0006\u0007\b\tB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0007\n\u000b\f\r\u000e\u000f\u0010¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "", "()V", "ShowContent", "ShowError", "ShowLoading", "UpdateConditionState", "UpdateContactChannel", "UpdateScopedSubscriptions", "UpdateSubscriptions", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowContent;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowError;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowLoading;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateConditionState;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateContactChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateScopedSubscriptions;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateSubscriptions;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    public static abstract class Change {
+        public /* synthetic */ Change(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowLoading;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowLoading extends Change {
+
+            @NotNull
+            public static final ShowLoading INSTANCE = new ShowLoading();
+
+            public boolean equals(@Nullable Object other) {
+                return this == other || (other instanceof ShowLoading);
+            }
+
+            public int hashCode() {
+                return -1614783132;
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowLoading";
+            }
+
+            private ShowLoading() {
+                super(null);
+            }
+        }
+
+        private Change() {
+        }
+
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0003\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001d\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\r\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowError;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", MessageCenter.MESSAGE_DATA_SCHEME, "", "error", "", "(Ljava/lang/String;Ljava/lang/Throwable;)V", "getError", "()Ljava/lang/Throwable;", "getMessage", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowError extends Change {
+            private final Throwable error;
+            private final String message;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public ShowError() {
+                this(null, 0 == true ? 1 : 0, 3, 0 == true ? 1 : 0);
+            }
+
+            public static /* synthetic */ ShowError copy$default(ShowError showError, String str, Throwable th, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = showError.message;
+                }
+                if ((i & 2) != 0) {
+                    th = showError.error;
+                }
+                return showError.copy(str, th);
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getMessage() {
+                return this.message;
+            }
+
+            @Nullable
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final Throwable getError() {
+                return this.error;
+            }
+
+            @NotNull
+            public final ShowError copy(@Nullable String message, @Nullable Throwable error) {
+                return new ShowError(message, error);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ShowError)) {
+                    return false;
+                }
+                ShowError showError = (ShowError) other;
+                return Intrinsics.areEqual(this.message, showError.message) && Intrinsics.areEqual(this.error, showError.error);
+            }
+
+            public int hashCode() {
+                String str = this.message;
+                int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+                Throwable th = this.error;
+                return iHashCode + (th != null ? th.hashCode() : 0);
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowError(message=" + this.message + ", error=" + this.error + ')';
+            }
+
+            public ShowError(@Nullable String str, @Nullable Throwable th) {
+                super(null);
+                this.message = str;
+                this.error = th;
+            }
+
+            public /* synthetic */ ShowError(String str, Throwable th, int i, DefaultConstructorMarker defaultConstructorMarker) {
+                this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : th);
+            }
+
+            @Nullable
+            public final Throwable getError() {
+                return this.error;
+            }
+
+            @Nullable
+            public final String getMessage() {
+                return this.message;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$ShowContent;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "state", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;", "(Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;)V", "getState", "()Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowContent extends Change {
+            private final State.Content state;
+
+            public static /* synthetic */ ShowContent copy$default(ShowContent showContent, State.Content content, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    content = showContent.state;
+                }
+                return showContent.copy(content);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final State.Content getState() {
+                return this.state;
+            }
+
+            @NotNull
+            public final ShowContent copy(@NotNull State.Content state) {
+                Intrinsics.checkNotNullParameter(state, "state");
+                return new ShowContent(state);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ShowContent) && Intrinsics.areEqual(this.state, ((ShowContent) other).state);
+            }
+
+            public int hashCode() {
+                return this.state.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowContent(state=" + this.state + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowContent(@NotNull State.Content state) {
+                super(null);
+                Intrinsics.checkNotNullParameter(state, "state");
+                this.state = state;
+            }
+
+            @NotNull
+            public final State.Content getState() {
+                return this.state;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\r\u001a\u00020\u00052\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateSubscriptions;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "subscriptionId", "", "isSubscribed", "", "(Ljava/lang/String;Z)V", "()Z", "getSubscriptionId", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UpdateSubscriptions extends Change {
+            private final boolean isSubscribed;
+            private final String subscriptionId;
+
+            public static /* synthetic */ UpdateSubscriptions copy$default(UpdateSubscriptions updateSubscriptions, String str, boolean z, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = updateSubscriptions.subscriptionId;
+                }
+                if ((i & 2) != 0) {
+                    z = updateSubscriptions.isSubscribed;
+                }
+                return updateSubscriptions.copy(str, z);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getSubscriptionId() {
+                return this.subscriptionId;
+            }
+
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final boolean getIsSubscribed() {
+                return this.isSubscribed;
+            }
+
+            @NotNull
+            public final UpdateSubscriptions copy(@NotNull String subscriptionId, boolean isSubscribed) {
+                Intrinsics.checkNotNullParameter(subscriptionId, "subscriptionId");
+                return new UpdateSubscriptions(subscriptionId, isSubscribed);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof UpdateSubscriptions)) {
+                    return false;
+                }
+                UpdateSubscriptions updateSubscriptions = (UpdateSubscriptions) other;
+                return Intrinsics.areEqual(this.subscriptionId, updateSubscriptions.subscriptionId) && this.isSubscribed == updateSubscriptions.isSubscribed;
+            }
+
+            public int hashCode() {
+                return (this.subscriptionId.hashCode() * 31) + Boolean.hashCode(this.isSubscribed);
+            }
+
+            @NotNull
+            public String toString() {
+                return "UpdateSubscriptions(subscriptionId=" + this.subscriptionId + ", isSubscribed=" + this.isSubscribed + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UpdateSubscriptions(@NotNull String subscriptionId, boolean z) {
+                super(null);
+                Intrinsics.checkNotNullParameter(subscriptionId, "subscriptionId");
+                this.subscriptionId = subscriptionId;
+                this.isSubscribed = z;
+            }
+
+            @NotNull
+            public final String getSubscriptionId() {
+                return this.subscriptionId;
+            }
+
+            public final boolean isSubscribed() {
+                return this.isSubscribed;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\bHÆ\u0003J-\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0013\u001a\u00020\b2\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\nR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateScopedSubscriptions;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "subscriptionId", "", "scopes", "", "Lcom/urbanairship/contacts/Scope;", "isSubscribed", "", "(Ljava/lang/String;Ljava/util/Set;Z)V", "()Z", "getScopes", "()Ljava/util/Set;", "getSubscriptionId", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UpdateScopedSubscriptions extends Change {
+            private final boolean isSubscribed;
+            private final Set scopes;
+            private final String subscriptionId;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            public static /* synthetic */ UpdateScopedSubscriptions copy$default(UpdateScopedSubscriptions updateScopedSubscriptions, String str, Set set, boolean z, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = updateScopedSubscriptions.subscriptionId;
+                }
+                if ((i & 2) != 0) {
+                    set = updateScopedSubscriptions.scopes;
+                }
+                if ((i & 4) != 0) {
+                    z = updateScopedSubscriptions.isSubscribed;
+                }
+                return updateScopedSubscriptions.copy(str, set, z);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getSubscriptionId() {
+                return this.subscriptionId;
+            }
+
+            @NotNull
+            public final Set<Scope> component2() {
+                return this.scopes;
+            }
+
+            /* JADX INFO: renamed from: component3, reason: from getter */
+            public final boolean getIsSubscribed() {
+                return this.isSubscribed;
+            }
+
+            @NotNull
+            public final UpdateScopedSubscriptions copy(@NotNull String subscriptionId, @NotNull Set<? extends Scope> scopes, boolean isSubscribed) {
+                Intrinsics.checkNotNullParameter(subscriptionId, "subscriptionId");
+                Intrinsics.checkNotNullParameter(scopes, "scopes");
+                return new UpdateScopedSubscriptions(subscriptionId, scopes, isSubscribed);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof UpdateScopedSubscriptions)) {
+                    return false;
+                }
+                UpdateScopedSubscriptions updateScopedSubscriptions = (UpdateScopedSubscriptions) other;
+                return Intrinsics.areEqual(this.subscriptionId, updateScopedSubscriptions.subscriptionId) && Intrinsics.areEqual(this.scopes, updateScopedSubscriptions.scopes) && this.isSubscribed == updateScopedSubscriptions.isSubscribed;
+            }
+
+            public int hashCode() {
+                return (((this.subscriptionId.hashCode() * 31) + this.scopes.hashCode()) * 31) + Boolean.hashCode(this.isSubscribed);
+            }
+
+            @NotNull
+            public String toString() {
+                return "UpdateScopedSubscriptions(subscriptionId=" + this.subscriptionId + ", scopes=" + this.scopes + ", isSubscribed=" + this.isSubscribed + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UpdateScopedSubscriptions(@NotNull String subscriptionId, @NotNull Set<? extends Scope> scopes, boolean z) {
+                super(null);
+                Intrinsics.checkNotNullParameter(subscriptionId, "subscriptionId");
+                Intrinsics.checkNotNullParameter(scopes, "scopes");
+                this.subscriptionId = subscriptionId;
+                this.scopes = scopes;
+                this.isSubscribed = z;
+            }
+
+            @NotNull
+            public final Set<Scope> getScopes() {
+                return this.scopes;
+            }
+
+            @NotNull
+            public final String getSubscriptionId() {
+                return this.subscriptionId;
+            }
+
+            public final boolean isSubscribed() {
+                return this.isSubscribed;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateConditionState;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "state", "Lcom/urbanairship/preferencecenter/data/Condition$State;", "(Lcom/urbanairship/preferencecenter/data/Condition$State;)V", "getState", "()Lcom/urbanairship/preferencecenter/data/Condition$State;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UpdateConditionState extends Change {
+            private final Condition.State state;
+
+            public static /* synthetic */ UpdateConditionState copy$default(UpdateConditionState updateConditionState, Condition.State state, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    state = updateConditionState.state;
+                }
+                return updateConditionState.copy(state);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Condition.State getState() {
+                return this.state;
+            }
+
+            @NotNull
+            public final UpdateConditionState copy(@NotNull Condition.State state) {
+                Intrinsics.checkNotNullParameter(state, "state");
+                return new UpdateConditionState(state);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof UpdateConditionState) && Intrinsics.areEqual(this.state, ((UpdateConditionState) other).state);
+            }
+
+            public int hashCode() {
+                return this.state.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "UpdateConditionState(state=" + this.state + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UpdateConditionState(@NotNull Condition.State state) {
+                super(null);
+                Intrinsics.checkNotNullParameter(state, "state");
+                this.state = state;
+            }
+
+            @NotNull
+            public final Condition.State getState() {
+                return this.state;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change$UpdateContactChannel;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Change;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "state", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "(Lcom/urbanairship/contacts/ContactChannel;Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "getState", "()Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$State$Content$ContactChannelState;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class UpdateContactChannel extends Change {
+            private final ContactChannel channel;
+            private final State.Content.ContactChannelState state;
+
+            public static /* synthetic */ UpdateContactChannel copy$default(UpdateContactChannel updateContactChannel, ContactChannel contactChannel, State.Content.ContactChannelState contactChannelState, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactChannel = updateContactChannel.channel;
+                }
+                if ((i & 2) != 0) {
+                    contactChannelState = updateContactChannel.state;
+                }
+                return updateContactChannel.copy(contactChannel, contactChannelState);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final State.Content.ContactChannelState getState() {
+                return this.state;
+            }
+
+            @NotNull
+            public final UpdateContactChannel copy(@NotNull ContactChannel channel, @NotNull State.Content.ContactChannelState state) {
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                Intrinsics.checkNotNullParameter(state, "state");
+                return new UpdateContactChannel(channel, state);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof UpdateContactChannel)) {
+                    return false;
+                }
+                UpdateContactChannel updateContactChannel = (UpdateContactChannel) other;
+                return Intrinsics.areEqual(this.channel, updateContactChannel.channel) && Intrinsics.areEqual(this.state, updateContactChannel.state);
+            }
+
+            public int hashCode() {
+                return (this.channel.hashCode() * 31) + this.state.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "UpdateContactChannel(channel=" + this.channel + ", state=" + this.state + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public UpdateContactChannel(@NotNull ContactChannel channel, @NotNull State.Content.ContactChannelState state) {
+                super(null);
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                Intrinsics.checkNotNullParameter(state, "state");
+                this.channel = channel;
+                this.state = state;
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final State.Content.ContactChannelState getState() {
+                return this.state;
+            }
+        }
+    }
+
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0006\u0003\u0004\u0005\u0006\u0007\bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0006\t\n\u000b\f\r\u000e¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "", "()V", "DismissContactManagementAddDialog", "ShowChannelVerificationResentDialog", "ShowContactManagementAddConfirmDialog", "ShowContactManagementAddDialog", "ShowContactManagementAddDialogError", "ShowContactManagementRemoveDialog", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$DismissContactManagementAddDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowChannelVerificationResentDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddConfirmDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddDialogError;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementRemoveDialog;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    public static abstract class Effect {
+        public /* synthetic */ Effect(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;)V", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowContactManagementAddDialog extends Effect {
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ShowContactManagementAddDialog copy$default(ShowContactManagementAddDialog showContactManagementAddDialog, Item.ContactManagement contactManagement, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = showContactManagementAddDialog.item;
+                }
+                return showContactManagementAddDialog.copy(contactManagement);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final ShowContactManagementAddDialog copy(@NotNull Item.ContactManagement item) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                return new ShowContactManagementAddDialog(item);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ShowContactManagementAddDialog) && Intrinsics.areEqual(this.item, ((ShowContactManagementAddDialog) other).item);
+            }
+
+            public int hashCode() {
+                return this.item.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowContactManagementAddDialog(item=" + this.item + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowContactManagementAddDialog(@NotNull Item.ContactManagement item) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                this.item = item;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        private Effect() {
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddConfirmDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;)V", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowContactManagementAddConfirmDialog extends Effect {
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ShowContactManagementAddConfirmDialog copy$default(ShowContactManagementAddConfirmDialog showContactManagementAddConfirmDialog, Item.ContactManagement contactManagement, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = showContactManagementAddConfirmDialog.item;
+                }
+                return showContactManagementAddConfirmDialog.copy(contactManagement);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final ShowContactManagementAddConfirmDialog copy(@NotNull Item.ContactManagement item) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                return new ShowContactManagementAddConfirmDialog(item);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ShowContactManagementAddConfirmDialog) && Intrinsics.areEqual(this.item, ((ShowContactManagementAddConfirmDialog) other).item);
+            }
+
+            public int hashCode() {
+                return this.item.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowContactManagementAddConfirmDialog(item=" + this.item + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowContactManagementAddConfirmDialog(@NotNull Item.ContactManagement item) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                this.item = item;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementRemoveDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "channel", "Lcom/urbanairship/contacts/ContactChannel;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;Lcom/urbanairship/contacts/ContactChannel;)V", "getChannel", "()Lcom/urbanairship/contacts/ContactChannel;", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowContactManagementRemoveDialog extends Effect {
+            private final ContactChannel channel;
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ShowContactManagementRemoveDialog copy$default(ShowContactManagementRemoveDialog showContactManagementRemoveDialog, Item.ContactManagement contactManagement, ContactChannel contactChannel, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = showContactManagementRemoveDialog.item;
+                }
+                if ((i & 2) != 0) {
+                    contactChannel = showContactManagementRemoveDialog.channel;
+                }
+                return showContactManagementRemoveDialog.copy(contactManagement, contactChannel);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component2, reason: from getter */
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final ShowContactManagementRemoveDialog copy(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                return new ShowContactManagementRemoveDialog(item, channel);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                if (!(other instanceof ShowContactManagementRemoveDialog)) {
+                    return false;
+                }
+                ShowContactManagementRemoveDialog showContactManagementRemoveDialog = (ShowContactManagementRemoveDialog) other;
+                return Intrinsics.areEqual(this.item, showContactManagementRemoveDialog.item) && Intrinsics.areEqual(this.channel, showContactManagementRemoveDialog.channel);
+            }
+
+            public int hashCode() {
+                return (this.item.hashCode() * 31) + this.channel.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowContactManagementRemoveDialog(item=" + this.item + ", channel=" + this.channel + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowContactManagementRemoveDialog(@NotNull Item.ContactManagement item, @NotNull ContactChannel channel) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                Intrinsics.checkNotNullParameter(channel, "channel");
+                this.item = item;
+                this.channel = channel;
+            }
+
+            @NotNull
+            public final ContactChannel getChannel() {
+                return this.channel;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowChannelVerificationResentDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "item", "Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "(Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;)V", "getItem", "()Lcom/urbanairship/preferencecenter/data/Item$ContactManagement;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowChannelVerificationResentDialog extends Effect {
+            private final Item.ContactManagement item;
+
+            public static /* synthetic */ ShowChannelVerificationResentDialog copy$default(ShowChannelVerificationResentDialog showChannelVerificationResentDialog, Item.ContactManagement contactManagement, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    contactManagement = showChannelVerificationResentDialog.item;
+                }
+                return showChannelVerificationResentDialog.copy(contactManagement);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+
+            @NotNull
+            public final ShowChannelVerificationResentDialog copy(@NotNull Item.ContactManagement item) {
+                Intrinsics.checkNotNullParameter(item, "item");
+                return new ShowChannelVerificationResentDialog(item);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ShowChannelVerificationResentDialog) && Intrinsics.areEqual(this.item, ((ShowChannelVerificationResentDialog) other).item);
+            }
+
+            public int hashCode() {
+                return this.item.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowChannelVerificationResentDialog(item=" + this.item + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowChannelVerificationResentDialog(@NotNull Item.ContactManagement item) {
+                super(null);
+                Intrinsics.checkNotNullParameter(item, "item");
+                this.item = item;
+            }
+
+            @NotNull
+            public final Item.ContactManagement getItem() {
+                return this.item;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$ShowContactManagementAddDialogError;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", MessageCenter.MESSAGE_DATA_SCHEME, "", "(Ljava/lang/String;)V", "getMessage", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class ShowContactManagementAddDialogError extends Effect {
+            private final String message;
+
+            public static /* synthetic */ ShowContactManagementAddDialogError copy$default(ShowContactManagementAddDialogError showContactManagementAddDialogError, String str, int i, Object obj) {
+                if ((i & 1) != 0) {
+                    str = showContactManagementAddDialogError.message;
+                }
+                return showContactManagementAddDialogError.copy(str);
+            }
+
+            @NotNull
+            /* JADX INFO: renamed from: component1, reason: from getter */
+            public final String getMessage() {
+                return this.message;
+            }
+
+            @NotNull
+            public final ShowContactManagementAddDialogError copy(@NotNull String message) {
+                Intrinsics.checkNotNullParameter(message, "message");
+                return new ShowContactManagementAddDialogError(message);
+            }
+
+            public boolean equals(@Nullable Object other) {
+                if (this == other) {
+                    return true;
+                }
+                return (other instanceof ShowContactManagementAddDialogError) && Intrinsics.areEqual(this.message, ((ShowContactManagementAddDialogError) other).message);
+            }
+
+            public int hashCode() {
+                return this.message.hashCode();
+            }
+
+            @NotNull
+            public String toString() {
+                return "ShowContactManagementAddDialogError(message=" + this.message + ')';
+            }
+
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            public ShowContactManagementAddDialogError(@NotNull String message) {
+                super(null);
+                Intrinsics.checkNotNullParameter(message, "message");
+                this.message = message;
+            }
+
+            @NotNull
+            public final String getMessage() {
+                return this.message;
+            }
+        }
+
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect$DismissContactManagementAddDialog;", "Lcom/urbanairship/preferencecenter/ui/PreferenceCenterViewModel$Effect;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+        public static final /* data */ class DismissContactManagementAddDialog extends Effect {
+
+            @NotNull
+            public static final DismissContactManagementAddDialog INSTANCE = new DismissContactManagementAddDialog();
+
+            public boolean equals(@Nullable Object other) {
+                return this == other || (other instanceof DismissContactManagementAddDialog);
+            }
+
+            public int hashCode() {
+                return -1879861258;
+            }
+
+            @NotNull
+            public String toString() {
+                return "DismissContactManagementAddDialog";
+            }
+
+            private DismissContactManagementAddDialog() {
+                super(null);
+            }
+        }
+    }
+}

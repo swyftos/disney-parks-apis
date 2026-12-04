@@ -1,0 +1,24 @@
+package org.wonday.pdf.events;
+
+import androidx.annotation.Nullable;
+import com.facebook.react.bridge.WritableMap;
+import com.facebook.react.uimanager.events.Event;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+public class TopChangeEvent extends Event<TopChangeEvent> {
+    private WritableMap eventData;
+
+    public TopChangeEvent(int i, int i2, WritableMap writableMap) {
+        super(i, i2);
+        this.eventData = writableMap;
+    }
+
+    public String getEventName() {
+        return "topChange";
+    }
+
+    @Nullable
+    protected WritableMap getEventData() {
+        return this.eventData;
+    }
+}

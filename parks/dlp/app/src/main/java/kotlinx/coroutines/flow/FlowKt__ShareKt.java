@@ -1,0 +1,90 @@
+package kotlinx.coroutines.flow;
+
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.EmptyCoroutineContext;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.ranges.RangesKt;
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.CompletableDeferred;
+import kotlinx.coroutines.CompletableDeferredKt;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.channels.BufferOverflow;
+import kotlinx.coroutines.channels.Channel;
+import kotlinx.coroutines.flow.internal.ChannelFlow;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+abstract /* synthetic */ class FlowKt__ShareKt {
+    public static /* synthetic */ SharedFlow shareIn$default(Flow flow, CoroutineScope coroutineScope, SharingStarted sharingStarted, int i, int i2, Object obj) {
+        if ((i2 & 4) != 0) {
+            i = 0;
+        }
+        return FlowKt.shareIn(flow, coroutineScope, sharingStarted, i);
+    }
+
+    public static final SharedFlow shareIn(Flow flow, CoroutineScope coroutineScope, SharingStarted sharingStarted, int i) {
+        SharingConfig sharingConfigConfigureSharing$FlowKt__ShareKt = configureSharing$FlowKt__ShareKt(flow, i);
+        MutableSharedFlow MutableSharedFlow = SharedFlowKt.MutableSharedFlow(i, sharingConfigConfigureSharing$FlowKt__ShareKt.extraBufferCapacity, sharingConfigConfigureSharing$FlowKt__ShareKt.onBufferOverflow);
+        return new ReadonlySharedFlow(MutableSharedFlow, launchSharing$FlowKt__ShareKt(coroutineScope, sharingConfigConfigureSharing$FlowKt__ShareKt.context, sharingConfigConfigureSharing$FlowKt__ShareKt.upstream, MutableSharedFlow, sharingStarted, SharedFlowKt.NO_VALUE));
+    }
+
+    /* JADX WARN: Code duplicated, block: B:15:0x002f  */
+    private static final SharingConfig configureSharing$FlowKt__ShareKt(Flow flow, int i) {
+        ChannelFlow channelFlow;
+        Flow flowDropChannelOperators;
+        int iCoerceAtLeast = RangesKt.coerceAtLeast(i, Channel.INSTANCE.getCHANNEL_DEFAULT_CAPACITY$kotlinx_coroutines_core()) - i;
+        if ((flow instanceof ChannelFlow) && (flowDropChannelOperators = (channelFlow = (ChannelFlow) flow).dropChannelOperators()) != null) {
+            int i2 = channelFlow.capacity;
+            if (i2 != -3 && i2 != -2 && i2 != 0) {
+                iCoerceAtLeast = i2;
+            } else if (channelFlow.onBufferOverflow == BufferOverflow.SUSPEND) {
+                if (i2 == 0) {
+                    iCoerceAtLeast = 0;
+                }
+            } else if (i == 0) {
+                iCoerceAtLeast = 1;
+            } else {
+                iCoerceAtLeast = 0;
+            }
+            return new SharingConfig(flowDropChannelOperators, iCoerceAtLeast, channelFlow.onBufferOverflow, channelFlow.context);
+        }
+        return new SharingConfig(flow, iCoerceAtLeast, BufferOverflow.SUSPEND, EmptyCoroutineContext.INSTANCE);
+    }
+
+    private static final Job launchSharing$FlowKt__ShareKt(CoroutineScope coroutineScope, CoroutineContext coroutineContext, Flow flow, MutableSharedFlow mutableSharedFlow, SharingStarted sharingStarted, Object obj) {
+        return BuildersKt.launch(coroutineScope, coroutineContext, Intrinsics.areEqual(sharingStarted, SharingStarted.INSTANCE.getEagerly()) ? CoroutineStart.DEFAULT : CoroutineStart.UNDISPATCHED, new FlowKt__ShareKt$launchSharing$1(sharingStarted, flow, mutableSharedFlow, obj, null));
+    }
+
+    public static final StateFlow stateIn(Flow flow, CoroutineScope coroutineScope, SharingStarted sharingStarted, Object obj) {
+        SharingConfig sharingConfigConfigureSharing$FlowKt__ShareKt = configureSharing$FlowKt__ShareKt(flow, 1);
+        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(obj);
+        return new ReadonlyStateFlow(MutableStateFlow, launchSharing$FlowKt__ShareKt(coroutineScope, sharingConfigConfigureSharing$FlowKt__ShareKt.context, sharingConfigConfigureSharing$FlowKt__ShareKt.upstream, MutableStateFlow, sharingStarted, obj));
+    }
+
+    public static final Object stateIn(Flow flow, CoroutineScope coroutineScope, Continuation continuation) {
+        SharingConfig sharingConfigConfigureSharing$FlowKt__ShareKt = configureSharing$FlowKt__ShareKt(flow, 1);
+        CompletableDeferred completableDeferredCompletableDeferred$default = CompletableDeferredKt.CompletableDeferred$default(null, 1, null);
+        launchSharingDeferred$FlowKt__ShareKt(coroutineScope, sharingConfigConfigureSharing$FlowKt__ShareKt.context, sharingConfigConfigureSharing$FlowKt__ShareKt.upstream, completableDeferredCompletableDeferred$default);
+        return completableDeferredCompletableDeferred$default.await(continuation);
+    }
+
+    private static final void launchSharingDeferred$FlowKt__ShareKt(CoroutineScope coroutineScope, CoroutineContext coroutineContext, Flow flow, CompletableDeferred completableDeferred) {
+        BuildersKt__Builders_commonKt.launch$default(coroutineScope, coroutineContext, null, new FlowKt__ShareKt$launchSharingDeferred$1(flow, completableDeferred, null), 2, null);
+    }
+
+    public static final SharedFlow asSharedFlow(MutableSharedFlow mutableSharedFlow) {
+        return new ReadonlySharedFlow(mutableSharedFlow, null);
+    }
+
+    public static final StateFlow asStateFlow(MutableStateFlow mutableStateFlow) {
+        return new ReadonlyStateFlow(mutableStateFlow, null);
+    }
+
+    public static final SharedFlow onSubscription(SharedFlow sharedFlow, Function2 function2) {
+        return new SubscribedSharedFlow(sharedFlow, function2);
+    }
+}
